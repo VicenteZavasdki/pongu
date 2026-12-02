@@ -7,11 +7,22 @@ const passos = [
   ['Testamos em pequeno', 'Uma melhoria de cada vez, medida antes e depois.'],
   ['Resolvemos', 'Organização, automatização ou software. Só o que for preciso.'],
 ];
+const faq = [
+  ['Quanto custa?', 'Depende do problema. A primeira conversa é gratuita e, se fizer sentido avançar, recebe uma proposta escrita com âmbito e preço fechados antes de começarmos.'],
+  ['Têm de mexer nos nossos sistemas?', 'Só se for necessário e com a vossa autorização. Muitas melhorias são de organização e não exigem software novo.'],
+  ['Trabalham à distância?', 'Sim. Também podemos ir ao local, sobretudo na zona do Porto e do Tâmega e Sousa.'],
+  ['E os nossos dados?', 'Tratamos só o necessário, com acordo de confidencialidade quando pedido, e em conformidade com o RGPD.'],
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
 ---
 <Base title="Pongu — encontramos o que a rotina esconde"
       description="Observamos empresas de serviços profissionais, descobrimos onde perdem tempo ou clientes e resolvemos isso convosco.">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <header class="hero"><div class="wrap">
-    <img src="/brand/pongu-logo-escuro.svg" alt="Pongu" width="160" height="56" />
     <h1>Encontramos o que a rotina <span>esconde.</span></h1>
     <p>Observamos empresas de serviços, descobrimos onde perdem tempo ou clientes, e resolvemos isso convosco — sem relatórios que ficam na gaveta.</p>
     <a class="btn g2" href={`mailto:${email}`}>Falar com a Pongu</a>
@@ -27,6 +38,11 @@ const passos = [
       </ol>
     </section>
 
+    <section class="wrap" aria-labelledby="quem">
+      <h2 id="quem">Para quem</h2>
+      <p class="lead">Escritórios de contabilidade, advogados, gabinetes de arquitetura e engenharia, consultoras e outras empresas de serviços profissionais, sobretudo no Norte do país.</p>
+    </section>
+
     <section class="wrap" aria-labelledby="ex">
       <h2 id="ex">Um exemplo</h2>
       <div class="card g2 big">
@@ -35,7 +51,16 @@ const passos = [
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="fala">
+    <section class="wrap" aria-labelledby="faq">
+      <h2 id="faq">Perguntas frequentes</h2>
+      <div class="faq">
+        {faq.map(([q, a]) => (
+          <details class="card g2"><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap" id="contacto" aria-labelledby="fala">
       <div class="cta g2">
         <h2 id="fala">Vamos conversar?</h2>
         <p>Sem compromisso. Primeiro queremos perceber como funcionam.</p>
@@ -48,7 +73,7 @@ const passos = [
 <style>
   .hero { background:var(--k); color:#fff; padding:56px 0 96px; }
   .hero img { height:44px; width:auto; display:block; }
-  h1 { font-size:clamp(40px, 7vw, 76px); margin:72px 0 24px; max-width:14ch; }
+  h1 { font-size:clamp(40px, 7vw, 76px); margin:24px 0 24px; max-width:14ch; }
   h1 span { color:var(--o); }
   .hero p { font-size:clamp(18px, 2.2vw, 21px); max-width:560px; color:rgba(255,255,255,.75); margin:0 0 40px; }
   section { padding:88px 24px 0; }
@@ -67,4 +92,12 @@ const passos = [
   .btn:hover { transform:translateY(-2px); }
   .btn:active { transform:scale(.98); }
   main { padding-bottom:88px; }
+  .lead { font-size:clamp(19px,2.4vw,24px); max-width:36ch; margin:0; letter-spacing:-.01em; }
+  .faq { display:grid; gap:12px; }
+  details.card { padding:0; }
+  summary { cursor:pointer; list-style:none; padding:22px 28px; font-weight:700; font-size:18px; display:flex; justify-content:space-between; gap:16px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; color:var(--o); font-size:22px; line-height:1; transition:transform .2s ease; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { padding:0 28px 24px; }
 </style>

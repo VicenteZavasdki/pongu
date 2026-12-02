@@ -1,6 +1,7 @@
 ---
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/700.css';
+import { responsavel, nif } from '../contacto';
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/pongu-logo-escuro.webp', Astro.site);
@@ -45,23 +46,32 @@ const ld = {
     p { text-wrap:pretty; }
     a { color:inherit; }
     .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
-    /* Cantos G2 (squircle) onde o browser suporta; senão cantos redondos normais */
     .g2 { border-radius:var(--r); }
     @supports (corner-shape: squircle) { .g2 { corner-shape:squircle; border-radius:calc(var(--r) * 1.8); } }
     :focus-visible { outline:3px solid var(--o); outline-offset:3px; }
     @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
-    .foot { padding:40px 0 56px; font-size:14px; color:rgba(17,17,17,.6); }
+    .top { position:sticky; top:0; z-index:10; background:rgba(244,241,234,.82); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line); }
+    .top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .top img { height:30px; width:auto; display:block; }
+    .top-cta { --r:14px; font-size:15px; font-weight:700; text-decoration:none; padding:9px 18px; background:var(--k); color:#fff; }
+    .foot { border-top:1px solid var(--line); padding:40px 0 56px; font-size:14px; color:rgba(17,17,17,.6); }
     .foot .wrap { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; }
     .foot nav { display:flex; flex-wrap:wrap; gap:8px 20px; }
     .foot a { text-decoration:none; } .foot a:hover { color:var(--k); }
   </style>
 </head>
 <body>
+  <nav class="top"><div class="wrap">
+    <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg" alt="Pongu" width="114" height="40" /></a>
+    <a class="top-cta g2" href="/#contacto">Contacto</a>
+  </div></nav>
   <slot />
   <footer class="foot"><div class="wrap">
-    <span>© {new Date().getFullYear()} Pongu · Amarante, Portugal</span>
+    <span>© {new Date().getFullYear()} Pongu · {responsavel} · NIF {nif} · Amarante, Portugal</span>
     <nav aria-label="Legal">
+      <a href="/termos">Termos e informação legal</a>
       <a href="/privacidade">Privacidade</a>
+      <a href="/cookies">Cookies</a>
       <a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações</a>
     </nav>
   </div></footer>

@@ -1,0 +1,19 @@
+---
+import Base from './Base.astro';
+const { title, updated } = Astro.props;
+---
+<Base title={`${title} — Pongu`} description={`${title} do site da Pongu.`}>
+  <main class="wrap legal">
+    <h1>{title}</h1>
+    <p class="upd">Última atualização: {updated}</p>
+    <slot />
+  </main>
+</Base>
+<style>
+  .legal { max-width:720px; padding-top:64px; padding-bottom:96px; }
+  h1 { font-size:clamp(34px,6vw,52px); margin:0 0 12px; }
+  .upd { color:rgba(17,17,17,.5); font-size:14px; margin:0 0 48px; }
+  .legal :global(h2) { font-size:21px; margin:40px 0 10px; }
+  .legal :global(p) { margin:0; color:rgba(17,17,17,.78); }
+  .legal :global(a) { text-decoration-color:var(--o); text-underline-offset:3px; }
+</style>
