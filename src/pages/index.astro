@@ -1,0 +1,63 @@
+---
+const email = 'ola@pongu.pt'; // TODO: trocar pelo email real
+---
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pongu — encontramos o que a rotina esconde</title>
+  <meta name="description" content="Observamos empresas de serviços, encontramos onde perdem tempo e ajudamos a resolver." />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --k:#111; --o:#FF5A1F; --c:#F4F1EA; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Space Grotesk',system-ui,sans-serif; color:var(--k); background:var(--c); line-height:1.5; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    header { background:var(--k); color:#fff; padding: 72px 0 80px; }
+    header img { height: 56px; }
+    h1 { font-size: clamp(36px, 6vw, 64px); line-height:1.05; margin: 48px 0 16px; letter-spacing:-1px; }
+    header p { font-size: 20px; max-width: 560px; opacity:.85; }
+    section { padding: 64px 0; }
+    h2 { font-size: 28px; margin: 0 0 24px; }
+    ol { padding-left: 20px; font-size: 18px; } li { margin-bottom: 12px; }
+    .exemplo { background:#fff; padding: 24px; border-radius: 16px; }
+    .btn { display:inline-block; background:var(--o); color:var(--k); font-weight:700; padding:16px 28px; border-radius:999px; text-decoration:none; }
+    footer { padding: 32px 0; font-size: 14px; opacity:.7; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <img src="/brand/pongu-logo-escuro.svg" alt="Pongu" />
+    <h1>Encontramos o que a rotina esconde.</h1>
+    <p>Observamos empresas de serviços, descobrimos onde perdem tempo ou clientes, e resolvemos isso convosco — sem relatórios que ficam na gaveta.</p>
+  </div></header>
+
+  <section><div class="wrap">
+    <h2>Como trabalhamos</h2>
+    <ol>
+      <li><b>Observamos</b> a vossa empresa de fora, como um cliente a veria.</li>
+      <li><b>Perguntamos</b> antes de assumir. Vocês conhecem o negócio; nós trazemos olhos de fora.</li>
+      <li><b>Testamos em pequeno</b> — uma melhoria de cada vez, medida antes e depois.</li>
+      <li><b>Resolvemos</b>: organização, automatização ou software, só o que for preciso.</li>
+    </ol>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Um exemplo</h2>
+    <div class="exemplo">
+      <p>Muitos sites pedem ao cliente que "envie um email a explicar o projeto". Resultado: pedidos vagos e várias trocas de mensagens até perceber o que é preciso. Um formulário com as perguntas certas pode cortar esse vaivém.</p>
+      <p><i>[TROCAR por um caso real assim que houver o primeiro]</i></p>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Vamos conversar?</h2>
+    <p>Sem compromisso. Primeiro queremos perceber como funcionam.</p>
+    <a class="btn" href={`mailto:${email}`}>Falar com a Pongu</a>
+  </div></section>
+
+  <footer><div class="wrap">© Pongu · Amarante</div></footer>
+</body>
+</html>
