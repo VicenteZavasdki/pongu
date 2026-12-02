@@ -1,0 +1,13 @@
+# Pongu
+
+> Pongu é um "olheiro empresarial" em Amarante, Portugal. Observa empresas de serviços profissionais (B2B: contabilidade, advocacia, arquitetura, consultoria…), encontra onde perdem tempo ou clientes e ajuda a resolver.
+
+## Como trabalha
+- Observa a empresa de fora, como um cliente a veria
+- Pergunta antes de assumir
+- Testa melhorias em pequeno, medidas antes e depois
+- Resolve com organização, automatização ou software, só o que for preciso
+
+## Páginas
+- Início e contacto: https://pongu-kk1p.netlify.app/
+- Privacidade: https://pongu-kk1p.netlify.app/privacidade

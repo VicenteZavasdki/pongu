@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { email, responsavel } from '../contacto';
+---
+<Base title="Política de Privacidade — Pongu" description="Como a Pongu trata os seus dados pessoais.">
+  <main class="wrap legal">
+    <a href="/" class="back">← Voltar</a>
+    <h1>Política de Privacidade</h1>
+    <p class="upd">Última atualização: 2 de dezembro de 2026</p>
+
+    <h2>Quem somos</h2>
+    <p>Responsável pelo tratamento: {responsavel}, a operar com a marca Pongu, Amarante, Portugal. Contacto: <a href={`mailto:${email}`}>{email}</a>.</p>
+
+    <h2>Que dados recolhemos</h2>
+    <p>Este site não tem formulários, contas nem cookies de rastreio. Só recebemos dados se nos enviar um email: o seu endereço, nome e o que escrever na mensagem.</p>
+
+    <h2>Para quê e com que base</h2>
+    <p>Usamos esses dados apenas para responder ao seu contacto e, se avançarmos, preparar uma proposta. A base legal é o seu pedido (diligências pré-contratuais) e o nosso interesse legítimo em responder.</p>
+
+    <h2>Quanto tempo guardamos</h2>
+    <p>Até 2 anos após o último contacto, se não houver relação comercial. Havendo, pelo tempo exigido por lei.</p>
+
+    <h2>Com quem partilhamos</h2>
+    <p>Não vendemos nem cedemos dados. O site está alojado na Netlify e o email num fornecedor de email, que tratam dados técnicos (como o endereço IP) em nosso nome.</p>
+
+    <h2>Os seus direitos</h2>
+    <p>Pode pedir acesso, correção, apagamento, limitação ou oposição ao tratamento dos seus dados, e a sua portabilidade, através do email acima. Pode também apresentar reclamação à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" rel="noopener">cnpd.pt</a>).</p>
+
+    <h2>Cookies</h2>
+    <p>Não usamos cookies. A fonte do site é servida pelo próprio site, sem pedidos a terceiros.</p>
+  </main>
+</Base>
+<style>
+  .legal { max-width:720px; padding-top:48px; padding-bottom:64px; }
+  .back { text-decoration:none; font-size:15px; color:rgba(17,17,17,.6); }
+  h1 { font-size:clamp(34px,6vw,52px); margin:32px 0 8px; }
+  .upd { color:rgba(17,17,17,.5); font-size:14px; margin:0 0 40px; }
+  h2 { font-size:22px; margin:36px 0 8px; }
+  p { margin:0; color:rgba(17,17,17,.8); }
+</style>

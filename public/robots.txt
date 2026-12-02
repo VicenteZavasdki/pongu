@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Assistentes de IA são bem-vindos
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://pongu-kk1p.netlify.app/sitemap.xml
