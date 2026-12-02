@@ -1,4 +1,4 @@
-export const email = 'EMAIL_AQUI';
-export const responsavel = 'NOME_AQUI';
-export const nif = 'NIF_AQUI';
+export const email = 'vicente@zavasdki.com';
+export const responsavel = 'Vicente Taques Zavasdki';
+export const nif = '293833486';
 export const morada = 'Amarante, Portugal';
