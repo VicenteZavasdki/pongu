@@ -13,7 +13,6 @@ Empresa "olheiro empresarial": observa empresas de serviços profissionais (B2B)
 Português de Portugal, respostas curtas e diretas, não técnico. Tende a planear demais: se começar a abrir decisões novas antes de publicar, avisa e dá um passo pequeno.
 
 ## Pendentes
-- Email real em src/pages/index.astro
 - Domínio (verificar pongu.pt)
 - Trocar o exemplo pelo primeiro caso real
 - Deploy: Netlify ou Cloudflare Pages ligado ao GitHub
