@@ -14,7 +14,7 @@ a { color:inherit; }
   html { scroll-behavior:auto; } }
 .top { position:sticky; top:0; z-index:10; background:rgba(244,241,234,.82); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line); }
 .top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
-.top img { height:30px; width:auto; display:block; }
+.top img { height:28px; width:auto; display:block; }
 .top-cta { --r:14px; font-size:15px; font-weight:700; text-decoration:none; padding:9px 18px; background:var(--k); color:#fff; }
 .foot { border-top:1px solid var(--line); padding:40px 0 56px; font-size:14px; color:rgba(17,17,17,.6); }
 .foot .wrap { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; }
