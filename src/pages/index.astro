@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { email } from '../contacto';
+import { formas } from '../contacto';
 import { frase, passos, dores, faq, publico } from '../conteudo';
 const ld = {
   '@context': 'https://schema.org',
@@ -16,7 +16,7 @@ const ld = {
       <div class="texto">
         <h1>O que mais lhe custa dinheiro ou sossego?</h1>
         <p>{frase}</p>
-        <a class="btn g2" href={`mailto:${email}`}>Marcar uma conversa gratuita</a>
+        <a class="btn g2" href="#contacto">Marcar uma conversa gratuita</a>
       </div>
     </div>
     <div class="claro">
@@ -76,12 +76,14 @@ const ld = {
     </section>
 
     <section class="contacto" id="contacto" aria-labelledby="fala">
-      <div class="wrap split">
-        <h2 id="fala">Vamos conversar?</h2>
-        <div>
-          <p>Sem compromisso. Primeiro queremos perceber como funcionam.</p>
-          <a class="mailto" href={`mailto:${email}`}>{email}</a>
-        </div>
+      <div class="wrap">
+        <h2 id="fala">Prefere falar?</h2>
+        <p class="abre">Não precisa de saber qual é o problema nem de o saber escrever. A primeira conversa é gratuita.</p>
+        <ul class="formas">
+          {formas.map((m) => (
+            <li class="g2"><h3>{m.titulo}</h3><p>{m.texto}</p><a class="btn g2" href={m.href}>{m.botao}</a></li>
+          ))}
+        </ul>
       </div>
     </section>
   </main>
@@ -98,6 +100,7 @@ const ld = {
 </script>
 
 <style>
+  section[id], section[aria-labelledby] { scroll-margin-top:64px; }
   .hero { display:grid; grid-template-columns:1fr 1fr; min-height:min(720px, calc(100svh - 64px)); }
   .escuro { background:var(--k); color:#fff; display:flex; align-items:center; justify-content:flex-end; padding:72px 48px; position:relative; }
   .texto { max-width:432px; }
@@ -117,12 +120,12 @@ const ld = {
   .mail { margin:0; }
   .msg { background:#fff; border:1px solid var(--line); border-radius:4px; padding:24px 28px; box-shadow:0 12px 32px -20px rgba(17,17,17,.3); font-size:18px; }
   .msg p { margin:0 0 12px; } .msg p:last-child { margin:0; }
-  .msg .meta { font-size:14px; color:rgba(17,17,17,.55); padding-bottom:12px; border-bottom:1px solid var(--line); }
+  .msg .meta { font-size:14px; color:rgba(17,17,17,.66); padding-bottom:12px; border-bottom:1px solid var(--line); }
   mark { background:none; color:inherit; border-bottom:3px solid var(--o); }
   .mail ul { list-style:none; margin:20px 0 0; padding:0 0 0 28px; }
   .mail li { position:relative; padding-left:28px; margin-bottom:8px; }
   .mail li::before { content:''; position:absolute; left:0; top:.4em; width:14px; height:14px; border:4px solid var(--o); border-radius:50%; }
-  figcaption { font-size:14px; color:rgba(17,17,17,.55); padding-left:28px; margin-top:12px; }
+  figcaption { font-size:14px; color:rgba(17,17,17,.66); padding-left:28px; margin-top:12px; }
   .split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
   h2 { font-size:24px; }
   .rows { list-style:none; margin:0; padding:0; }
@@ -134,7 +137,7 @@ const ld = {
   h3 { font-size:19px; line-height:1.4; }
   .rows p, .lead { margin:0; }
   .lead { font-size:20px; max-width:34em; }
-  .note { font-size:14px; color:rgba(17,17,17,.55); margin:16px 0 0; }
+  .note { font-size:14px; color:rgba(17,17,17,.66); margin:16px 0 0; }
   details { border-bottom:1px solid var(--line); }
   summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:700; display:flex; justify-content:space-between; gap:16px; }
   details:first-child summary { padding-top:0; }
@@ -145,9 +148,13 @@ const ld = {
   .contacto { background:var(--k); color:#fff; margin-top:104px; border-radius:40px 40px 0 0; position:relative; }
   .contacto::before { content:''; position:absolute; bottom:100%; left:40px; width:160px; height:40px; background:var(--k); border-radius:24px 24px 0 0; }
   .contacto::after { content:''; position:absolute; bottom:100%; left:200px; width:24px; height:24px; background:radial-gradient(circle at 100% 0, transparent 24px, var(--k) 24.5px); }
-  .contacto .split { border:0; padding-top:72px; padding-bottom:72px; }
-  .contacto p { margin:0 0 16px; color:rgba(255,255,255,.75); }
-  .mailto { font-size:clamp(22px, 4vw, 40px); font-weight:700; text-decoration-color:var(--o); text-underline-offset:8px; overflow-wrap:anywhere; }
+  .contacto .wrap { padding-top:72px; padding-bottom:72px; }
+  .contacto h2 { font-size:clamp(32px, 5vw, 48px); margin-bottom:16px; }
+  .abre { margin:0 0 40px; max-width:34em; font-size:19px; color:rgba(255,255,255,.78); }
+  .formas { list-style:none; margin:0; padding:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+  .formas li { --r:24px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:28px; border:1px solid rgba(255,255,255,.14); }
+  .formas p { margin:0 0 12px; color:rgba(255,255,255,.72); flex:1; }
+  .formas .btn:hover { background:#fff; }
   /* marcas de enquadramento */
   .claro { position:relative; }
   .claro::before, .claro::after { content:''; position:absolute; width:8px; height:8px; background:var(--o); top:32px; left:32px; }
