@@ -9,5 +9,5 @@
 - Resolve com organização, automatização ou software, só o que for preciso
 
 ## Páginas
-- Início e contacto: https://pongu-kk1p.netlify.app/
-- Privacidade: https://pongu-kk1p.netlify.app/privacidade
+- Início e contacto: https://pongu.pages.dev/
+- Privacidade: https://pongu.pages.dev/privacidade

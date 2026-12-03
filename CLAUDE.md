@@ -15,4 +15,4 @@ Português de Portugal, respostas curtas e diretas, não técnico. Tende a plane
 ## Pendentes
 - Domínio (verificar pongu.pt)
 - Trocar o exemplo pelo primeiro caso real
-- ~~Deploy~~ FEITO: Netlify, https://pongu-kk1p.netlify.app/
+- ~~Deploy~~ FEITO: Cloudflare Pages, https://pongu.pages.dev/

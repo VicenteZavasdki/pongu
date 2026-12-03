@@ -12,4 +12,4 @@ User-agent: PerplexityBot
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://pongu-kk1p.netlify.app/sitemap.xml
+Sitemap: https://pongu.pages.dev/sitemap.xml
