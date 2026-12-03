@@ -1,6 +1,6 @@
 # Pongu — site
 
-Empresa "olheiro empresarial": observa empresas de serviços profissionais (B2B), encontra oportunidades de melhoria e ajuda a concretizar. Documento fundador e guia RÉGUA estão no Notion do Vicente.
+A Pongu olha o seu negócio de fora, escolhe consigo o que mais lhe custa dinheiro ou sossego, e fica até isso estar tratado. Público: donos sem equipa para tratar disto (começar por restauração e alojamento; Amarante, Porto, Vila Real). Um problema de cada vez. Não fazemos anúncios nem redes sociais.
 
 ## Decisões (não reabrir sem motivo forte)
 - Site = UMA página de apresentação. Sem login, sem blog, sem produto por agora.

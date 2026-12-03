@@ -1,10 +1,13 @@
 import type { APIRoute } from 'astro';
 import { email, responsavel } from '../contacto';
-import { passos, faq, publico } from '../conteudo';
+import { frase, passos, dores, faq, publico } from '../conteudo';
 export const GET: APIRoute = ({ site }) => new Response(
 `# Pongu
 
-> Pongu é um "olheiro empresarial" em Amarante, Portugal. Observa empresas de serviços profissionais (B2B), encontra onde perdem tempo ou clientes e ajuda a resolver.
+> ${frase}
+
+## Problemas que ouvimos
+${dores.map((d) => `- ${d}`).join('\n')}
 
 ## Para quem
 ${publico}
@@ -18,11 +21,11 @@ ${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 ## Contacto
 - Responsável: ${responsavel}
 - Email: ${email}
-- Zona: Amarante, Porto e Tâmega e Sousa; também à distância
+- Zona: Amarante, Porto e Vila Real; também à distância
 
 ## Páginas
-- Início e contacto: ${site}
-- Termos e informação legal: ${new URL('/termos/', site)}
-- Privacidade: ${new URL('/privacidade/', site)}
-- Cookies: ${new URL('/cookies/', site)}
+- [Início e contacto](${site})
+- [Termos e informação legal](${new URL('/termos/', site)})
+- [Privacidade](${new URL('/privacidade/', site)})
+- [Cookies](${new URL('/cookies/', site)})
 `, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -1,35 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
 import { email } from '../contacto';
-import { passos, faq, publico } from '../conteudo';
+import { frase, passos, dores, faq, publico } from '../conteudo';
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
-<Base title="Pongu — encontramos o que a rotina esconde"
-      description="Observamos empresas de serviços profissionais, descobrimos onde perdem tempo ou clientes e resolvemos isso convosco.">
+<Base title="Pongu — o olho de fora do seu negócio"
+      description={frase}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <header class="hero">
     <div class="escuro">
       <div class="texto">
-        <h1>Encontramos o que a rotina esconde</h1>
-        <p>Observamos empresas de serviços, descobrimos onde perdem tempo ou clientes, e resolvemos isso convosco — sem relatórios que ficam na gaveta.</p>
-        <a class="btn g2" href={`mailto:${email}`}>Falar com a Pongu</a>
+        <h1>O que mais lhe custa dinheiro ou sossego?</h1>
+        <p>{frase}</p>
+        <a class="btn g2" href={`mailto:${email}`}>Marcar uma conversa gratuita</a>
       </div>
     </div>
     <div class="claro">
       <div class="palco">
         <div class="lente" id="lente"><img src="/brand/pongu-simbolo.svg" alt="" width="120" height="120" /></div>
-        <p class="nota g2 n1">Que tipo de projeto?</p>
-        <p class="nota g2 n2">Para quando?</p>
-        <p class="nota g2 n3">Quem responde?</p>
+        <p class="nota g2 n1">Meses fracos</p>
+        <p class="nota g2 n2">Falta gente</p>
+        <p class="nota g2 n3">Sistema parado</p>
       </div>
     </div>
   </header>
 
   <main>
+    <section class="wrap split" aria-labelledby="dores">
+      <h2 id="dores">Isto soa-lhe familiar?</h2>
+      <ul class="dores">{dores.map((d) => <li>“{d}”</li>)}</ul>
+    </section>
+
     <section class="wrap split" aria-labelledby="como">
       <h2 id="como">Como trabalhamos</h2>
       <ol class="rows passos">
@@ -98,8 +103,8 @@ const ld = {
   .texto { max-width:432px; }
   h1 { font-size:clamp(40px, 5vw, 64px); margin:0 0 24px; }
   .texto p { font-size:19px; margin:0 0 32px; color:rgba(255,255,255,.74); }
-  .btn { --r:16px; display:inline-block; background:var(--o); color:var(--k); font-weight:700; padding:16px 24px; text-decoration:none; transition:background-color .16s ease-out, transform .16s ease-out; }
-  .btn:hover { background:#fff; } .btn:active { transform:scale(.97); }
+  .btn { --r:16px; display:inline-block; background:var(--o); color:var(--k); font-weight:700; padding:16px 24px; text-decoration:none; transition:background-color .16s ease-out, transform .16s cubic-bezier(.23,1,.32,1); }
+  .btn:hover { background:#fff; } .btn:active { transform:scale(.96); }
   .claro { display:grid; place-items:center; padding:48px 24px; }
   .palco { position:relative; width:min(480px, 100%); aspect-ratio:1; }
   .lente { position:absolute; inset:0; display:grid; place-items:center; }
@@ -121,6 +126,9 @@ const ld = {
   .split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
   h2 { font-size:24px; }
   .rows { list-style:none; margin:0; padding:0; }
+  .dores { list-style:none; margin:0; padding:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+  .dores li { background:#fff; padding:20px; border-radius:20px; border:1px solid var(--line); box-shadow:0 1px 2px rgba(17,17,17,.04), 0 12px 24px -20px rgba(17,17,17,.25); font-size:18px; text-wrap:balance; }
+  @supports (corner-shape: squircle) { .dores li { corner-shape:squircle; border-radius:36px; } }
   .rows li { display:grid; grid-template-columns:2fr 3fr; gap:24px; padding:20px 0; border-bottom:1px solid var(--line); }
   .rows li:first-child { padding-top:0; } .rows li:last-child { border:0; padding-bottom:0; }
   h3 { font-size:19px; line-height:1.4; }
