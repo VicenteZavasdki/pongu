@@ -1,7 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { formas } from '../contacto';
-import { frase, passos, dores, faq, publico } from '../conteudo';
+import { frase, faq } from '../data/conteudo';
+import Hero from '../components/Hero.astro';
+import Dores from '../components/Dores.astro';
+import Passos from '../components/Passos.astro';
+import ParaQuem from '../components/ParaQuem.astro';
+import Exemplo from '../components/Exemplo.astro';
+import Perguntas from '../components/Perguntas.astro';
+import Contacto from '../components/Contacto.astro';
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -11,174 +17,13 @@ const ld = {
 <Base title="Pongu — o olho de fora do seu negócio"
       description={frase}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <header class="hero">
-    <div class="escuro">
-      <div class="texto">
-        <h1>O que mais lhe custa dinheiro ou sossego?</h1>
-        <p>{frase}</p>
-        <a class="btn g2" href="#contacto">Marcar uma conversa gratuita</a>
-      </div>
-    </div>
-    <div class="claro">
-      <div class="palco">
-        <div class="lente" id="lente"><img src="/brand/pongu-simbolo.svg" alt="" width="120" height="120" /></div>
-        <p class="nota g2 n1">Meses fracos</p>
-        <p class="nota g2 n2">Falta gente</p>
-        <p class="nota g2 n3">Sistema parado</p>
-      </div>
-    </div>
-  </header>
-
+  <Hero />
   <main>
-    <section class="wrap split" aria-labelledby="dores">
-      <h2 id="dores">Isto soa-lhe familiar?</h2>
-      <ul class="dores">{dores.map((d) => <li>“{d}”</li>)}</ul>
-    </section>
-
-    <section class="wrap split" aria-labelledby="como">
-      <h2 id="como">Como trabalhamos</h2>
-      <ol class="rows passos">
-        {passos.map(([t, d]) => (<li><h3>{t}</h3><p>{d}</p></li>))}
-      </ol>
-    </section>
-
-    <section class="wrap split" aria-labelledby="quem">
-      <h2 id="quem">Para quem</h2>
-      <p class="lead">{publico}</p>
-    </section>
-
-    <section class="wrap split" aria-labelledby="ex">
-      <h2 id="ex">Um exemplo</h2>
-      <div class="exemplo">
-        <p class="lead">Muitos sites pedem ao cliente que “envie um email a explicar o projeto”. Resultado: pedidos vagos e várias trocas de mensagens até perceber o que é preciso. Um formulário com as perguntas certas pode cortar esse vaivém.</p>
-    <figure class="mail">
-      <div class="msg">
-        <p class="meta">Assunto: Projeto</p>
-        <p>Boa tarde,</p>
-        <p>gostava de um orçamento para o meu <mark>projeto</mark>. É para <mark>breve</mark>.</p>
-        <p>Obrigado</p>
-      </div>
-      <ul>
-        <li>Que tipo de projeto, e onde?</li>
-        <li>Breve é este mês ou este ano?</li>
-        <li>Mais emails até perceber o que é preciso</li>
-      </ul>
-      <figcaption>Exemplo ilustrativo</figcaption>
-    </figure>
-      </div>
-    </section>
-
-    <section class="wrap split" aria-labelledby="faq">
-      <h2 id="faq">Perguntas frequentes</h2>
-      <div class="faq">
-        {faq.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
-      </div>
-    </section>
-
-    <section class="contacto" id="contacto" aria-labelledby="fala">
-      <div class="wrap">
-        <h2 id="fala">Prefere falar?</h2>
-        <p class="abre">Não precisa de saber qual é o problema nem de o saber escrever. A primeira conversa é gratuita.</p>
-        <ul class="formas">
-          {formas.map((m) => (
-            <li class="g2"><h3>{m.titulo}</h3><p>{m.texto}</p><a class="btn g2" href={m.href}>{m.botao}</a></li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <Dores />
+    <Passos />
+    <ParaQuem />
+    <Exemplo />
+    <Perguntas />
+    <Contacto />
   </main>
 </Base>
-
-<script>
-  const caixa = document.getElementById('lente');
-  if (caixa && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // O 3D só carrega depois da página; sem WebGL fica o símbolo em SVG.
-    const carregar = () => import('../scripts/lente').then((m) => m.lente(caixa)).catch(() => {});
-    if (document.readyState === 'complete') carregar();
-    else addEventListener('load', carregar, { once: true });
-  }
-</script>
-
-<style>
-  section[id], section[aria-labelledby] { scroll-margin-top:64px; }
-  .hero { display:grid; grid-template-columns:1fr 1fr; min-height:min(720px, calc(100svh - 64px)); }
-  .escuro { background:var(--k); color:#fff; display:flex; align-items:center; justify-content:flex-end; padding:72px 48px; position:relative; }
-  .texto { max-width:432px; }
-  h1 { font-size:clamp(40px, 5vw, 64px); margin:0 0 24px; }
-  .texto p { font-size:19px; margin:0 0 32px; color:rgba(255,255,255,.74); }
-  .btn { --r:16px; display:inline-block; background:var(--o); color:var(--k); font-weight:700; padding:16px 24px; text-decoration:none; transition:background-color .16s ease-out, transform .16s cubic-bezier(.23,1,.32,1); }
-  .btn:hover { background:#fff; } .btn:active { transform:scale(.96); }
-  .claro { display:grid; place-items:center; padding:48px 24px; }
-  .palco { position:relative; width:min(480px, 100%); aspect-ratio:1; }
-  .lente { position:absolute; inset:0; display:grid; place-items:center; }
-  .lente img { width:56%; height:auto; }
-  .lente.pronta img { display:none; }
-  .lente :global(canvas) { display:block; }
-  .nota { --r:16px; position:absolute; margin:0; background:#fff; border:1px solid var(--line); padding:12px 16px; font-size:15px; box-shadow:0 16px 32px -24px rgba(17,17,17,.4); }
-  .n1 { top:8%; right:0; } .n2 { left:0; top:16%; } .n3 { right:6%; bottom:6%; }
-  .exemplo { display:grid; gap:40px; }
-  .mail { margin:0; }
-  .msg { background:#fff; border:1px solid var(--line); border-radius:4px; padding:24px 28px; box-shadow:0 12px 32px -20px rgba(17,17,17,.3); font-size:18px; }
-  .msg p { margin:0 0 12px; } .msg p:last-child { margin:0; }
-  .msg .meta { font-size:14px; color:rgba(17,17,17,.66); padding-bottom:12px; border-bottom:1px solid var(--line); }
-  mark { background:none; color:inherit; border-bottom:3px solid var(--o); }
-  .mail ul { list-style:none; margin:20px 0 0; padding:0 0 0 28px; }
-  .mail li { position:relative; padding-left:28px; margin-bottom:8px; }
-  .mail li::before { content:''; position:absolute; left:0; top:.4em; width:14px; height:14px; border:4px solid var(--o); border-radius:50%; }
-  figcaption { font-size:14px; color:rgba(17,17,17,.66); padding-left:28px; margin-top:12px; }
-  .split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
-  h2 { font-size:24px; }
-  .rows { list-style:none; margin:0; padding:0; }
-  .dores { list-style:none; margin:0; padding:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
-  .dores li { background:#fff; padding:20px; border-radius:20px; border:1px solid var(--line); box-shadow:0 1px 2px rgba(17,17,17,.04), 0 12px 24px -20px rgba(17,17,17,.25); font-size:18px; text-wrap:balance; }
-  @supports (corner-shape: squircle) { .dores li { corner-shape:squircle; border-radius:36px; } }
-  .rows li { display:grid; grid-template-columns:2fr 3fr; gap:24px; padding:20px 0; border-bottom:1px solid var(--line); }
-  .rows li:first-child { padding-top:0; } .rows li:last-child { border:0; padding-bottom:0; }
-  h3 { font-size:19px; line-height:1.4; }
-  .rows p, .lead { margin:0; }
-  .lead { font-size:20px; max-width:34em; }
-  .note { font-size:14px; color:rgba(17,17,17,.66); margin:16px 0 0; }
-  details { border-bottom:1px solid var(--line); }
-  summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:700; display:flex; justify-content:space-between; gap:16px; }
-  details:first-child summary { padding-top:0; }
-  summary::-webkit-details-marker { display:none; }
-  summary::after { content:'+'; color:var(--o); font-size:22px; line-height:1; }
-  details[open] summary::after { content:'−'; }
-  details p { margin:0 0 20px; max-width:34em; }
-  .contacto { background:var(--k); color:#fff; margin-top:104px; border-radius:40px 40px 0 0; position:relative; }
-  .contacto::before { content:''; position:absolute; bottom:100%; left:40px; width:160px; height:40px; background:var(--k); border-radius:24px 24px 0 0; }
-  .contacto::after { content:''; position:absolute; bottom:100%; left:200px; width:24px; height:24px; background:radial-gradient(circle at 100% 0, transparent 24px, var(--k) 24.5px); }
-  .contacto .wrap { padding-top:72px; padding-bottom:72px; }
-  .contacto h2 { font-size:clamp(32px, 5vw, 48px); margin-bottom:16px; }
-  .abre { margin:0 0 40px; max-width:34em; font-size:19px; color:rgba(255,255,255,.78); }
-  .formas { list-style:none; margin:0; padding:0; display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
-  .formas li { --r:24px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:28px; border:1px solid rgba(255,255,255,.14); }
-  .formas p { margin:0 0 12px; color:rgba(255,255,255,.72); flex:1; }
-  .formas .btn:hover { background:#fff; }
-  /* marcas de enquadramento */
-  .claro { position:relative; }
-  .claro::before, .claro::after { content:''; position:absolute; width:8px; height:8px; background:var(--o); top:32px; left:32px; }
-  .claro::after { top:auto; left:auto; bottom:32px; right:32px; }
-  .passos { position:relative; padding-left:32px; }
-  .passos::before, .passos::after { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:3px; background:var(--line); }
-  .passos::after { background:var(--o); transform-origin:top; }
-  @media (prefers-reduced-motion: no-preference) {
-    .texto > * { animation:entrar .5s cubic-bezier(.23,1,.32,1) backwards; }
-    .texto > :nth-child(2) { animation-delay:.06s; } .texto > :nth-child(3) { animation-delay:.12s; }
-    .nota { animation:entrar .5s cubic-bezier(.23,1,.32,1) backwards; }
-    .n1 { animation-delay:.4s; } .n2 { animation-delay:.52s; } .n3 { animation-delay:.64s; }
-    @supports (animation-timeline: view()) {
-      .passos { view-timeline-name:--passos; }
-      .passos::after { animation:encher linear both; animation-timeline:--passos; animation-range:entry 40% exit 60%; }
-    }
-  }
-  @keyframes entrar { from { opacity:0; transform:translateY(12px); } }
-  @keyframes encher { from { transform:scaleY(0); } }
-  @media (max-width: 760px) {
-    .escuro { justify-content:flex-start; padding:48px 24px; }
-    .claro { padding:56px 24px; }
-    .hero, .split, .rows li { grid-template-columns:1fr; }
-    .rows li { gap:4px; }
-    .mail ul, figcaption { padding-left:4px; }
-  }
-</style>

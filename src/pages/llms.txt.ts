@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { email, responsavel } from '../contacto';
-import { frase, passos, dores, faq, publico } from '../conteudo';
+import { email, responsavel } from '../data/contacto';
+import { frase, passos, dores, faq, publico } from '../data/conteudo';
 export const GET: APIRoute = ({ site }) => new Response(
 `# Pongu
 

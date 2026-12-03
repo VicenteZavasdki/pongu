@@ -1,0 +1,29 @@
+---
+import { passos } from '../data/conteudo';
+---
+    <section class="wrap split" aria-labelledby="como">
+      <h2 id="como">Como trabalhamos</h2>
+      <ol class="rows passos">
+        {passos.map(([t, d]) => (<li><h3>{t}</h3><p>{d}</p></li>))}
+      </ol>
+    </section>
+
+<style>
+  .rows { list-style:none; margin:0; padding:0; }
+  .rows li { display:grid; grid-template-columns:2fr 3fr; gap:24px; padding:20px 0; border-bottom:1px solid var(--line); }
+  .rows li:first-child { padding-top:0; } .rows li:last-child { border:0; padding-bottom:0; }
+  .rows p, .lead { margin:0; }
+  .passos { position:relative; padding-left:32px; }
+  .passos::before, .passos::after { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:3px; background:var(--line); }
+  .passos::after { background:var(--o); transform-origin:top; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .passos { view-timeline-name:--passos; }
+      .passos::after { animation:encher linear both; animation-timeline:--passos; animation-range:entry 40% exit 60%; }
+    }
+  }
+  @keyframes encher { from { transform:scaleY(0); } }
+  @media (max-width: 760px) {
+    .rows li { grid-template-columns:1fr; gap:4px; }
+  }
+</style>

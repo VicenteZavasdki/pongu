@@ -1,0 +1,19 @@
+---
+import { faq } from '../data/conteudo';
+---
+    <section class="wrap split" aria-labelledby="faq">
+      <h2 id="faq">Perguntas frequentes</h2>
+      <div class="faq">
+        {faq.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
+      </div>
+    </section>
+
+<style>
+  details { border-bottom:1px solid var(--line); }
+  summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:700; display:flex; justify-content:space-between; gap:16px; }
+  details:first-child summary { padding-top:0; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; color:var(--o); font-size:22px; line-height:1; }
+  details[open] summary::after { content:'−'; }
+  details p { margin:0 0 20px; max-width:34em; }
+</style>

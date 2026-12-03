@@ -20,11 +20,14 @@ Ainda não há testes nem lint automáticos.
 
 ## Estrutura
 
-| Pasta | Conteúdo |
+| Caminho | Conteúdo |
 |---|---|
 | `src/pages` | Páginas, `sitemap.xml`, `robots.txt` e `llms.txt` |
-| `src/conteudo.ts` | Textos da página principal |
-| `src/contacto.ts` | Contactos e identificação legal |
+| `src/layouts` | Moldura das páginas |
+| `src/components` | Uma peça por secção da página |
+| `src/data` | Textos (`conteudo.ts`), contactos e agenda (`contacto.ts`) |
+| `src/styles` | Estilos partilhados |
+| `src/scripts` | Elemento 3D e widget de marcação |
 | `public` | Marca, favicon e cabeçalhos de segurança |
 
 ## Direitos

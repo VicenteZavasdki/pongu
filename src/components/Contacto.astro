@@ -1,0 +1,59 @@
+---
+import { email, agenda, diasDisponiveis, pedido, mensagem } from '../data/contacto';
+---
+    <section class="contacto" id="contacto" aria-labelledby="fala">
+      <div class="wrap">
+        <h2 id="fala">Prefere falar?</h2>
+        <p class="abre">Não precisa de saber qual é o problema nem de o saber escrever. A primeira conversa é gratuita.</p>
+
+        <div class="marcar g2">
+          {agenda ? (
+            <p><a class="btn g2" href={agenda}>Abrir a agenda e marcar</a></p>
+          ) : (
+            <form id="marcar" data-email={email}>
+              <fieldset>
+                <legend>Como prefere?</legend>
+                <label><input type="radio" name="tipo" value="Reunião" checked /><span>Reunião</span></label>
+                <label><input type="radio" name="tipo" value="Telefonema" /><span>Telefonema</span></label>
+              </fieldset>
+              <fieldset id="dias" hidden><legend>Que dia lhe dá jeito?</legend><div></div></fieldset>
+              <fieldset>
+                <legend>A que altura?</legend>
+                <label><input type="radio" name="hora" value="de manhã" checked /><span>Manhã</span></label>
+                <label><input type="radio" name="hora" value="à tarde" /><span>Tarde</span></label>
+              </fieldset>
+              <a class="btn g2" id="pedir" href={pedido}>Pedir marcação</a>
+              <p class="aviso">Abre o seu email com o pedido já escrito. Confirmamos o dia consigo.</p>
+            </form>
+          )}
+        </div>
+
+        <p class="escrever">Prefere escrever? <a href={mensagem}>Envie uma mensagem</a>. Uma linha chega.</p>
+      </div>
+    </section>
+
+<script>
+import '../scripts/marcar';
+</script>
+
+<style>
+  .contacto { background:var(--k); color:#fff; margin-top:104px; border-radius:40px 40px 0 0; position:relative; }
+  .contacto::before { content:''; position:absolute; bottom:100%; left:40px; width:160px; height:40px; background:var(--k); border-radius:24px 24px 0 0; }
+  .contacto::after { content:''; position:absolute; bottom:100%; left:200px; width:24px; height:24px; background:radial-gradient(circle at 100% 0, transparent 24px, var(--k) 24.5px); }
+  .contacto .wrap { padding-top:72px; padding-bottom:72px; }
+  .contacto h2 { font-size:clamp(32px, 5vw, 48px); margin-bottom:16px; }
+  .abre { margin:0 0 40px; max-width:34em; font-size:19px; color:rgba(255,255,255,.78); }
+  .marcar { --r:32px; background:var(--c); color:var(--k); padding:32px; }
+  fieldset { border:0; margin:0 0 24px; padding:0; min-width:0; }
+  legend { font-weight:700; margin-bottom:12px; padding:0; }
+  .marcar :global(label) { display:inline-block; margin:0 8px 8px 0; cursor:pointer; }
+  .marcar :global(input) { position:absolute; opacity:0; width:1px; height:1px; }
+  .marcar :global(span) { display:block; padding:12px 18px; border-radius:14px; border:1px solid rgba(17,17,17,.18); background:#fff; font-variant-numeric:tabular-nums; }
+  .marcar :global(input:checked + span) { background:var(--k); border-color:var(--k); color:#fff; }
+  .marcar :global(input:focus-visible + span) { outline:3px solid var(--o); outline-offset:2px; }
+  .aviso { margin:16px 0 0; font-size:14px; color:rgba(17,17,17,.66); }
+  .escrever { margin:24px 0 0; color:rgba(255,255,255,.78); }
+  .escrever a { color:#fff; text-decoration-color:var(--o); text-underline-offset:4px; }
+  .btn:hover { background:var(--k); color:#fff; }
+  @media (max-width: 760px) { .marcar { padding:20px; } }
+</style>
