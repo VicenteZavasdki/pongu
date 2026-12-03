@@ -21,7 +21,8 @@ import { frase } from '../data/conteudo';
 
 <script>
   const caixa = document.getElementById('lente');
-  if (caixa && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const temWebGL = () => !!document.createElement('canvas').getContext('webgl2'); // o Three.js exige WebGL 2
+  if (caixa && !matchMedia('(prefers-reduced-motion: reduce)').matches && temWebGL()) {
     // O 3D só carrega depois da página; sem WebGL fica o símbolo em SVG.
     const carregar = () => import('../scripts/lente').then((m) => m.lente(caixa)).catch(() => {});
     if (document.readyState === 'complete') carregar();
