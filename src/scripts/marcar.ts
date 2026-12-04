@@ -21,12 +21,17 @@ if (form) {
   caixa.hidden = false;
 
   const botao = form.querySelector<HTMLAnchorElement>('#pedir')!;
+  // O que foi escolhido no topo da página segue no mesmo email.
+  const dores = () => {
+    const l = [...document.querySelectorAll<HTMLInputElement>('input[name=dor]:checked')].map((i) => `- ${i.value}`);
+    return l.length ? `\nReconheço-me nisto:\n${l.join('\n')}\n` : '';
+  };
   const atualizar = () => {
     const d = new FormData(form);
     const assunto = `Marcação: ${d.get('tipo')}, ${d.get('dia')}`;
-    const corpo = `Olá, gostava de marcar: ${d.get('tipo')}.\nDia: ${d.get('dia')}, ${d.get('hora')}.\n\nO meu número (se for telefonema):\n`;
+    const corpo = `Olá, gostava de marcar: ${d.get('tipo')}.\nDia: ${d.get('dia')}, ${d.get('hora')}.\n${dores()}\nO meu número (se for telefonema):\n`;
     botao.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
   };
-  form.addEventListener('change', atualizar);
+  document.addEventListener('change', atualizar);
   atualizar();
 }

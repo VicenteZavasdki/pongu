@@ -6,7 +6,7 @@ import { email, responsavel } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import '../styles/global.css';
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, tema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/pongu-og.png', Astro.site).href;
 const org = new URL('#organizacao', Astro.site).href;
@@ -58,8 +58,8 @@ const ld = {
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
-<body>
-  <Cabecalho />
+<body class={tema}>
+  <Cabecalho tema={tema} />
   <slot />
   <Rodape />
 </body>

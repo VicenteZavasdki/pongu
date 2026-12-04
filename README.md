@@ -6,7 +6,7 @@ Site: https://pongu.pages.dev
 
 ## Tecnologia
 
-Site estático em [Astro](https://astro.build), com um elemento 3D em Three.js, alojado em Cloudflare Pages.
+Site estático em [Astro](https://astro.build), alojado em Cloudflare Pages.
 
 ## Desenvolvimento
 
@@ -27,7 +27,7 @@ Ainda não há testes nem lint automáticos.
 | `src/components` | Uma peça por secção da página |
 | `src/data` | Textos (`conteudo.ts`), contactos e agenda (`contacto.ts`) |
 | `src/styles` | Estilos partilhados |
-| `src/scripts` | Elemento 3D e widget de marcação |
+| `src/scripts` | Escolha das frases e widget de marcação |
 | `public` | Marca, favicon e cabeçalhos de segurança |
 
 ## Direitos
