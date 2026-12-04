@@ -2,7 +2,7 @@
 
 A Pongu olha o seu negócio de fora, escolhe consigo o que mais lhe custa dinheiro ou sossego, e fica até isso estar tratado.
 
-Site: https://pongu.pages.dev
+Site: https://pongu.pt
 
 ## Tecnologia
 
