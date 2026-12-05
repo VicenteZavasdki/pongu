@@ -26,7 +26,7 @@ Por ordem de importância:
 3. **Foto real do Vicente** no site. Dá confiança.
 4. **Confirmar no WhatsApp** que a imagem de partilha aparece laranja.
 5. **Tirar as notas do Google** (pagespeed.web.dev). O Vicente faz no telemóvel.
-6. **Poupar tokens:** correr o prompt de `PROMPT-POUPAR-TOKENS-LINUX.md` noutra sessão.
+6. **Poupar tokens:** já há `ferramentas/` (vídeo, imagem, ficheiro). Falta instalar Tesseract e Whisper (com OK).
 7. **Espaçamentos:** passar de ~25 valores para uma escala fixa. É só arrumação e não traz clientes.
 8. **Texto corrido no peso 400.** É opcional.
 

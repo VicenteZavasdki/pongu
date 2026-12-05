@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Uso: resumo-ficheiro <ficheiro>
+# Tamanho, tokens aproximados, títulos/funções e primeiras linhas. Ler isto antes de abrir o ficheiro.
+f="$1"; c=$(wc -c <"$f"); echo "$f: $(wc -l <"$f") linhas, ~$((c/4)) tokens"
+case "$f" in *.pdf) pdftotext -l 2 "$f" - | head -40; exit;; esac
+grep -nE '^(#{1,3} |export |function |const [A-Za-z]+ = \(|class |def |<section|<h[1-3])' "$f" | head -40
+echo "--- início ---"; head -15 "$f"
