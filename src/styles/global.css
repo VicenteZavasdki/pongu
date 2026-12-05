@@ -15,11 +15,12 @@ a { color:inherit; }
 .top { position:sticky; top:0; z-index:10; background:rgba(244,241,234,.82); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line); }
 .top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
 .top img { height:28px; width:auto; display:block; }
-.top-cta { --r:14px; font-size:16px; font-weight:700; text-decoration:none; padding:9px 18px; background:var(--k); color:#fff; }
+.top a:first-child { display:block; padding-block:10px; }
+.top-cta { --r:14px; font-size:16px; font-weight:700; text-decoration:none; padding:14px 20px; background:var(--k); color:#fff; }
 .foot { border-top:1px solid var(--line); padding:40px 0 56px; font-size:var(--t4); color:rgba(17,17,17,.6); }
 .foot .wrap { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; }
 .foot nav { display:flex; flex-wrap:wrap; gap:8px 20px; }
-.foot a { text-decoration:none; display:inline-block; padding-block:6px; } .foot a:hover { color:var(--k); }
+.foot a { text-decoration:none; display:inline-block; padding-block:14px; } .foot a:hover { color:var(--k); }
 
 /* partilhado entre secções */
 section[id], section[aria-labelledby] { scroll-margin-top:64px; }
