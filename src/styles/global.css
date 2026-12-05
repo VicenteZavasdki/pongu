@@ -1,4 +1,4 @@
-:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --line:rgba(17,17,17,.1); --r:28px; }
+:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --line:rgba(17,17,17,.1); --r:28px; --t1:clamp(42px, 8vw, 84px); --t2:clamp(30px, 5vw, 48px); --t3:20px; --t4:14px; }
 *,*::before,*::after { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
 html { scroll-behavior:smooth; }
@@ -15,8 +15,8 @@ a { color:inherit; }
 .top { position:sticky; top:0; z-index:10; background:rgba(244,241,234,.82); backdrop-filter:saturate(1.6) blur(14px); -webkit-backdrop-filter:saturate(1.6) blur(14px); border-bottom:1px solid var(--line); }
 .top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
 .top img { height:28px; width:auto; display:block; }
-.top-cta { --r:14px; font-size:15px; font-weight:700; text-decoration:none; padding:9px 18px; background:var(--k); color:#fff; }
-.foot { border-top:1px solid var(--line); padding:40px 0 56px; font-size:14px; color:rgba(17,17,17,.6); }
+.top-cta { --r:14px; font-size:16px; font-weight:700; text-decoration:none; padding:9px 18px; background:var(--k); color:#fff; }
+.foot { border-top:1px solid var(--line); padding:40px 0 56px; font-size:var(--t4); color:rgba(17,17,17,.6); }
 .foot .wrap { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; }
 .foot nav { display:flex; flex-wrap:wrap; gap:8px 20px; }
 .foot a { text-decoration:none; display:inline-block; padding-block:6px; } .foot a:hover { color:var(--k); }
@@ -24,9 +24,9 @@ a { color:inherit; }
 /* partilhado entre secções */
 section[id], section[aria-labelledby] { scroll-margin-top:64px; }
 .split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
-.split h2 { font-size:24px; }
-h3 { font-size:19px; line-height:1.4; }
-.lead { margin:0; font-size:20px; max-width:34em; }
+.split h2 { font-size:var(--t3); }
+h3 { font-size:var(--t3); line-height:1.4; }
+.lead { margin:0; font-size:var(--t3); max-width:34em; }
 .btn { --r:16px; display:inline-block; background:var(--o); color:var(--k); font-weight:700; padding:16px 24px; text-decoration:none; transition:background-color .16s ease-out, transform .16s cubic-bezier(.23,1,.32,1); }
 .btn:hover { background:#fff; }
 .btn:active { transform:scale(.96); }
