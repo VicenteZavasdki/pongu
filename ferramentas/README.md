@@ -9,7 +9,7 @@ Regra: **antes de ler um ficheiro pesado, corre a ferramenta e lê o resultado.*
 | `ferramentas/resumo-ficheiro <f>` | linhas, tokens aproximados, títulos/funções e início | abrir o ficheiro inteiro | 70–90% em ficheiros grandes |
 
 Já existem na máquina: ffmpeg, ImageMagick, pdftotext, python3.
-Opcionais (pedir OK antes de instalar): `tesseract-ocr tesseract-ocr-por`, `pip install faster-whisper`.
+Instalados nesta sessão: Tesseract (por+eng) e faster-whisper. O modelo do Whisper precisa de acesso a huggingface.co; sem isso não há transcrição. Numa máquina nova reinstalar: `apt-get install -y tesseract-ocr tesseract-ocr-por` e `pip install faster-whisper`.
 
 ## Ferramenta nova
 

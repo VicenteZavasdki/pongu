@@ -12,10 +12,11 @@ ffmpeg -v error -y -i "$v" -vf "fps=$fps,scale=240:-2,drawtext=text='%{pts\:hms}
   ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$v" | sed 's/^/- Vídeo (largura,altura,fps): /'
   echo "- Folhas: $(ls "$out"/folha-*.jpg | xargs -n1 basename | tr '\n' ' ')"
   if command -v whisper-ctranslate2 >/dev/null || python3 -c "import faster_whisper" 2>/dev/null; then
-    echo; echo "## Transcrição"; python3 - "$v" <<'P'
+    echo; echo "## Transcrição"; python3 - "$v" 2>/dev/null <<'P' || true
 import sys; from faster_whisper import WhisperModel
 for s in WhisperModel("small",compute_type="int8").transcribe(sys.argv[1])[0]: print(f"- {int(s.start)//60}:{int(s.start)%60:02d} {s.text.strip()}")
 P
+  [ $? -ne 0 ] && echo "_Whisper falhou (modelo não descarregado?)._"
   else echo; echo "_Sem Whisper instalado: transcrição não feita._"; fi
 } > "$out/resumo.md"
 echo "$out/resumo.md"
