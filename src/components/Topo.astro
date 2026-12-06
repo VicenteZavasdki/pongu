@@ -2,6 +2,7 @@
 import Botao from './Botao.astro';
 ---
 <header class="wrap topo">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
   <div class="corpo">
     <p class="sub">Ajudamos a identificar problemas, descobrir oportunidades e implementar melhorias na forma como o seu negócio funciona, comunica e conquista clientes.</p>
@@ -10,7 +11,21 @@ import Botao from './Botao.astro';
   </div>
 </header>
 <style>
-  .topo { padding-top:48px; padding-bottom:96px; }
+  .topo { position:relative; isolation:isolate; padding-top:48px; padding-bottom:96px; }
+  /* fundo vivo: manchas quentes que derivam devagar (só transform) */
+  .aurora { position:absolute; z-index:-1; top:-88px; left:50%; width:100vw; height:calc(100% + 88px); transform:translateX(-50%); overflow:hidden; pointer-events:none; }
+  .aurora i { position:absolute; display:block; border-radius:50%; filter:blur(64px); will-change:transform; }
+  .aurora i:nth-child(1) { width:46vw; height:46vw; right:-8vw; top:-10vw; background:rgb(255 90 31 / .28); animation:deriva1 22s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { width:38vw; height:38vw; right:24vw; top:6vw; background:rgb(255 196 140 / .45); animation:deriva2 28s ease-in-out infinite alternate; }
+  .aurora i:nth-child(3) { width:30vw; height:30vw; left:-6vw; top:28vw; background:rgb(234 223 203 / .9); animation:deriva1 34s ease-in-out infinite alternate-reverse; }
+  @keyframes deriva1 { to { transform:translate(-6vw, 4vw) scale(1.08); } }
+  @keyframes deriva2 { to { transform:translate(5vw, -3vw) scale(.94); } }
+  @media (max-width:760px) { .aurora i:nth-child(1) { width:80vw; height:80vw; } .aurora i:nth-child(2) { width:70vw; height:70vw; right:0; top:40vw; } }
+  /* botão: um brilho atravessa-o ao entrar e ao passar o rato */
+  .accoes :global(.cta)::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); transform:translateX(-120%); animation:brilho .9s cubic-bezier(.23,1,.32,1) .6s both; }
+  @media (hover:hover) and (pointer:fine) { .accoes :global(.cta:hover)::after { animation:brilho .7s cubic-bezier(.23,1,.32,1) both; } }
+  @keyframes brilho { from { transform:translateX(-120%); } to { transform:translateX(120%); } }
+  @media (prefers-reduced-motion: reduce) { .aurora i, .accoes :global(.cta)::after { animation:none; } }
   h1 { font-size:clamp(40px,7.2vw,96px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
   .l1, .l2 { display:block; }
   .l2 { color:var(--meio); }
