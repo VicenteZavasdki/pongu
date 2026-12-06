@@ -21,9 +21,8 @@ import Botao from './Botao.astro';
   @keyframes deriva1 { to { transform:translate(-6vw, 4vw) scale(1.08); } }
   @keyframes deriva2 { to { transform:translate(5vw, -3vw) scale(.94); } }
   @media (max-width:760px) { .aurora i:nth-child(1) { width:80vw; height:80vw; } .aurora i:nth-child(2) { width:70vw; height:70vw; right:0; top:40vw; } }
-  /* botão: um brilho atravessa-o ao entrar e ao passar o rato */
-  .accoes :global(.cta)::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); transform:translateX(-120%); animation:brilho .9s cubic-bezier(.23,1,.32,1) .6s both; }
-  @media (hover:hover) and (pointer:fine) { .accoes :global(.cta:hover)::after { animation:brilho .7s cubic-bezier(.23,1,.32,1) both; } }
+  /* botão: um brilho atravessa-o uma vez, ao entrar (no hover já há o preto a encher) */
+  .accoes :global(.cta)::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); transform:translateX(-120%); animation:brilho .9s var(--e) .6s both; }
   @keyframes brilho { from { transform:translateX(-120%); } to { transform:translateX(120%); } }
   @media (prefers-reduced-motion: reduce) { .aurora i, .accoes :global(.cta)::after { animation:none; } }
   h1 { font-size:clamp(40px,7.2vw,96px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }

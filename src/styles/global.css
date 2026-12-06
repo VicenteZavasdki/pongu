@@ -32,13 +32,13 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .cta::before { content:''; position:absolute; z-index:-1; right:6px; top:5px; width:32px; height:32px; border-radius:50%; background:var(--k); transform:scale(0); transition:transform .5s var(--e); }
 .cta i { width:32px; height:32px; border-radius:50%; background:var(--o); color:var(--k); display:grid; place-items:center; }
 .cta svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-@media (hover:hover) { .cta:hover { color:var(--c); } .cta:hover::before { transform:scale(16); } }
+@media (hover:hover) and (pointer:fine) { .cta:hover { color:var(--c); } .cta:hover::before { transform:scale(16); } }
 .cta:focus-visible { color:var(--c); }
 .cta:focus-visible::before { transform:scale(16); }
 @media (max-width: 760px) { .split { grid-template-columns:1fr; } }
 /* saída mais curta que a entrada */
 .cta::before { transition-duration:.25s; }
-@media (hover:hover) { .cta:hover::before { transition-duration:.5s; } }
+@media (hover:hover) and (pointer:fine) { .cta:hover::before { transition-duration:.35s; } }
 /* seta acertada a olho dentro do círculo */
 .cta svg { translate:-.5px .5px; }
 /* rodapé: alvos de toque de 44px */
@@ -72,7 +72,7 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .faq details[open]::details-content { height:auto; }
 .faq p { margin:0 0 20px; max-width:36em; color:var(--meio); }
 /* botões: resposta ao toque e seta que aponta o caminho */
-.cta { transition:color .3s var(--e), transform .16s var(--e); }
+.cta { transition:color .25s ease, transform .16s var(--e); }
 .cta:active { transform:scale(.97); }
 .cta svg { transition:transform .2s var(--e); }
 .link { transition:text-decoration-color .16s ease, text-underline-offset .2s var(--e); }
