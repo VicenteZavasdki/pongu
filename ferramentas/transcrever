@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Uso: transcrever <audio-ou-video> [lingua]   (lingua: pt por defeito; "auto" para detetar)
+# Escreve <ficheiro>.txt com tempos (m:ss texto) e imprime o caminho. Ler o .txt, não o media.
+set -euo pipefail
+f="$1"; lang="${2:-pt}"; out="${f%.*}.txt"
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+ffmpeg -v error -y -i "$f" -vn -ac 1 -ar 16000 "$tmp/a.wav"
+args=(--model "${MODELO:-small}" --compute_type int8 --output_format json --output_dir "$tmp" --verbose False)
+[ "$lang" != auto ] && args+=(--language "$lang")
+whisper-ctranslate2 "${args[@]}" "$tmp/a.wav" >/dev/null 2>&1
+python3 -c "
+import json,sys
+for s in json.load(open(sys.argv[1]))['segments']:
+    t=int(s['start']); print(f'{t//60}:{t%60:02d} {s[\"text\"].strip()}')" "$tmp/a.json" > "$out"
+echo "$out ($(wc -l < "$out") linhas)"

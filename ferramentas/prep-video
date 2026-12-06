@@ -11,14 +11,11 @@ ffmpeg -v error -y -i "$v" -vf "fps=$fps,scale=240:-2,drawtext=text='%{pts\:hms}
 { echo "# Resumo de $(basename "$v")"; echo; echo "- Duração: ${dur}s"
   ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$v" | sed 's/^/- Vídeo (largura,altura,fps): /'
   echo "- Folhas: $(ls "$out"/folha-*.jpg | xargs -n1 basename | tr '\n' ' ')"
-  if command -v whisper-ctranslate2 >/dev/null || python3 -c "import faster_whisper" 2>/dev/null; then
-    echo; echo "## Transcrição"; python3 - "$v" 2>/dev/null <<'P' || true
-import sys, subprocess, numpy as np; from faster_whisper import WhisperModel
-raw=subprocess.run(["ffmpeg","-v","error","-i",sys.argv[1],"-f","s16le","-ac","1","-ar","16000","-"],capture_output=True).stdout
-audio=np.frombuffer(raw,np.int16).astype(np.float32)/32768
-for s in WhisperModel("small",compute_type="int8").transcribe(audio, language=(__import__("os").environ.get("LINGUA") or None))[0]: print(f"- {int(s.start)//60}:{int(s.start)%60:02d} {s.text.strip()}")
-P
-  [ $? -ne 0 ] && echo "_Whisper falhou (modelo não descarregado?)._"
-  else echo; echo "_Sem Whisper instalado: transcrição não feita._"; fi
+  if command -v whisper-ctranslate2 >/dev/null; then
+    echo; echo "## Transcrição"
+    if ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$v" | grep -q .; then
+      t=$("$(dirname "$0")/transcrever" "$v" "${LINGUA:-pt}" | cut -d' ' -f1) && sed 's/^/- /' "$t" || echo "_Transcrição falhou._"
+    else echo "_O vídeo não tem som._"; fi
+  else echo; echo "_Sem whisper-ctranslate2: transcrição não feita (uv tool install whisper-ctranslate2)._"; fi
 } > "$out/resumo.md"
 echo "$out/resumo.md"

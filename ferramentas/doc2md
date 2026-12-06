@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Uso: doc2md <pdf|docx|xlsx|pptx|html|csv> [saida.md]
+# Converte para Markdown simples (tabelas e títulos preservados). Ler o .md, não o original.
+set -euo pipefail
+f="$1"; out="${2:-${f%.*}.md}"
+markitdown "$f" > "$out" 2>/dev/null || { [ "${f##*.}" = pdf ] && pdftotext -layout "$f" "$out"; }
+# PDF digitalizado (sem texto): OCR página a página, se houver tesseract
+if [ "${f##*.}" = pdf ] && [ "$(wc -w < "$out")" -lt 5 ]; then
+  if command -v tesseract >/dev/null; then
+    tmp=$(mktemp -d); pdftoppm -r 200 -png "$f" "$tmp/p"
+    for i in "$tmp"/p*.png; do tesseract "$i" - -l por+eng 2>/dev/null; done > "$out"; rm -rf "$tmp"
+  else echo "Aviso: PDF sem texto e tesseract não instalado." >&2; fi
+fi
+echo "$out ($(wc -w < "$out") palavras, ~$(( $(wc -c < "$out") / 4 )) tokens)"
