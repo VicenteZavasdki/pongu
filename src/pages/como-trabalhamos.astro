@@ -36,6 +36,7 @@ const etapas: { t: string; d: string; r: string[]; nota?: string }[] = [
     <div class="faq">{faq.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}</div>
   </section>
   <Fim />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })} />
 </Interior>
 <style>
   .processo .etiqueta { margin:8px 0 4px; }
