@@ -59,6 +59,9 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   .folha li a[aria-current] { color:var(--ot); }
   .folha .cta { margin-top:auto; align-self:stretch; justify-content:space-between; }
   .mob[open] .folha { animation:folha 200ms var(--e); }
+  /* fecho: a folha desvanece em 150ms antes de o details esconder o conteúdo */
+  .mob::details-content { transition:content-visibility 150ms allow-discrete; }
+  .mob:not([open]) .folha { opacity:0; transition:opacity 150ms ease-out; }
   .mob[open] .folha li { animation:linha-menu 240ms var(--e) both; animation-delay:calc(var(--i) * 30ms + 40ms); }
   @keyframes folha { from { opacity:0; } }
   @keyframes linha-menu { from { opacity:0; transform:translateY(8px); } }

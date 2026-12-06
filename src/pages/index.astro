@@ -15,7 +15,6 @@ const areas = [
   { t: 'Captação de oportunidades', d: 'Como chegam novos clientes, encomendas e reservas.', s: 'captacao' },
   { t: 'Organização e melhoria de processos', d: 'Tarefas repetidas, informação dispersa e tempo que se pode recuperar.', s: 'organizacao' },
 ];
-const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Implementamos', 'Acompanhamos'];
 ---
 <Base title="Pongu — o seu negócio visto de fora, melhorado por dentro" description={frase} inicio>
   <main>
@@ -34,14 +33,14 @@ const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Imple
     <section class="wrap split" aria-labelledby="p3">
       <h2 id="p3">Como podemos ajudar</h2>
       <div>
-        <ul class="areas">{areas.map((a, i) => <li><span>{i + 1}</span><div><a class="link" href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p>{a.d}</p></div></li>)}</ul>
+        <ul class="areas">{areas.map((a) => <li><div><a class="link" href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p>{a.d}</p></div></li>)}</ul>
         <a class="link" href="/o-que-fazemos/">Ver o que fazemos</a>
       </div>
     </section>
     <section class="wrap split" aria-labelledby="p4">
       <h2 id="p4">Como trabalhamos</h2>
       <div>
-        <ol class="metodo">{metodo.map((m) => <li>{m}</li>)}</ol>
+        <p class="lead">Seis passos, do primeiro olhar ao acompanhamento. Nada avança sem a sua aprovação.</p>
         <a class="link" href="/como-trabalhamos/">Ver o método passo a passo</a>
       </div>
     </section>
@@ -51,15 +50,8 @@ const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Imple
 <style>
   .perguntas { list-style:none; margin:0; padding:0; counter-reset:q; }
   .perguntas li { counter-increment:q; display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:20px; line-height:1.35; }
-  .perguntas li::before { content:counter(q); color:var(--ot); font-size:14px; font-weight:500; padding-top:4px; min-width:16px; }
   .m { color:var(--meio); margin:16px 0 0; max-width:34em; }
   .areas { list-style:none; margin:0 0 16px; padding:0; }
   .areas li { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:20px; }
   .areas p { margin:4px 0 0; color:var(--meio); font-size:16px; line-height:1.5; }
-  .areas span { color:var(--ot); font-size:14px; font-weight:500; padding-top:4px; min-width:16px; font-variant-numeric:tabular-nums; }
-  .metodo { list-style:none; margin:0 0 24px; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:0 24px; counter-reset:m; font-size:20px; }
-  @media (min-width:420px) { .metodo { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (min-width:700px) { .metodo { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-  .metodo li { counter-increment:m; display:flex; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); }
-  .metodo li::before { content:counter(m); color:var(--ot); font-size:14px; font-weight:500; padding-top:4px; min-width:16px; }
 </style>

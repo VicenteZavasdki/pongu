@@ -219,7 +219,9 @@ import '../scripts/contacto-painel';</script>
   .pf.js .campo.aberto + .campo, .pf.js .erro:not(:empty) { margin-top:12px; }
   @media (prefers-reduced-motion: reduce) {
     .pf.js .palco > section[data-ativo], .painel :global(.novo) { animation:none; }
-    .pf.js .campo, .prog i, .card, .ck :global(svg) { transition:none; }
+    .pf.js .campo, .prog i, .ck :global(svg) { transition:none; }
+    .card { transition-property:border-color, box-shadow; }
+    .card:active { transform:none; }
     .cta[aria-busy=true] i { animation:none; }
   }
 </style>
