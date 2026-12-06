@@ -17,12 +17,15 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
 </script>
 <style>
   .desk { display:flex; gap:28px; list-style:none; margin:0 auto 0 56px; padding:0; font-size:15px; }
-  .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:12px; }
-  .l:hover, .l[aria-current] { color:var(--k); }
+  .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:16px; transition:color .15s ease; }
+  .l[aria-current] { color:var(--k); }
+  @media (hover:hover) and (pointer:fine) { .l:hover { color:var(--k); } }
   .l[aria-current] { text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:6px; }
   .dir { display:flex; align-items:center; gap:12px; }
   .mob { display:none; }
-  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid rgb(17 17 17/.4); border-radius:99px; font-weight:600; font-size:15px; }
+  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid rgb(17 17 17/.4); border-radius:99px; font-weight:600; font-size:15px; transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); }
+  .mob summary:active { transform:scale(.97); }
+  @media (prefers-reduced-motion: reduce) { .mob summary:active { transform:none; } }
   .mob summary::-webkit-details-marker { display:none; }
   .mob[open] summary { background:var(--k); color:var(--c); border-color:var(--k); }
   .mob ul { position:absolute; left:0; right:0; top:88px; z-index:30; list-style:none; margin:0; padding:8px 24px 24px; background:var(--c); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }

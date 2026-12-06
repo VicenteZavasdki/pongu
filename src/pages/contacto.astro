@@ -20,7 +20,7 @@ const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 1
 ---
 <Interior title="Contacto" description="Marcar uma primeira conversa com a Pongu." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
   <div class="wrap dividido">
-  <aside class="painel" aria-hidden="true"><p class="pt">O seu pedido</p><dl id="espelho"></dl><p class="pd">Respondemos normalmente no próximo dia útil.</p></aside>
+  <aside class="painel" aria-hidden="true"><p class="pt">O seu pedido</p><dl id="espelho"></dl></aside>
   <form class="pf" id="contacto" data-email={email} method="post" action="/api/contacto" novalidate>
     <div id="progresso" class="prog" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" hidden><i></i></div>
 
@@ -105,7 +105,7 @@ const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 1
     <div class="acoes">
       <button class="cta sec" type="button" data-voltar hidden>Voltar</button>
       <button class="cta" type="button" data-avancar hidden><span>Continuar</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
-      <button class="cta" type="submit" id="enviar"><span>Enviar pedido à PONGU</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+      <button class="cta" type="submit" id="enviar"><span>Enviar pedido</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
     </div>
     <p class="nota">Usamos estes dados apenas para responder ao seu pedido. <a href="/privacidade/">Política de Privacidade</a>.</p>
   </form>
@@ -155,7 +155,7 @@ import '../scripts/contacto-painel';</script>
 
   .erro { margin:0; color:var(--ot); font-weight:500; font-size:.9375rem; }
   .erro:empty { display:none; }
-  .erro::before { content:'! '; font-weight:700; }
+  .erro:not(:empty) { animation:linha 160ms var(--e) both; }
 
   .resumo { margin:0; display:grid; border-top:1px solid rgb(17 17 17/.12); }
   .resumo > :global(div) { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:12px 0; border-bottom:1px solid rgb(17 17 17/.12); align-items:start; }
@@ -177,7 +177,7 @@ import '../scripts/contacto-painel';</script>
   .estado { margin:0; }
   .estado:empty { display:none; }
   .estado:focus { outline:none; }
-  .estado.erro-envio { padding:14px 16px; border-radius:12px; border:1px solid var(--ot); background:var(--folha, #FDFBF7); }
+  .estado.erro-envio { animation:linha 200ms var(--e) both; padding:16px; border-radius:12px; border:1px solid var(--ot); background:var(--folha, #FDFBF7); }
   .estado a { color:inherit; font-weight:600; display:inline-block; padding-block:10px; }
   .nota { font-size:var(--t4, .9375rem); color:var(--meio); margin:0; }
   .nota a { color:inherit; display:inline-block; padding-block:12px; }

@@ -15,5 +15,9 @@ if (fig && seg) {
   };
   seg.hidden = false;
   seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => set(b.dataset.ir!)));
-  set('antes');
+  // posição inicial sem animar; volta a medir quando a fonte carrega ou a largura muda
+  const medir = () => { pill.classList.add('sem'); set(fig.dataset.estado || 'antes'); pill.offsetWidth; pill.classList.remove('sem'); };
+  medir();
+  document.fonts?.ready.then(medir);
+  addEventListener('resize', medir);
 }
