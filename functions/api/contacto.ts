@@ -3,6 +3,7 @@
 // Cloudflare Email Service com os secrets CF_ACCOUNT_ID e CF_EMAIL_TOKEN.
 
 interface Env {
+  RESEND_API_KEY?: string; // chave da Resend (domínio pongu.pt já verificado lá)
   EMAIL?: { send(m: Record<string, unknown>): Promise<{ messageId: string }> };
   CF_ACCOUNT_ID?: string;
   CF_EMAIL_TOKEN?: string;
@@ -43,7 +44,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(campos.contacto) ? campos.contacto : undefined;
 
   try {
-    if (env.EMAIL) {
+    if (env.RESEND_API_KEY) {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ from: `Site Pongu <${from}>`, to: [DESTINO], subject: assunto, text: texto, ...(replyTo && { reply_to: replyTo }) }),
+      });
+      if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
+    } else if (env.EMAIL) {
       await env.EMAIL.send({ to: DESTINO, from, subject: assunto, text: texto, ...(replyTo && { replyTo }) });
     } else if (env.CF_ACCOUNT_ID && env.CF_EMAIL_TOKEN) {
       const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
