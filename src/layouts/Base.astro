@@ -2,7 +2,7 @@
 import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/600.css';
-import { frase } from '../data/conteudo';
+import { frase, intervir } from '../data/conteudo';
 import { email } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
@@ -23,11 +23,19 @@ const ld = {
       image: og,
       email,
       description: frase,
-      serviceType: 'Organização de stock, contas e presença no Google para restauração',
+      serviceType: 'Consultoria para pequenos negócios, a começar pela restauração',
+      knowsAbout: intervir,
       areaServed: ['Amarante', 'Porto', 'Vila Real'],
       address: { '@type': 'PostalAddress', addressLocality: 'Amarante', addressCountry: 'PT' },
     },
     { '@type': 'WebSite', url: Astro.site.href, name: 'Pongu', inLanguage: 'pt-PT', publisher: { '@id': org } },
+    ...(!inicio && !noindex ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: Astro.site.href },
+        { '@type': 'ListItem', position: 2, name: title.replace(/ — Pongu$/, ''), item: canonical.href },
+      ],
+    }] : []),
   ],
 };
 ---
@@ -52,7 +60,7 @@ const ld = {
   <meta property="og:image" content={og} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Pongu — o que mais lhe custa dinheiro ou sossego?" />
+  <meta property="og:image:alt" content="Pongu — o seu negócio visto de fora. Melhorado por dentro." />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>

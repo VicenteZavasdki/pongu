@@ -5,8 +5,8 @@ import Fim from '../components/Fim.astro';
 import { frase, perguntas, areas, metodo } from '../data/conteudo';
 ---
 <Base title="Pongu — o seu negócio visto de fora, melhorado por dentro" description={frase} inicio>
-  <Topo />
   <main>
+    <Topo />
     <section class="wrap split" aria-labelledby="p1">
       <h2 id="p1">Perguntas para começar</h2>
       <ol class="perguntas">{perguntas.map((p) => <li>{p}</li>)}</ol>

@@ -7,9 +7,11 @@ h1,h2,h3 { font-weight:600; letter-spacing:-.03em; line-height:1.05; text-wrap:b
 p { text-wrap:pretty; }
 a { color:inherit; }
 .wrap { max-width:1248px; margin:0 auto; padding:0 24px; }
-:focus-visible { outline:3px solid var(--o); outline-offset:3px; }
-@media (prefers-reduced-motion: reduce) { * { transition:none !important; }
+:focus-visible { outline:3px solid var(--ot); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; }
   html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion: reduce) { ::details-content { transition:none !important; } }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .top .wrap { display:flex; align-items:center; justify-content:space-between; height:88px; }
 .top img { height:32px; width:auto; display:block; }
 .top a:first-child { display:block; padding-block:6px; }

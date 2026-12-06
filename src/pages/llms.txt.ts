@@ -27,6 +27,7 @@ ${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 - [O que fazemos](${new URL('/o-que-fazemos/', site)})
 - [Como trabalhamos](${new URL('/como-trabalhamos/', site)})
 - [Restauração](${new URL('/restauracao/', site)})
+- [Projetos](${new URL('/projetos/', site)})
 - [Sobre](${new URL('/sobre/', site)})
 - [Contacto](${new URL('/contacto/', site)})
 - [Termos e informação legal](${new URL('/termos/', site)})

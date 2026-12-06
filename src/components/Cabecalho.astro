@@ -11,6 +11,10 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
     <details class="mob"><summary>Menu</summary><ul>{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}<li><a class="l" href="/contacto/">Contacto</a></li></ul></details>
   </div>
 </div></nav>
+<script>
+  const m = document.querySelector<HTMLDetailsElement>('.mob');
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m?.open) { m.open = false; m.querySelector('summary')?.focus(); } });
+</script>
 <style>
   .desk { display:flex; gap:28px; list-style:none; margin:0 auto 0 56px; padding:0; font-size:15px; }
   .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:12px; }
@@ -21,7 +25,7 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid rgb(17 17 17/.4); border-radius:99px; font-weight:600; font-size:15px; }
   .mob summary::-webkit-details-marker { display:none; }
   .mob[open] summary { background:var(--k); color:var(--c); border-color:var(--k); }
-  .mob ul { position:absolute; left:0; right:0; top:88px; z-index:30; list-style:none; margin:0; padding:8px 24px 24px; background:var(--c); border-bottom:1px solid var(--line); }
+  .mob ul { position:absolute; left:0; right:0; top:88px; z-index:30; list-style:none; margin:0; padding:8px 24px 24px; background:var(--c); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
   .mob ul .l { display:block; padding:14px 0; font-size:20px; color:var(--k); border-bottom:1px solid var(--line); }
   @media (max-width:960px) { .desk { display:none; } .mob { display:block; } .dir :global(.cta) { display:none; } .top { position:relative; } }
 </style>
