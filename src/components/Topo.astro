@@ -28,7 +28,7 @@ import Botao from './Botao.astro';
       </dl>
     </div>
     </div>
-    <figcaption>Restaurante fictício. É assim que começamos: a olhar como um cliente.</figcaption>
+    <figcaption>Restaurante fictício. Deslize a ficha para ver a diferença.</figcaption>
   </figure>
   <div class="corpo">
     <p class="sub">Ajudamos a identificar problemas, descobrir oportunidades e implementar melhorias na forma como o seu negócio funciona, comunica e conquista clientes.</p>
@@ -62,8 +62,14 @@ import Botao from './Botao.astro';
   .fotos i { width:40px; height:28px; border-radius:4px; background:rgb(17 17 17/.08); }
   /* antes / com a Pongu: as duas fichas sobrepostas; o interruptor troca-as */
   .ficha { position:relative; }
-  .pilha { display:grid; }
-  .pilha > .cartao { grid-area:1/1; transition:opacity 200ms var(--e), visibility 200ms; }
+  .pilha { display:grid; touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+  .pilha > .cartao { grid-area:1/1; }
+  /* o "com a Pongu" cobre o "antes" a partir da direita; o dedo controla o corte 1:1 */
+  .depois { clip-path:inset(0 0 0 100% round 16px); transition:clip-path 320ms var(--e); }
+  .ficha[data-estado=depois] .depois { clip-path:inset(0 0 0 0 round 16px); }
+  .ficha[data-arrasto] .depois { transition:none; }
+  .ficha[data-arrasto] .depois :is(.ok, .fotos .f) { opacity:1; transform:none; transition:none; }
+  @media (prefers-reduced-motion: reduce) { .depois { transition:clip-path 1ms; } }
   /* com a Pongu: as correções assentam em escada */
   .depois .ok, .depois .fotos .f { opacity:0; transform:translateY(4px); transition:opacity 200ms var(--e), transform 200ms var(--e); }
   .ficha[data-estado=depois] .depois :is(.ok, .fotos .f) { opacity:1; transform:none; }
@@ -71,8 +77,6 @@ import Botao from './Botao.astro';
   .depois .fotos .f:nth-child(1) { transition-delay:80ms; } .depois .fotos .f:nth-child(2) { transition-delay:120ms; } .depois .fotos .f:nth-child(3) { transition-delay:160ms; }
   .depois dl div:nth-child(3) .ok { transition-delay:200ms; }
   @media (prefers-reduced-motion: reduce) { .depois .ok, .depois .fotos .f { transform:none; } }
-  .depois, .ficha[data-estado=depois] .antes { opacity:0; visibility:hidden; }
-  .ficha[data-estado=depois] .depois { opacity:1; visibility:visible; }
   .ok { margin-top:4px !important; color:#2f6b3a; font-weight:500; }
   .ok::before { content:'✓ '; }
   .fotos .f { position:relative; flex:1 1 0; min-width:0; max-width:76px; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 6px; box-sizing:border-box; }
