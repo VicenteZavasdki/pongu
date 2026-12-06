@@ -33,7 +33,7 @@ export const restauracao = [
   ['Organização', 'No fim do mês o dinheiro não bate certo, e ninguém sabe quanto foi desperdício ou consumo da casa.'],
 ];
 export const faq = [
-  ['Quanto custa?', 'Depende do trabalho. A primeira conversa é gratuita. Depois recebe uma proposta escrita com o preço fechado, antes de qualquer compromisso.'],
+  ['Quanto custa?', 'Depende do que o negócio precisa. A primeira conversa é gratuita, muitas vezes à volta de um café. Depois de percebermos o que faz falta, recebe um orçamento por escrito, antes de qualquer compromisso.'],
   ['O que acontece depois da primeira conversa?', 'Se fizer sentido, preparamos uma proposta. Se não fizer, dizemos-lho. Não fica obrigado a nada.'],
   ['Como são definidos os resultados?', 'Na proposta, antes de começar: o que vamos medir e qual é o ponto de partida.'],
   ['E se uma solução não funcionar?', 'Mostramos o que os números dizem, explicamos porquê e propomos o que fazer. Não escondemos o que correu mal.'],
