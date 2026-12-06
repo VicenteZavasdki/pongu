@@ -1,21 +1,7 @@
 ---
 import Interior from '../layouts/Interior.astro';
-import { email } from '../data/contacto';
+import { email, negocios, areas } from '../data/contacto';
 
-const negocios = [
-  ['restauracao', 'Restauração', 'Restaurantes, cafés, bares e similares'],
-  ['comercio', 'Comércio', 'Lojas e retalho'],
-  ['servicos', 'Serviços', 'Empresas e profissionais'],
-  ['outro', 'Outro', 'Outras atividades'],
-];
-const areas = [
-  ['presenca', 'Presença online e website'],
-  ['comunicacao', 'Comunicação com clientes'],
-  ['reservas', 'Reservas e encomendas'],
-  ['organizacao', 'Organização do negócio'],
-  ['processos', 'Processos e automação'],
-  ['nao-sei', 'Ainda não sei. Preciso de ajuda a identificar.'],
-];
 const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg>';
 ---
 <Interior title="Contacto" description="Marcar uma primeira conversa com a Pongu." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
@@ -23,6 +9,9 @@ const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 1
   <aside class="painel" aria-hidden="true"><p class="pt">O seu pedido</p><dl id="espelho"></dl></aside>
   <form class="pf" id="contacto" data-email={email} method="post" action="/api/contacto" novalidate>
     <div id="progresso" class="prog" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" hidden><i></i></div>
+
+    <p id="enviado" class="aviso">Pedido recebido. Obrigado pelo seu contacto: vamos responder através do meio que escolheu.</p>
+    <p id="erro" class="aviso estado erro-envio">Não foi possível enviar o pedido. Confirme que respondeu a todas as perguntas e tente novamente, ou escreva-nos para <a href={`mailto:${email}`}>{email}</a>.</p>
 
     <div class="palco">
     <section data-passo="nome" data-ativo aria-labelledby="q-nome">
@@ -109,7 +98,7 @@ const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 1
     </div>
     <p class="nota">Usamos estes dados apenas para responder ao seu pedido. <a href="/privacidade/">Política de Privacidade</a>.</p>
   </form>
-  <script is:inline>/* CSP: o hash deste script está em public/_headers; se o mudares, atualiza-o. Aplica já o modo passo-a-passo para o formulário não encolher depois (CLS) */ var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;</script>
+  <script is:inline>/* CSP: o hash deste script está em public/_headers; se o mudares, atualiza-o. Aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples */ var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);</script>
   <section class="depois" aria-labelledby="depois-t">
     <h2 id="depois-t">O que acontece depois</h2>
     <ol>
@@ -176,6 +165,10 @@ import '../scripts/contacto-painel';</script>
   @keyframes roda { to { rotate:360deg; } }
   .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .estado { margin:0; }
+  /* regresso do envio sem JS: o servidor redireciona para #enviado ou #erro */
+  .aviso { display:none; margin:0; font-size:1.125rem; }
+  .pf:not(.js) .aviso:target { display:block; }
+  .dividido:has(.pf:not(.js)) .painel { display:none; }
   .estado:empty { display:none; }
   .estado:focus { outline:none; }
   .estado.erro-envio { animation:linha 200ms var(--e) both; padding:16px; border-radius:12px; border:1px solid var(--ot); background:var(--folha, #FDFBF7); }
