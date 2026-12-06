@@ -1,18 +1,28 @@
 ---
 import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
-import { passosDetalhe } from '../data/conteudo';
+import { passosDetalhe, proposta, faq } from '../data/conteudo';
 ---
-<Interior title="Como trabalhamos" description="O método da Pongu, passo a passo." intro="Em cada passo sabe o que será feito, quanto custa, quanto tempo demora e onde acaba o trabalho.">
-  <ol class="wrap passos">
-    {passosDetalhe.map(([t, d], i) => (<li><b>{i + 1}</b><h2>{t}</h2><p>{d}</p></li>))}
-  </ol>
+<Interior title="Como trabalhamos" description="O método da Pongu em seis etapas, o que recebe em cada uma e o que inclui cada proposta." intro="Seis etapas. Em cada uma sabe o que acontece e o que recebe. Nada avança sem a sua aprovação.">
+  <section class="wrap split">
+    <h2>As etapas</h2>
+    <ol class="processo">
+      {passosDetalhe.map(([t, d, r]) => (<li><div><h3>{t}</h3><p>{d}</p><p class="recebe">{r}</p></div></li>))}
+    </ol>
+  </section>
+  <section class="wrap split">
+    <h2>O que está sempre na proposta</h2>
+    <ul class="prop">{proposta.map((x) => <li>{x}</li>)}</ul>
+  </section>
+  <section class="wrap split" aria-labelledby="faq">
+    <h2 id="faq">Perguntas frequentes</h2>
+    <div class="faq">{faq.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}</div>
+  </section>
   <Fim />
 </Interior>
 <style>
-  .passos { list-style:none; padding-bottom:64px; margin:0 auto; }
-  li { display:grid; grid-template-columns:64px 1fr 1.4fr; gap:24px; padding:32px 0; border-top:1px solid var(--line); }
-  b { color:var(--ot); font-weight:500; }
-  h2 { font-size:24px; font-weight:500; margin:0; } p { margin:0; }
-  @media (max-width:760px) { li { grid-template-columns:40px 1fr; } p { grid-column:2; } }
+  .recebe { color:var(--k) !important; font-weight:500; }
+  .prop { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); border-top:1px solid var(--line); }
+  .prop li { padding:16px 0; border-bottom:1px solid var(--line); font-size:18px; }
+  .prop li::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--o); margin-right:12px; vertical-align:3px; }
 </style>

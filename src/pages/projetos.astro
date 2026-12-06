@@ -1,15 +1,40 @@
 ---
 import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
-const campos = ['Situação inicial', 'Problema identificado', 'Solução implementada', 'Processo de trabalho', 'Resultado observado'];
+const demos = [
+  ['Análise de uma presença digital', 'Um restaurante com perfil no Google incompleto e site sem horários.', 'Levantamento do que um cliente vê, em 10 pontos, com prioridade para cada um.'],
+  ['Reformulação de um menu digital', 'Menu em PDF, difícil de ler no telemóvel e com preços antigos.', 'Menu numa página simples, que o dono atualiza sozinho.'],
+  ['Comunicação para catering', 'Pedidos de catering chegam por vários canais e alguns ficam sem resposta.', 'Uma página para catering, um formulário curto e uma resposta-modelo.'],
+  ['Organização de pedidos', 'Encomendas por telefone, mensagem e balcão, sem lista comum.', 'Um único registo de pedidos, com rotina diária de verificação.'],
+  ['Perfil empresarial no Google', 'Fotografias antigas, categoria errada, avaliações por responder.', 'Perfil corrigido e uma rotina semanal de 15 minutos para o manter.'],
+];
+const estrutura = ['Contexto inicial', 'Problema identificado', 'Objetivo', 'Solução proposta', 'Trabalho realizado', 'Resultado observado', 'O que aprendemos'];
 ---
-<Interior title="Projetos" description="Intervenções da Pongu." intro="A Pongu é recente e ainda não tem projetos para mostrar. Não inventamos clientes nem resultados: cada projeto aparece aqui quando estiver feito, contado assim.">
-  <div class="wrap">
-    <ol class="molde">{campos.map((c) => <li>{c}</li>)}</ol>
-  </div>
+<Interior title="Projetos" description="Demonstrações conceptuais do trabalho da Pongu. Ainda sem projetos de clientes publicados." intro="A Pongu é recente. Ainda não temos projetos de clientes para mostrar e não os vamos inventar. Enquanto isso, estas demonstrações mostram como pensamos.">
+  <section class="wrap split">
+    <h2>Demonstrações</h2>
+    <div class="demos">
+      {demos.map(([t, s, r]) => (
+        <article>
+          <p class="etiqueta">Demonstração conceptual, não é um cliente real</p>
+          <h3>{t}</h3>
+          <dl><dt>Situação típica</dt><dd>{s}</dd><dt>O que faríamos</dt><dd>{r}</dd></dl>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="wrap split">
+    <h2>Como vamos contar os projetos reais</h2>
+    <div><ol class="estr">{estrutura.map((x) => <li>{x}</li>)}</ol><p class="nota">Com fotografias reais e dados autorizados pelo cliente.</p></div>
+  </section>
   <Fim />
 </Interior>
 <style>
-  .molde { margin:0 0 96px; padding:32px 32px 32px 56px; background:var(--folha); border:1px dashed rgb(17 17 17/.3); border-radius:4px; max-width:560px; }
-  li { padding:8px 0; color:var(--meio); }
+  .demos article { border-top:1px solid var(--line); padding:24px 0 32px; }
+  h3 { font-size:22px; font-weight:500; margin:0 0 16px; }
+  dl { display:grid; grid-template-columns:140px 1fr; gap:8px 24px; margin:0; }
+  dt { color:var(--meio); font-size:14px; padding-top:2px; } dd { margin:0; }
+  .estr { margin:0; padding-left:20px; } .estr li { padding:4px 0; }
+  .nota { color:var(--meio); margin:16px 0 0; }
+  @media (max-width:600px) { dl { grid-template-columns:1fr; gap:4px; } dd { margin-bottom:12px; } }
 </style>

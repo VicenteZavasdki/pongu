@@ -2,8 +2,23 @@
 import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 ---
-<Interior title="Sobre" description="De onde vem a Pongu." intro="A Pongu nasceu em 2026, em Amarante.">
-  <section class="wrap split"><h2>A origem</h2><div><p class="lead">Quem está ao balcão todos os dias deixa de ver certas coisas. Não por falta de cuidado: por falta de tempo e de distância.</p><p>A Pongu existe para dar essa distância. Olhar para o negócio como um cliente o vê, encontrar o que pode funcionar melhor e ajudar a tratar disso.</p></div></section>
-  <section class="wrap split"><h2>Quem está por trás</h2><div><p class="lead">Vicente. Trabalhou alguns anos na restauração e percebe de internet.</p><p>Não tem formação em gestão nem anos de consultoria. Tem a experiência de quem esteve do lado de dentro e sabe o que se perde quando ninguém faz as contas.</p></div></section>
+<Interior title="Sobre" description="A origem da Pongu, em Amarante, e quem está por trás." intro="A Pongu nasceu em Amarante, da experiência de quem conhece a restauração por dentro.">
+  <section class="wrap split">
+    <h2>A origem</h2>
+    <div class="txt">
+      <p class="lead">Acreditamos que muitos negócios podem funcionar melhor quando alguém lhes dedica tempo, atenção e uma perspetiva diferente.</p>
+      <p>A nossa forma de trabalhar começa pela observação, passa pela compreensão da realidade de cada negócio e termina na execução de melhorias concretas.</p>
+      <p>Não queremos chegar com respostas preparadas. Queremos compreender primeiro e recomendar depois.</p>
+    </div>
+  </section>
+  <section class="wrap split">
+    <h2>Quem está por trás</h2>
+    <div class="txt">
+      <p class="lead">Vicente, fundador.</p>
+      <p>Trabalhou na restauração, à frente e atrás do balcão, e trabalha com ferramentas digitais. Não tem formação em gestão nem anos de consultoria, e não o vamos fingir.</p>
+      <p>O que pode mostrar é a forma de trabalhar: clara, por escrito e com responsabilidade pelo que propõe.</p>
+    </div>
+  </section>
   <Fim />
 </Interior>
+<style>.txt p:not(.lead) { color:var(--meio); max-width:34em; margin:16px 0 0; }</style>

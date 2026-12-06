@@ -3,14 +3,18 @@ import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 import { restauracao } from '../data/conteudo';
 ---
-<Interior title="Restauração" description="O que a Pongu observa num restaurante, café ou bar." intro="É por aqui que começamos. Nem todos os restaurantes precisam do mesmo: um bar cheio à noite não tem os problemas de um restaurante sobrelotado ao almoço. Isto é o que costumamos observar.">
-  <dl class="wrap grelha">
-    {restauracao.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
-  </dl>
+<Interior title="Restauração" description="Situações comuns em restaurantes, cafés e bares que a Pongu sabe observar." intro="É por aqui que começamos, porque conhecemos o setor por dentro. Nem todos os restaurantes têm estes problemas, e um bar cheio à noite não é um restaurante cheio ao almoço. São situações que costumamos encontrar.">
+  <section class="wrap split">
+    <h2>Situações que reconhece</h2>
+    <dl class="lista">
+      {restauracao.map(([t, d]) => (<div><dt class="etiqueta">{t}</dt><dd>{d}</dd></div>))}
+    </dl>
+  </section>
   <Fim />
 </Interior>
 <style>
-  .grelha { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:0 48px; margin:0 auto; padding-bottom:64px; }
-  .grelha div { border-top:1px solid var(--line); padding:24px 0 32px; }
-  dt { font-size:24px; font-weight:500; margin-bottom:8px; } dd { margin:0; color:var(--meio); }
+  .lista { margin:0; }
+  .lista div { border-top:1px solid var(--line); padding:20px 0 24px; }
+  .lista dt { display:block; }
+  .lista dd { margin:0; font-size:20px; line-height:1.4; max-width:30em; }
 </style>

@@ -1,10 +1,9 @@
 export const frase = 'A Pongu observa o seu negócio de fora, encontra o que pode funcionar melhor e ajuda a tratar disso consigo.';
 export const perguntas = [
-  'Quem procura no Google encontra-o?',
-  'Quanto tempo perde a responder às mesmas perguntas?',
-  'Sabe de onde vêm os clientes novos?',
-  'O menu online está atualizado?',
-  'As encomendas chegam por quantos sítios?',
+  'Quem procura o seu negócio consegue encontrá-lo?',
+  'A informação que apresenta corresponde à realidade?',
+  'Os seus clientes conseguem fazer um pedido sem complicações?',
+  'Existem oportunidades que ainda não está a aproveitar?',
 ];
 export const fazemos = ['Observamos o negócio', 'Identificamos oportunidades', 'Desenvolvemos soluções', 'Implementamos melhorias', 'Acompanhamos os resultados'];
 export const intervir = ['Presença e identidade digital', 'Comunicação e relação com clientes', 'Captação de clientes e oportunidades comerciais', 'Reservas, encomendas, catering e eventos', 'Organização e melhoria de processos', 'Ferramentas digitais e automação'];
@@ -16,26 +15,29 @@ export const areas = [
   { t: 'Organização e melhoria', p: ['Stock e desperdício que ninguém conta', 'Tarefas que dependem da memória de uma pessoa', 'Ferramentas que já não servem'], e: ['Registo simples de compras, consumo e desperdício', 'Listas e rotinas escritas para a equipa', 'Trocar ou ligar ferramentas que não falam entre si'], r: 'Saber para onde vai o dinheiro e o tempo' },
 ];
 export const passosDetalhe = [
-  ['Observação inicial', 'Antes de falar consigo, olhamos para o que um cliente vê: o Google, o site, as redes, as avaliações.'],
-  ['Conversa com o responsável', 'Conta-nos como corre o dia a dia e o que gostaria que fosse diferente. Não precisa de saber onde está o problema.'],
-  ['Identificação e priorização', 'Juntamos o que vimos e o que ouvimos, e escolhemos o que vale a pena tratar primeiro.'],
-  ['Proposta de intervenção', 'Por escrito: o que será feito, quanto custa, quanto tempo demora e o que fica de fora.'],
-  ['Execução', 'Fazemos o trabalho consigo, sem acrescentar complexidade ao seu dia a dia.'],
-  ['Avaliação e acompanhamento', 'Vemos se resultou com a forma de medir combinada no início, e decidimos o passo seguinte.'],
+  ['Observação inicial', 'Antes de falarmos, olhamos para o negócio como um cliente o vê: Google, site, redes, avaliações, menus.', 'Recebe: uma lista curta do que observámos.'],
+  ['Conversa com o responsável', 'Conta-nos como corre o dia a dia e o que gostaria que fosse diferente. Não precisa de saber onde está o problema.', 'Sem custo e sem compromisso.'],
+  ['Identificação e priorização', 'Juntamos o que vimos ao que ouvimos e escolhemos o que vale a pena tratar primeiro, e porquê.', 'Recebe: as prioridades, explicadas.'],
+  ['Proposta de intervenção', 'Uma proposta escrita, que pode aceitar, ajustar ou recusar. A execução só começa depois da sua aprovação.', 'Recebe: trabalho incluído, entregáveis, preço, prazo, responsabilidades de cada parte, exclusões e critérios de avaliação.'],
+  ['Execução', 'Fazemos o trabalho combinado, consigo, sem acrescentar complexidade ao seu dia a dia. Se algo mudar, avisamos antes de avançar.', 'Recebe: o que está na proposta.'],
+  ['Avaliação e acompanhamento', 'Comparamos a situação inicial com os indicadores acordados. Não apresentamos resultados como garantidos: mostramos o que mudou e o que não mudou.', 'Pode terminar aqui ou continuar com acompanhamento.'],
 ];
+export const proposta = ['Trabalho incluído', 'Entregáveis', 'Preço', 'Prazo', 'Responsabilidades', 'Exclusões', 'Critérios de avaliação'];
 export const restauracao = [
-  ['Presença no Google', 'Horários certos, fotografias reais, respostas às avaliações. É muitas vezes o primeiro contacto com a casa.'],
-  ['Menus e informação digital', 'Um menu que se lê no telemóvel e se atualiza sem gráfica.'],
-  ['Comunicação', 'Responder a quem pergunta, sem passar o serviço ao telefone.'],
-  ['Reservas e encomendas', 'Saber quantos canais existem e quantos fazem falta.'],
-  ['Catering e eventos', 'Dar a conhecer o que a casa já sabe fazer.'],
-  ['Experiência do cliente', 'O que acontece antes de chegar, à mesa e depois de sair.'],
-  ['Organização', 'Compras, stock, consumo do pessoal e desperdício, contados de forma simples.'],
+  ['Presença no Google', 'Um cliente procura o restaurante no Google, encontra um horário desatualizado e decide não ir.'],
+  ['Menus e informação digital', 'O menu online ainda tem os preços do ano passado, e a conversa à mesa começa por um mal-entendido.'],
+  ['Comunicação', 'Os clientes fazem sempre as mesmas perguntas porque a informação não está fácil de encontrar.'],
+  ['Reservas e encomendas', 'As reservas chegam por telefone, mensagem e redes sociais, e ninguém tem a lista completa.'],
+  ['Catering e eventos', 'Um pedido de catering chega por mensagem, perde-se entre outras conversas e fica sem resposta.'],
+  ['Experiência do cliente', 'Num sábado cheio, quem espera mesa não sabe quanto tempo vai esperar e acaba por sair.'],
+  ['Organização', 'No fim do mês o dinheiro não bate certo, e ninguém sabe quanto foi desperdício ou consumo da casa.'],
 ];
 export const faq = [
-  ['A primeira conversa obriga a alguma coisa?', 'Não. Serve para conhecermos o negócio e percebermos se podemos ajudar.'],
-  ['Quanto custa?', 'Depende do que for preciso. Antes de começar recebe uma proposta escrita com o preço, o prazo e os limites do trabalho.'],
-  ['O que não fazem?', 'Não gerimos anúncios nem redes sociais, e não prometemos faturação.'],
-  ['Onde trabalham?', 'Amarante, Porto e Vila Real.'],
+  ['Quanto custa?', 'Depende do trabalho. A primeira conversa é gratuita. Depois recebe uma proposta escrita com o preço fechado, antes de qualquer compromisso.'],
+  ['O que acontece depois da primeira conversa?', 'Se fizer sentido, preparamos uma proposta. Se não fizer, dizemos-lho. Não fica obrigado a nada.'],
+  ['Como são definidos os resultados?', 'Na proposta, antes de começar: o que vamos medir e qual é o ponto de partida.'],
+  ['E se uma solução não funcionar?', 'Mostramos o que os números dizem, explicamos porquê e propomos o que fazer. Não escondemos o que correu mal.'],
+  ['Têm de contratar tudo?', 'Não. Pode ser um trabalho pontual ou acompanhamento continuado, numa só área ou em várias.'],
+  ['Que informação do negócio recolhem?', 'Só a necessária para o trabalho combinado. Não a partilhamos com terceiros e apagamo-la quando deixar de ser precisa. Há acordo de confidencialidade se o pedir.'],
 ];
 export const publico = 'Pequenos negócios, a começar pela restauração.';

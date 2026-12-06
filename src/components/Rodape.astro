@@ -1,11 +1,18 @@
 ---
+import { email } from '../data/contacto';
 ---
-  <footer class="foot"><div class="wrap">
-    <span>© {new Date().getFullYear()} Pongu · Amarante, Portugal</span>
-    <nav aria-label="Legal">
-      <a href="/termos/">Termos e informação legal</a>
-      <a href="/privacidade/">Privacidade</a>
-      <a href="/cookies/">Cookies</a>
-      <a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações</a>
-    </nav>
-  </div></footer>
+<footer class="foot"><div class="wrap grelha">
+  <div><img src="/brand/pongu-logo-claro.svg" alt="Pongu" width="103" height="24" /><p>O seu negócio visto de fora. Melhorado por dentro.</p><p>Amarante, Portugal</p></div>
+  <nav aria-label="Páginas"><p class="t">Páginas</p><a href="/o-que-fazemos/">O que fazemos</a><a href="/como-trabalhamos/">Como trabalhamos</a><a href="/restauracao/">Restauração</a><a href="/projetos/">Projetos</a><a href="/sobre/">Sobre</a></nav>
+  <div><p class="t">Contacto</p><a href={`mailto:${email}`}>{email}</a><a href="/contacto/">Formulário</a></div>
+  <nav aria-label="Legal"><p class="t">Legal</p><a href="/termos/">Termos e informação legal</a><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações</a></nav>
+</div><div class="wrap c">© {new Date().getFullYear()} Pongu</div></footer>
+<style>
+  .grelha { display:grid !important; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:32px; }
+  .grelha > * { display:flex; flex-direction:column; align-items:flex-start; }
+  .grelha p { margin:12px 0 0; } .grelha img { height:24px; width:auto; }
+  .t { color:var(--k); font-weight:500; margin:0 0 4px !important; }
+  .grelha a { padding-block:8px; min-height:0; }
+  .c { margin-top:40px; }
+  @media (max-width:760px) { .grelha { grid-template-columns:1fr 1fr; } .grelha > :first-child { grid-column:1/-1; } }
+</style>
