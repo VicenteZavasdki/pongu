@@ -7,12 +7,15 @@ Atualizado a 6 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - Preview: `npm run deploy:preview` → https://proposta.pongu.pages.dev
 - Navbar fixa (esconde ao descer), Contacto discreto só depois do 1.º ecrã, menu do telemóvel em ecrã inteiro.
 - Ficha da Tasca: interruptor + deslizar com o dedo (src/scripts/tasca.ts).
+- Repositório arrumado (PR #3): docs/, design/arquivo/, `npm run estado|deploy|deploy:preview`, ferramentas de OCR/transcrição/documentos (ferramentas/README.md).
 - Sem aurora nem brilho no botão (o Vicente não gostou: "não ficou com charme").
 
 ## Decisões tomadas
 - Um só pedido de contacto no 1.º ecrã (saiu o Contacto do topo).
 - Marca atual fica. 4 identidades alternativas foram rejeitadas (6 dez).
 - Sem scroll-reveal, sem transições entre páginas, nada animado nas páginas legais.
+
+- Ferramentas locais primeiro: OCR (Tesseract), transcrição (whisper-ctranslate2), doc2md, pagina. Hook bloqueia leitura direta de media pesada.
 
 ## Decisões pendentes
 - Preço da oferta "Google em ordem" (conselho: 120–200 €). Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
