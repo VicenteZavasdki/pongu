@@ -1,0 +1,63 @@
+---
+import Botao from './Botao.astro';
+import { dores } from '../data/conteudo';
+const linhas = ['O seu negócio', 'visto de fora'];
+---
+<header>
+  <h1 class="wrap" aria-label="O seu negócio visto de fora">
+    {linhas.map((l, n) => (
+      <span class={`l${n + 1}`} aria-hidden="true">{[...l].map((c, i) => <span class="m"><span style={`--i:${i}`}>{c === ' ' ? '\u00a0' : c}</span></span>)}</span>
+    ))}
+  </h1>
+  <div class="wrap corpo">
+    <div>
+      <p class="sub">Escolhemos consigo o que mais lhe custa dinheiro ou sossego, e ficamos até estar tratado</p>
+      <hr />
+      <p class="q">Para donos de restauração e alojamento em Amarante, Porto e Vila Real. A primeira conversa é gratuita.</p>
+      <Botao href="#contacto">Marcar uma conversa</Botao>
+    </div>
+    <div class="folhas">
+      <div class="folha">
+        <small>O que ouvimos dos donos</small>
+        <p class="escrita" aria-hidden="true"><span id="escrita">{dores[0]}</span><span class="cursor"></span></p>
+      </div>
+      <div class="notas"><p class="papelinho">{dores[2]}</p><p class="papelinho">{dores[3]}</p></div>
+      <a class="carimbo" href="#contacto">Marcar<br />conversa<br />grátis</a>
+    </div>
+  </div>
+</header>
+<script>import '../scripts/escrever';</script>
+<style>
+  h1 { font-weight:600; line-height:.9; letter-spacing:-.04em; padding-top:24px; }
+  .l1, .l2 { display:block; white-space:nowrap; }
+  .l1 { font-size:clamp(40px,13vw,170px); color:var(--ot); }
+  .l2 { font-size:clamp(34px,10.4vw,136px); text-align:right; }
+  .m { display:inline-block; overflow:hidden; padding:.08em 0 .22em; margin:-.08em 0 -.22em; }
+  .m > span { display:inline-block; animation:subir .8s var(--e) both; animation-delay:calc(var(--i) * 30ms); }
+  @keyframes subir { from { transform:translateY(110%); } }
+  .corpo { display:grid; grid-template-columns:1fr 1.15fr; gap:64px; padding-top:64px; padding-bottom:96px; align-items:start; }
+  .sub { margin:0; font-size:24px; line-height:1.3; max-width:20em; }
+  hr { width:52px; height:2px; background:var(--o); border:0; margin:24px 0; }
+  .q { color:var(--meio); max-width:30em; margin:0 0 32px; }
+  .folhas { position:relative; padding-bottom:48px; }
+  .folha, .papelinho { background:var(--folha); border:1px solid var(--line); border-radius:4px; box-shadow:0 8px 24px rgb(17 17 17/.06); }
+  .folha { padding:32px; rotate:-1.5deg; }
+  small { font-size:var(--t4); color:var(--meio); }
+  .escrita { font-size:clamp(26px,3.2vw,40px); line-height:1.2; min-height:3.6em; margin:24px 0 0; }
+  .cursor { display:inline-block; width:.5em; height:.9em; background:var(--o); vertical-align:-.1em; margin-left:4px; }
+  .notas { display:flex; gap:16px; margin-top:24px; padding-right:128px; }
+  .papelinho { margin:0; padding:16px 20px; width:230px; line-height:1.5; rotate:2deg; }
+  .papelinho + .papelinho { rotate:-2deg; }
+  .carimbo { position:absolute; right:-8px; bottom:24px; width:136px; height:136px; border-radius:50%; background:var(--o); display:grid; place-content:center; text-align:center; font-weight:600; line-height:1.2; text-decoration:none; rotate:10deg; transition:transform .16s var(--e); }
+  .carimbo::before { content:''; position:absolute; inset:8px; border:1px solid var(--k); border-radius:50%; }
+  .carimbo:active { transform:scale(.97); }
+  @media (max-width: 760px) {
+    .l1 { font-size:12vw; } .l2 { font-size:10.6vw; }
+    .corpo { grid-template-columns:1fr; gap:48px; padding-top:48px; padding-bottom:64px; }
+    .notas { flex-direction:column; padding-right:0; }
+    .papelinho { width:200px; }
+    .folhas { padding-bottom:0; }
+    .carimbo { right:0; bottom:-8px; width:120px; height:120px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .m > span { animation:none; } }
+</style>

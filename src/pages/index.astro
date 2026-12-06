@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { frase, dores, faq } from '../data/conteudo';
+import Topo from '../components/Topo.astro';
+import Botao from '../components/Botao.astro';
 import Passos from '../components/Passos.astro';
 import ParaQuem from '../components/ParaQuem.astro';
 import Exemplo from '../components/Exemplo.astro';
@@ -12,12 +14,9 @@ const ld = {
   mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
-<Base title="Pongu — o olho de fora do seu negócio" description={frase} tema="laranja">
+<Base title="Pongu — o olho de fora do seu negócio" description={frase}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <header class="wrap topo">
-    <h1>O que mais lhe custa dinheiro ou sossego?</h1>
-    <p>{frase}</p>
-  </header>
+  <Topo />
   <main>
     <div class="wrap mesa">
       <fieldset id="dores">
@@ -30,7 +29,7 @@ const ld = {
         <ul id="escolhidas" aria-live="polite"><li>Nada escolhido ainda.</li></ul>
         <p class="total"><span>Escolhidos</span><strong class="conta">0</strong></p>
         <p>Tratamos um problema de cada vez. A primeira conversa é gratuita.</p>
-        <a class="btn" href="#contacto">Marcar uma conversa</a>
+        <Botao href="#contacto">Marcar uma conversa</Botao>
         <p class="pequeno">A seguir escolhe o dia. O que marcou vai no email.</p>
       </div>
     </div>
@@ -44,43 +43,30 @@ const ld = {
   </main>
   <div class="barra" id="barra" hidden>
     <span><strong class="conta">0</strong> escolhidos</span>
-    <a class="btn" href="#contacto">Marcar conversa</a>
+    <Botao href="#contacto" class="clara">Marcar conversa</Botao>
   </div>
 </Base>
 <script>import '../scripts/escolher';</script>
 <style>
-  :global(body.laranja) { background:var(--o); }
-  :global(.laranja .top) { background:var(--o); border-color:var(--k); backdrop-filter:none; }
-  :global(.laranja .foot), :global(.laranja .foot a:hover) { color:var(--k); border-color:var(--k); }
-  :global(.laranja :focus-visible) { outline-color:var(--k); }
-  :global(.laranja .papel :focus-visible) { outline-color:var(--o); }
-  .topo { padding-top:64px; padding-bottom:40px; }
-  h1 { font-size:var(--t1); margin:0 0 20px; max-width:11em; }
-  .topo p { font-size:var(--t3); max-width:30em; margin:0; }
-  .mesa { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; padding-bottom:80px; }
-  fieldset { border:0; margin:0; padding:0; min-width:0; display:grid; gap:10px; }
-  legend { font-weight:700; margin-bottom:12px; padding:0; }
+  .mesa { display:grid; grid-template-columns:1.15fr 1fr; gap:64px; align-items:start; padding-bottom:96px; }
+  fieldset { border:0; margin:0; padding:0; min-width:0; display:grid; gap:12px; }
+  legend { font-size:24px; font-weight:500; line-height:1.3; margin-bottom:24px; padding:0; }
   label { position:relative; cursor:pointer; }
   input { position:absolute; opacity:0; }
-  label span { display:flex; gap:14px; align-items:center; padding:16px 18px; border:2px solid var(--k); border-radius:12px; font-size:var(--t3); line-height:1.4; }
-  label span::before { content:''; flex:none; width:22px; height:22px; border:2px solid currentColor; border-radius:5px; display:grid; place-content:center; font-weight:700; }
-  input:checked + span { background:var(--k); color:#fff; }
-  input:checked + span::before { content:'✓'; }
-  input:focus-visible + span { outline:3px solid #fff; outline-offset:2px; }
-  .talao { background:#fff; padding:32px 24px; position:sticky; top:88px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:16px; scroll-margin-top:80px; }
-  .talao::after { content:''; position:absolute; left:0; right:0; top:100%; height:12px; background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/16px 16px, linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/16px 16px; }
+  label span { display:flex; gap:16px; align-items:center; padding:16px 20px; background:var(--folha); border:1px solid var(--line); border-radius:8px; font-size:var(--t3); line-height:1.4; transition:background-color .16s var(--e), color .16s var(--e); }
+  label span::before { content:''; flex:none; width:20px; height:20px; border:1.5px solid currentColor; border-radius:50%; display:grid; place-content:center; font-size:12px; }
+  input:checked + span { background:var(--k); color:var(--c); }
+  input:checked + span::before { content:'✓'; background:var(--o); border-color:var(--o); color:var(--k); }
+  input:focus-visible + span { outline:3px solid var(--ot); outline-offset:2px; }
+  .talao { background:var(--folha); border:1px solid var(--line); border-radius:4px; padding:32px; position:sticky; top:24px; box-shadow:0 8px 24px rgb(17 17 17/.06); scroll-margin-top:24px; }
   .talao h2 { font-size:var(--t3); margin:16px 0; }
-  .talao ul { list-style:none; margin:0; padding:16px 0; border-block:2px dashed var(--k); }
+  .talao ul { list-style:none; margin:0; padding:16px 0; border-block:1px dashed rgb(17 17 17/.4); }
   .talao ul :global(li) { padding:4px 0; }
   .total { display:flex; justify-content:space-between; font-size:var(--t3); }
-  .talao .btn { display:block; text-align:center; border-radius:12px; font-family:'Space Grotesk',sans-serif; }
-  .btn:hover { background:var(--k); color:#fff; }
-  .pequeno { margin:12px 0 0; font-size:var(--t4); }
-  .papel { background:var(--c); padding-top:32px; }
-  .barra { position:fixed; z-index:20; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--k); color:#fff; }
+  .pequeno { margin:12px 0 0; font-size:var(--t4); color:var(--meio); }
+  .barra { position:fixed; z-index:20; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--k); color:var(--c); }
   .barra[hidden] { display:none; }
-  .barra .btn { padding:12px 16px; border-radius:12px; }
-  .barra .btn:hover { background:#fff; color:var(--k); }
-  @media (max-width: 760px) { .mesa { grid-template-columns:1fr; } .talao { position:relative; top:0; } }
+  .barra :global(.clara) { border-color:rgb(244 241 234/.4); }
+  @media (max-width: 760px) { .mesa { grid-template-columns:1fr; gap:32px; padding-bottom:64px; } .talao { position:relative; top:0; } }
   @media (min-width: 761px) { .barra { display:none; } }
 </style>

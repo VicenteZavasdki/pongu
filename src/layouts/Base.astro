@@ -1,12 +1,13 @@
 ---
+import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/700.css';
+import '@fontsource/space-grotesk/600.css';
 import { frase } from '../data/conteudo';
 import { email, responsavel } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import '../styles/global.css';
-const { title, description, noindex = false, tema } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/pongu-og.png?v=2', Astro.site).href;
 const org = new URL('#organizacao', Astro.site).href;
@@ -42,7 +43,7 @@ const ld = {
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#F4F1EA" />
   <link rel="icon" href="/favicon.png" />
   <link rel="sitemap" href="/sitemap.xml" />
   <meta property="og:type" content="website" />
@@ -58,8 +59,8 @@ const ld = {
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
-<body class={tema}>
-  <Cabecalho tema={tema} />
+<body>
+  <Cabecalho />
   <slot />
   <Rodape />
 </body>
