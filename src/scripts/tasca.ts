@@ -21,7 +21,8 @@ if (fig && seg && pilha) {
   const medir = () => { pill.classList.add('sem'); set(fig.dataset.estado || 'antes'); pill.offsetWidth; pill.classList.remove('sem'); };
   medir();
   document.fonts?.ready.then(medir);
-  addEventListener('resize', medir);
+  let rq = 0;
+  addEventListener('resize', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; medir(); }); });
 
   // Gesto: enquanto o dedo está em baixo, o corte segue o dedo 1:1 (sem transição).
   // Ao largar: decide por distância (metade) ou velocidade (piparote), e a transição CSS termina.
