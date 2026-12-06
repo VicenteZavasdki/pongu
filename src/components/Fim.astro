@@ -1,13 +1,15 @@
 ---
 import Botao from './Botao.astro';
+import { mensagem } from '../data/contacto';
 ---
 <section class="wrap fim" aria-labelledby="fim">
   <h2 id="fim">Há alguma coisa no seu negócio que gostaria de melhorar?</h2>
-  <p class="lead">Uma primeira conversa, sem compromisso, para perceber se podemos ajudar.</p>
-  <Botao href="/contacto/">Falar com a Pongu</Botao>
+  <p class="lead">A primeira conversa é gratuita. Se fizer sentido avançar, recebe um orçamento por escrito.</p>
+  <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href={mensagem} rel="noopener">Ou por WhatsApp: 911 027 935</a></div>
 </section>
 <style>
   .fim { padding-top:96px; padding-bottom:128px; border-top:1px solid var(--line); }
   h2 { font-size:clamp(32px,5vw,56px); letter-spacing:-.03em; line-height:1.05; max-width:16em; margin:0 0 24px; }
   .lead { margin:0 0 32px; }
+  .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 32px; }
 </style>

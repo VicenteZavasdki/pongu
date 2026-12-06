@@ -6,7 +6,7 @@ export const morada = 'Amarante, Portugal';
 // Ligação da página de marcação (Mailflare). Vazia: o botão abre um email.
 export const agenda = '';
 // Quando houver número de WhatsApp (só dígitos, com indicativo):
-export const whatsapp = '';
+export const whatsapp = '351911027935';
 
 const mail = (assunto: string, corpo: string) =>
   `mailto:${email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
