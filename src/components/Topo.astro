@@ -63,7 +63,9 @@ import Botao from './Botao.astro';
   .corpo { max-width:560px; }
   @media (max-width:899px) { .corpo { order:-1; } }
   /* momento: a ficha do Google vista de fora, com notas de revisão */
-  .ficha { margin:0; max-width:440px; }
+  .ficha { margin:0; max-width:440px; min-width:0; position:relative; }
+  .grelha > * { min-width:0; }
+  .cartao dl div > * { min-width:0; }
   .cartao { background:var(--folha, #FDFBF7); border:1px solid var(--line); border-radius:16px; padding:20px 24px; box-shadow:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); }
   .nome { margin:0; font-size:20px; font-weight:500; }
   .meta { margin:4px 0 0; color:var(--meio); font-size:14px; font-variant-numeric:tabular-nums; }
@@ -84,13 +86,14 @@ import Botao from './Botao.astro';
   .ficha[data-estado=depois] .depois { opacity:1; visibility:visible; }
   .ok { margin-top:4px !important; color:#2f6b3a; font-weight:500; }
   .ok::before { content:'✓ '; }
-  .fotos .f { position:relative; width:76px; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 6px; box-sizing:border-box; }
+  .fotos .f { position:relative; flex:1 1 0; min-width:0; max-width:76px; width:auto; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 6px; box-sizing:border-box; }
   .fotos .f small { color:#fff; font-size:10px; line-height:1.1; font-weight:500; text-shadow:0 1px 2px rgb(0 0 0/.4); }
   .p1 { background:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%); }
   .p2 { background:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%); }
   .p3 { background:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); }
   .seg { position:absolute; z-index:2; top:16px; right:16px; display:inline-grid; grid-auto-flow:column; padding:3px; border-radius:99px; background:rgb(17 17 17/.06); font-size:12px; }
   .seg[hidden] { display:none; }
+  @media (max-width:520px) { .seg { position:relative; top:auto; right:auto; margin:0 0 12px; } }
   .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:6px 10px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
   .seg button[aria-pressed=true] { color:var(--k); }
   .seg button:focus-visible { outline:2px solid var(--ot); outline-offset:2px; }

@@ -57,7 +57,8 @@ const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Imple
   .areas li { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:20px; }
   .areas p { margin:4px 0 0; color:var(--meio); font-size:16px; line-height:1.5; }
   .areas span { color:var(--ot); font-size:14px; font-weight:500; padding-top:4px; min-width:16px; font-variant-numeric:tabular-nums; }
-  .metodo { list-style:none; margin:0 0 24px; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:0 24px; counter-reset:m; font-size:20px; }
+  .metodo { list-style:none; margin:0 0 24px; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; counter-reset:m; font-size:20px; }
+  @media (max-width:420px) { .metodo { grid-template-columns:minmax(0,1fr); } }
   @media (min-width:700px) { .metodo { grid-template-columns:repeat(3,1fr); } }
   .metodo li { counter-increment:m; display:flex; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); }
   .metodo li::before { content:counter(m); color:var(--ot); font-size:14px; font-weight:500; padding-top:4px; min-width:16px; }
