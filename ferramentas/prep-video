@@ -13,8 +13,10 @@ ffmpeg -v error -y -i "$v" -vf "fps=$fps,scale=240:-2,drawtext=text='%{pts\:hms}
   echo "- Folhas: $(ls "$out"/folha-*.jpg | xargs -n1 basename | tr '\n' ' ')"
   if command -v whisper-ctranslate2 >/dev/null || python3 -c "import faster_whisper" 2>/dev/null; then
     echo; echo "## Transcrição"; python3 - "$v" 2>/dev/null <<'P' || true
-import sys; from faster_whisper import WhisperModel
-for s in WhisperModel("small",compute_type="int8").transcribe(sys.argv[1])[0]: print(f"- {int(s.start)//60}:{int(s.start)%60:02d} {s.text.strip()}")
+import sys, subprocess, numpy as np; from faster_whisper import WhisperModel
+raw=subprocess.run(["ffmpeg","-v","error","-i",sys.argv[1],"-f","s16le","-ac","1","-ar","16000","-"],capture_output=True).stdout
+audio=np.frombuffer(raw,np.int16).astype(np.float32)/32768
+for s in WhisperModel("small",compute_type="int8").transcribe(audio, language=(__import__("os").environ.get("LINGUA") or None))[0]: print(f"- {int(s.start)//60}:{int(s.start)%60:02d} {s.text.strip()}")
 P
   [ $? -ne 0 ] && echo "_Whisper falhou (modelo não descarregado?)._"
   else echo; echo "_Sem Whisper instalado: transcrição não feita._"; fi
