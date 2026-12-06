@@ -118,7 +118,7 @@ if (f) {
     if (alvo === s.querySelector('h2')) alvo?.setAttribute('tabindex', '-1');
     alvo?.focus({ preventScroll: true });
     const r = f!.getBoundingClientRect();
-    if (r.top < 0 || r.top > innerHeight * 0.6) f!.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (r.top < 0 || r.top > innerHeight * 0.6) f!.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
   function seguinte() {

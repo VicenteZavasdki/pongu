@@ -30,11 +30,13 @@ import Botao from './Botao.astro';
   /* fundo vivo: manchas quentes que derivam devagar (só transform) */
   .aurora { -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); position:absolute; z-index:-1; top:-88px; left:50%; width:100vw; height:calc(100% + 88px); transform:translateX(-50%); overflow:hidden; pointer-events:none; }
   .aurora i { position:absolute; display:block; border-radius:50%; filter:blur(64px); will-change:transform; }
+  .aurora.parado i { animation-play-state:paused; }
   .aurora i:nth-child(1) { width:46vw; height:46vw; right:-8vw; top:-10vw; background:rgb(255 90 31 / .28); animation:deriva1 22s ease-in-out infinite alternate; }
   .aurora i:nth-child(2) { width:38vw; height:38vw; right:24vw; top:6vw; background:rgb(255 196 140 / .45); animation:deriva2 28s ease-in-out infinite alternate; }
   .aurora i:nth-child(3) { width:30vw; height:30vw; left:-6vw; top:28vw; background:rgb(234 223 203 / .9); animation:deriva1 34s ease-in-out infinite alternate-reverse; }
   @keyframes deriva1 { to { transform:translate(-6vw, 4vw) scale(1.08); } }
   @keyframes deriva2 { to { transform:translate(5vw, -3vw) scale(.94); } }
+  @media (max-width:760px) { .aurora i { filter:blur(40px); } }
   @media (max-width:760px) { .aurora i:nth-child(1) { width:80vw; height:80vw; } .aurora i:nth-child(2) { width:70vw; height:70vw; right:0; top:40vw; } }
   /* botão: um brilho atravessa-o uma vez, ao entrar (no hover já há o preto a encher) */
   .accoes :global(.cta)::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); transform:translateX(-120%); animation:brilho .9s var(--e) .6s both; }
@@ -67,3 +69,4 @@ import Botao from './Botao.astro';
   .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
   @media (max-width:760px) { .topo { padding-top:24px; padding-bottom:64px; } .grelha { margin-top:32px; } }
 </style>
+<script>import '../scripts/aurora';</script>

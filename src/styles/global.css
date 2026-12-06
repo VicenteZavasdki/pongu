@@ -11,8 +11,9 @@ p { text-wrap:pretty; }
 a { color:inherit; }
 .wrap { max-width:1248px; margin:0 auto; padding:0 24px; }
 :focus-visible { outline:3px solid var(--ot); outline-offset:3px; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; }
-  html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  html { scroll-behavior:auto; }
+  .cta::before, .cta svg, .cta, .faq summary::after { transition-property:color, background-color, opacity !important; } }
 @media (prefers-reduced-motion: reduce) { ::details-content { transition:none !important; } }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .top .wrap { display:flex; align-items:center; justify-content:space-between; height:88px; }
@@ -41,7 +42,7 @@ h3 { font-size:var(--t3); line-height:1.4; }
 @media (max-width: 760px) { .split { grid-template-columns:1fr; } }
 /* saída mais curta que a entrada */
 .cta::before { transition-duration:.25s; }
-@media (hover:hover) and (pointer:fine) { .cta:hover::before { transition-duration:.35s; } }
+@media (hover:hover) and (pointer:fine) { .cta:hover::before { transition-duration:.3s; } }
 /* seta acertada a olho dentro do círculo */
 .cta svg { translate:-.5px .5px; }
 /* rodapé: alvos de toque de 44px */
@@ -75,7 +76,7 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .faq details[open]::details-content { height:auto; }
 .faq p { margin:0 0 20px; max-width:36em; color:var(--meio); }
 /* botões: resposta ao toque e seta que aponta o caminho */
-.cta { transition:color .25s ease, transform .16s var(--e); }
+.cta { transition:color .3s ease, transform .16s var(--e); }
 .cta:active { transform:scale(.97); }
 .cta svg { transition:transform .2s var(--e); }
 .link { transition:text-decoration-color .16s ease, text-underline-offset .2s var(--e); }

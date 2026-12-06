@@ -26,6 +26,9 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   .mob summary::-webkit-details-marker { display:none; }
   .mob[open] summary { background:var(--k); color:var(--c); border-color:var(--k); }
   .mob ul { position:absolute; left:0; right:0; top:88px; z-index:30; list-style:none; margin:0; padding:8px 24px 24px; background:var(--c); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .mob[open] ul { transform-origin:top; animation:mob-entra 150ms var(--e, cubic-bezier(.22,1,.36,1)); }
+  @keyframes mob-entra { from { opacity:0; transform:translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .mob[open] ul { animation:none; } }
   .mob ul .l { display:block; padding:14px 0; font-size:20px; color:var(--k); border-bottom:1px solid var(--line); }
   @media (max-width:960px) { .desk { display:none; } .mob { display:block; } .dir :global(.cta) { display:none; } .top { position:relative; } }
 </style>
