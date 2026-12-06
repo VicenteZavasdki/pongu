@@ -1,24 +1,22 @@
-export const frase = 'A Pongu olha o seu negócio de fora, escolhe consigo o que mais lhe custa dinheiro ou sossego, e fica até isso estar tratado.';
+export const frase = 'Ajudo restaurantes, cafés e bares a saber para onde vai o dinheiro, a organizar o stock e a ser encontrados no Google.';
 export const passos = [
-  ['Conversamos', 'Duas pessoas normais. Não precisa de saber qual é o problema.'],
-  ['Escolhemos um problema', 'O que mais lhe está a custar agora, escrito, com um sinal claro de quando fica resolvido.'],
-  ['Estudamos e planeamos', 'Se a sua área for nova para nós, aprendemos primeiro. Voltamos com caminhos e um orçamento.'],
-  ['Fazemos o trabalho chato', 'Consigo, até o que foi combinado estar feito.'],
-  ['Ficamos por perto', 'Se quiser, acompanhamos e vemos o que vem a seguir.'],
+  ['Tomamos um café', 'Conte-me como corre a casa. Não precisa de saber qual é o problema.'],
+  ['Pomos em números', 'O que compra, o que o pessoal consome, o que vai para o lixo e o que sobra do que vende.'],
+  ['Arrumamos a casa', 'O stock e o material, e também o Google: o mapa, as fotos e os pedidos de avaliação.'],
 ];
-export const dores = [
-  'Há meses em que quase não entra dinheiro.',
-  'Não conseguimos contratar.',
-  'Quem procura não nos encontra.',
-  'O site está velho e parece amador.',
-  'O sistema deixou de funcionar e já não há quem trate dele.',
-  'Algo não está bem, mas não sabemos o quê.',
+// A folha do topo escreve a primeira, a segunda e a terceira; as outras duas ficam nos papelinhos.
+export const perguntas = [
+  'Sabe quanto vai para o lixo por semana?',
+  'Pesa a comida que serve?',
+  'Sabe quanto o pessoal consome?',
+  'Quem procura no Google encontra-o?',
+  'Pede avaliações aos clientes?',
 ];
 export const faq = [
-  ['Quanto custa?', 'Depende do problema. A primeira conversa é gratuita e, se fizer sentido avançar, recebe uma proposta escrita com o que está incluído e o preço, antes de começarmos.'],
-  ['Quanto tempo demora?', 'Cada problema tem o seu tempo. Depois da primeira conversa, dizemos quando voltamos.'],
-  ['O que não fazem?', 'Não gerimos anúncios nem redes sociais, e não prometemos faturação.'],
-  ['Trabalham à distância?', 'Sim. Também podemos ir ao local, sobretudo em Amarante, Porto e Vila Real.'],
-  ['E os nossos dados?', 'Tratamos só o necessário, com acordo de confidencialidade quando pedido, e em conformidade com o RGPD.'],
+  ['Quanto custa?', 'O primeiro café não se paga. Se quiser avançar, digo-lhe o preço antes de começar.'],
+  ['Preciso de perceber de internet?', 'Não. Essa parte é comigo.'],
+  ['O que é que não faz?', 'Não giro anúncios nem redes sociais, e não prometo faturação.'],
+  ['Onde é que trabalha?', 'Em Amarante, Porto e Vila Real.'],
 ];
-export const publico = 'Donos que ainda tocam o próprio negócio e não têm equipa para tratar disto. Começamos pela restauração e pelo alojamento, em Amarante, Porto e Vila Real, sem fechar a porta a outros.';
+export const publico = 'Donos de restaurantes, cafés e bares com a casa cheia e sem tempo para fazer contas. O bar lotado à noite, o restaurante a abarrotar ao almoço.';
+export const historia = 'Trabalhei alguns anos na restauração e percebo de internet. Criei a Pongu há pouco tempo porque se vê muito patrão com a máquina montada, que contrata mais gente porque já não dá conta dela, e no fim o dinheiro foi-se e não sabe para onde.';

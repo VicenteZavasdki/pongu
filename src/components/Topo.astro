@@ -1,6 +1,6 @@
 ---
 import Botao from './Botao.astro';
-import { dores } from '../data/conteudo';
+import { perguntas } from '../data/conteudo';
 const linhas = ['O seu negócio', 'visto de fora'];
 ---
 <header>
@@ -11,17 +11,17 @@ const linhas = ['O seu negócio', 'visto de fora'];
   </h1>
   <div class="wrap corpo">
     <div>
-      <p class="sub">Escolhemos consigo o que mais lhe custa dinheiro ou sossego, e ficamos até estar tratado</p>
+      <p class="sub">Ajudo a saber para onde vai o dinheiro do seu restaurante, café ou bar</p>
       <hr />
-      <p class="q">Para donos de restauração e alojamento em Amarante, Porto e Vila Real. A primeira conversa é gratuita.</p>
-      <Botao href="#contacto">Falar connosco</Botao>
+      <p class="q">Em Amarante, Porto e Vila Real. O primeiro café não se paga.</p>
+      <Botao href="#contacto">Falar comigo</Botao>
     </div>
     <div class="folhas">
       <div class="folha">
-        <small>O que ouvimos dos donos</small>
-        <p class="escrita" aria-hidden="true"><span id="escrita">{dores[0]}</span><span class="cursor"></span></p>
+        <small>Perguntas que lhe faço</small>
+        <p class="escrita" aria-hidden="true"><span id="escrita">{perguntas[0]}</span><span class="cursor"></span></p>
       </div>
-      <div class="notas"><p class="papelinho">{dores[2]}</p><p class="papelinho">{dores[3]}</p></div>
+      <div class="notas"><p class="papelinho">{perguntas[3]}</p><p class="papelinho">{perguntas[4]}</p></div>
     </div>
   </div>
 </header>

@@ -3,9 +3,9 @@ import Botao from './Botao.astro';
 import { email, agenda, mensagem } from '../data/contacto';
 ---
 <section class="wrap split" id="contacto" aria-labelledby="fala">
-  <h2 id="fala">Falar connosco</h2>
+  <h2 id="fala">Falar comigo</h2>
   <div>
-    <p class="lead">Conte-nos numa linha o que o preocupa. Não precisa de saber qual é o problema. A primeira conversa é gratuita.</p>
+    <p class="lead">Escreva-me uma linha sobre a sua casa. Combinamos um café.</p>
     <p class="accao">
       <Botao href={agenda || mensagem}>{agenda ? 'Escolher dia e hora' : 'Enviar email'}</Botao>
       <a class="mail" href={`mailto:${email}`}>{email}</a>

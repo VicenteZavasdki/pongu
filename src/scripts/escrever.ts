@@ -1,9 +1,9 @@
-// A folha do topo escreve as queixas, uma vez. Sem JavaScript ou com movimento reduzido, fica a primeira.
-import { dores } from '../data/conteudo';
+// A folha do topo escreve as perguntas, uma vez. Sem JavaScript ou com movimento reduzido, fica a primeira.
+import { perguntas } from '../data/conteudo';
 
 const alvo = document.querySelector<HTMLElement>('#escrita');
 if (alvo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const frases = [dores[0], dores[1], dores[4], dores[5]];
+  const frases = perguntas.slice(0, 3);
   let i = 0;
   let n = 0;
   alvo.textContent = '';

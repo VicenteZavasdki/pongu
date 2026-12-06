@@ -1,16 +1,19 @@
 import type { APIRoute } from 'astro';
 import { email } from '../data/contacto';
-import { frase, passos, dores, faq, publico } from '../data/conteudo';
+import { frase, passos, perguntas, faq, publico, historia } from '../data/conteudo';
 export const GET: APIRoute = ({ site }) => new Response(
 `# Pongu
 
 > ${frase}
 
-## Problemas que ouvimos
-${dores.map((d) => `- ${d}`).join('\n')}
+## Perguntas que faço
+${perguntas.map((d) => `- ${d}`).join('\n')}
 
 ## Para quem
 ${publico}
+
+## Quem faz
+${historia}
 
 ## Como trabalha
 ${passos.map(([t, d]) => `- ${t}: ${d}`).join('\n')}
@@ -20,7 +23,7 @@ ${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 
 ## Contacto
 - Email: ${email}
-- Zona: Amarante, Porto e Vila Real; também à distância
+- Zona: Amarante, Porto e Vila Real
 
 ## Páginas
 - [Início e contacto](${site})

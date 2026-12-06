@@ -12,7 +12,7 @@ const ld = {
   mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
-<Base title="Pongu — o olho de fora do seu negócio" description={frase} inicio>
+<Base title="Pongu — para onde vai o dinheiro do seu restaurante" description={frase} inicio>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <Topo />
   <main>
