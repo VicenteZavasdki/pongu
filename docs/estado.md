@@ -3,12 +3,16 @@
 Atualizado a 6 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
-- pongu.pt = `main` (merge do PR #8, commit 619b7c6). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
+- pongu.pt = `main` (merge do PR #15, commit a0d2ff4). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
 - Preview: `npm run deploy:preview` → https://proposta.pongu.pages.dev
 - Navbar fixa (esconde ao descer), Contacto discreto só depois do 1.º ecrã, menu do telemóvel em ecrã inteiro.
 - Ficha da Tasca: interruptor + deslizar com o dedo (src/scripts/tasca.ts).
 - Repositório arrumado (PR #3): docs/, design/arquivo/, `npm run estado|deploy|deploy:preview`, ferramentas de OCR/transcrição/documentos (ferramentas/README.md).
 - WhatsApp 911 027 933 no bloco final de todas as páginas (Fim.astro), com "primeira conversa gratuita, orçamento por escrito".
+- Oferta no topo da home e de /restauracao/: primeira conversa gratuita (pode ser no restaurante) e orçamento por escrito (PR #15).
+- /contacto/ sem salto ao carregar (CLS 0,23 → 0); o script inline está autorizado por hash na CSP (public/_headers): se mudar, atualizar o hash (PR #12, #14).
+- Formulário aceita emails com apóstrofo; envio só pela Resend; `npm test` testa a validação (PR #12, #13).
+- Auditoria web (Lighthouse telemóvel): 100 em tudo nas 4 páginas principais (6 dez).
 - Sem aurora nem brilho no botão (o Vicente não gostou: "não ficou com charme").
 
 ## Decisões tomadas
@@ -19,19 +23,18 @@ Atualizado a 6 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - Sem preço no site por agora: "temos muitas variáveis". O preço sai da meta de rendimento (contas fora do repositório, que é público). Poucos clientes, muita qualidade, modelo mensal.
 - Mantém o emprego até a Pongu garantir 70 % da meta mensal.
 - Tarefas do site em GitHub Issues (skill `/tarefas`, etiquetas site/conteudo/bloqueado-vicente). Nada de preços ou clientes nas issues.
+- Experiência no setor é verdadeira: o texto do Sobre fica (#6).
+- Porto e Vila Real ficam no site (#7).
+- Texto da oferta aprovado tal como está (#5).
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
 ## Decisões pendentes
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
-- Sobre: experiência no setor (issue #6).
-- Tirar Porto e Vila Real? (issue #7)
 
 ## Próximos passos
 1. Hoje: anotar a falha de 10 restaurantes de Amarante no Google Maps (conselho r5).
-2. Oferta com orçamento à medida no topo de /restauracao/ e na home (issue #5).
-3. Dias 2–14: visitar donos. O site não é o gargalo.
-4. Sessão nova: `/web-quality-skills:web-quality-audit` no pongu.pt.
-5. Adiado até haver cliente pago: fase 2/3 do plano (founder/board/plano-r5.md).
+2. Dias 2–14: visitar donos. O site não é o gargalo. Sem issues abertas.
+3. Adiado até haver cliente pago: fase 2/3 do plano (founder/board/plano-r5.md).
 
 ## Onde está o quê
 - Regras de gosto e texto: DESIGN.md (ler antes de mexer no design).
