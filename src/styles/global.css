@@ -71,3 +71,13 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .faq details::details-content { height:0; overflow:clip; transition:height .25s var(--e), content-visibility .25s allow-discrete; }
 .faq details[open]::details-content { height:auto; }
 .faq p { margin:0 0 20px; max-width:36em; color:var(--meio); }
+/* botões: resposta ao toque e seta que aponta o caminho */
+.cta { transition:color .3s var(--e), transform .16s var(--e); }
+.cta:active { transform:scale(.97); }
+.cta svg { transition:transform .2s var(--e); }
+.link { transition:text-decoration-color .16s ease, text-underline-offset .2s var(--e); }
+@media (hover:hover) and (pointer:fine) {
+  .cta:hover svg { transform:translate(2px,-2px); }
+  .link:hover { text-underline-offset:8px; }
+}
+@media (prefers-reduced-motion: reduce) { .cta:active { transform:none; } }
