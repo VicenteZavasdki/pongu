@@ -5,8 +5,10 @@ import Botao from './Botao.astro';
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
   <div class="grelha">
-  <figure class="ficha" aria-label="Exemplo do que um cliente vê no Google, com as nossas notas">
-    <div class="cartao">
+  <figure class="ficha" data-estado="antes" aria-label="Exemplo do que um cliente vê no Google, antes e depois da Pongu">
+    <div class="seg" role="group" aria-label="Ver a ficha" hidden><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
+    <div class="pilha">
+    <div class="cartao antes">
       <p class="nome">Tasca do Exemplo</p>
       <p class="meta"><span class="nota">4,3</span> <span class="est" aria-hidden="true">●●●●○</span> 212 avaliações</p>
       <p class="meta">Restaurante · Amarante</p>
@@ -15,6 +17,17 @@ import Botao from './Botao.astro';
         <div><dt>Menu</dt><dd>pdf · atualizado em 2022</dd><dd class="rev">preços antigos</dd></div>
         <div><dt>Fotos</dt><dd class="fotos" aria-hidden="true"><i></i><i></i><i></i></dd><dd class="rev">nenhuma dos pratos</dd></div>
       </dl>
+    </div>
+    <div class="cartao depois" aria-hidden="true">
+      <p class="nome">Tasca do Exemplo</p>
+      <p class="meta"><span class="nota">4,3</span> <span class="est" aria-hidden="true">●●●●○</span> 212 avaliações</p>
+      <p class="meta">Restaurante · Amarante</p>
+      <dl>
+        <div><dt>Horário</dt><dd>Domingo: 12:00–15:00</dd><dd class="ok">certo e confirmado</dd></div>
+        <div><dt>Menu</dt><dd>online · desta semana</dd><dd class="ok">com preços e pratos do dia</dd></div>
+        <div><dt>Fotos</dt><dd class="fotos"><span class="f p1"><small>Arroz de pato</small></span><span class="f p2"><small>Bacalhau à Brás</small></span><span class="f p3"><small>Pudim caseiro</small></span></dd><dd class="ok">fotos dos pratos</dd></div>
+      </dl>
+    </div>
     </div>
     <figcaption>Restaurante fictício. É assim que começamos: a olhar como um cliente.</figcaption>
   </figure>
@@ -63,10 +76,31 @@ import Botao from './Botao.astro';
   .rev { margin-top:4px !important; color:var(--ot); font-weight:500; text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:4px; }
   .fotos { display:flex; gap:4px; }
   .fotos i { width:40px; height:28px; border-radius:4px; background:rgb(17 17 17/.08); }
+  /* antes / com a Pongu: as duas fichas sobrepostas; o interruptor troca-as */
+  .ficha { position:relative; }
+  .pilha { display:grid; }
+  .pilha > .cartao { grid-area:1/1; transition:opacity 200ms ease, visibility 200ms; }
+  .depois, .ficha[data-estado=depois] .antes { opacity:0; visibility:hidden; }
+  .ficha[data-estado=depois] .depois { opacity:1; visibility:visible; }
+  .ok { margin-top:4px !important; color:#2f6b3a; font-weight:500; }
+  .ok::before { content:'✓ '; }
+  .fotos .f { position:relative; width:76px; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 6px; box-sizing:border-box; }
+  .fotos .f small { color:#fff; font-size:10px; line-height:1.1; font-weight:500; text-shadow:0 1px 2px rgb(0 0 0/.4); }
+  .p1 { background:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%); }
+  .p2 { background:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%); }
+  .p3 { background:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); }
+  .seg { position:absolute; z-index:2; top:16px; right:16px; display:inline-grid; grid-auto-flow:column; padding:3px; border-radius:99px; background:rgb(17 17 17/.06); font-size:12px; }
+  .seg[hidden] { display:none; }
+  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:6px 10px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+  .seg button[aria-pressed=true] { color:var(--k); }
+  .seg button:focus-visible { outline:2px solid var(--ot); outline-offset:2px; }
+  .seg i { position:absolute; top:3px; bottom:3px; left:3px; border-radius:99px; background:#fff; box-shadow:0 1px 2px rgb(17 17 17/.12); transition:transform 220ms var(--e), width 220ms var(--e); }
+  @media (prefers-reduced-motion: reduce) { .seg i { transition:none; } }
   figcaption { margin-top:12px; font-size:14px; color:var(--meio); }
   .sub { font-size:20px; line-height:1.5; margin:0 0 12px; }
   .onde { color:var(--meio); margin:0 0 32px; }
   .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
   @media (max-width:760px) { .topo { padding-top:24px; padding-bottom:64px; } .grelha { margin-top:32px; } }
 </style>
-<script>import '../scripts/aurora';</script>
+<script>import '../scripts/aurora';
+import '../scripts/tasca';</script>
