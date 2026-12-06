@@ -34,7 +34,7 @@ const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Imple
     <section class="wrap split" aria-labelledby="p3">
       <h2 id="p3">Como podemos ajudar</h2>
       <div>
-        <ul class="areas">{areas.map((a, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><div><a class="link" href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p>{a.d}</p></div></li>)}</ul>
+        <ul class="areas">{areas.map((a, i) => <li><span>{i + 1}</span><div><a class="link" href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p>{a.d}</p></div></li>)}</ul>
         <a class="link" href="/o-que-fazemos/">Ver o que fazemos</a>
       </div>
     </section>
@@ -45,9 +45,9 @@ const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Imple
         <a class="link" href="/como-trabalhamos/">Ver o método passo a passo</a>
       </div>
     </section>
-    <section class="wrap split" aria-labelledby="p5">
+    <section class="wrap abordagem" aria-labelledby="p5">
       <h2 id="p5">A nossa abordagem</h2>
-      <p class="lead">Não prometemos transformações milagrosas. Não recomendamos mudanças só porque estão na moda. Cada intervenção tem uma razão, um objetivo e uma forma de avaliar o seu impacto.</p>
+      <p class="grande">Não prometemos transformações milagrosas. Não recomendamos mudanças só porque estão na moda. Cada intervenção tem uma razão, um objetivo e uma forma de avaliar o seu impacto.</p>
     </section>
     <Fim />
   </main>
@@ -60,7 +60,13 @@ const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Imple
   .areas { list-style:none; margin:0 0 16px; padding:0; }
   .areas li { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:20px; }
   .areas p { margin:4px 0 0; color:var(--meio); font-size:16px; line-height:1.5; }
-  .areas span { color:var(--meio); font-size:14px; padding-top:4px; font-variant-numeric:tabular-nums; }
-  .metodo { list-style:none; margin:0 0 16px; padding:0; display:flex; flex-wrap:wrap; gap:8px 0; font-size:20px; }
-  .metodo li + li::before { content:'→'; color:var(--ot); margin:0 12px; }
+  .areas span { color:var(--ot); font-size:14px; font-weight:500; padding-top:4px; min-width:16px; font-variant-numeric:tabular-nums; }
+  .metodo { list-style:none; margin:0 0 24px; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:0 24px; counter-reset:m; font-size:20px; }
+  @media (min-width:700px) { .metodo { grid-template-columns:repeat(3,1fr); } }
+  .metodo li { counter-increment:m; display:flex; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .metodo li::before { content:counter(m); color:var(--ot); font-size:14px; font-weight:500; padding-top:4px; min-width:16px; }
+  .abordagem { padding-block:96px; border-top:1px solid var(--line); }
+  .abordagem h2 { font-size:16px; font-weight:500; color:var(--meio); margin:0 0 24px; }
+  .grande { margin:0; font-size:clamp(26px,3.6vw,44px); line-height:1.2; letter-spacing:-.02em; font-weight:500; max-width:24em; text-wrap:pretty; }
+  @media (max-width:760px) { .abordagem { padding-block:64px; } }
 </style>

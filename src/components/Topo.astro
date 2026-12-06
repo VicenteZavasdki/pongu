@@ -4,16 +4,31 @@ import Botao from './Botao.astro';
 <header class="wrap topo">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
+  <div class="grelha">
+  <figure class="ficha" aria-label="Exemplo do que um cliente vê no Google, com as nossas notas">
+    <div class="cartao">
+      <p class="nome">Tasca do Exemplo</p>
+      <p class="meta"><span class="nota">4,3</span> <span class="est" aria-hidden="true">●●●●○</span> 212 avaliações</p>
+      <p class="meta">Restaurante · Amarante</p>
+      <dl>
+        <div><dt>Horário</dt><dd>Domingo: aberto até às 22:00</dd><dd class="rev">fecha às 15:00 desde maio</dd></div>
+        <div><dt>Menu</dt><dd>pdf · atualizado em 2022</dd><dd class="rev">preços antigos</dd></div>
+        <div><dt>Fotos</dt><dd class="fotos" aria-hidden="true"><i></i><i></i><i></i></dd><dd class="rev">nenhuma dos pratos</dd></div>
+      </dl>
+    </div>
+    <figcaption>Restaurante fictício. É assim que começamos: a olhar como um cliente.</figcaption>
+  </figure>
   <div class="corpo">
     <p class="sub">Ajudamos a identificar problemas, descobrir oportunidades e implementar melhorias na forma como o seu negócio funciona, comunica e conquista clientes.</p>
     <p class="onde">Em Amarante, Porto e Vila Real.</p>
     <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
   </div>
+  </div>
 </header>
 <style>
   .topo { position:relative; isolation:isolate; padding-top:48px; padding-bottom:96px; }
   /* fundo vivo: manchas quentes que derivam devagar (só transform) */
-  .aurora { position:absolute; z-index:-1; top:-88px; left:50%; width:100vw; height:calc(100% + 88px); transform:translateX(-50%); overflow:hidden; pointer-events:none; }
+  .aurora { -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); position:absolute; z-index:-1; top:-88px; left:50%; width:100vw; height:calc(100% + 88px); transform:translateX(-50%); overflow:hidden; pointer-events:none; }
   .aurora i { position:absolute; display:block; border-radius:50%; filter:blur(64px); will-change:transform; }
   .aurora i:nth-child(1) { width:46vw; height:46vw; right:-8vw; top:-10vw; background:rgb(255 90 31 / .28); animation:deriva1 22s ease-in-out infinite alternate; }
   .aurora i:nth-child(2) { width:38vw; height:38vw; right:24vw; top:6vw; background:rgb(255 196 140 / .45); animation:deriva2 28s ease-in-out infinite alternate; }
@@ -28,9 +43,27 @@ import Botao from './Botao.astro';
   h1 { font-size:clamp(40px,7.2vw,96px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
   .l1, .l2 { display:block; }
   .l2 { color:var(--meio); }
-  .corpo { margin-top:48px; margin-left:auto; max-width:560px; }
+  .grelha { margin-top:56px; display:grid; gap:48px; align-items:center; }
+  @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,1fr) minmax(0,560px); gap:64px; } }
+  .corpo { max-width:560px; }
+  @media (max-width:899px) { .corpo { order:-1; } }
+  /* momento: a ficha do Google vista de fora, com notas de revisão */
+  .ficha { margin:0; max-width:440px; }
+  .cartao { background:var(--folha, #FDFBF7); border:1px solid var(--line); border-radius:16px; padding:20px 24px; box-shadow:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); }
+  .nome { margin:0; font-size:20px; font-weight:500; }
+  .meta { margin:4px 0 0; color:var(--meio); font-size:14px; font-variant-numeric:tabular-nums; }
+  .nota { color:var(--k); font-weight:500; }
+  .est { color:var(--meio); letter-spacing:1px; font-size:10px; vertical-align:1px; }
+  .cartao dl { margin:16px 0 0; display:grid; }
+  .cartao dl div { display:grid; grid-template-columns:64px 1fr; column-gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14px; }
+  .cartao dt { color:var(--meio); grid-row:1 / 3; }
+  .cartao dd { margin:0; }
+  .rev { margin-top:4px !important; color:var(--ot); font-weight:500; text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:4px; }
+  .fotos { display:flex; gap:4px; }
+  .fotos i { width:40px; height:28px; border-radius:4px; background:rgb(17 17 17/.08); }
+  figcaption { margin-top:12px; font-size:14px; color:var(--meio); }
   .sub { font-size:20px; line-height:1.5; margin:0 0 12px; }
   .onde { color:var(--meio); margin:0 0 32px; }
   .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
-  @media (max-width:760px) { .topo { padding-top:24px; padding-bottom:64px; } .corpo { margin-top:32px; } }
+  @media (max-width:760px) { .topo { padding-top:24px; padding-bottom:64px; } .grelha { margin-top:32px; } }
 </style>
