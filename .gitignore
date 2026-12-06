@@ -10,3 +10,4 @@ founder/
 .wrangler/
 *.local
 .env.*
+.hallmark/
