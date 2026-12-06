@@ -16,3 +16,11 @@ import { faq } from '../data/conteudo';
   details[open] summary::after { content:'−'; }
   details p { margin:0 0 20px; max-width:34em; }
 </style>
+<style>
+  .faq { interpolate-size:allow-keywords; }
+  details::details-content { height:0; overflow:clip; transition:height .25s cubic-bezier(.22,1,.36,1), content-visibility .25s allow-discrete; }
+  details[open]::details-content { height:auto; }
+  summary::after { transition:rotate .25s var(--e); }
+  details[open] summary::after { content:'+'; rotate:45deg; }
+  @media (prefers-reduced-motion: reduce) { details::details-content, summary::after { transition:none; } }
+</style>

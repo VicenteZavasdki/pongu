@@ -34,3 +34,10 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .cta:focus-visible { color:var(--c); }
 .cta:focus-visible::before { transform:scale(16); }
 @media (max-width: 760px) { .split { grid-template-columns:1fr; } }
+/* saída mais curta que a entrada */
+.cta::before { transition-duration:.25s; }
+@media (hover:hover) { .cta:hover::before { transition-duration:.5s; } }
+/* seta acertada a olho dentro do círculo */
+.cta svg { translate:-.5px .5px; }
+/* rodapé: alvos de toque de 44px */
+.foot a { display:inline-flex; align-items:center; min-height:44px; }
