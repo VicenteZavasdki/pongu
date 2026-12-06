@@ -1,5 +1,4 @@
 ---
-import Botao from './Botao.astro';
 const aqui = Astro.url.pathname;
 const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Como trabalhamos'], ['/restauracao/', 'Restauração'], ['/projetos/', 'Projetos'], ['/sobre/', 'Sobre']];
 ---
@@ -7,7 +6,6 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg?v=2" alt="Pongu" width="120" height="32" /></a>
   <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}</ul>
   <div class="dir">
-    <Botao href="/contacto/" class="sec">Contacto</Botao>
     <details class="mob"><summary>Menu</summary><ul>{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}<li><a class="l" href="/contacto/">Contacto</a></li></ul></details>
   </div>
 </div></nav>
