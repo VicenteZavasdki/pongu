@@ -1,0 +1,28 @@
+---
+import Interior from '../layouts/Interior.astro';
+import { email } from '../data/contacto';
+import { areas } from '../data/conteudo';
+---
+<Interior title="Contacto" description="Marcar uma primeira conversa com a Pongu." intro="A primeira conversa serve para conhecermos o seu negócio. Não obriga a contratar nada.">
+  <div class="wrap"><form class="form" id="contacto" data-email={email}>
+    <label>Nome<input name="nome" required autocomplete="name" /></label>
+    <label>Empresa<input name="empresa" required autocomplete="organization" /></label>
+    <label>Telefone ou email<input name="contacto" required /></label>
+    <label>Área em que gostaria de melhorar
+      <select name="area">{areas.map((a) => <option>{a.t}</option>)}<option>Ainda não sei</option></select>
+    </label>
+    <label>Mensagem <span>(opcional)</span><textarea name="mensagem" rows="4"></textarea></label>
+    <button class="cta" type="submit"><span>Enviar</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+    <p class="nota">Abre o seu programa de email com a mensagem pronta. Também pode escrever para <a href={`mailto:${email}`}>{email}</a>.</p>
+  </form></div>
+</Interior>
+<script>import '../scripts/contacto';</script>
+<style>
+  .form { display:grid; gap:20px; max-width:560px; padding-bottom:128px; }
+  label { display:grid; gap:8px; font-weight:500; }
+  label span { color:var(--meio); font-weight:400; }
+  input, select, textarea { font:inherit; font-weight:400; padding:12px 16px; border:1px solid rgb(17 17 17/.2); border-radius:8px; background:var(--folha); color:var(--k); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--ot); outline-offset:1px; }
+  .cta { justify-self:start; background:none; cursor:pointer; font-family:inherit; }
+  .nota { font-size:var(--t4); color:var(--meio); margin:0; }
+</style>

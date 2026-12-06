@@ -1,24 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
-import { frase, faq } from '../data/conteudo';
 import Topo from '../components/Topo.astro';
-import Passos from '../components/Passos.astro';
-import ParaQuem from '../components/ParaQuem.astro';
-import Perguntas from '../components/Perguntas.astro';
-import Contacto from '../components/Contacto.astro';
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-};
+import Fim from '../components/Fim.astro';
+import { frase, fazemos, intervir, metodo } from '../data/conteudo';
 ---
-<Base title="Pongu — para onde vai o dinheiro do seu restaurante" description={frase} inicio>
-  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<Base title="Pongu — o olho de fora do seu negócio" description={frase} inicio>
   <Topo />
   <main>
-    <Passos />
-    <ParaQuem />
-    <Perguntas />
-    <Contacto />
+    <section class="wrap split">
+      <h2>Não é preciso saber onde está o problema</h2>
+      <div>
+        <p class="lead">Por vezes, uma oportunidade está à vista de todos. Outras vezes, só se torna evidente quando alguém observa o negócio de outra perspetiva.</p>
+        <p>A Pongu começa por conhecer a sua realidade, compreender os seus objetivos e perceber onde podemos acrescentar valor.</p>
+      </div>
+    </section>
+    <section class="faixa">
+      <div class="wrap">
+        <h2>O que fazemos</h2>
+        <ol class="cinco">{fazemos.map((f, i) => <li><b>{i + 1}</b>{f}</li>)}</ol>
+        <p class="mais"><a href="/o-que-fazemos/">Ver as áreas em detalhe</a></p>
+      </div>
+    </section>
+    <section class="wrap split">
+      <h2>Onde podemos intervir</h2>
+      <ul class="lista">{intervir.map((x) => <li>{x}</li>)}</ul>
+    </section>
+    <section class="wrap split">
+      <h2>Como trabalhamos</h2>
+      <div>
+        <ol class="metodo">{metodo.map((m) => <li>{m}</li>)}</ol>
+        <p><a href="/como-trabalhamos/">Ver o método passo a passo</a></p>
+      </div>
+    </section>
+    <section class="wrap split">
+      <h2>A nossa abordagem</h2>
+      <p class="lead">Não prometemos transformações milagrosas. Não recomendamos mudanças só porque estão na moda. Cada intervenção deve ter uma razão, um objetivo e uma forma de avaliar o seu impacto.</p>
+    </section>
+    <Fim />
   </main>
 </Base>
+<style>
+  .faixa { background:var(--k); color:var(--c); padding:80px 0; border-radius:32px; margin:48px 0; }
+  .faixa h2 { font-size:var(--t2); margin-bottom:48px; }
+  .cinco { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:32px; }
+  .cinco li { border-top:1px solid rgb(244 241 234/.25); padding-top:24px; font-size:24px; line-height:1.2; }
+  .cinco b { display:block; color:var(--o); font-weight:500; font-size:var(--t4); margin-bottom:8px; }
+  .mais { margin:48px 0 0; } .mais a { color:var(--c); }
+  .lista { list-style:none; margin:0; padding:0; }
+  .lista li { padding:16px 0; border-bottom:1px solid var(--line); font-size:var(--t3); }
+  .metodo { list-style:none; margin:0 0 24px; padding:0; display:flex; flex-wrap:wrap; gap:8px 0; font-size:var(--t3); }
+  .metodo li + li::before { content:'→'; color:var(--o); margin:0 12px; }
+</style>

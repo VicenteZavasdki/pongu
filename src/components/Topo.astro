@@ -4,21 +4,21 @@ import { perguntas } from '../data/conteudo';
 const linhas = ['O seu negócio', 'visto de fora'];
 ---
 <header>
-  <h1 class="wrap" aria-label="O seu negócio visto de fora">
+  <h1 class="wrap" aria-label="O seu negócio visto de fora. Melhorado por dentro.">
     {linhas.map((l, n) => (
       <span class={`l${n + 1}`} aria-hidden="true">{[...l].map((c, i) => <span class="m"><span style={`--i:${i}`}>{c === ' ' ? '\u00a0' : c}</span></span>)}</span>
     ))}
   </h1>
   <div class="wrap corpo">
     <div>
-      <p class="sub">Ajudo a saber para onde vai o dinheiro do seu restaurante, café ou bar</p>
+      <p class="sub">Melhorado por dentro</p>
       <hr />
-      <p class="q">Em Amarante, Porto e Vila Real. O primeiro café não se paga.</p>
-      <Botao href="#contacto">Falar comigo</Botao>
+      <p class="q">Ajudamos empresas a identificar problemas, descobrir oportunidades e implementar melhorias na forma como trabalham, comunicam e conquistam clientes.</p>
+      <Botao href="/contacto/">Vamos conversar</Botao>
     </div>
     <div class="folhas">
       <div class="folha">
-        <small>Perguntas que lhe faço</small>
+        <small>Perguntas que fazemos</small>
         <p class="escrita" aria-hidden="true"><span id="escrita">{perguntas[0]}</span><span class="cursor"></span></p>
       </div>
       <div class="notas"><p class="papelinho">{perguntas[3]}</p><p class="papelinho">{perguntas[4]}</p></div>

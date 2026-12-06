@@ -1,0 +1,24 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+import { areas } from '../data/conteudo';
+---
+<Interior title="O que fazemos" description="As quatro áreas em que a Pongu intervém." intro="Quatro áreas. Não vendemos nenhuma delas sozinha: primeiro conhecemos o negócio, depois vemos qual faz sentido.">
+  {areas.map((a, i) => (
+    <section class="wrap area">
+      <h2><b>{i + 1}</b>{a.t}</h2>
+      <div><h3>Problemas que resolve</h3><ul>{a.p.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h3>Exemplos de intervenção</h3><ul>{a.e.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h3>O que procura melhorar</h3><p>{a.r}</p></div>
+    </section>
+  ))}
+  <Fim />
+</Interior>
+<style>
+  .area { display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
+  h2 { font-size:28px; font-weight:500; margin:0; }
+  h2 b { display:block; color:var(--ot); font-size:var(--t4); font-weight:500; margin-bottom:8px; }
+  h3 { font-size:var(--t4); color:var(--meio); font-weight:500; margin:0 0 12px; }
+  ul { margin:0; padding-left:18px; } li { margin-bottom:8px; } p { margin:0; }
+  @media (max-width:900px) { .area { grid-template-columns:1fr; gap:24px; } }
+</style>

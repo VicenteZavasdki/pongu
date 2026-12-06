@@ -1,0 +1,18 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+import { passosDetalhe } from '../data/conteudo';
+---
+<Interior title="Como trabalhamos" description="O método da Pongu, passo a passo." intro="Em cada passo sabe o que será feito, quanto custa, quanto tempo demora e onde acaba o trabalho.">
+  <ol class="wrap passos">
+    {passosDetalhe.map(([t, d], i) => (<li><b>{i + 1}</b><h2>{t}</h2><p>{d}</p></li>))}
+  </ol>
+  <Fim />
+</Interior>
+<style>
+  .passos { list-style:none; padding-bottom:64px; margin:0 auto; }
+  li { display:grid; grid-template-columns:64px 1fr 1.4fr; gap:24px; padding:32px 0; border-top:1px solid var(--line); }
+  b { color:var(--ot); font-weight:500; }
+  h2 { font-size:24px; font-weight:500; margin:0; } p { margin:0; }
+  @media (max-width:760px) { li { grid-template-columns:40px 1fr; } p { grid-column:2; } }
+</style>

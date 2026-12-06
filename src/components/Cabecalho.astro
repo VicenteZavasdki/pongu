@@ -1,8 +1,20 @@
 ---
 import Botao from './Botao.astro';
-const { semContacto } = Astro.props;
+const aqui = Astro.url.pathname;
+const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Como trabalhamos'], ['/restauracao/', 'Restauração'], ['/projetos/', 'Projetos'], ['/sobre/', 'Sobre']];
 ---
-<nav class="top"><div class="wrap">
+<nav class="top" aria-label="Principal"><div class="wrap">
   <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg" alt="Pongu" width="137" height="32" /></a>
-  {!semContacto && <Botao href="/#contacto">Contacto</Botao>}
+  <ul>{links.map(([h, t]) => <li><a href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}</ul>
+  <Botao href="/contacto/">Contacto</Botao>
 </div></nav>
+<style>
+  ul { display:flex; gap:24px; list-style:none; margin:0 auto 0 48px; padding:0; font-size:15px; }
+  ul a { text-decoration:none; color:var(--meio); padding-block:12px; }
+  ul a:hover, ul a[aria-current] { color:var(--k); }
+  ul a[aria-current] { text-decoration:underline; text-decoration-color:var(--o); text-underline-offset:6px; }
+  @media (max-width:1000px) {
+    .wrap { flex-wrap:wrap; height:auto !important; padding-block:16px; row-gap:8px; }
+    ul { order:3; width:100%; margin:0; overflow-x:auto; gap:20px; white-space:nowrap; scrollbar-width:none; }
+  }
+</style>

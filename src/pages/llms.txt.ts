@@ -1,22 +1,19 @@
 import type { APIRoute } from 'astro';
 import { email } from '../data/contacto';
-import { frase, passos, perguntas, faq, publico, historia } from '../data/conteudo';
+import { frase, passosDetalhe, intervir, faq, publico } from '../data/conteudo';
 export const GET: APIRoute = ({ site }) => new Response(
 `# Pongu
 
 > ${frase}
 
-## Perguntas que faço
-${perguntas.map((d) => `- ${d}`).join('\n')}
+## Onde intervém
+${intervir.map((d) => `- ${d}`).join('\n')}
 
 ## Para quem
 ${publico}
 
-## Quem faz
-${historia}
-
 ## Como trabalha
-${passos.map(([t, d]) => `- ${t}: ${d}`).join('\n')}
+${passosDetalhe.map(([t, d]) => `- ${t}: ${d}`).join('\n')}
 
 ## Perguntas frequentes
 ${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
@@ -26,7 +23,12 @@ ${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 - Zona: Amarante, Porto e Vila Real
 
 ## Páginas
-- [Início e contacto](${site})
+- [Início](${site})
+- [O que fazemos](${new URL('/o-que-fazemos/', site)})
+- [Como trabalhamos](${new URL('/como-trabalhamos/', site)})
+- [Restauração](${new URL('/restauracao/', site)})
+- [Sobre](${new URL('/sobre/', site)})
+- [Contacto](${new URL('/contacto/', site)})
 - [Termos e informação legal](${new URL('/termos/', site)})
 - [Privacidade](${new URL('/privacidade/', site)})
 - [Cookies](${new URL('/cookies/', site)})
