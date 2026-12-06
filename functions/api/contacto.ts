@@ -33,7 +33,7 @@ const AREAS: Record<string, string> = {
 };
 const MEIOS: Record<string, string> = { email: 'Email', telefone: 'Telefone' };
 
-const RE_EMAIL = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
+const RE_EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;
 const RE_TELEFONE = /^\+?[\d ]+$/;
 
 // Limite simples por IP, em memória do isolate (melhor esforço: não é partilhado entre isolates/regiões).
@@ -87,7 +87,7 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
 
 interface Pedido { nome: string; negocio: string; areas: string[]; meio: string; contacto: string; mensagem: string }
 
-function validar(b: Bruto): { campo: string } | Pedido {
+export function validar(b: Bruto): { campo: string } | Pedido {
   const txt = (v: unknown) => (typeof v === 'string' ? v.trim() : undefined);
 
   const nome = txt(b.nome);
