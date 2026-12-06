@@ -22,7 +22,7 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 
 ## Texto
 
-- **Nunca mostrar o NIF nem o nome completo do fundador. Assinar sempre "Vicente, fundador".** Verificação: `node scripts/verificar-privado.mjs` depois do build (ainda fora do build: as páginas legais mostram estes dados).
+- **Nunca mostrar o NIF nem o nome completo do fundador. Assinar sempre "Vicente, fundador".** Exceção: `/privacidade/` e `/termos/` identificam o responsável (obrigação legal). Verificado no build por `scripts/verificar-privado.mjs`.
   Porquê: privacidade — o site é de uma pessoa só.
   <!-- "tirar o nif… e o meu nome inteiro" -->
 - **Nunca atribuir ao Vicente experiência que ele não tem. Na dúvida, perguntar antes de escrever.**
