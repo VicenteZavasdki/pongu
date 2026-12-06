@@ -59,7 +59,7 @@ import Botao from './Botao.astro';
   .l1, .l2 { display:block; }
   .l2 { color:var(--meio); }
   .grelha { margin-top:56px; display:grid; gap:48px; align-items:center; }
-  @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,1fr) minmax(0,560px); gap:64px; } }
+  @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:clamp(40px,6vw,96px); } }
   .corpo { max-width:560px; }
   @media (max-width:899px) { .corpo { order:-1; } }
   /* momento: a ficha do Google vista de fora, com notas de revisão */
@@ -91,9 +91,8 @@ import Botao from './Botao.astro';
   .p1 { background:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%); }
   .p2 { background:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%); }
   .p3 { background:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); }
-  .seg { position:absolute; z-index:2; top:16px; right:16px; display:inline-grid; grid-auto-flow:column; padding:3px; border-radius:99px; background:rgb(17 17 17/.06); font-size:12px; }
+  .seg { position:relative; z-index:2; margin:0 0 12px; display:inline-grid; grid-auto-flow:column; padding:3px; border-radius:99px; background:rgb(17 17 17/.06); font-size:12px; }
   .seg[hidden] { display:none; }
-  @media (max-width:520px) { .seg { position:relative; top:auto; right:auto; margin:0 0 12px; } }
   .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:6px 10px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
   .seg button[aria-pressed=true] { color:var(--k); }
   .seg button:focus-visible { outline:2px solid var(--ot); outline-offset:2px; }
