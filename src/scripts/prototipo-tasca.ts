@@ -1,21 +1,27 @@
-// Protótipo navbar: indicador deslizante (1 e 2), esconder ao descer (3) e o seletor.
-function indicador(ul: HTMLElement) {
-  const ind = ul.querySelector<HTMLElement>('.ind')!;
-  const atual = ul.querySelector<HTMLElement>('a[aria-current]');
-  const ir = (a: HTMLElement | null) => {
-    if (!a) { ind.style.opacity = '0'; return; }
-    ind.style.opacity = '1';
-    ind.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth})`;
-  };
-  ul.querySelectorAll<HTMLElement>('a').forEach((a) => { a.addEventListener('pointerenter', () => ir(a)); a.addEventListener('focus', () => ir(a)); });
-  ul.addEventListener('pointerleave', () => ir(atual));
-  ul.addEventListener('focusout', (e) => { if (!ul.contains(e.relatedTarget as Node)) ir(atual); });
-  return () => { ind.style.transition = 'none'; ir(atual); void ind.offsetWidth; ind.style.transition = ''; };
-}
-const repor = [...document.querySelectorAll<HTMLElement>('[data-indicador]')].map(indicador);
-const nv3 = document.querySelector<HTMLElement>('[data-esconde]')!;
-let ultimo = scrollY;
-addEventListener('scroll', () => { const y = scrollY; nv3.classList.toggle('fora', y > ultimo && y > 120); ultimo = y; }, { passive: true });
+const fig = document.querySelector<HTMLElement>('.ficha')!;
+const seg = fig.querySelector<HTMLElement>('.seg')!;
+const pill = seg.querySelector<HTMLElement>('i')!;
+const set = (e: 'antes' | 'depois') => {
+  fig.dataset.estado = e;
+  seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ir === e)));
+  const b = seg.querySelector<HTMLElement>(`[data-ir=${e}]`)!;
+  pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft - 3}px)`;
+};
+seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => set(b.dataset.ir as 'antes' | 'depois')));
+fig.querySelector('[data-alterna]')!.addEventListener('click', () => set(fig.dataset.estado === 'depois' ? 'antes' : 'depois'));
+const r = fig.querySelector<HTMLInputElement>('.comparar input')!;
+const cartao = fig.querySelector<HTMLElement>('.cartao')!;
+const corte = () => {
+  fig.style.setProperty('--corte', r.value + '%');
+  const cx = cartao.getBoundingClientRect().left + cartao.offsetWidth * Number(r.value) / 100;
+  fig.querySelectorAll<HTMLElement>('.x').forEach((x) => {
+    const b = x.getBoundingClientRect();
+    const c = Math.max(0, Math.min(b.width, cx - b.left));
+    x.style.setProperty('--c', c + 'px');
+  });
+};
+addEventListener('resize', corte);
+r.addEventListener('input', corte); corte();
 
 const stage = document.getElementById('stage')!;
 const picker = document.querySelector<HTMLElement>('.proto-picker')!;
@@ -24,7 +30,7 @@ const items = [...picker.querySelectorAll<HTMLElement>('.proto-picker-item:not(.
 const replay = picker.querySelector('.proto-picker-replay');
 let current = 0;
 const moveHighlight = () => { const e = items[current]; highlight.style.width = e.offsetWidth + 'px'; highlight.style.transform = `translateX(${e.offsetLeft}px)`; };
-const mount = (i: number) => { stage.setAttribute('data-v', String(i + 1)); scrollTo({ top: 0, behavior: 'instant' }); nv3.classList.remove('fora'); document.querySelectorAll('.nv details').forEach((d) => d.removeAttribute('open')); requestAnimationFrame(() => repor.forEach((r) => r())); };
+const mount = (i: number) => { stage.setAttribute('data-v', String(i + 1)); fig.dataset.estado = 'antes'; r.value = '50'; corte(); requestAnimationFrame(() => set('antes')); };
 function setActive(i: number) {
   if (i < 0 || i >= items.length) return;
   current = i;
@@ -35,7 +41,7 @@ function setActive(i: number) {
 }
 items.forEach((e, i) => e.addEventListener('click', () => setActive(i)));
 replay?.addEventListener('click', () => mount(current));
-addEventListener('resize', () => { moveHighlight(); repor.forEach((r) => r()); });
+addEventListener('resize', moveHighlight);
 document.addEventListener('keydown', (e) => {
   const t = e.target as HTMLElement;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;

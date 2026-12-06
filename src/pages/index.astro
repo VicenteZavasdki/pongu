@@ -45,10 +45,6 @@ const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Imple
         <a class="link" href="/como-trabalhamos/">Ver o método passo a passo</a>
       </div>
     </section>
-    <section class="wrap abordagem" aria-labelledby="p5">
-      <h2 id="p5">A nossa abordagem</h2>
-      <p class="grande">Não prometemos transformações milagrosas. Não recomendamos mudanças só porque estão na moda. Cada intervenção tem uma razão, um objetivo e uma forma de avaliar o seu impacto.</p>
-    </section>
     <Fim />
   </main>
 </Base>
@@ -65,8 +61,4 @@ const metodo = ['Observamos', 'Conversamos', 'Identificamos', 'Propomos', 'Imple
   @media (min-width:700px) { .metodo { grid-template-columns:repeat(3,1fr); } }
   .metodo li { counter-increment:m; display:flex; gap:12px; padding:16px 0; border-bottom:1px solid var(--line); }
   .metodo li::before { content:counter(m); color:var(--ot); font-size:14px; font-weight:500; padding-top:4px; min-width:16px; }
-  .abordagem { padding-block:96px; border-top:1px solid var(--line); }
-  .abordagem h2 { font-size:16px; font-weight:500; color:var(--meio); margin:0 0 24px; }
-  .grande { margin:0; font-size:clamp(26px,3.6vw,44px); line-height:1.2; letter-spacing:-.02em; font-weight:500; max-width:24em; text-wrap:pretty; }
-  @media (max-width:760px) { .abordagem { padding-block:64px; } }
 </style>
