@@ -4,13 +4,17 @@ const { title, updated } = Astro.props;
 ---
 <Base title={`${title} — Pongu`} description={`${title} do site da Pongu.`}>
   <main class="wrap legal">
+    <nav class="migalhas" aria-label="Está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{title}</li></ol></nav>
     <h1>{title}</h1>
     <p class="upd">Última atualização: {updated}</p>
     <slot />
   </main>
 </Base>
 <style>
-  .legal { max-width:720px; padding-top:64px; padding-bottom:96px; }
+  .migalhas ol { display:flex; align-items:center; flex-wrap:wrap; list-style:none; margin:0 0 32px; padding:0; font-size:var(--t4); color:var(--meio); }
+  .migalhas li + li::before { content:'/'; margin:0 12px; }
+  .migalhas a { display:inline-block; padding-block:8px; }
+  .legal { max-width:720px; padding-top:24px; padding-bottom:96px; }
   h1 { font-size:var(--t2); margin:0 0 12px; }
   .upd { color:rgba(17,17,17,.66); font-size:var(--t4); margin:0 0 48px; }
   .legal :global(h2) { font-size:var(--t3); margin:40px 0 10px; }

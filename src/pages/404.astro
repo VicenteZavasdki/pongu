@@ -1,9 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import Botao from '../components/Botao.astro';
 ---
 <Base title="Página não encontrada — Pongu" description="Esta página não existe." noindex>
-  <main class="wrap" style="padding:120px 24px;">
-    <h1 style="font-size:var(--t2);margin-bottom:16px">Esta página não existe.</h1>
-    <p><a href="/">Voltar ao início</a></p>
+  <main class="wrap perdido">
+    <p class="num">404</p>
+    <h1>Esta página não existe</h1>
+    <p>O endereço pode estar errado, ou a página mudou de sítio.</p>
+    <Botao href="/">Voltar ao início</Botao>
   </main>
 </Base>
+<style>
+  .perdido { padding-top:64px; padding-bottom:128px; }
+  .num { font-size:clamp(96px,24vw,220px); font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--ot); margin:0; }
+  h1 { font-size:var(--t2); margin:16px 0; }
+  p { margin:0 0 32px; }
+</style>

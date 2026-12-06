@@ -1,57 +1,18 @@
 ---
 import Botao from './Botao.astro';
-import { email, agenda, diasDisponiveis, pedido, mensagem } from '../data/contacto';
+import { email, agenda, mensagem } from '../data/contacto';
 ---
-    <section class="contacto" id="contacto" aria-labelledby="fala">
-      <div class="wrap">
-        <h2 id="fala">Marque a conversa</h2>
-        <p class="abre">Não precisa de saber qual é o problema nem de o saber escrever. A primeira conversa é gratuita.</p>
-
-        <div class="marcar">
-          {agenda ? (
-            <p><Botao href={agenda}>Abrir a agenda e marcar</Botao></p>
-          ) : (
-            <form id="marcar" data-email={email}>
-              <fieldset>
-                <legend>Como prefere?</legend>
-                <label><input type="radio" name="tipo" value="Reunião" checked /><span>Reunião</span></label>
-                <label><input type="radio" name="tipo" value="Telefonema" /><span>Telefonema</span></label>
-              </fieldset>
-              <fieldset id="dias" hidden><legend>Que dia lhe dá jeito?</legend><div></div></fieldset>
-              <fieldset>
-                <legend>A que altura?</legend>
-                <label><input type="radio" name="hora" value="de manhã" checked /><span>Manhã</span></label>
-                <label><input type="radio" name="hora" value="à tarde" /><span>Tarde</span></label>
-              </fieldset>
-              <Botao href={pedido} id="pedir">Pedir marcação</Botao>
-              <p class="aviso">Abre o seu email com o pedido já escrito. Confirmamos o dia consigo.</p>
-            </form>
-          )}
-        </div>
-
-        <p class="escrever">Prefere escrever? <a href={mensagem}>Envie uma mensagem</a>. Uma linha chega.</p>
-      </div>
-    </section>
-
-<script>
-import '../scripts/marcar';
-</script>
-
+<section class="wrap split" id="contacto" aria-labelledby="fala">
+  <h2 id="fala">Falar connosco</h2>
+  <div>
+    <p class="lead">Conte-nos numa linha o que o preocupa. Não precisa de saber qual é o problema. A primeira conversa é gratuita.</p>
+    <p class="accao">
+      <Botao href={agenda || mensagem}>{agenda ? 'Escolher dia e hora' : 'Enviar email'}</Botao>
+      <a class="mail" href={`mailto:${email}`}>{email}</a>
+    </p>
+  </div>
+</section>
 <style>
-  .contacto { background:var(--k); color:#fff; margin-top:48px; border-radius:32px 32px 0 0; }
-  .contacto .wrap { padding-top:72px; padding-bottom:72px; }
-  .contacto h2 { font-size:var(--t2); margin-bottom:16px; }
-  .abre { margin:0 0 40px; max-width:34em; font-size:var(--t3); color:rgba(255,255,255,.78); }
-  .marcar { background:var(--c); color:var(--k); border-radius:16px; padding:32px; }
-  fieldset { border:0; margin:0 0 24px; padding:0; min-width:0; }
-  legend { font-weight:500; margin-bottom:12px; padding:0; }
-  .marcar :global(label) { display:inline-block; margin:0 8px 8px 0; cursor:pointer; }
-  .marcar :global(input) { position:absolute; opacity:0; width:1px; height:1px; }
-  .marcar :global(label > span) { display:block; padding:12px 18px; border-radius:14px; border:1px solid rgba(17,17,17,.18); background:#fff; font-variant-numeric:tabular-nums; }
-  .marcar :global(input:checked + span) { background:var(--k); border-color:var(--k); color:#fff; }
-  .marcar :global(input:focus-visible + span) { outline:3px solid var(--o); outline-offset:2px; }
-  .aviso { margin:16px 0 0; font-size:var(--t4); color:rgba(17,17,17,.66); }
-  .escrever { margin:24px 0 0; color:rgba(255,255,255,.78); }
-  .escrever a { color:#fff; text-decoration-color:var(--o); text-underline-offset:4px; }
-  @media (max-width: 760px) { .marcar { padding:20px; } }
+  .accao { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin:32px 0 0; }
+  .mail { text-decoration-color:var(--o); text-underline-offset:4px; padding-block:8px; }
 </style>

@@ -3,15 +3,14 @@ import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/600.css';
 import { frase } from '../data/conteudo';
-import { email, responsavel } from '../data/contacto';
+import { email } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import '../styles/global.css';
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, inicio = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/pongu-og.png?v=2', Astro.site).href;
 const org = new URL('#organizacao', Astro.site).href;
-const pessoa = new URL('#vicente', Astro.site).href;
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -27,9 +26,7 @@ const ld = {
       serviceType: 'Diagnóstico e resolução de problemas de pequenos negócios',
       areaServed: ['Amarante', 'Porto', 'Vila Real'],
       address: { '@type': 'PostalAddress', addressLocality: 'Amarante', addressCountry: 'PT' },
-      founder: { '@id': pessoa },
     },
-    { '@type': 'Person', '@id': pessoa, name: responsavel, worksFor: { '@id': org } },
     { '@type': 'WebSite', url: Astro.site.href, name: 'Pongu', inLanguage: 'pt-PT', publisher: { '@id': org } },
   ],
 };
@@ -60,7 +57,7 @@ const ld = {
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>
-  <Cabecalho />
+  <Cabecalho semContacto={inicio} />
   <slot />
   <Rodape />
 </body>

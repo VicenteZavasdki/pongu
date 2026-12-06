@@ -21,7 +21,8 @@ a { color:inherit; }
 /* partilhado entre secções */
 section[id], section[aria-labelledby] { scroll-margin-top:24px; }
 .split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
-.split h2 { font-size:var(--t3); }
+.faixa + .split { border-top:0; }
+.split h2 { font-size:28px; font-weight:500; }
 h3 { font-size:var(--t3); line-height:1.4; }
 .lead { margin:0; font-size:var(--t3); max-width:34em; }
 /* botão que enche de tinta */

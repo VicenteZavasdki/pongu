@@ -1,7 +1,8 @@
 ---
 import Botao from './Botao.astro';
+const { semContacto } = Astro.props;
 ---
 <nav class="top"><div class="wrap">
   <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg" alt="Pongu" width="137" height="32" /></a>
-  <Botao href="/#contacto">Contacto</Botao>
+  {!semContacto && <Botao href="/#contacto">Contacto</Botao>}
 </div></nav>

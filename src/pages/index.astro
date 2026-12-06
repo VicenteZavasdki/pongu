@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { frase, dores, faq } from '../data/conteudo';
+import { frase, faq } from '../data/conteudo';
 import Topo from '../components/Topo.astro';
-import Botao from '../components/Botao.astro';
 import Passos from '../components/Passos.astro';
 import ParaQuem from '../components/ParaQuem.astro';
-import Exemplo from '../components/Exemplo.astro';
 import Perguntas from '../components/Perguntas.astro';
 import Contacto from '../components/Contacto.astro';
 const ld = {
@@ -14,59 +12,13 @@ const ld = {
   mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 ---
-<Base title="Pongu — o olho de fora do seu negócio" description={frase}>
+<Base title="Pongu — o olho de fora do seu negócio" description={frase} inicio>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <Topo />
   <main>
-    <div class="wrap mesa">
-      <fieldset id="dores">
-        <legend>Escolha uma ou várias frases que reconhece</legend>
-        {dores.map((d) => <label><input type="checkbox" name="dor" value={d} /><span>{d}</span></label>)}
-      </fieldset>
-      <div class="talao" id="talao">
-        <img src="/brand/pongu-simbolo.svg" alt="" width="48" height="48" />
-        <h2>O que lhe pesa</h2>
-        <ul id="escolhidas" aria-live="polite"><li>Nada escolhido ainda.</li></ul>
-        <p class="total"><span>Escolhidos</span><strong class="conta">0</strong></p>
-        <p>Tratamos um problema de cada vez. A primeira conversa é gratuita.</p>
-        <Botao href="#contacto">Marcar uma conversa</Botao>
-        <p class="pequeno">A seguir escolhe o dia. O que marcou vai no email.</p>
-      </div>
-    </div>
-    <div class="papel">
-      <Exemplo />
-      <Passos />
-      <ParaQuem />
-      <Perguntas />
-      <Contacto />
-    </div>
+    <Passos />
+    <ParaQuem />
+    <Perguntas />
+    <Contacto />
   </main>
-  <div class="barra" id="barra" hidden>
-    <span><strong class="conta">0</strong> escolhidos</span>
-    <Botao href="#contacto" class="clara">Marcar conversa</Botao>
-  </div>
 </Base>
-<script>import '../scripts/escolher';</script>
-<style>
-  .mesa { display:grid; grid-template-columns:1.15fr 1fr; gap:64px; align-items:start; padding-bottom:96px; }
-  fieldset { border:0; margin:0; padding:0; min-width:0; display:grid; gap:12px; }
-  legend { font-size:24px; font-weight:500; line-height:1.3; margin-bottom:24px; padding:0; }
-  label { position:relative; cursor:pointer; }
-  input { position:absolute; opacity:0; }
-  label span { display:flex; gap:16px; align-items:center; padding:16px 20px; background:var(--folha); border:1px solid var(--line); border-radius:8px; font-size:var(--t3); line-height:1.4; transition:background-color .16s var(--e), color .16s var(--e); }
-  label span::before { content:''; flex:none; width:20px; height:20px; border:1.5px solid currentColor; border-radius:50%; display:grid; place-content:center; font-size:12px; }
-  input:checked + span { background:var(--k); color:var(--c); }
-  input:checked + span::before { content:'✓'; background:var(--o); border-color:var(--o); color:var(--k); }
-  input:focus-visible + span { outline:3px solid var(--ot); outline-offset:2px; }
-  .talao { background:var(--folha); border:1px solid var(--line); border-radius:4px; padding:32px; position:sticky; top:24px; box-shadow:0 8px 24px rgb(17 17 17/.06); scroll-margin-top:24px; }
-  .talao h2 { font-size:var(--t3); margin:16px 0; }
-  .talao ul { list-style:none; margin:0; padding:16px 0; border-block:1px dashed rgb(17 17 17/.4); }
-  .talao ul :global(li) { padding:4px 0; }
-  .total { display:flex; justify-content:space-between; font-size:var(--t3); }
-  .pequeno { margin:12px 0 0; font-size:var(--t4); color:var(--meio); }
-  .barra { position:fixed; z-index:20; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--k); color:var(--c); }
-  .barra[hidden] { display:none; }
-  .barra :global(.clara) { border-color:rgb(244 241 234/.4); }
-  @media (max-width: 760px) { .mesa { grid-template-columns:1fr; gap:32px; padding-bottom:64px; } .talao { position:relative; top:0; } }
-  @media (min-width: 761px) { .barra { display:none; } }
-</style>

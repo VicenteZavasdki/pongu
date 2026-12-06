@@ -27,7 +27,7 @@ Ainda não há testes nem lint automáticos.
 | `src/components` | Uma peça por secção da página |
 | `src/data` | Textos (`conteudo.ts`), contactos e agenda (`contacto.ts`) |
 | `src/styles` | Estilos partilhados |
-| `src/scripts` | Escolha das frases e widget de marcação |
+| `src/scripts` | Folha que se escreve no topo |
 | `public` | Marca, favicon e cabeçalhos de segurança |
 
 ## Direitos
