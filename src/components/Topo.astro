@@ -2,7 +2,6 @@
 import Botao from './Botao.astro';
 ---
 <header class="wrap topo">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
   <div class="grelha">
   <figure class="ficha" data-estado="antes" aria-label="Exemplo do que um cliente vê no Google, antes e depois da Pongu">
@@ -29,7 +28,7 @@ import Botao from './Botao.astro';
       </dl>
     </div>
     </div>
-    <figcaption>Restaurante fictício. É assim que começamos: a olhar como um cliente.</figcaption>
+    <figcaption>Restaurante fictício. Deslize a ficha para ver a diferença.</figcaption>
   </figure>
   <div class="corpo">
     <p class="sub">Ajudamos a identificar problemas, descobrir oportunidades e implementar melhorias na forma como o seu negócio funciona, comunica e conquista clientes.</p>
@@ -40,37 +39,22 @@ import Botao from './Botao.astro';
 </header>
 <style>
   .topo { position:relative; isolation:isolate; padding-top:48px; padding-bottom:96px; }
-  /* fundo vivo: manchas quentes que derivam devagar (só transform) */
-  .aurora { -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); position:absolute; z-index:-1; top:-88px; left:50%; width:100vw; height:calc(100% + 88px); transform:translateX(-50%); overflow:hidden; pointer-events:none; }
-  .aurora i { position:absolute; display:block; border-radius:50%; filter:blur(64px); will-change:transform; }
-  .aurora.parado i { animation-play-state:paused; }
-  .aurora i:nth-child(1) { width:46vw; height:46vw; right:-8vw; top:-10vw; background:rgb(255 90 31 / .28); animation:deriva1 22s ease-in-out infinite alternate; }
-  .aurora i:nth-child(2) { width:38vw; height:38vw; right:24vw; top:6vw; background:rgb(255 196 140 / .45); animation:deriva2 28s ease-in-out infinite alternate; }
-  .aurora i:nth-child(3) { width:30vw; height:30vw; left:-6vw; top:28vw; background:rgb(234 223 203 / .9); animation:deriva1 34s ease-in-out infinite alternate-reverse; }
-  @keyframes deriva1 { to { transform:translate(-6vw, 4vw) scale(1.08); } }
-  @keyframes deriva2 { to { transform:translate(5vw, -3vw) scale(.94); } }
-  @media (max-width:760px) { .aurora i { filter:blur(40px); } }
-  @media (max-width:760px) { .aurora i:nth-child(1) { width:80vw; height:80vw; } .aurora i:nth-child(2) { width:70vw; height:70vw; right:0; top:40vw; } }
-  /* botão: um brilho atravessa-o uma vez, ao entrar (no hover já há o preto a encher) */
-  .accoes :global(.cta)::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); transform:translateX(-120%); animation:brilho .9s var(--e) .6s both; }
-  @keyframes brilho { from { transform:translateX(-120%); } to { transform:translateX(120%); } }
-  @media (prefers-reduced-motion: reduce) { .aurora i, .accoes :global(.cta)::after { animation:none; } }
   h1 { font-size:clamp(40px,7.2vw,96px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
   .l1, .l2 { display:block; }
   .l2 { color:var(--meio); }
-  .grelha { margin-top:56px; display:grid; gap:48px; align-items:center; }
+  .grelha { margin-top:56px; display:grid; grid-template-columns:minmax(0,1fr); gap:48px; align-items:center; }
   @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:clamp(40px,6vw,96px); } }
   .corpo { max-width:560px; }
   @media (max-width:899px) { .corpo { order:-1; } }
   /* momento: a ficha do Google vista de fora, com notas de revisão */
-  .ficha { margin:0; max-width:440px; min-width:0; position:relative; }
+  .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
   .grelha > * { min-width:0; }
   .cartao dl div > * { min-width:0; }
   .cartao { background:var(--folha, #FDFBF7); border:1px solid var(--line); border-radius:16px; padding:20px 24px; box-shadow:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); }
   .nome { margin:0; font-size:20px; font-weight:500; }
   .meta { margin:4px 0 0; color:var(--meio); font-size:14px; font-variant-numeric:tabular-nums; }
   .nota { color:var(--k); font-weight:500; }
-  .est { color:var(--meio); letter-spacing:1px; font-size:10px; vertical-align:1px; }
+  .est { color:var(--meio); letter-spacing:1px; font-size:11px; vertical-align:1px; }
   .cartao dl { margin:16px 0 0; display:grid; }
   .cartao dl div { display:grid; grid-template-columns:64px 1fr; column-gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14px; }
   .cartao dt { color:var(--meio); grid-row:1 / 3; }
@@ -80,22 +64,36 @@ import Botao from './Botao.astro';
   .fotos i { width:40px; height:28px; border-radius:4px; background:rgb(17 17 17/.08); }
   /* antes / com a Pongu: as duas fichas sobrepostas; o interruptor troca-as */
   .ficha { position:relative; }
-  .pilha { display:grid; }
-  .pilha > .cartao { grid-area:1/1; transition:opacity 200ms ease, visibility 200ms; }
-  .depois, .ficha[data-estado=depois] .antes { opacity:0; visibility:hidden; }
-  .ficha[data-estado=depois] .depois { opacity:1; visibility:visible; }
+  .pilha { display:grid; touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+  .pilha > .cartao { grid-area:1/1; }
+  /* o "com a Pongu" cobre o "antes" a partir da direita; o dedo controla o corte 1:1 */
+  .depois { clip-path:inset(0 0 0 100% round 16px); transition:clip-path 320ms var(--e); }
+  .ficha[data-estado=depois] .depois { clip-path:inset(0 0 0 0 round 16px); }
+  .ficha[data-arrasto] .depois { transition:none; }
+  .ficha[data-arrasto] .depois :is(.ok, .fotos .f) { opacity:1; transform:none; transition:none; }
+  @media (prefers-reduced-motion: reduce) { .depois { transition:clip-path 1ms; } }
+  /* com a Pongu: as correções assentam em escada */
+  .depois .ok, .depois .fotos .f { opacity:0; transform:translateY(4px); transition:opacity 200ms var(--e), transform 200ms var(--e); }
+  .ficha[data-estado=depois] .depois :is(.ok, .fotos .f) { opacity:1; transform:none; }
+  .depois dl div:nth-child(2) .ok { transition-delay:40ms; }
+  .depois .fotos .f:nth-child(1) { transition-delay:80ms; } .depois .fotos .f:nth-child(2) { transition-delay:120ms; } .depois .fotos .f:nth-child(3) { transition-delay:160ms; }
+  .depois dl div:nth-child(3) .ok { transition-delay:200ms; }
+  @media (prefers-reduced-motion: reduce) { .depois .ok, .depois .fotos .f { transform:none; } }
   .ok { margin-top:4px !important; color:#2f6b3a; font-weight:500; }
   .ok::before { content:'✓ '; }
-  .fotos .f { position:relative; flex:1 1 0; min-width:0; max-width:76px; width:auto; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 6px; box-sizing:border-box; }
-  .fotos .f small { color:#fff; font-size:10px; line-height:1.1; font-weight:500; text-shadow:0 1px 2px rgb(0 0 0/.4); }
+  .fotos .f { position:relative; flex:1 1 0; min-width:0; max-width:76px; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 6px; box-sizing:border-box; }
+  .fotos .f small { color:#fff; font-size:11px; line-height:1.1; font-weight:500; text-shadow:0 1px 2px rgb(0 0 0/.4); }
   .p1 { background:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%); }
   .p2 { background:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%); }
   .p3 { background:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); }
-  .seg { position:relative; z-index:2; margin:0 0 12px; display:inline-grid; grid-auto-flow:column; padding:3px; border-radius:99px; background:rgb(17 17 17/.06); font-size:12px; }
+  .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; padding:3px; border-radius:99px; background:rgb(17 17 17/.06); font-size:12px; }
   .seg[hidden] { display:none; }
-  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:6px 10px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 14px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
   .seg button[aria-pressed=true] { color:var(--k); }
+  .seg button:active { transform:scale(.97); }
+  @media (hover:hover) and (pointer:fine) { .seg button[aria-pressed=false]:hover { color:var(--k); } }
   .seg button:focus-visible { outline:2px solid var(--ot); outline-offset:2px; }
+  .seg i.sem { transition:none; }
   .seg i { position:absolute; top:3px; bottom:3px; left:3px; border-radius:99px; background:#fff; box-shadow:0 1px 2px rgb(17 17 17/.12); transition:transform 220ms var(--e), width 220ms var(--e); }
   @media (prefers-reduced-motion: reduce) { .seg i { transition:none; } }
   figcaption { margin-top:12px; font-size:14px; color:var(--meio); }
@@ -104,5 +102,5 @@ import Botao from './Botao.astro';
   .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
   @media (max-width:760px) { .topo { padding-top:24px; padding-bottom:64px; } .grelha { margin-top:32px; } }
 </style>
-<script>import '../scripts/aurora';
+<script>
 import '../scripts/tasca';</script>

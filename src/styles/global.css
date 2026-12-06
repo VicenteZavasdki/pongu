@@ -32,7 +32,7 @@ section[id], section[aria-labelledby] { scroll-margin-top:24px; }
 h3 { font-size:var(--t3); line-height:1.4; }
 .lead { margin:0; font-size:var(--t3); max-width:34em; }
 /* botão que enche de tinta */
-.cta { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; gap:12px; height:44px; padding:0 6px 0 20px; border:1px solid rgb(17 17 17/.4); border-radius:99px; text-decoration:none; font-weight:600; font-size:15px; white-space:nowrap; transition:color .3s var(--e); }
+.cta { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; gap:12px; height:44px; padding:0 6px 0 20px; border:1px solid rgb(17 17 17/.4); border-radius:99px; text-decoration:none; font-weight:600; font-size:15px; white-space:nowrap; transition:color .3s var(--e), border-color .3s ease; }
 .cta::before { content:''; position:absolute; z-index:-1; right:6px; top:5px; width:32px; height:32px; border-radius:50%; background:var(--k); transform:scale(0); transition:transform .5s var(--e); }
 .cta i { width:32px; height:32px; border-radius:50%; background:var(--o); color:var(--k); display:grid; place-items:center; }
 .cta svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -86,4 +86,4 @@ h3 { font-size:var(--t3); line-height:1.4; }
 }
 @media (prefers-reduced-motion: reduce) { .cta:active { transform:none; } }
 
-.top { position:relative; z-index:1; }
+/* .top: posição e camada em Cabecalho.astro */

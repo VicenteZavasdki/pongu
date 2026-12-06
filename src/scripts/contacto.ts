@@ -226,7 +226,7 @@ if (f) {
       aEnviar = false;
       enviar.disabled = false;
       enviar.removeAttribute('aria-busy');
-      enviar.querySelector('span')!.textContent = 'Enviar pedido à PONGU';
+      enviar.querySelector('span')!.textContent = 'Enviar pedido';
     }
   });
 
