@@ -190,7 +190,8 @@ import '../scripts/contacto-painel';</script>
   .painel :global(dl div) { padding:10px 0; border-top:1px solid rgb(244 241 234/.18); }
   .painel :global(dt) { font-size:13px; color:#c4bfb5; }
   .painel :global(dd) { margin:2px 0 0; overflow-wrap:anywhere; }
-  .painel :global(.novo) { animation:entra 220ms var(--e) both; }
+  .painel :global(.novo) { animation:linha 240ms var(--e) both; }
+  @keyframes linha { from { opacity:0; transform:translateY(4px); } }
   @media (min-width:900px) {
     .dividido { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr); column-gap:64px; }
     .painel { grid-column:2; grid-row:1 / 3; position:sticky; top:24px; }
@@ -210,7 +211,7 @@ import '../scripts/contacto-painel';</script>
   @keyframes entra { from { opacity:0; transform:translateY(12px); } }
   @keyframes entra-r { from { opacity:0; transform:translateY(-12px); } }
   .prog { height:3px; border-radius:3px; background:rgb(17 17 17/.1); overflow:hidden; }
-  .prog i { display:block; height:100%; width:100%; background:var(--o); transform-origin:left; transform:scaleX(var(--p, .14)); transition:transform 300ms var(--e); }
+  .prog i { display:block; height:100%; width:100%; background:var(--o); transform-origin:left; transform:scaleX(var(--p, .14)); transition:transform var(--dur) var(--e); }
   /* Campo dinâmico: expansão suave com grid-template-rows */
   .pf.js .campo { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows var(--dur) var(--e), opacity var(--dur) var(--e); }
   .pf.js .campo > div { overflow:hidden; min-height:0; padding:2px; margin:-2px; }
