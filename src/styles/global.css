@@ -25,7 +25,7 @@ a { color:inherit; }
 .foot a { text-decoration:none; display:inline-block; padding-block:14px; } .foot a:hover { color:var(--k); }
 
 /* partilhado entre secções */
-section[id], section[aria-labelledby] { scroll-margin-top:24px; }
+section[id], section[aria-labelledby] { scroll-margin-top:96px; }
 .split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
 .faixa + .split { border-top:0; }
 .split h2 { font-size:24px; font-weight:500; line-height:1.2; }
