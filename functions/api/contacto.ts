@@ -1,13 +1,10 @@
 // Pages Function: POST /api/contacto — recebe o formulário de contacto e envia email para a PONGU.
 // Contrato: design/formulario-contrato.md. Aceita JSON (formulário com JS) e
 // application/x-www-form-urlencoded / multipart (fallback sem JS; `areas` pode repetir-se).
-// Envio: Resend (RESEND_API_KEY); alternativas: binding `EMAIL` ou REST do Cloudflare Email Service.
+// Envio: Resend (RESEND_API_KEY).
 
 interface Env {
   RESEND_API_KEY?: string;
-  EMAIL?: { send(m: Record<string, unknown>): Promise<{ messageId: string }> };
-  CF_ACCOUNT_ID?: string;
-  CF_EMAIL_TOKEN?: string;
   EMAIL_FROM?: string; // remetente num domínio verificado; por omissão site@pongu.pt
 }
 
@@ -187,15 +184,6 @@ const tratar: PagesFunction<Env> = async ({ request, env }) => {
         body: JSON.stringify({ from: `Site PONGU <${from}>`, to: [DESTINO], subject: assunto, text: texto, ...(replyTo && { reply_to: replyTo }) }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}`);
-    } else if (env.EMAIL) {
-      await env.EMAIL.send({ to: DESTINO, from, subject: assunto, text: texto, ...(replyTo && { replyTo }) });
-    } else if (env.CF_ACCOUNT_ID && env.CF_EMAIL_TOKEN) {
-      const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
-        method: 'POST',
-        headers: { authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ to: DESTINO, from, subject: assunto, text: texto, ...(replyTo && { reply_to: replyTo }) }),
-      });
-      if (!res.ok) throw new Error(`REST ${res.status}`);
     } else {
       throw new Error('sem fornecedor de email configurado');
     }
