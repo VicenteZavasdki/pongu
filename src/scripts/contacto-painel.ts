@@ -21,12 +21,11 @@ function atualizar() {
     const r = resposta(p); if (!r) return;
     const k = 'esp:' + p; const novo = !vistos.has(k); vistos.add(k);
     const d = document.createElement('div'); if (novo) d.className = 'novo';
-    d.append(el('dt', '', rotulos[p]), el('dd', '', r)); espelho.append(d);
+    d.append(el('dt', '', rotulos[p]), el('dd', p === 'mensagem' ? 'msg' : '', r)); espelho.append(d);
   });
 }
 new MutationObserver(atualizar).observe(f, { subtree: true, attributes: true, attributeFilter: ['data-ativo'] });
-f.addEventListener('change', atualizar);
-f.addEventListener('focusout', atualizar);
+// Só atualiza ao mudar de pergunta: atualizar ao sair do campo fazia o botão fugir debaixo do dedo no telemóvel.
 atualizar();
 
 }
