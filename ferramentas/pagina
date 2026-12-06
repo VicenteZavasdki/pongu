@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Uso: pagina <url>   Texto principal da página, sem menus nem rodapés (trafilatura), em Markdown.
+set -euo pipefail
+PYTHONWARNINGS=ignore trafilatura --markdown --links -u "$1"

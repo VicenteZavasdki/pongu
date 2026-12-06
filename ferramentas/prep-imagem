@@ -4,7 +4,7 @@
 set -euo pipefail
 for f in "$@"; do b="${f%.*}"
   identify -format "%wx%h %b\n" "$f" | sed "s|^|$(basename "$f"): |"
-  convert "$f" -resize '600x600>' -quality 70 "$b-pequena.jpg"
+  magick "$f" -resize '600x600>' -quality 70 "$b-pequena.jpg"
   if command -v tesseract >/dev/null; then tesseract "$f" "$b" -l por+eng >/dev/null 2>&1 && echo "  texto: $b.txt"
   else echo "  (sem Tesseract: só cópia pequena em $b-pequena.jpg)"; fi
 done
