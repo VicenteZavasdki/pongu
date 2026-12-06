@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pongu — protótipo de composição</title>
+<style>
+:root{--k:#111;--o:#FF5A1F;--c:#F4F1EA;--meio:#55504a;--ot:#BF3A06;--line:rgba(17,17,17,.12);
+--max:1200px;--g:clamp(20px,5vw,64px);--sec:clamp(72px,9vw,128px)}
+*{box-sizing:border-box}body{margin:0;font-family:'Space Grotesk',system-ui,sans-serif;color:var(--k);background:var(--c);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}p{margin:0;text-wrap:pretty}a{color:inherit}
+.c{width:min(calc(100% - 2*var(--g)),var(--max));margin-inline:auto}
+.sec{padding-block:var(--sec)}
+.idx{color:var(--ot);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:14px;color:var(--meio);margin-bottom:20px}
+.h2{font-size:clamp(30px,5vw,48px);max-width:16em;margin-bottom:clamp(32px,5vw,64px)}
+:focus-visible{outline:3px solid var(--ot);outline-offset:3px}
+.cta{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 6px 0 22px;border:1px solid rgb(17 17 17/.4);border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.cta i{width:34px;height:34px;border-radius:50%;background:var(--o);display:grid;place-items:center;font-style:normal}
+.cta:hover{background:var(--k);color:var(--c)}
+.link{text-underline-offset:4px;text-decoration-color:var(--o);transition:color .2s}.link:hover{color:var(--ot)}
+header.top{height:88px;display:flex;align-items:center}header.top img{height:32px}
+/* A hero */
+.hero{padding-block:clamp(40px,8vw,120px) var(--sec);display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.hero h1{grid-column:1/-1;font-size:clamp(44px,8.4vw,120px);line-height:.98;letter-spacing:-.04em}
+.hero h1 span{display:block;color:var(--meio)}
+.hero .apoio{grid-column:7/-1;margin-top:clamp(24px,4vw,56px);font-size:20px;max-width:30em}
+.hero .acc{grid-column:7/-1;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:8px}
+.hero .onde{grid-column:1/6;grid-row:2;align-self:end;font-size:14px;color:var(--meio);border-top:1px solid var(--line);padding-top:12px}
+/* B grelhas */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.q{border-top:1px solid var(--line);padding:24px 0 40px}
+.q p{font-size:clamp(22px,2.4vw,28px);line-height:1.25;letter-spacing:-.015em;margin-top:12px;max-width:17em}
+.area{border-top:2px solid var(--k);padding:20px 0 48px}
+.area h3{font-size:24px;margin:10px 0 10px;letter-spacing:-.02em;line-height:1.15}
+.area h3 a{text-decoration:none}.area h3 a:hover{color:var(--ot)}
+.area p{color:var(--meio);max-width:26em}
+/* C contraste */
+.faixa{background:var(--k);color:var(--c)}
+.faixa .in{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.faixa h2{grid-column:1/10;font-size:clamp(38px,6.4vw,88px);letter-spacing:-.04em;line-height:1}
+.faixa h2 em{font-style:normal;color:var(--o)}
+.faixa .txt{grid-column:7/-1;margin-top:clamp(32px,5vw,64px);font-size:20px;color:rgba(244,241,234,.78);max-width:30em}
+.faixa .txt p+p{margin-top:16px;font-size:16px;color:rgba(244,241,234,.6)}
+/* D timeline */
+.tl{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:20px;counter-reset:t}
+.tl li{counter-increment:t;position:relative;padding-top:36px}
+.tl li::before{content:'0' counter(t);position:absolute;top:0;left:0;background:var(--c);padding-right:10px;color:var(--ot);font-size:14px;font-weight:500;z-index:1}
+.tl li::after{content:'';position:absolute;top:10px;left:0;right:-20px;height:1px;background:var(--k);opacity:.35}
+.tl li:last-child::after{right:0}
+.tl b{display:block;font-weight:500;font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.tl span{font-size:15px;color:var(--meio);line-height:1.5;display:block}
+/* E contacto */
+.fecho{text-align:left;padding-block:calc(var(--sec)*1.3);border-top:1px solid var(--line)}
+.fecho h2{font-size:clamp(40px,7vw,100px);letter-spacing:-.04em;line-height:.98;max-width:11em}
+.fecho p{font-size:20px;color:var(--meio);max-width:28em;margin:28px 0 36px}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:14px;color:rgba(17,17,17,.6)}
+@media (max-width:1000px){.tl{grid-template-columns:repeat(3,1fr);row-gap:40px}.tl li:nth-child(3)::after{right:0}}
+@media (max-width:760px){
+ .hero{display:block}.hero .apoio{margin-top:32px}.hero .acc{margin-top:28px}.hero .onde{margin-top:48px}
+ .grid2{grid-template-columns:1fr}
+ .faixa .in{display:block}.faixa .txt{margin-top:32px}
+ .tl{grid-template-columns:1fr;row-gap:0}
+ .tl li{padding:0 0 32px 44px}
+ .tl li::before{padding:0;top:2px}
+ .tl li::after{top:28px;bottom:6px;left:8px;right:auto;width:1px;height:auto}
+ .tl li:last-child::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top c"><img src="pongu-logo-claro.svg" alt="Pongu"></header>
+<main>
+<section class="hero c" aria-labelledby="h">
+ <h1 id="h">O seu negócio visto de fora. <span>Melhorado por dentro.</span></h1>
+ <p class="apoio">Ajudamos a identificar problemas, descobrir oportunidades e implementar melhorias na forma como o seu negócio funciona, comunica e conquista clientes.</p>
+ <div class="acc"><a class="cta" href="#contacto">Falar com a Pongu <i>→</i></a><a class="link" href="#metodo">Como trabalhamos</a></div>
+ <p class="onde">Em Amarante, Porto e Vila Real.</p>
+</section>
+
+<section class="sec c" aria-labelledby="p1">
+ <p class="eyebrow">Perguntas para começar</p>
+ <h2 class="h2" id="p1">Reconhece alguma destas situações?</h2>
+ <ol class="grid2" style="list-style:none;margin:0;padding:0">
+  <li class="q"><span class="idx">01</span><p>Quem procura o seu negócio no Google consegue encontrar a informação certa?</p></li>
+  <li class="q"><span class="idx">02</span><p>O menu online corresponde ao que realmente serve?</p></li>
+  <li class="q"><span class="idx">03</span><p>Os pedidos dos clientes chegam por demasiados canais?</p></li>
+  <li class="q"><span class="idx">04</span><p>Sabe quais são as tarefas que mais tempo retiram à sua equipa?</p></li>
+ </ol>
+</section>
+
+<section class="faixa sec" aria-labelledby="p2"><div class="c in">
+ <h2 id="p2">Não precisa de saber onde está <em>o problema.</em></h2>
+ <div class="txt"><p>Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva.</p><p>Começamos por observar e conversar. O diagnóstico é trabalho nosso, não seu.</p></div>
+</div></section>
+
+<section class="sec c" aria-labelledby="p3">
+ <p class="eyebrow">Como podemos ajudar</p>
+ <h2 class="h2" id="p3">Quatro áreas onde podemos intervir.</h2>
+ <ul class="grid2" style="list-style:none;margin:0 0 8px;padding:0">
+  <li class="area"><span class="idx">01</span><h3><a href="#">Presença e apresentação</a></h3><p>Como o negócio aparece online e o que os clientes encontram quando o procuram.</p></li>
+  <li class="area"><span class="idx">02</span><h3><a href="#">Comunicação e relação com clientes</a></h3><p>Como os clientes falam consigo e como recebem resposta.</p></li>
+  <li class="area"><span class="idx">03</span><h3><a href="#">Captação de oportunidades</a></h3><p>Como chegam novos clientes, encomendas e reservas.</p></li>
+  <li class="area"><span class="idx">04</span><h3><a href="#">Organização e melhoria de processos</a></h3><p>Tarefas repetidas, informação dispersa e tempo que se pode recuperar.</p></li>
+ </ul>
+ <a class="link" href="#">Ver o que fazemos</a>
+</section>
+
+<section class="sec c" id="metodo" aria-labelledby="p4" style="border-top:1px solid var(--line)">
+ <p class="eyebrow">Como trabalhamos</p>
+ <h2 class="h2" id="p4">Seis passos, sempre pela mesma ordem.</h2>
+ <ol class="tl">
+  <li><b>Observamos</b><span>Olhamos para o negócio como um cliente o vê.</span></li>
+  <li><b>Conversamos</b><span>Percebemos como funciona no dia a dia.</span></li>
+  <li><b>Identificamos</b><span>Juntamos tudo num diagnóstico claro.</span></li>
+  <li><b>Propomos</b><span>Proposta por escrito. Só avançamos com a sua aprovação.</span></li>
+  <li><b>Implementamos</b><span>Fazemos o trabalho e validamos consigo.</span></li>
+  <li><b>Acompanhamos</b><span>Verificamos se a mudança está a funcionar.</span></li>
+ </ol>
+ <a class="link" href="#">Ver o método passo a passo</a>
+</section>
+
+<section class="fecho c" id="contacto" aria-labelledby="p5">
+ <h2 id="p5">Vamos olhar para o seu negócio?</h2>
+ <p>Conte-nos um pouco sobre o seu negócio. A primeira conversa serve para perceber se faz sentido trabalharmos juntos.</p>
+ <a class="cta" href="#">Falar com a Pongu <i>→</i></a>
+</section>
+</main>
+<footer><div class="c">Pongu · protótipo de composição (não publicado)</div></footer>
+</body></html>
