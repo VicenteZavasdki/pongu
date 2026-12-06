@@ -1,13 +1,15 @@
 import type { APIRoute } from 'astro';
 import { email } from '../data/contacto';
-import { frase, passosDetalhe, intervir, faq, publico } from '../data/conteudo';
+import { frase, passosDetalhe, areas, faq, publico } from '../data/conteudo';
 export const GET: APIRoute = ({ site }) => new Response(
 `# Pongu
 
 > ${frase}
 
 ## Onde intervém
-${intervir.map((d) => `- ${d}`).join('\n')}
+${areas.map((a) => `### ${a.t}\n${a.c.map((x) => `- ${x}`).join('\n')}\nObjetivo: ${a.r}`).join('\n\n')}
+
+São áreas onde a Pongu pode trabalhar, não serviços testados com resultados comprovados. A página Projetos distingue o que é real de demonstrações conceptuais.
 
 ## Para quem
 ${publico}

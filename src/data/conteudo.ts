@@ -6,13 +6,13 @@ export const perguntas = [
   'Existem oportunidades que ainda não está a aproveitar?',
 ];
 export const fazemos = ['Observamos o negócio', 'Identificamos oportunidades', 'Desenvolvemos soluções', 'Implementamos melhorias', 'Acompanhamos os resultados'];
-export const intervir = ['Presença e identidade digital', 'Comunicação e relação com clientes', 'Captação de clientes e oportunidades comerciais', 'Reservas, encomendas, catering e eventos', 'Organização e melhoria de processos', 'Ferramentas digitais e automação'];
+export const intervir = ['Apresentação e presença', 'Comunicação e clientes', 'Captação e oportunidades', 'Organização e melhoria'];
 export const metodo = ['Conhecer', 'Identificar', 'Propor', 'Implementar', 'Acompanhar'];
 export const areas = [
-  { t: 'Apresentação e presença', p: ['Quem procura não o encontra no Google ou no mapa', 'Site antigo, informação desatualizada ou sem horários', 'Fotografias e menus que não mostram o que é a casa'], e: ['Perfil do Google completo e mantido', 'Site simples com o essencial', 'Menu digital fácil de atualizar'], r: 'Ser encontrado por quem já está a procurar' },
-  { t: 'Comunicação e clientes', p: ['Mensagens espalhadas por telefone, email e redes', 'As mesmas perguntas respondidas todos os dias', 'Avaliações sem resposta'], e: ['Respostas prontas para as perguntas frequentes', 'Um só sítio para receber pedidos', 'Rotina para pedir e responder a avaliações'], r: 'Menos tempo ao telefone, clientes melhor informados' },
-  { t: 'Captação e oportunidades', p: ['Épocas fortes que passam sem preparação', 'Catering e eventos que ninguém sabe que existem', 'Sem saber de onde vêm os clientes'], e: ['Página para eventos e catering', 'Preparação para o verão e para os emigrantes', 'Forma simples de perceber de onde vem cada cliente'], r: 'Mais pedidos certos, nas alturas certas' },
-  { t: 'Organização e melhoria', p: ['Stock e desperdício que ninguém conta', 'Tarefas que dependem da memória de uma pessoa', 'Ferramentas que já não servem'], e: ['Registo simples de compras, consumo e desperdício', 'Listas e rotinas escritas para a equipa', 'Trocar ou ligar ferramentas que não falam entre si'], r: 'Saber para onde vai o dinheiro e o tempo' },
+  { id: 'apresentacao', t: 'Apresentação e presença', c: ['Informação no Google e noutros canais', 'Websites e páginas informativas', 'Menus digitais', 'Fotografias e apresentação dos produtos', 'Horários, contactos e informação atualizada'], r: 'Ajudar os clientes a encontrar e compreender o negócio.' },
+  { id: 'comunicacao', t: 'Comunicação e clientes', c: ['Organização dos canais de comunicação', 'Respostas a perguntas frequentes', 'Informação repetida e processos de atendimento', 'Gestão de avaliações e feedback', 'Organização dos pedidos dos clientes'], r: 'Reduzir tarefas repetitivas e melhorar a experiência do cliente.' },
+  { id: 'captacao', t: 'Captação e oportunidades', c: ['Catering e eventos', 'Encomendas e reservas', 'Campanhas sazonais', 'Páginas específicas para serviços', 'Identificação da origem dos pedidos'], r: 'Aproveitar oportunidades comerciais que podem estar a passar despercebidas.' },
+  { id: 'organizacao', t: 'Organização e melhoria', c: ['Processos internos', 'Registos e controlo de informação', 'Organização de tarefas', 'Identificação de desperdícios', 'Ferramentas digitais simples'], r: 'Melhorar a organização e dar mais visibilidade ao funcionamento do negócio.' },
 ];
 export const passosDetalhe = [
   ['Observação inicial', 'Antes de falarmos, olhamos para o negócio como um cliente o vê: Google, site, redes, avaliações, menus.', 'Recebe: uma lista curta do que observámos.'],

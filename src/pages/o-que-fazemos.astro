@@ -3,15 +3,18 @@ import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 import { areas } from '../data/conteudo';
 ---
-<Interior title="O que fazemos" description="Áreas em que a Pongu pode intervir: presença, comunicação, captação e organização." intro="Estas são algumas das áreas em que podemos intervir. Nem todos os negócios precisam das mesmas soluções. Primeiro conhecemos a realidade, depois definimos o que faz sentido fazer.">
+<Interior title="O que fazemos" description="Áreas em que a Pongu pode trabalhar: apresentação, comunicação, captação e organização." intro="Trabalhamos em diferentes áreas do negócio. A solução depende do que precisa de ser melhorado, não de um pacote predefinido.">
   {areas.map((a, i) => (
-    <section class="wrap area">
+    <section class="wrap area" id={a.id}>
       <h2><span>{String(i + 1).padStart(2, '0')}</span>{a.t}</h2>
-      <div><p class="etiqueta">O problema</p><ul>{a.p.map((x) => <li>{x}</li>)}</ul></div>
-      <div><p class="etiqueta">Exemplos de intervenção</p><ul>{a.e.map((x) => <li>{x}</li>)}</ul></div>
+      <div><p class="etiqueta">O que inclui</p><ul>{a.c.map((x) => <li>{x}</li>)}</ul></div>
       <div><p class="etiqueta">Objetivo</p><p>{a.r}</p></div>
     </section>
   ))}
+  <section class="wrap split">
+    <h2>Uma nota honesta</h2>
+    <p class="lead">Estas são áreas onde a Pongu pode trabalhar. Não as apresentamos como serviços testados com resultados comprovados. Em <a class="link" href="/projetos/">Projetos</a> mostramos o que é trabalho real e o que são demonstrações conceptuais.</p>
+  </section>
   <section class="wrap split">
     <h2>Pontual ou continuado</h2>
     <p class="lead">Pode contratar um trabalho pontual, numa só área, ou acompanhamento continuado. Não precisa de contratar tudo.</p>
@@ -19,7 +22,7 @@ import { areas } from '../data/conteudo';
   <Fim />
 </Interior>
 <style>
-  .area { display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
+  .area { display:grid; grid-template-columns:1.2fr 1.4fr 1fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); scroll-margin-top:96px; }
   h2 { font-size:24px; font-weight:500; line-height:1.2; }
   h2 span { display:block; color:var(--ot); font-size:14px; margin-bottom:8px; font-variant-numeric:tabular-nums; }
   ul { margin:0; padding-left:18px; } li { margin-bottom:8px; } .area p:not(.etiqueta) { margin:0; }

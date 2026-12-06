@@ -1,0 +1,49 @@
+---
+import Interior from '../../layouts/Interior.astro';
+const menu = [
+  ['Entradas', [['Pão da casa com manteiga', 'Pão de forno a lenha', '2,50'], ['Azeitonas temperadas', 'Alho, orégãos e casca de laranja', '3,00'], ['Caldo verde', 'Couve, batata e rodela de chouriço', '3,50']]],
+  ['Pratos', [['Frango no churrasco', 'Meio frango, batata frita e salada', '9,50'], ['Bacalhau à casa', 'Com grão, ovo e azeite', '13,00'], ['Prato vegetariano do dia', 'Pergunte à equipa', '10,00']]],
+  ['Sobremesas', [['Arroz doce', 'Com canela', '3,50'], ['Fruta da época', '', '2,50']]],
+  ['Bebidas', [['Água 50 cl', '', '1,50'], ['Vinho da casa (copo)', 'Tinto ou branco', '2,50'], ['Café', '', '0,90']]],
+] as const;
+---
+<Interior title="Menu digital" description="Demonstração conceptual de um menu digital para telemóvel, para um restaurante fictício." intro="Exemplo de como um menu pode ser lido no telemóvel sem abrir um PDF.">
+  <section class="wrap">
+    <p class="aviso" role="note">Demonstração conceptual — restaurante fictício. Nomes, pratos e preços são inventados.</p>
+    <div class="ecra">
+      <header class="topo">
+        <p class="nome">Tasca do Exemplo</p>
+        <p class="info">Rua Imaginária, 0 · Aberto 12h–15h e 19h–22h</p>
+      </header>
+      <nav class="secoes" aria-label="Secções do menu">
+        {menu.map(([s]) => <a href={`#${s.toLowerCase()}`}>{s}</a>)}
+      </nav>
+      {menu.map(([s, itens]) => (
+        <section id={s.toLowerCase()}>
+          <h2>{s}</h2>
+          <ul>
+            {itens.map(([n, d, p]) => (
+              <li><span class="n">{n}</span><span class="p">{p} €</span>{d && <span class="d">{d}</span>}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="rodape">Preços com IVA incluído. Informe a equipa sobre alergias.</p>
+    </div>
+    <p><a class="link" href="/projetos">Voltar a Projetos</a></p>
+  </section>
+</Interior>
+<style>
+  .aviso { border:1px solid var(--line); padding:12px 16px; margin:0 0 32px; font-size:var(--t4); }
+  .ecra { max-width:420px; border:1px solid var(--line); padding:24px 20px; margin:0 0 32px; }
+  .nome { font-size:28px; font-weight:500; letter-spacing:-.02em; margin:0; }
+  .info { color:var(--meio); font-size:14px; margin:4px 0 16px; }
+  .secoes { display:flex; flex-wrap:wrap; gap:4px 16px; border-block:1px solid var(--line); padding:8px 0; margin-bottom:8px; }
+  .secoes a { padding-block:8px; }
+  h2 { font-size:18px; font-weight:500; margin:24px 0 8px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:grid; grid-template-columns:1fr auto; gap:2px 16px; padding:10px 0; border-top:1px solid var(--line); }
+  .p { font-variant-numeric:tabular-nums; }
+  .d { grid-column:1 / -1; color:var(--meio); font-size:14px; }
+  .rodape { color:var(--meio); font-size:14px; margin:24px 0 0; }
+</style>
