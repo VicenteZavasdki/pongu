@@ -1,6 +1,6 @@
 // Corre com: npm test. Fica fora de functions/ para o Pages não o tornar numa rota.
 import assert from 'node:assert/strict';
-import { validar } from '../functions/api/contacto.ts';
+import { validar, tratar } from '../functions/api/contacto.ts';
 
 const base = { nome: 'Ana', negocio: 'restauracao', areas: ['presenca'], meio: 'email', contacto: 'ana@exemplo.pt', mensagem: '', website: '', t: '5000', semJs: false };
 const campo = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); return 'campo' in r ? r.campo : 'ok'; };
@@ -16,3 +16,13 @@ assert.equal(campo({ meio: 'telefone', contacto: '912 345 678' }), 'ok');
 assert.equal(campo({ meio: 'telefone', contacto: '12345678' }), 'contacto');
 assert.equal(campo({ mensagem: 'x'.repeat(2001) }), 'mensagem');
 console.log('✓ validar: 10 casos');
+
+// Anti-spam: o honeypot e o envio rápido fingem sucesso sem enviar; um pedido válido envia.
+let envios = 0;
+globalThis.fetch = (async () => { envios++; return new Response('{}'); }) as typeof fetch;
+const pedir = (m: Record<string, unknown>) => (tratar as any)({ env: { RESEND_API_KEY: 'x' }, request: new Request('https://pongu.pt/api/contacto', {
+  method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...base, ...m }) }) }).then((r: Response) => r.json());
+assert.deepEqual(await pedir({ website: 'spam' }), { ok: true }); assert.equal(envios, 0);
+assert.deepEqual(await pedir({ t: 100 }), { ok: true }); assert.equal(envios, 0);
+assert.deepEqual(await pedir({}), { ok: true }); assert.equal(envios, 1);
+console.log('✓ anti-spam: 3 casos');

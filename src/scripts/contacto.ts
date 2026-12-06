@@ -1,15 +1,12 @@
+import { negocios, areas as AREAS_OPC, RE_EMAIL } from '../data/contacto';
 // Formulário progressivo: um passo de cada vez. Sem JS, todos os passos ficam visíveis e o form faz POST normal.
 const f = document.querySelector<HTMLFormElement>('#contacto');
 
 if (f) {
   const PASSOS = ['nome', 'negocio', 'areas', 'meio', 'contacto', 'mensagem', 'resumo'] as const;
   type Passo = (typeof PASSOS)[number];
-  const ROT_NEG: Record<string, string> = { restauracao: 'Restauração', comercio: 'Comércio', servicos: 'Serviços', outro: 'Outro' };
-  const ROT_AREA: Record<string, string> = {
-    presenca: 'Presença online e website', comunicacao: 'Comunicação com clientes', reservas: 'Reservas e encomendas',
-    organizacao: 'Organização do negócio', processos: 'Processos e automação', 'nao-sei': 'Ainda não sei. Preciso de ajuda a identificar.',
-  };
-  const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const ROT_NEG: Record<string, string> = Object.fromEntries(negocios.map(([v, t]) => [v, t]));
+  const ROT_AREA: Record<string, string> = Object.fromEntries(AREAS_OPC);
 
   const $ = <T extends Element>(s: string) => f.querySelector<T>(s)!;
   const sec = (p: string) => $<HTMLElement>(`section[data-passo="${p}"]`);
@@ -28,6 +25,7 @@ if (f) {
   let aEnviar = false;
   let voltarAoResumo = false;
 
+  clearTimeout(Number(f.dataset.t)); // o script carregou: cancela o regresso ao modo simples
   f.classList.add('js');
   prog.hidden = false;
   inT.value = '0';
@@ -214,7 +212,7 @@ if (f) {
       const msg = cod === 'limite'
         ? 'Recebemos vários pedidos seguidos. Tente de novo daqui a uns minutos ou escreva para '
         : cod === 'validacao'
-        ? 'Há um dado que não conseguimos validar. Reveja as respostas e tente novamente. As suas respostas foram mantidas. '
+        ? 'Há um dado que não conseguimos validar. Reveja as respostas e tente novamente (foram mantidas) ou escreva-nos para '
         : 'Não foi possível enviar o pedido agora. As suas respostas foram mantidas: pode tentar novamente ou escrever-nos para ';
       estado.textContent = msg;
       const a = document.createElement('a');
@@ -232,9 +230,8 @@ if (f) {
 
   mostra(0, false);
 
-  // Regresso do envio sem JS (303 para /contacto/?enviado=1 ou ?erro=1).
-  const q = new URLSearchParams(location.search);
-  if (q.has('enviado')) {
+  // Regresso do envio sem JS (303 para /contacto/#enviado ou #erro).
+  if (location.hash === '#enviado') {
     f.querySelectorAll<HTMLElement>('section[data-passo]').forEach((s) => s.removeAttribute('data-ativo'));
     const feito = sec('feito');
     feito.hidden = false;
@@ -242,7 +239,7 @@ if (f) {
     f.querySelector<HTMLElement>('.acoes')!.hidden = true;
     prog.style.setProperty('--p', '1');
     feito.focus({ preventScroll: true });
-  } else if (q.has('erro')) {
+  } else if (location.hash === '#erro') {
     const em = f.dataset.email ?? 'ola@pongu.pt';
     estado.className = 'estado erro-envio';
     estado.textContent = 'Não foi possível enviar o pedido. Tente novamente ou escreva-nos para ';

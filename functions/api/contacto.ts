@@ -3,6 +3,8 @@
 // application/x-www-form-urlencoded / multipart (fallback sem JS; `areas` pode repetir-se).
 // Envio: Resend (RESEND_API_KEY).
 
+import { negocios, areas, RE_EMAIL } from '../../src/data/contacto.ts';
+
 interface Env {
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string; // remetente num domínio verificado; por omissão site@pongu.pt
@@ -11,26 +13,11 @@ interface Env {
 const DESTINO = 'ola@pongu.pt';
 const TEMPO_MINIMO_MS = 3000;
 
-const NEGOCIOS: Record<string, string> = {
-  restauracao: 'Restauração (Restaurantes, cafés, bares e similares)',
-  comercio: 'Comércio (Lojas e retalho)',
-  servicos: 'Serviços (Empresas e profissionais)',
-  outro: 'Outro (Outras atividades)',
-};
-const NEGOCIO_CURTO: Record<string, string> = {
-  restauracao: 'Restauração', comercio: 'Comércio', servicos: 'Serviços', outro: 'Outro',
-};
-const AREAS: Record<string, string> = {
-  presenca: 'Presença online e website',
-  comunicacao: 'Comunicação com clientes',
-  reservas: 'Reservas e encomendas',
-  organizacao: 'Organização do negócio',
-  processos: 'Processos e automação',
-  'nao-sei': 'Ainda não sei. Preciso de ajuda a identificar.',
-};
+const NEGOCIOS: Record<string, string> = Object.fromEntries(negocios.map(([v, t, d]) => [v, `${t} (${d})`]));
+const NEGOCIO_CURTO: Record<string, string> = Object.fromEntries(negocios.map(([v, t]) => [v, t]));
+const AREAS: Record<string, string> = Object.fromEntries(areas);
 const MEIOS: Record<string, string> = { email: 'Email', telefone: 'Telefone' };
 
-const RE_EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;
 const RE_TELEFONE = /^\+?[\d ]+$/;
 
 // Limite simples por IP, em memória do isolate (melhor esforço: não é partilhado entre isolates/regiões).
@@ -94,10 +81,10 @@ export function validar(b: Bruto): { campo: string } | Pedido {
   if (!negocio || !Object.hasOwn(NEGOCIOS, negocio)) return { campo: 'negocio' };
 
   if (!Array.isArray(b.areas) || b.areas.length < 1 || b.areas.length > 5) return { campo: 'areas' };
-  const areas = b.areas.map(txt);
-  if (areas.some((a) => !a || !Object.hasOwn(AREAS, a))) return { campo: 'areas' };
-  if (new Set(areas).size !== areas.length) return { campo: 'areas' };
-  if (areas.includes('nao-sei') && areas.length > 1) return { campo: 'areas' };
+  const escolhidas = b.areas.map(txt);
+  if (escolhidas.some((a) => !a || !Object.hasOwn(AREAS, a))) return { campo: 'areas' };
+  if (new Set(escolhidas).size !== escolhidas.length) return { campo: 'areas' };
+  if (escolhidas.includes('nao-sei') && escolhidas.length > 1) return { campo: 'areas' };
 
   const meio = txt(b.meio);
   if (!meio || !Object.hasOwn(MEIOS, meio)) return { campo: 'meio' };
@@ -114,7 +101,7 @@ export function validar(b: Bruto): { campo: string } | Pedido {
   const mensagem = txt(b.mensagem) ?? '';
   if (mensagem.length > 2000) return { campo: 'mensagem' };
 
-  return { nome, negocio, areas: areas as string[], meio, contacto, mensagem };
+  return { nome, negocio, areas: escolhidas as string[], meio, contacto, mensagem };
 }
 
 function compor(p: Pedido) {
@@ -140,12 +127,12 @@ function compor(p: Pedido) {
 // Sem JS o navegador recebe um redirect para a página de contacto, em vez de JSON cru.
 export const onRequest: PagesFunction<Env> = async (ctx) => {
   const r = await tratar(ctx);
-  if ((ctx.request.headers.get('content-type') ?? '').includes('application/json')) return r;
+  if ((ctx.request.headers.get('content-type') ?? '').toLowerCase().includes('application/json')) return r;
   const { ok } = (await r.clone().json().catch(() => ({ ok: false }))) as { ok?: boolean };
-  return new Response(null, { status: 303, headers: { location: `/contacto/?${ok ? 'enviado=1' : 'erro=1'}`, 'cache-control': 'no-store' } });
+  return new Response(null, { status: 303, headers: { location: `/contacto/#${ok ? 'enviado' : 'erro'}`, 'cache-control': 'no-store' } });
 };
 
-const tratar: PagesFunction<Env> = async ({ request, env }) => {
+export const tratar: PagesFunction<Env> = async ({ request, env }) => {
   if (request.method !== 'POST') return falha(405, 'metodo');
 
   const origem = request.headers.get('origin');

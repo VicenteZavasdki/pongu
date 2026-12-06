@@ -25,7 +25,7 @@ Ainda não há testes nem lint automáticos.
 | `src/pages` | Páginas, `sitemap.xml`, `robots.txt` e `llms.txt` |
 | `src/layouts` | Moldura das páginas |
 | `src/components` | Uma peça por secção da página |
-| `src/data` | Textos (`conteudo.ts`), contactos e agenda (`contacto.ts`) |
+| `src/data` | Textos (`conteudo.ts`), contactos e opções do formulário (`contacto.ts`) |
 | `src/styles` | Estilos partilhados |
 | `src/scripts` | Folha que se escreve no topo |
 | `public` | Marca, favicon e cabeçalhos de segurança |
