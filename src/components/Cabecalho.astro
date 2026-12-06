@@ -5,31 +5,72 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
 <nav class="top" aria-label="Principal"><div class="wrap">
   <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg?v=2" alt="Pongu" width="120" height="32" /></a>
   <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}</ul>
-  <div class="dir">
-    <details class="mob"><summary>Menu</summary><ul>{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}<li><a class="l" href="/contacto/">Contacto</a></li></ul></details>
-  </div>
+  <a class="falar" href="/contacto/" aria-current={aqui === '/contacto/' ? 'page' : undefined}>Contacto <span aria-hidden="true">→</span></a>
+  <details class="mob">
+    <summary aria-label="Abrir menu"><span class="abrir">Menu</span><span class="fechar">Fechar</span></summary>
+    <div class="folha">
+      <ul>{links.map(([h, t], i) => <li style={`--i:${i}`}><a href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}</ul>
+      <a class="cta" href="/contacto/"><span>Falar com a Pongu</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+    </div>
+  </details>
 </div></nav>
 <script>
-  const m = document.querySelector<HTMLDetailsElement>('.mob');
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m?.open) { m.open = false; m.querySelector('summary')?.focus(); } });
+  const nav = document.querySelector<HTMLElement>('.top')!;
+  const m = nav.querySelector<HTMLDetailsElement>('.mob')!;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary')?.focus(); } });
+  // ao descer esconde, ao subir volta; sombra fina quando já não está no topo
+  let y0 = scrollY, raf = 0;
+  const ver = () => {
+    raf = 0;
+    const y = scrollY;
+    nav.toggleAttribute('data-rolou', y > 8);
+    if (!m.open && Math.abs(y - y0) > 6) nav.toggleAttribute('data-esconde', y > y0 && y > 200);
+    y0 = y;
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(ver); }, { passive: true });
+  m.addEventListener('toggle', () => { document.documentElement.toggleAttribute('data-menu', m.open); nav.removeAttribute('data-esconde'); });
+  ver();
 </script>
 <style>
+  .top { position:sticky; top:0; z-index:40; background:var(--c); transition:transform 240ms var(--e), box-shadow 200ms ease; }
+  .top[data-rolou] { box-shadow:0 1px 0 var(--line); }
+  .top[data-esconde] { transform:translateY(-100%); }
+  :global(html[data-menu]) { overflow:hidden; }
   .desk { display:flex; gap:28px; list-style:none; margin:0 auto 0 56px; padding:0; font-size:15px; }
   .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:16px; transition:color .15s ease; }
-  .l[aria-current] { color:var(--k); }
+  .l[aria-current] { color:var(--k); text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:6px; }
   @media (hover:hover) and (pointer:fine) { .l:hover { color:var(--k); } }
-  .l[aria-current] { text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:6px; }
-  .dir { display:flex; align-items:center; gap:12px; }
+  /* Contacto: link discreto, só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
+  .falar { text-decoration:none; color:var(--k); font-weight:500; font-size:15px; padding:12px 0; opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity 200ms var(--e), transform 200ms var(--e), visibility 200ms; }
+  .falar span { display:inline-block; color:var(--ot); transition:transform 160ms var(--e); }
+  .top[data-rolou] .falar, .falar[aria-current] { opacity:1; visibility:visible; transform:none; }
+  @media (hover:hover) and (pointer:fine) { .falar:hover span { transform:translateX(3px); } }
   .mob { display:none; }
-  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid rgb(17 17 17/.4); border-radius:99px; font-weight:600; font-size:15px; transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); }
-  .mob summary:active { transform:scale(.97); }
-  @media (prefers-reduced-motion: reduce) { .mob summary:active { transform:none; } }
+  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid rgb(17 17 17/.4); border-radius:99px; font-weight:600; font-size:15px; transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); touch-action:manipulation; }
   .mob summary::-webkit-details-marker { display:none; }
+  .mob summary:active { transform:scale(.97); }
+  .mob .fechar, .mob[open] .abrir { display:none; }
+  .mob[open] .fechar { display:inline; }
   .mob[open] summary { background:var(--k); color:var(--c); border-color:var(--k); }
-  .mob ul { position:absolute; left:0; right:0; top:88px; z-index:30; list-style:none; margin:0; padding:8px 24px 24px; background:var(--c); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .mob[open] ul { transform-origin:top; animation:mob-entra 150ms var(--e, cubic-bezier(.22,1,.36,1)); }
-  @keyframes mob-entra { from { opacity:0; transform:translateY(-4px); } }
-  @media (prefers-reduced-motion: reduce) { .mob[open] ul { animation:none; } }
-  .mob ul .l { display:block; padding:14px 0; font-size:20px; color:var(--k); border-bottom:1px solid var(--line); }
-  @media (max-width:960px) { .desk { display:none; } .mob { display:block; } .dir :global(.cta) { display:none; } .top { position:relative; } }
+  /* telemóvel: folha que ocupa o ecrã por baixo da barra, links grandes e o pedido de contacto no fundo */
+  .folha { position:fixed; inset:72px 0 0; z-index:39; background:var(--c); border-top:1px solid var(--line); display:flex; flex-direction:column; padding:8px 24px max(24px, env(safe-area-inset-bottom)); overflow-y:auto; }
+  .folha ul { list-style:none; margin:0; padding:0; }
+  .folha li a { display:block; padding:16px 0; font-size:28px; font-weight:500; letter-spacing:-.02em; color:var(--k); text-decoration:none; border-bottom:1px solid var(--line); }
+  .folha li a[aria-current] { color:var(--ot); }
+  .folha .cta { margin-top:auto; align-self:stretch; justify-content:space-between; }
+  .mob[open] .folha { animation:folha 200ms var(--e); }
+  .mob[open] .folha li { animation:linha-menu 240ms var(--e) both; animation-delay:calc(var(--i) * 30ms + 40ms); }
+  @keyframes folha { from { opacity:0; } }
+  @keyframes linha-menu { from { opacity:0; transform:translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .top, .falar, .falar span { transition:none; }
+    .top[data-esconde] { transform:none; }
+    .mob summary:active { transform:none; }
+    .mob[open] .folha li { animation:folha 200ms ease both; }
+  }
+  @media (max-width:960px) {
+    .desk, .falar { display:none; }
+    .mob { display:block; }
+    .top :global(.wrap) { height:72px; }
+  }
 </style>
