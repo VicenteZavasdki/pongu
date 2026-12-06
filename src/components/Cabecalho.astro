@@ -4,7 +4,7 @@ const aqui = Astro.url.pathname;
 const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Como trabalhamos'], ['/restauracao/', 'Restauração'], ['/projetos/', 'Projetos'], ['/sobre/', 'Sobre']];
 ---
 <nav class="top" aria-label="Principal"><div class="wrap">
-  <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg" alt="Pongu" width="137" height="32" /></a>
+  <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg?v=2" alt="Pongu" width="120" height="32" /></a>
   <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}</ul>
   <div class="dir">
     <Botao href="/contacto/" class="sec">Contacto</Botao>
