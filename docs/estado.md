@@ -3,7 +3,7 @@
 Atualizado a 6 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
-- pongu.pt = `main` (merge do PR #15, commit a0d2ff4). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
+- pongu.pt = `main` (merge do PR #30). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
 - Preview: `npm run deploy:preview` → https://proposta.pongu.pages.dev
 - Navbar fixa (esconde ao descer), Contacto discreto só depois do 1.º ecrã, menu do telemóvel em ecrã inteiro.
 - Ficha da Tasca: interruptor + deslizar com o dedo (src/scripts/tasca.ts).
@@ -13,6 +13,9 @@ Atualizado a 6 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - /contacto/ sem salto ao carregar (CLS 0,23 → 0); o script inline está autorizado por hash na CSP (public/_headers): se mudar, atualizar o hash (PR #12, #14).
 - Formulário aceita emails com apóstrofo; envio só pela Resend; `npm test` testa a validação (PR #12, #13).
 - Auditoria web (Lighthouse telemóvel): 100 em tudo nas 4 páginas principais (6 dez).
+- Auditoria (6 dez, PR #25): formulário funciona sem JS (#enviado/#erro por :target), mesma validação de email no browser e servidor, testes do anti-spam, listas do formulário só em src/data/contacto.ts, regresso ao modo simples se o script falhar. Envio real pela Resend confirmado.
+- Texto r6 (PR #26) e polimento (PR #29): topo "Vemos o seu negócio como um cliente o vê…", Fim "Quer ver o seu negócio como um cliente o vê?", Pongu (não PONGU), menos números e bolinhas, método da home numa frase, sem "Uma nota honesta", CTA e menu móvel com animações afinadas.
+- Parágrafo da experiência no setor saiu do Sobre por engano (PR #26) e foi reposto (PR #30).
 - Sem aurora nem brilho no botão (o Vicente não gostou: "não ficou com charme").
 
 ## Decisões tomadas
@@ -26,6 +29,7 @@ Atualizado a 6 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - Experiência no setor é verdadeira: o texto do Sobre fica (#6).
 - Porto e Vila Real ficam no site (#7).
 - Texto da oferta aprovado tal como está (#5).
+- Polimento do site feito já, sem esperar pelo 1.º cliente pago ("faz agora"). Protótipos novos do topo rejeitados ("não gostei, deixa estar").
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
 ## Decisões pendentes
@@ -33,8 +37,9 @@ Atualizado a 6 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 
 ## Próximos passos
 1. Hoje: anotar a falha de 10 restaurantes de Amarante no Google Maps (conselho r5).
-2. Dias 2–14: visitar donos. O site não é o gargalo. Sem issues abertas.
-3. Adiado até haver cliente pago: fase 2/3 do plano (founder/board/plano-r5.md).
+2. Dias 2–14: visitar donos. O site não é o gargalo (conselho r6: 3/4/3). Sem issues abertas.
+3. Ver o site num telemóvel físico (gesto da Tasca, topo novo).
+4. Adiado até haver cliente pago: fase 2/3 do plano (founder/board/plano-r5.md).
 
 ## Onde está o quê
 - Regras de gosto e texto: DESIGN.md (ler antes de mexer no design).
