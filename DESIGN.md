@@ -20,6 +20,10 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
   Porquê: encostados ao rodapé parecem desproporcionais.
   <!-- 2026-12-06: "o quadrado que ficou do lado encosta no footer e parece desporprocional" -->
 
+- **Espaçamentos (padding, margin, gap) sempre em múltiplos de 4px.**
+  Porquê (inferido): um ritmo regular faz o site parecer desenhado, e não montado ao acaso. Verificado pelo sloplint do Hallmark (gate 24b), fora do build.
+  <!-- 2026-12-07: escolheu "9 + travessões e espaçamento" na auditoria Hallmark -->
+
 ## Texto
 
 - **Nunca mostrar o NIF nem o nome completo do fundador. Assinar sempre "Vicente, fundador".** Exceção: `/privacidade/` e `/termos/` identificam o responsável (obrigação legal). Verificado no build por `scripts/verificar-privado.mjs`.
@@ -31,6 +35,10 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Nunca mostrar um preço fixo. Dizer "primeira conversa gratuita" e "orçamento por escrito".**
   Porquê: o preço é orçamentado caso a caso.
   <!-- "A primeira conversa é grátis? Sim… E o preço é orçamentado" -->
+
+- **Nunca usar travessão (– ou —) no texto visível. Usar vírgula, dois pontos, ponto final ou "às" em intervalos ("das 12h às 15h").** Exceção: o sufixo " — Pongu" do `<title>` (Base.astro depende dele). Verificado no build por `scripts/verificar-privado.mjs`.
+  Porquê (inferido): o travessão é uma marca típica de texto gerado por IA.
+  <!-- 2026-12-07: escolheu "9 + travessões e espaçamento" na auditoria Hallmark -->
 
 ## Conteúdo
 

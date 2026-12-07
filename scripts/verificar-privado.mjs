@@ -22,5 +22,11 @@ for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
     if (!csp.includes(hash)) { console.error(`✗ script inline sem hash no CSP em ${f}: ${hash}`); erros++; }
   }
 }
+// Texto: sem travessões no texto visível (DESIGN.md › Texto). O <head> (title, og) fica de fora.
+for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
+  const corpo = readFileSync(f, 'utf8').replace(/^[\s\S]*?<\/head>/, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+  const m = corpo.match(/.{0,30}[–—].{0,30}/);
+  if (m) { console.error(`✗ travessão no texto de ${f}: "${m[0].trim()}"`); erros++; }
+}
 if (erros) process.exit(1);
-console.log('✓ sem NIF nem nome completo no site; scripts inline com hash no CSP');
+console.log('✓ sem NIF nem nome completo no site; scripts inline com hash no CSP; texto sem travessões');
