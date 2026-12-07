@@ -148,6 +148,7 @@ export const tratar: PagesFunction<Env> = async ({ request, env }) => {
   // Anti-spam: honeypot preenchido ou envio demasiado rápido → fingir sucesso, sem enviar.
   if (typeof bruto.website === 'string' ? bruto.website.trim() !== '' : bruto.website != null) return ok();
   // `t` = ms desde que o formulário abriu. O fallback sem JS não o consegue enviar, por isso só se exige com JSON.
+  // shortcut: sem JS, um bot com t vazio salta este controlo (fica o honeypot e o limite por IP); aceite pelo Vicente (#44), rever se chegar spam.
   if (!(bruto.semJs && (bruto.t === undefined || bruto.t === ''))) {
     const t = Number(bruto.t);
     if (!Number.isFinite(t) || t < TEMPO_MINIMO_MS) return ok();
