@@ -38,13 +38,14 @@ import Botao from './Botao.astro';
   </div>
 </header>
 <style>
-  .topo { position:relative; isolation:isolate; padding-top:48px; padding-bottom:96px; }
-  h1 { font-size:clamp(40px,7.2vw,96px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
+  .topo { position:relative; isolation:isolate; padding-top:32px; padding-bottom:96px; }
+  h1 { font-size:clamp(40px,6vw,80px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
   .l1, .l2 { display:block; }
   .l2 { color:var(--meio); }
-  .grelha { margin-top:56px; display:grid; grid-template-columns:minmax(0,1fr); gap:48px; align-items:center; }
+  .grelha { margin-top:40px; display:grid; grid-template-columns:minmax(0,1fr); gap:48px; align-items:start; }
   @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:clamp(40px,6vw,96px); } }
   .corpo { max-width:560px; }
+  @media (min-width:900px) { .corpo { padding-top:64px; } }
   @media (max-width:899px) { .corpo { order:-1; } }
   /* momento: a ficha do Google vista de fora, com notas de revisão */
   .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
