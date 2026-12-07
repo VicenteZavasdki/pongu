@@ -9,7 +9,7 @@ const ficheiros = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); r
 // As páginas legais identificam o responsável por obrigação legal: ficam de fora.
 const LEGAIS = /dist\/(privacidade|termos)\//;
 let erros = 0;
-for (const f of ficheiros('dist').filter((f) => /\.(html|txt|xml|json|js)$/.test(f) && !LEGAIS.test(f))) {
+for (const f of ficheiros('dist').filter((f) => /\.(html|md|txt|xml|json|js)$/.test(f) && !LEGAIS.test(f))) {
   const palavras = new Set(readFileSync(f, 'utf8').match(/[\p{L}\p{N}]+/gu) ?? []);
   for (const p of palavras) if (PROIBIDOS.has(h(p))) { console.error(`✗ dado pessoal proibido em ${f}`); erros++; break; }
 }
