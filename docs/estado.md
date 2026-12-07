@@ -3,7 +3,7 @@
 Atualizado a 7 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
-- pongu.pt = `main` (PR #47, publicado a 7 dez). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
+- pongu.pt = `main` (PR #51, publicado a 7 dez). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
 - Preview: `npm run deploy:preview` → https://proposta.pongu.pages.dev
 - Navbar fixa (esconde ao descer), Contacto discreto só depois do 1.º ecrã, menu do telemóvel em ecrã inteiro.
 - Ficha da Tasca: interruptor + deslizar com o dedo (src/scripts/tasca.ts).
@@ -15,10 +15,10 @@ Atualizado a 7 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - Auditoria web (Lighthouse telemóvel): 100 em tudo nas 4 páginas principais (6 dez).
 - Auditoria (6 dez, PR #25): formulário funciona sem JS (#enviado/#erro por :target), mesma validação de email no browser e servidor, testes do anti-spam, listas do formulário só em src/data/contacto.ts, regresso ao modo simples se o script falhar. Envio real pela Resend confirmado.
 - Texto r6 (PR #26) e polimento (PR #29): topo "Vemos o seu negócio como um cliente o vê…", Fim "Quer ver o seu negócio como um cliente o vê?", Pongu (não PONGU), menos números e bolinhas, método da home numa frase, sem "Uma nota honesta", CTA e menu móvel com animações afinadas.
-- Parágrafo da experiência no setor saiu do Sobre por engano (PR #26) e foi reposto (PR #30).
 - Auditorias Hallmark (7 dez, PR #41, issues #31–#40): borda dos campos a 3:1, cores em tokens, botão desativado visível, interruptor/FAQ só transform/opacity, títulos das secções maiores, topo da home cabe em 1280×800, sem travessões, espaçamento 4px. Relatório local: .hallmark/ (não vai para o git).
 - Auditoria ponytail (PR #46): o build falha se o script inline não tiver o hash no CSP; teste do formulário sem JS (14 casos).
 - Regras novas no DESIGN.md (PR #47): espaçamento em múltiplos de 4px; nunca travessão no texto visível (o build falha se houver). /termos/ sem travessão no CICAP.
+- Prontidão para agentes de IA (PR #48–#51): Content-Signal no robots.txt (ai-train=no), Markdown com `Accept: text/markdown` (scripts/markdown.mjs gera index.md no build; functions/_middleware.ts serve-o), Link header na home (llms.txt, sitemap), WebMCP `pedir_contacto` (src/scripts/webmcp.ts → /api/contacto). Cloudflare Agent Readiness: nível 1 5/5. Scanner: isitagentready.com/api/scan.
 - Sem aurora nem brilho no botão (o Vicente não gostou: "não ficou com charme").
 
 ## Decisões tomadas
@@ -35,6 +35,7 @@ Atualizado a 7 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - Polimento do site feito já, sem esperar pelo 1.º cliente pago ("faz agora"). Protótipos novos do topo rejeitados ("não gostei, deixa estar").
 - Controlo de tempo do formulário sem JS: risco de spam aceite ("aceito", #44).
 - Ferramentas: graphify instalado (grafo em graphify-out/, ignorado no git). n8n só depois do 1.º cliente pago; ECC e REA não servem; taste-skill só quando voltar ao design.
+- Agentes de IA: só o que é verdadeiro para um site de apresentação. WebMCP sim ("faz o webmcp"); API Catalog, OAuth, auth.md, MCP, A2A, Web Bot Auth e DNS-AID não (não há API pública, login nem agente).
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
 ## Decisões pendentes
