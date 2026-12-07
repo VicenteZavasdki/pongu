@@ -1,6 +1,6 @@
 // Corre com: npm test. Fica fora de functions/ para o Pages não o tornar numa rota.
 import assert from 'node:assert/strict';
-import { validar, tratar } from '../functions/api/contacto.ts';
+import { validar, tratar, onRequest } from '../functions/api/contacto.ts';
 
 const base = { nome: 'Ana', negocio: 'restauracao', areas: ['presenca'], meio: 'email', contacto: 'ana@exemplo.pt', mensagem: '', website: '', t: '5000', semJs: false };
 const campo = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); return 'campo' in r ? r.campo : 'ok'; };
@@ -26,3 +26,12 @@ assert.deepEqual(await pedir({ website: 'spam' }), { ok: true }); assert.equal(e
 assert.deepEqual(await pedir({ t: 100 }), { ok: true }); assert.equal(envios, 0);
 assert.deepEqual(await pedir({}), { ok: true }); assert.equal(envios, 1);
 console.log('✓ anti-spam: 3 casos');
+
+// Sem JavaScript: FormData com campos email/telefone separados; a função escolhe pelo meio e redireciona.
+const semJs = new FormData();
+for (const [k, v] of Object.entries({ nome: 'Ana', negocio: 'restauracao', areas: 'presenca', meio: 'telefone', email: '', telefone: '912 345 678', mensagem: '', website: '', t: '' })) semJs.append(k, v);
+const r303 = await onRequest({ env: { RESEND_API_KEY: 'x' }, request: new Request('https://pongu.pt/api/contacto', { method: 'POST', body: semJs }) } as any);
+assert.equal(r303.status, 303);
+assert.equal(r303.headers.get('location'), '/contacto/#enviado');
+assert.equal(envios, 2);
+console.log('✓ sem JavaScript: 1 caso');
