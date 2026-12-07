@@ -9,7 +9,7 @@ button, a, label, [role=button] { touch-action:manipulation; }
 button, .cta { -webkit-user-select:none; user-select:none; }
 html { scroll-behavior:smooth; }
 body { margin:0; overflow-x:clip; font-family:var(--font); font-weight:400; color:var(--k); background:var(--c); line-height:1.6; -webkit-font-smoothing:antialiased; }
-h1,h2,h3 { font-weight:600; letter-spacing:-.03em; line-height:1.05; text-wrap:balance; margin:0; }
+h1,h2,h3 { font-weight:600; letter-spacing:-.03em; line-height:1.05; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0; }
 p { text-wrap:pretty; }
 a { color:inherit; }
 .wrap { max-width:1248px; margin:0 auto; padding:0 24px; }
