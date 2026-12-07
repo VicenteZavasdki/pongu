@@ -13,7 +13,7 @@ if (fig && seg && pilha) {
     depois.setAttribute('aria-hidden', String(e !== 'depois'));
     const b = seg.querySelector<HTMLElement>(`[data-ir=${e}]`)!;
     pill.style.width = b.offsetWidth + 'px';
-    pill.style.transform = `translateX(${b.offsetLeft - 3}px)`;
+    pill.style.transform = `translateX(${b.offsetLeft - 4}px)`;
   };
   seg.hidden = false;
   seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => set(b.dataset.ir!)));

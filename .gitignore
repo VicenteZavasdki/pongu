@@ -11,3 +11,5 @@ founder/
 *.local
 .env.*
 .hallmark/
+
+graphify-out/

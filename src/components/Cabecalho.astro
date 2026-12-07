@@ -5,7 +5,7 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
 <nav class="top" aria-label="Principal"><div class="wrap">
   <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg?v=2" alt="Pongu" width="120" height="32" /></a>
   <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}</ul>
-  <a class="falar" href="/contacto/" aria-current={aqui === '/contacto/' ? 'page' : undefined}>Contacto <span aria-hidden="true">→</span></a>
+  <a class="falar" href="/contacto/" aria-current={aqui === '/contacto/' ? 'page' : undefined}>Contacto</a>
   <details class="mob">
     <summary aria-label="Abrir menu"><span class="abrir">Menu</span><span class="fechar">Fechar</span></summary>
     <div class="folha">
@@ -42,11 +42,9 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   @media (hover:hover) and (pointer:fine) { .l:hover { color:var(--k); } }
   /* Contacto: link discreto, só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
   .falar { text-decoration:none; color:var(--k); font-weight:500; font-size:15px; padding:12px 0; opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity 200ms var(--e), transform 200ms var(--e), visibility 200ms; }
-  .falar span { display:inline-block; color:var(--ot); transition:transform 160ms var(--e); }
   .top[data-rolou] .falar, .falar[aria-current] { opacity:1; visibility:visible; transform:none; }
-  @media (hover:hover) and (pointer:fine) { .falar:hover span { transform:translateX(3px); } }
   .mob { display:none; }
-  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid rgb(17 17 17/.4); border-radius:99px; font-weight:600; font-size:15px; transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); touch-action:manipulation; }
+  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid var(--contorno); border-radius:99px; font-weight:600; font-size:15px; transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); touch-action:manipulation; }
   .mob summary::-webkit-details-marker { display:none; }
   .mob summary:active { transform:scale(.97); }
   .mob .fechar, .mob[open] .abrir { display:none; }
@@ -66,7 +64,7 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   @keyframes folha { from { opacity:0; } }
   @keyframes linha-menu { from { opacity:0; transform:translateY(8px); } }
   @media (prefers-reduced-motion: reduce) {
-    .top, .falar, .falar span { transition:none; }
+    .top, .falar { transition:none; }
     .top[data-esconde] { transform:none; }
     .mob summary:active { transform:none; }
     .mob[open] .folha li { animation:folha 200ms ease both; }
