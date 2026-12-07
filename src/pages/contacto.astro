@@ -160,7 +160,8 @@ import '../scripts/contacto-painel';</script>
   .acoes .cta { background:none; cursor:pointer; font-family:inherit; }
   .acoes [data-avancar], .acoes #enviar { margin-left:auto; }
   @media (max-width:480px) { .acoes #enviar { order:-1; width:100%; margin-left:0; justify-content:space-between; } }
-  .cta:disabled { opacity:.6; cursor:wait; }
+  .cta:disabled { background:var(--cinza); color:var(--meio); border-color:var(--line); cursor:wait; }
+  .cta:disabled i { background:var(--claro); }
   .cta[aria-busy=true] i { animation:roda 900ms linear infinite; }
   @keyframes roda { to { rotate:360deg; } }
   .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
