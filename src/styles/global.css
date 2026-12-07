@@ -69,14 +69,13 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .processo h3 { font-size:20px; font-weight:500; margin:0 0 8px; }
 .processo p { margin:0 0 8px; color:var(--meio); }
 /* perguntas */
-.faq { interpolate-size:allow-keywords; }
 .faq details { border-bottom:1px solid var(--line); }
 .faq summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:500; display:flex; justify-content:space-between; gap:16px; min-height:44px; }
 .faq summary::-webkit-details-marker { display:none; }
 .faq summary::after { content:'+'; color:var(--ot); font-size:20px; line-height:1; transition:rotate .25s var(--e); }
 .faq details[open] summary::after { rotate:45deg; }
-.faq details::details-content { height:0; overflow:clip; transition:height .25s var(--e), content-visibility .25s allow-discrete; }
-.faq details[open]::details-content { height:auto; }
+.faq details[open] p { animation:faq-abre .25s var(--e); }
+@keyframes faq-abre { from { opacity:0; transform:translateY(-4px); } }
 .faq p { margin:0 0 20px; max-width:36em; color:var(--meio); }
 /* botões: resposta ao toque e seta que aponta o caminho */
 .cta { transition:color .25s var(--e), border-color .25s ease, transform .16s var(--e); }
