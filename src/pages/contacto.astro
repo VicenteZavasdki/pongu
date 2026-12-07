@@ -125,9 +125,9 @@ import '../scripts/contacto-painel';</script>
   [aria-invalid=true] { border-color:var(--ot) !important; }
   .campo label { display:block; font-weight:500; margin-bottom:8px; }
 
-  .cards { display:grid; gap:10px; }
+  .cards { display:grid; gap:12px; }
   @media (min-width:560px) { .cards { grid-template-columns:1fr 1fr; } }
-  .card { position:relative; display:flex; align-items:center; gap:14px; min-height:56px; padding:14px 16px; border:1px solid var(--borda); border-radius:16px; background:var(--folha); cursor:pointer; transition:border-color 200ms ease, box-shadow 200ms ease, transform 140ms var(--e); -webkit-tap-highlight-color:transparent; }
+  .card { position:relative; display:flex; align-items:center; gap:16px; min-height:56px; padding:16px; border:1px solid var(--borda); border-radius:16px; background:var(--folha); cursor:pointer; transition:border-color 200ms ease, box-shadow 200ms ease, transform 140ms var(--e); -webkit-tap-highlight-color:transparent; }
   .card.so { grid-column:1/-1; }
   .card input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
   .card .tx { display:grid; gap:2px; }
@@ -173,7 +173,7 @@ import '../scripts/contacto-painel';</script>
   .estado:empty { display:none; }
   .estado:focus { outline:none; }
   .estado.erro-envio { animation:linha 200ms var(--e) both; padding:16px; border-radius:12px; border:1px solid var(--ot); background:var(--folha); }
-  .estado a { color:inherit; font-weight:600; display:inline-block; padding-block:10px; }
+  .estado a { color:inherit; font-weight:600; display:inline-block; padding-block:12px; }
   .nota { font-size:var(--t4, .9375rem); color:var(--meio); margin:0; }
   .nota a { color:inherit; display:inline-block; padding-block:12px; }
   .feito p { margin:0; font-size:1.125rem; max-width:44ch; }
@@ -185,7 +185,7 @@ import '../scripts/contacto-painel';</script>
   .painel .pd { margin:16px 0 0; font-size:14px; color:var(--claro); }
   .painel dl { margin:0; display:grid; }
   .painel dl:empty::before { content:'Ainda vazio. Vai-se preenchendo à medida que responde.'; color:var(--claro); font-size:15px; }
-  .painel :global(dl div) { padding:10px 0; border-top:1px solid var(--linha-escura); }
+  .painel :global(dl div) { padding:12px 0; border-top:1px solid var(--linha-escura); }
   .painel :global(dt) { font-size:13px; color:var(--claro); }
   .painel :global(dd) { margin:2px 0 0; overflow-wrap:anywhere; }
   .painel :global(dd.msg) { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
