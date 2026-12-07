@@ -3,7 +3,7 @@
 Atualizado a 7 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
-- pongu.pt = `main` (PR #46 + comentário #44, publicado a 7 dez). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
+- pongu.pt = `main` (PR #47, publicado a 7 dez). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
 - Preview: `npm run deploy:preview` → https://proposta.pongu.pages.dev
 - Navbar fixa (esconde ao descer), Contacto discreto só depois do 1.º ecrã, menu do telemóvel em ecrã inteiro.
 - Ficha da Tasca: interruptor + deslizar com o dedo (src/scripts/tasca.ts).
@@ -18,6 +18,7 @@ Atualizado a 7 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - Parágrafo da experiência no setor saiu do Sobre por engano (PR #26) e foi reposto (PR #30).
 - Auditorias Hallmark (7 dez, PR #41, issues #31–#40): borda dos campos a 3:1, cores em tokens, botão desativado visível, interruptor/FAQ só transform/opacity, títulos das secções maiores, topo da home cabe em 1280×800, sem travessões, espaçamento 4px. Relatório local: .hallmark/ (não vai para o git).
 - Auditoria ponytail (PR #46): o build falha se o script inline não tiver o hash no CSP; teste do formulário sem JS (14 casos).
+- Regras novas no DESIGN.md (PR #47): espaçamento em múltiplos de 4px; nunca travessão no texto visível (o build falha se houver). /termos/ sem travessão no CICAP.
 - Sem aurora nem brilho no botão (o Vicente não gostou: "não ficou com charme").
 
 ## Decisões tomadas
