@@ -1,0 +1,16 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+import { areas } from '../lib/conteudo';
+---
+<Interior title="O que fazemos" description="Áreas em que a Pongu pode trabalhar: apresentação, comunicação, captação e organização." intro="Trabalhamos em diferentes áreas do negócio. A solução depende do que precisa de ser melhorado, não de um pacote predefinido.">
+  {areas.map((a, i) => (
+    <section class="contentor grid scroll-mt-24 gap-6 border-t py-12 md:grid-cols-[1fr_1fr_1fr]" id={a.id}>
+      <h2 class="text-2xl font-medium"><span class="mr-3 text-laranja-texto tabular-nums">{String(i + 1).padStart(2, '0')}</span>{a.t}</h2>
+      <div><p class="etiqueta">O que inclui</p><ul class="m-0 grid list-none gap-1 p-0 text-meio">{a.c.map((x) => <li>{x}</li>)}</ul></div>
+      <div><p class="etiqueta">Objetivo</p><p class="m-0">{a.r}</p></div>
+    </section>
+  ))}
+  <section class="secao"><h2 class="text-secao font-medium">Pontual ou continuado</h2><p class="m-0 max-w-[34em] text-xl">Pode contratar um trabalho pontual, numa só área, ou acompanhamento continuado. Não precisa de contratar tudo.</p></section>
+  <Fim />
+</Interior>

@@ -1,0 +1,13 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; intro?: string }
+const { title, description, intro } = Astro.props;
+---
+<Base title={`${title} — Pongu`} {description}>
+  <header class="contentor pt-6 pb-16">
+    <nav aria-label="Está em"><ol class="m-0 mb-8 flex list-none flex-wrap items-center p-0 text-sm text-meio"><li><a href="/" class="inline-block py-3">Início</a></li><li aria-current="page" class="before:mx-3 before:content-['/']">{title}</li></ol></nav>
+    <h1 class="mb-8 text-titulo tracking-[-.04em]">{title}</h1>
+    {intro && <p class="max-w-[32em] text-xl">{intro}</p>}
+  </header>
+  <slot />
+</Base>

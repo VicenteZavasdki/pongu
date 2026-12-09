@@ -1,0 +1,9 @@
+---
+import Botao from './Botao.astro';
+import { mensagem, whatsappTexto } from '../lib/contacto';
+---
+<section class="contentor border-t pt-24 pb-32" aria-labelledby="fim">
+  <h2 id="fim" class="mb-6 max-w-[16em] text-[clamp(32px,5vw,56px)] leading-[1.05]">Quer ver o seu negócio como um cliente o vê?</h2>
+  <p class="mb-8 text-xl">A primeira conversa é gratuita. Se fizer sentido avançar, recebe um orçamento por escrito.</p>
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-4"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="ligacao" href={mensagem} rel="noopener">Ou por WhatsApp: {whatsappTexto}</a></div>
+</section>

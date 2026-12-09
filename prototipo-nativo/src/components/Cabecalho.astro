@@ -1,0 +1,15 @@
+---
+import MenuMovel from './MenuMovel.svelte';
+const aqui = Astro.url.pathname;
+const links: [string, string][] = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Como trabalhamos'], ['/sobre/', 'Sobre']];
+---
+<nav class="sticky top-0 z-50 bg-papel" aria-label="Principal">
+  <div class="contentor flex h-[72px] items-center justify-between gap-6 md:h-[88px]">
+    <a href="/" class="py-2" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg" alt="Pongu" width="120" height="32" class="h-8 w-auto" /></a>
+    <ul class="mr-auto ml-14 hidden list-none gap-7 p-0 text-[15px] md:flex">
+      {links.map(([h, t]) => <li><a href={h} class="inline-block py-4 text-meio no-underline transition-colors hover:text-tinta aria-[current=page]:text-tinta aria-[current=page]:font-medium" aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}
+    </ul>
+    <a href="/contacto/" class="hidden min-h-11 items-center rounded-full bg-tinta px-5 text-[15px] font-semibold text-papel no-underline md:inline-flex">Contacto</a>
+    <MenuMovel client:media="(max-width: 767px)" {links} {aqui} />
+  </div>
+</nav>

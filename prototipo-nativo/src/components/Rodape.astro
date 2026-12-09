@@ -1,0 +1,13 @@
+---
+import { email } from '../lib/contacto';
+---
+<footer class="border-t pt-10 pb-14 text-sm text-tinta/66">
+  <div class="contentor grid grid-cols-2 gap-6 md:grid-cols-[1.5fr_1fr_1fr] md:gap-8">
+    <div class="col-span-2 md:col-span-1"><img src="/brand/pongu-logo-claro.svg" alt="Pongu" width="90" height="24" class="h-6 w-auto" /><p class="mt-3">O seu negócio visto de fora. Melhorado por dentro.</p><p class="mt-3">Amarante, Portugal</p></div>
+    <nav aria-label="Páginas" class="flex flex-col items-start"><p class="mb-1 font-medium text-tinta">Páginas</p>
+      {[['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Como trabalhamos'], ['/sobre/', 'Sobre']].map(([h, t]) => <a href={h} class="inline-flex min-h-11 items-center no-underline hover:text-tinta">{t}</a>)}
+    </nav>
+    <div class="flex flex-col items-start"><p class="mb-1 font-medium text-tinta">Contacto</p><a href={`mailto:${email}`} class="inline-flex min-h-11 items-center no-underline hover:text-tinta">{email}</a><a href="/contacto/" class="inline-flex min-h-11 items-center no-underline hover:text-tinta">Formulário</a></div>
+  </div>
+  <div class="contentor mt-10">© {new Date().getFullYear()} Pongu</div>
+</footer>

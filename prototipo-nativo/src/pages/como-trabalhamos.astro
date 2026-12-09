@@ -1,0 +1,46 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+import { faq } from '../lib/conteudo';
+const etapas: { t: string; d: string; r: string[]; nota?: string }[] = [
+  { t: 'Observamos', d: 'Olhamos para o negócio como um cliente o vê: site, Google, redes sociais, menus e canais de contacto.', r: ['Análise da presença digital pública', 'Verificação da informação e comunicação', 'Identificação de possíveis pontos de fricção'] },
+  { t: 'Conversamos', d: 'Falamos consigo para perceber como o negócio funciona no dia a dia e o que mais o preocupa.', r: ['Compreensão do funcionamento do negócio', 'Contextualização dos problemas', 'Identificação das prioridades do responsável'] },
+  { t: 'Identificamos', d: 'Juntamos o que observámos e o que nos contou num diagnóstico claro.', r: ['Problemas identificados', 'Oportunidades de melhoria', 'Priorização por impacto, esforço e viabilidade'] },
+  { t: 'Propomos', d: 'Entregamos um documento com tudo o que propomos fazer. Só avançamos depois da sua aprovação.', r: ['Trabalho a realizar', 'Objetivos', 'Entregáveis', 'Prazo estimado', 'Preço', 'O que está incluído', 'O que fica excluído'], nota: 'A execução só começa depois de aprovar a proposta.' },
+  { t: 'Implementamos', d: 'Fazemos o trabalho acordado e validamos consigo antes de dar por concluído.', r: ['Desenvolvimento da solução acordada', 'Validação consigo', 'Ajustes dentro do âmbito definido'] },
+  { t: 'Acompanhamos', d: 'Depois da entrega, verificamos se a mudança está a funcionar como esperado.', r: ['Avaliação segundo critérios acordados', 'Identificação de problemas', 'Recomendações e próximos passos'], nota: 'Não garantimos resultados. Avaliamos com honestidade o que mudou e o que ainda pode ser feito.' },
+];
+const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Interior title="Como trabalhamos" description="O método da Pongu em seis etapas e o que recebe em cada uma." intro="Seis etapas. Em cada uma sabe o que acontece e o que recebe. Nada avança sem a sua aprovação.">
+  <section class="secao">
+    <h2 class="text-secao font-medium">As etapas</h2>
+    <ol class="m-0 list-none p-0">
+      {etapas.map((e, i) => (
+        <li class="grid grid-cols-[48px_1fr] gap-x-4 border-t py-6">
+          <span class="font-medium text-laranja-texto tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="mb-2 text-xl font-medium">{e.t}</h3>
+            <p class="mb-4 text-meio">{e.d}</p>
+            <p class="etiqueta">O que recebe</p>
+            <ul class="m-0 grid list-disc gap-1 pl-5">{e.r.map((x) => <li>{x}</li>)}</ul>
+            {e.nota && <p class="mt-4 font-semibold">{e.nota}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="secao" aria-labelledby="faq">
+    <h2 id="faq" class="text-secao font-medium">Perguntas frequentes</h2>
+    <div>
+      {faq.map(([q, a]) => (
+        <details class="group border-b">
+          <summary class="flex min-h-11 cursor-pointer list-none justify-between gap-4 py-4 font-medium after:text-xl after:leading-none after:text-laranja-texto after:transition-transform after:content-['+'] group-open:after:rotate-45 [&::-webkit-details-marker]:hidden">{q}</summary>
+          <p class="mt-0 mb-5 max-w-[36em] text-meio">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <Fim />
+  <script type="application/ld+json" set:html={JSON.stringify(ldFaq)} />
+</Interior>

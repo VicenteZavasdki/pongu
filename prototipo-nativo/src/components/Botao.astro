@@ -1,0 +1,10 @@
+---
+// Botão de ação principal: pílula com disco laranja e seta.
+interface Props { href: string; class?: string }
+const { href, class: extra } = Astro.props;
+---
+<a {href} class:list={['group relative isolate inline-flex h-11 items-center gap-3 overflow-hidden rounded-full border border-tinta/40 pl-5 pr-2 text-[15px] font-semibold whitespace-nowrap no-underline transition-[color,transform] duration-300 ease-suave active:scale-97 pointer-fine:hover:text-papel focus-visible:text-papel', extra]}>
+  <span class="absolute right-2 top-[5px] -z-10 size-8 scale-0 rounded-full bg-tinta transition-transform duration-300 ease-suave pointer-fine:group-hover:scale-[16] group-focus-visible:scale-[16]"></span>
+  <slot />
+  <i class="grid size-8 place-items-center rounded-full bg-laranja text-tinta" aria-hidden="true"><svg class="size-4 fill-none stroke-current stroke-2 transition-transform duration-200 ease-suave pointer-fine:group-hover:translate-x-0.5 pointer-fine:group-hover:-translate-y-0.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i>
+</a>

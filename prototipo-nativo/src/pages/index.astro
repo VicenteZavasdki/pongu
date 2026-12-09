@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Botao from '../components/Botao.astro';
+import Ficha from '../components/Ficha.svelte';
+import Fim from '../components/Fim.astro';
+const perguntas = [
+  'Quem procura o seu negócio no Google consegue encontrar a informação certa?',
+  'O menu online corresponde ao que realmente serve?',
+  'Os pedidos dos clientes chegam por demasiados canais?',
+  'Sabe quais são as tarefas que mais tempo retiram à sua equipa?',
+];
+const areas = [
+  { t: 'Presença e apresentação', d: 'Como o negócio aparece online e o que os clientes encontram quando o procuram.', s: 'apresentacao' },
+  { t: 'Comunicação e relação com clientes', d: 'Como os clientes falam consigo e como recebem resposta.', s: 'comunicacao' },
+  { t: 'Captação de oportunidades', d: 'Como chegam novos clientes, encomendas e reservas.', s: 'captacao' },
+  { t: 'Organização e melhoria de processos', d: 'Tarefas repetidas, informação dispersa e tempo que se pode recuperar.', s: 'organizacao' },
+];
+---
+<Base title="Pongu — o seu negócio visto de fora, melhorado por dentro">
+  <header class="contentor pt-8 pb-20">
+    <h1 class="mb-12 text-titulo tracking-[-.04em]">O seu negócio visto de fora. <span class="text-meio">Melhorado por dentro.</span></h1>
+    <div class="grid items-start gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <Ficha client:visible />
+      <div class="grid gap-6">
+        <p class="m-0 text-xl">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes.</p>
+        <p class="m-0 border-l-3 border-laranja pl-3 font-semibold">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-4"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="ligacao" href="/como-trabalhamos/">Como trabalhamos</a></div>
+      </div>
+    </div>
+  </header>
+  <section class="secao" aria-labelledby="p1">
+    <h2 id="p1" class="text-secao font-medium">Perguntas para começar</h2>
+    <ol class="m-0 list-none p-0">{perguntas.map((p) => <li class="border-b py-4 text-xl leading-snug">{p}</li>)}</ol>
+  </section>
+  <section class="secao" aria-labelledby="p2">
+    <h2 id="p2" class="text-secao font-medium">Não precisa de saber onde está o problema</h2>
+    <div><p class="m-0 max-w-[34em] text-xl">Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva.</p><p class="mt-4 max-w-[34em] text-meio">Começamos por observar e conversar. O diagnóstico é trabalho nosso, não seu.</p></div>
+  </section>
+  <section class="secao" aria-labelledby="p3">
+    <h2 id="p3" class="text-secao font-medium">Como podemos ajudar</h2>
+    <div>
+      <ul class="m-0 mb-4 list-none p-0">{areas.map((a) => <li class="border-b py-4 text-xl"><a class="ligacao py-0" href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p class="mt-1 text-base text-meio">{a.d}</p></li>)}</ul>
+      <a class="ligacao" href="/o-que-fazemos/">Ver o que fazemos</a>
+    </div>
+  </section>
+  <Fim />
+</Base>

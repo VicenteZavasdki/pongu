@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Identidade Pongu: única fonte de cores, tipos e movimento */
+@theme {
+  --font-sans: "Space Grotesk Variable", system-ui, sans-serif;
+  --color-tinta: #111111;
+  --color-laranja: #FF5A1F;
+  --color-laranja-texto: #BF3A06;
+  --color-papel: #F4F1EA;
+  --color-folha: #FDFBF7;
+  --color-cinza: #ECE8E0;
+  --color-meio: #55504a;
+  --color-borda: #8a847b;
+  --color-claro: #c4bfb5;
+  --color-linha: rgb(17 17 17 / .12);
+  --color-linha-escura: rgb(244 241 234 / .18);
+  --ease-suave: cubic-bezier(.22, 1, .36, 1);
+  --text-titulo: clamp(44px, 8vw, 96px);
+  --text-titulo--line-height: .95;
+  --text-secao: clamp(28px, 3vw, 36px);
+  --text-pergunta: clamp(1.375rem, 5vw, 1.75rem);
+  --animate-entra: entra 240ms var(--ease-suave) both;
+  --animate-entra-tras: entra-tras 240ms var(--ease-suave) both;
+  --animate-surge: surge 200ms var(--ease-suave) both;
+  @keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes entra-tras { from { opacity: 0; transform: translateY(-12px); } }
+  @keyframes surge { from { opacity: 0; transform: translateY(4px); } }
+}
+
+@layer base {
+  html { @apply bg-papel text-tinta antialiased scroll-smooth motion-reduce:scroll-auto; overflow-x: clip; }
+  body { @apply font-sans leading-relaxed; }
+  h1, h2, h3 { @apply font-semibold tracking-tight text-balance; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-laranja-texto; }
+  *, ::before, ::after { border-color: var(--color-linha); }
+}
+
+/* Peças repetidas com várias regras ligadas: ficam aqui com nome */
+@utility contentor { @apply mx-auto max-w-[1248px] px-6; }
+@utility secao { @apply contentor grid gap-8 border-t py-12 md:grid-cols-[1fr_2fr]; }
+@utility ligacao { @apply inline-block py-3 font-medium underline decoration-laranja decoration-[1.5px] underline-offset-[5px] transition-all hover:decoration-tinta pointer-fine:hover:underline-offset-8; }
+@utility etiqueta { @apply mb-3 inline-flex items-center gap-2 text-[13px] font-medium text-meio before:size-1.5 before:rounded-full before:bg-laranja; }
