@@ -1,0 +1,39 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+
+const situacoes: [string, string, string, string][] = [
+  ['Horários desatualizados no Google', 'O Google mostra um horário antigo, um feriado sem ajuste ou um dia de folga que já mudou.', 'Um cliente pode deslocar-se e encontrar a porta fechada, ou desistir de vir quando estava aberto.', 'Rever o perfil no Google e combinar quem atualiza os horários e quando.'],
+  ['Menu digital diferente do atual', 'O menu no site ou no QR code tem pratos e preços que já não se praticam.', 'Gera pedidos que não podem ser servidos e conversas desconfortáveis sobre preços à mesa.', 'Ter um único menu de referência e uma forma simples de o atualizar em todos os sítios.'],
+  ['Pedidos de catering sem processo consistente', 'Os pedidos chegam por telefone, mensagem ou e-mail e cada um é tratado de maneira diferente.', 'Faltam dados, as respostas demoram e é fácil esquecer um pormenor ou um pedido.', 'Um formulário ou lista de perguntas fixa e um sítio único onde os pedidos ficam registados.'],
+  ['A equipa responde sempre às mesmas perguntas', 'Estacionamento, reservas, opções sem glúten, animais: as mesmas dúvidas repetem-se por telefone e mensagem.', 'Ocupa tempo da equipa em horas de serviço e as respostas nem sempre são iguais.', 'Reunir as respostas num só lugar, visível no site e no Google, e partilhá-las com a equipa.'],
+  ['O responsável não sabe de onde chegam os pedidos', 'Há reservas e encomendas, mas ninguém sabe se vieram do Google, das redes sociais ou de passagem.', 'Sem esta informação, é difícil decidir onde vale a pena investir tempo ou dinheiro.', 'Uma forma simples de registar a origem dos pedidos, sem complicar o trabalho da equipa.'],
+  ['Informação importante espalhada por vários canais', 'Contactos, encomendas e avisos estão divididos entre WhatsApp, cadernos, e-mail e a memória de alguém.', 'Quando essa pessoa falta, a informação perde-se ou fica difícil de encontrar.', 'Escolher onde cada tipo de informação deve ficar e combinar isso com a equipa.'],
+];
+---
+<Interior title="Restauração" description="Situações comuns em restaurantes, cafés e bares que a Pongu sabe observar." oferta="A primeira conversa é gratuita e pode ser no seu restaurante. Vemos o Google, o menu e a forma como chegam os pedidos, e deixamos um orçamento por escrito, feito à medida." intro="É a nossa primeira especialização, porque conhecemos o setor por dentro. Cada restaurante tem necessidades diferentes e nem todos têm estes problemas: um bar cheio à noite não é um restaurante cheio ao almoço. São situações que costumamos encontrar.">
+  <section class="wrap split">
+    <h2>Situações que reconhece</h2>
+    <div class="casos">
+      {situacoes.map(([t, a, p, m]) => (
+        <article>
+          <h3>{t}</h3>
+          <dl>
+            <dt class="etiqueta">O que acontece</dt><dd>{a}</dd>
+            <dt class="etiqueta">Porque pode ser um problema</dt><dd>{p}</dd>
+            <dt class="etiqueta">Que melhoria pode fazer sentido</dt><dd>{m}</dd>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Fim />
+</Interior>
+<style>
+  .casos article { border-top:1px solid var(--line); padding:24px 0 28px; }
+  .casos h3 { font-size:20px; font-weight:500; margin:0 0 16px; line-height:1.3; }
+  .casos dl { margin:0; }
+  .casos dt { display:block; margin:0 0 4px; }
+  .casos dd { margin:0 0 16px; max-width:34em; line-height:1.5; }
+  .casos dd:last-child { margin-bottom:0; }
+</style>

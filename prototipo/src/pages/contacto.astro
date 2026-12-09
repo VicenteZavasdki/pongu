@@ -1,0 +1,19 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Contacto from '../components/Contacto.svelte';
+import { email } from '../data/contacto';
+---
+<Interior title="Contacto" description="Marcar uma primeira conversa com a Pongu." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
+  <div class="wrap">
+    <noscript><style>.ssr-so-sem-js{display:grid!important}.ssr-so-com-js{display:none!important}</style></noscript>
+    <Contacto client:load email={email} />
+    <section class="max-w-[600px] pb-32" aria-labelledby="depois-t">
+      <h2 id="depois-t">O que acontece depois</h2>
+      <ol class="m-0 pl-5 grid gap-2 list-decimal">
+        <li>Respondemos normalmente no próximo dia útil.</li>
+        <li>Marcamos uma primeira conversa, gratuita e sem compromisso. Se for perto, pode ser à volta de um café.</li>
+        <li>Se fizer sentido, segue uma proposta escrita.</li>
+      </ol>
+    </section>
+  </div>
+</Interior>

@@ -1,0 +1,107 @@
+---
+import Botao from './Botao.astro';
+---
+<header class="wrap topo">
+  <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
+  <div class="grelha">
+  <figure class="ficha" data-estado="antes" aria-label="Exemplo do que um cliente vê no Google, antes e depois da Pongu">
+    <div class="seg" role="group" aria-label="Ver a ficha" hidden><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
+    <div class="pilha">
+    <div class="cartao antes">
+      <p class="nome">Tasca do Exemplo</p>
+      <p class="meta"><span class="nota">4,3</span> <span class="est" aria-hidden="true">●●●●○</span> 212 avaliações</p>
+      <p class="meta">Restaurante · Amarante</p>
+      <dl>
+        <div><dt>Horário</dt><dd>Domingo: aberto até às 22:00</dd><dd class="rev">fecha às 15:00 desde maio</dd></div>
+        <div><dt>Menu</dt><dd>pdf · atualizado em 2022</dd><dd class="rev">preços antigos</dd></div>
+        <div><dt>Fotos</dt><dd class="fotos" aria-hidden="true"><i></i><i></i><i></i></dd><dd class="rev">nenhuma dos pratos</dd></div>
+      </dl>
+    </div>
+    <div class="cartao depois" aria-hidden="true">
+      <p class="nome">Tasca do Exemplo</p>
+      <p class="meta"><span class="nota">4,3</span> <span class="est" aria-hidden="true">●●●●○</span> 212 avaliações</p>
+      <p class="meta">Restaurante · Amarante</p>
+      <dl>
+        <div><dt>Horário</dt><dd>Domingo: das 12:00 às 15:00</dd><dd class="ok">certo e confirmado</dd></div>
+        <div><dt>Menu</dt><dd>online · desta semana</dd><dd class="ok">com preços e pratos do dia</dd></div>
+        <div><dt>Fotos</dt><dd class="fotos"><span class="f p1"><small>Arroz de pato</small></span><span class="f p2"><small>Bacalhau à Brás</small></span><span class="f p3"><small>Pudim caseiro</small></span></dd><dd class="ok">fotos dos pratos</dd></div>
+      </dl>
+    </div>
+    </div>
+    <figcaption>Restaurante fictício. Deslize a ficha para ver a diferença.</figcaption>
+  </figure>
+  <div class="corpo">
+    <p class="sub">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes.</p>
+    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
+    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
+  </div>
+  </div>
+</header>
+<style>
+  .topo { position:relative; isolation:isolate; padding-top:32px; padding-bottom:96px; }
+  h1 { font-size:clamp(40px,6vw,80px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
+  .l1, .l2 { display:block; }
+  .l2 { color:var(--meio); }
+  .grelha { margin-top:40px; display:grid; grid-template-columns:minmax(0,1fr); gap:48px; align-items:start; }
+  @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:clamp(40px,6vw,96px); } }
+  .corpo { max-width:560px; }
+  @media (min-width:900px) { .corpo { padding-top:64px; } }
+  @media (max-width:899px) { .corpo { order:-1; } }
+  /* momento: a ficha do Google vista de fora, com notas de revisão */
+  .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
+  .grelha > * { min-width:0; }
+  .cartao dl div > * { min-width:0; }
+  .cartao { background:var(--folha); border:1px solid var(--line); border-radius:16px; padding:20px 24px; box-shadow:var(--sombra-cartao); }
+  .nome { margin:0; font-size:20px; font-weight:500; }
+  .meta { margin:4px 0 0; color:var(--meio); font-size:14px; font-variant-numeric:tabular-nums; }
+  .nota { color:var(--k); font-weight:500; }
+  .est { color:var(--meio); }
+  .cartao dl { margin:16px 0 0; display:grid; }
+  .cartao dl div { display:grid; grid-template-columns:64px 1fr; column-gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14px; }
+  .cartao dt { color:var(--meio); grid-row:1 / 3; }
+  .cartao dd { margin:0; }
+  .rev { margin-top:4px !important; color:var(--ot); font-weight:500; text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:4px; }
+  .fotos { display:flex; gap:4px; }
+  .fotos i { width:40px; height:28px; border-radius:4px; background:var(--veu-2); }
+  /* antes / com a Pongu: as duas fichas sobrepostas; o interruptor troca-as */
+  .ficha { position:relative; }
+  .pilha { display:grid; touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+  .pilha > .cartao { grid-area:1/1; }
+  /* o "com a Pongu" cobre o "antes" a partir da direita; o dedo controla o corte 1:1 */
+  .depois { clip-path:inset(0 0 0 100% round 16px); transition:clip-path 320ms var(--e); }
+  .ficha[data-estado=depois] .depois { clip-path:inset(0 0 0 0 round 16px); }
+  .ficha[data-arrasto] .depois { transition:none; }
+  .ficha[data-arrasto] .depois :is(.ok, .fotos .f) { opacity:1; transform:none; transition:none; }
+  @media (prefers-reduced-motion: reduce) { .depois { transition:clip-path 1ms; } }
+  /* com a Pongu: as correções assentam em escada */
+  .depois .ok, .depois .fotos .f { opacity:0; transform:translateY(4px); transition:opacity 200ms var(--e), transform 200ms var(--e); }
+  .ficha[data-estado=depois] .depois :is(.ok, .fotos .f) { opacity:1; transform:none; }
+  .depois dl div:nth-child(2) .ok { transition-delay:40ms; }
+  .depois .fotos .f:nth-child(1) { transition-delay:80ms; } .depois .fotos .f:nth-child(2) { transition-delay:120ms; } .depois .fotos .f:nth-child(3) { transition-delay:160ms; }
+  .depois dl div:nth-child(3) .ok { transition-delay:200ms; }
+  @media (prefers-reduced-motion: reduce) { .depois .ok, .depois .fotos .f { transform:none; } }
+  .ok { margin-top:4px !important; color:var(--verde); font-weight:500; }
+  .ok::before { content:'✓ '; }
+  .fotos .f { position:relative; flex:1 1 0; min-width:0; max-width:76px; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 8px; box-sizing:border-box; }
+  .fotos .f small { color:var(--folha); font-size:11px; line-height:1.1; font-weight:500; text-shadow:var(--sombra-texto); }
+  .p1 { background:var(--foto-1); }
+  .p2 { background:var(--foto-2); }
+  .p3 { background:var(--foto-3); }
+  .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:4px; border-radius:99px; background:var(--veu); font-size:12px; }
+  .seg[hidden] { display:none; }
+  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+  .seg button[aria-pressed=true] { color:var(--k); }
+  .seg button:active { transform:scale(.97); }
+  @media (hover:hover) and (pointer:fine) { .seg button[aria-pressed=false]:hover { color:var(--k); } }
+  .seg button:focus-visible { outline:2px solid var(--ot); outline-offset:2px; }
+  .seg i.sem { transition:none; }
+  .seg i { position:absolute; top:4px; bottom:4px; left:4px; border-radius:99px; background:var(--folha); box-shadow:var(--sombra-pilula); transition:transform 220ms var(--e); }
+  @media (prefers-reduced-motion: reduce) { .seg i { transition:none; } }
+  figcaption { margin-top:12px; font-size:14px; color:var(--meio); }
+  .sub { font-size:20px; line-height:1.5; margin:0 0 12px; }
+  .oferta { font-weight:600; margin:0 0 32px; }
+  .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
+  @media (max-width:760px) { .topo { padding-top:24px; padding-bottom:64px; } .grelha { margin-top:32px; } }
+</style>
+<script>
+import '../scripts/tasca';</script>

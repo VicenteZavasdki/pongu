@@ -1,0 +1,16 @@
+@import "tailwindcss" source("../");
+@theme {
+  --color-k: #111111; --color-o: #FF5A1F; --color-c: #F4F1EA; --color-folha: #FDFBF7;
+  --color-meio: #55504a; --color-ot: #BF3A06; --color-borda: #8a847b; --color-claro: #c4bfb5;
+  --color-cinza: #ECE8E0; --color-linha: rgb(17 17 17 / .12); --color-linha-escura: rgb(244 241 234 / .18);
+  --ease-p: cubic-bezier(.22,1,.36,1);
+  --animate-entra: entra 240ms var(--ease-p) both;
+  --animate-entra-r: entra-r 240ms var(--ease-p) both;
+  --animate-linha: linha 200ms var(--ease-p) both;
+  @keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes entra-r { from { opacity: 0; transform: translateY(-12px); } }
+  @keyframes linha { from { opacity: 0; transform: translateY(4px); } }
+}
+@layer base { *, ::before, ::after { border-color: var(--color-linha); } }
+/* Antes de hidratar mostra o modo passo-a-passo (evita salto); sem JS, o <noscript> repõe o formulário completo */
+.ssr-so-sem-js { display: none !important; }

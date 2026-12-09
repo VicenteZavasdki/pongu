@@ -1,0 +1,23 @@
+{
+  "name": "pongu-site",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "bunx --bun astro dev",
+    "build": "bunx --bun astro build && bun scripts/markdown.mjs && bun scripts/verificar-privado.mjs",
+    "preview": "astro preview",
+    "deploy:preview": "npm run build && npx wrangler pages deploy dist --project-name pongu --branch proposta --commit-dirty=true",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name pongu --branch main",
+    "estado": "node scripts/estado.mjs",
+    "test": "node scripts/contacto.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.6",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "svelte": "^5.60.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
