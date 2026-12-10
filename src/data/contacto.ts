@@ -24,5 +24,46 @@ export const areas = [
   ['processos', 'Processos e automação'],
   ['nao-sei', 'Ainda não sei. Preciso de ajuda a identificar.'],
 ] as const;
+export const zonas = [
+  ['amarante', 'Amarante'],
+  ['porto', 'Porto'],
+  ['vila-real', 'Vila Real'],
+  ['outro', 'Outro'],
+] as const;
+export const prazos = [
+  ['ja', 'Já'],
+  ['proximos-meses', 'Nos próximos meses'],
+  ['a-explorar', 'Só a explorar'],
+] as const;
+export const origens = [
+  ['recomendacao', 'Recomendação'],
+  ['parceiro', 'Parceiro'],
+  ['google', 'Google'],
+  ['redes', 'Redes sociais'],
+  ['outro', 'Outro'],
+  ['nao-dizer', 'Prefiro não dizer'],
+] as const;
+
+export const PASSOS = ['negocio', 'areas', 'zona', 'prazo', 'nome', 'contacto', 'extra', 'resumo'] as const;
+export type Passo = (typeof PASSOS)[number];
+
+// Pré-preenchimento pelo link (?negocio=, ?area=, ?origem=): só vale um valor que seja exatamente uma chave da lista.
+export function lerLink(search: string): { negocio?: string; area?: string; origem?: string } {
+  const p = new URLSearchParams(search);
+  const aceita = (k: string, lista: readonly (readonly string[])[]) => {
+    const v = p.get(k);
+    return v !== null && lista.some((x) => x[0] === v) ? v : undefined;
+  };
+  const r = { negocio: aceita('negocio', negocios), area: aceita('area', areas), origem: aceita('origem', origens) };
+  return Object.fromEntries(Object.entries(r).filter(([, v]) => v !== undefined));
+}
+
+// "Pergunta X de N": N conta só perguntas (sem o resumo nem os passos saltados).
+export function contador(passo: string, saltados: readonly string[]): { x: number; n: number } | null {
+  const perguntas = PASSOS.filter((q) => q !== 'resumo' && !saltados.includes(q));
+  const x = perguntas.indexOf(passo as Passo) + 1;
+  return x ? { x, n: perguntas.length } : null;
+}
+
 // Mesma regra no browser e no servidor.
 export const RE_EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;
