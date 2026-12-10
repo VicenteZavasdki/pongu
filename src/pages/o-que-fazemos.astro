@@ -11,7 +11,7 @@ import { areas } from '../data/conteudo';
       <div><p class="etiqueta">Objetivo</p><p>{a.r}</p></div>
     </section>
   ))}
-  <section class="wrap split laranja">
+  <section class="wrap split bloco-laranja">
     <h2>Pontual ou continuado</h2>
     <p class="lead">Pode contratar um trabalho pontual, numa só área, ou acompanhamento continuado. Não precisa de contratar tudo.</p>
   </section>
@@ -22,10 +22,5 @@ import { areas } from '../data/conteudo';
   h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; font-stretch:105%; line-height:1.02; letter-spacing:-.025em; }
   h2 span { display:block; color:var(--ot); font-size:clamp(56px,8vw,112px); font-weight:600; line-height:.85; letter-spacing:-.04em; margin-bottom:16px; font-variant-numeric:tabular-nums; }
   ul { margin:0; padding-left:20px; } li { margin-bottom:8px; } .area p:not(.etiqueta) { margin:0; }
-  /* Único bloco laranja da página, a toda a largura. */
-  .laranja { background:var(--o); box-shadow:0 0 0 100vmax var(--o); clip-path:inset(0 -100vmax); padding-top:80px; padding-bottom:80px; }
-  .laranja h2 { font-size:clamp(40px,6vw,88px); font-weight:650; font-stretch:112.5%; line-height:.98; }
-  .laranja { grid-template-columns:1fr; gap:24px; }
-  .laranja .lead { color:var(--k); }
-  @media (max-width:900px) { .area { grid-template-columns:1fr; gap:24px; padding-top:48px; padding-bottom:48px; } .laranja { padding-top:64px; padding-bottom:64px; } }
+  @media (max-width:900px) { .area { grid-template-columns:1fr; gap:24px; padding-top:48px; padding-bottom:48px; } }
 </style>

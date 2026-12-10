@@ -35,7 +35,15 @@ a { color:inherit; }
 section[id], section[aria-labelledby] { scroll-margin-top:96px; }
 .split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
 .faixa + .split { border-top:0; }
-.split h2 { font-size:clamp(28px,3vw,36px); font-weight:500; line-height:1.2; }
+.split h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; font-stretch:105%; line-height:1.02; letter-spacing:-.025em; }
+/* Blocos de cor a toda a largura: no máximo um laranja por página (DESIGN.md). */
+.bloco-laranja, .bloco-escuro { grid-template-columns:1fr; gap:24px; border-top:0; padding-top:80px; padding-bottom:80px; clip-path:inset(0 -100vmax); }
+.bloco-laranja { background:var(--o); box-shadow:0 0 0 100vmax var(--o); color:var(--k); }
+.bloco-escuro { background:var(--k); box-shadow:0 0 0 100vmax var(--k); color:var(--c); }
+.bloco-laranja h2, .bloco-escuro h2 { font-size:clamp(40px,6vw,88px); font-weight:650; font-stretch:112.5%; line-height:.98; }
+.bloco-laranja .lead, .bloco-escuro .lead { color:inherit; }
+.bloco-laranja + *, .bloco-escuro + * { border-top:0; }
+@media (max-width:900px) { .bloco-laranja, .bloco-escuro { padding-top:64px; padding-bottom:64px; } }
 h3 { font-size:var(--t3); line-height:1.4; }
 .lead { margin:0; font-size:var(--t3); max-width:34em; }
 /* botão que enche de tinta */
