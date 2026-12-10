@@ -47,7 +47,7 @@ Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
 ## Próximos passos
-1. Novo design no ramo `novo-design` (PR #68, rascunho; preview proposta.pongu.pages.dev): Mona Sans com preload, página inicial com movimento ligado ao scroll e capas presas (computador), títulos por intenção de pesquisa, páginas interiores com o sistema novo. Falta: revisão do Vicente no telemóvel, teste no iPhone (#64), conjuntos estilísticos (#65), depois publicar (#61) só com ordem dele. Dependabot (#66): esperar nova versão do svgo.
+1. Novo design publicado em pongu.pt a 10 dez (PR #68). Falta: teste num iPhone real (#64), registo no Search Console e Bing (#62, Vicente). Dependabot (#66): esperar nova versão do svgo.
 2. Reverificar o nível do Cloudflare Agent Readiness (a instância "Search for agents" foi apagada a 10 dez).
 - Adiado pelo Vicente (10 dez): falhas dos 10 restaurantes no Google Maps, visitas aos donos, modelo de preço, conselho, fase 2/3 do plano r5.
 
