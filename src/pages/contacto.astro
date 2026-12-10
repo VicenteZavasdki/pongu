@@ -1,33 +1,30 @@
 ---
 import Interior from '../layouts/Interior.astro';
-import { email, negocios, areas } from '../data/contacto';
+import { email, negocios, areas, zonas, prazos, origens, mensagem, whatsappTexto } from '../data/contacto';
+import { createHash } from 'node:crypto';
 
 const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg>';
-import { createHash } from 'node:crypto';
-// Script inline: o hash entra sozinho na CSP do Astro (security.csp).
-const modoPassos = '/* CSP: o hash deste script está em public/_headers; se o mudares, atualiza-o. Aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples */ var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);';
-Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(modoPassos).digest('base64')}`);
+// Scripts inline: o Astro calcula o hash de cada um com insertScriptHash e junta-o sozinho à CSP (security.csp); mudar o texto não pede nenhuma ação manual.
+// 1.º: aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples.
+const modoPassos = 'var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);';
+// 2.º: com ?negocio= válido, marca o rádio e abre já o passo 2, sem o salto visível do passo 1 (o script de módulo corre depois do primeiro desenho).
+const prePasso = `var N=${JSON.stringify(negocios.map((x) => x[0]))},v=new URLSearchParams(location.search).get("negocio"),f=document.getElementById("contacto");if(v!==null&&N.indexOf(v)>-1){f.querySelectorAll("input[name=negocio]").forEach(function(i){i.checked=i.value===v});f.querySelector('[data-passo=negocio]').removeAttribute("data-ativo");f.querySelector('[data-passo=areas]').setAttribute("data-ativo","")}`;
+for (const s of [modoPassos, prePasso]) Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(s).digest('base64')}`);
 ---
 <Interior title="Contacto" seo="Contacto: primeira conversa gratuita em Amarante" description="Marque uma primeira conversa gratuita com a Pongu, em Amarante, Porto ou Vila Real." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
   <div class="wrap dividido">
   <aside class="painel" aria-hidden="true"><p class="pt">O seu pedido</p><dl id="espelho"></dl></aside>
-  <form class="pf" id="contacto" data-email={email} method="post" action="/api/contacto" novalidate>
-    <div id="progresso" class="prog" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" hidden><i></i></div>
+  <form class="pf" id="contacto" data-email={email} data-wa={mensagem} data-wa-texto={whatsappTexto} method="post" action="/api/contacto" novalidate>
+    <div id="progresso" class="prog" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" hidden><i></i></div>
   <script is:inline set:html={modoPassos} />
 
-    <p id="enviado" class="aviso">Pedido recebido. Obrigado pelo seu contacto: vamos responder através do meio que escolheu.</p>
+    <p id="enviado" class="aviso">Pedido recebido. Obrigado pelo seu contacto: vamos responder através do meio que escolheu. Enquanto espera, veja <a href="/como-trabalhamos/">como trabalhamos</a>.</p>
     <p id="erro" class="aviso estado erro-envio">Não foi possível enviar o pedido. Confirme que respondeu a todas as perguntas e tente novamente, ou escreva-nos para <a href={`mailto:${email}`}>{email}</a>.</p>
 
     <div class="palco">
-    <section data-passo="nome" data-ativo aria-labelledby="q-nome">
-      <h2 id="q-nome" class="q"><label for="f-nome">Antes de mais, como se chama?</label></h2>
-      <input id="f-nome" name="nome" required maxlength="80" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="e-nome" />
-      <p class="erro" role="alert" id="e-nome" data-erro="nome"></p>
-    </section>
-
-    <section data-passo="negocio" aria-labelledby="q-negocio">
+    <section data-passo="negocio" data-ativo aria-labelledby="q-negocio">
       <fieldset aria-describedby="e-negocio">
-        <legend id="q-negocio" class="q">Que tipo de negócio tem?</legend>
+        <legend id="q-negocio" class="q"><span class="n" data-n hidden></span>Que tipo de negócio tem?</legend>
         <div class="cards">
           {negocios.map(([v, t, s]) => (
             <label class="card"><input type="radio" name="negocio" value={v} required /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b><small>{s}</small></span></label>
@@ -39,7 +36,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(modoPassos).di
 
     <section data-passo="areas" aria-labelledby="q-areas">
       <fieldset aria-describedby="h-areas e-areas">
-        <legend id="q-areas" class="q">O que gostaria de melhorar no seu negócio?</legend>
+        <legend id="q-areas" class="q"><span class="n" data-n hidden></span>O que gostaria de melhorar no seu negócio?</legend>
         <p class="ajuda" id="h-areas">Pode escolher mais do que uma opção.</p>
         <div class="cards">
           {areas.map(([v, t]) => (
@@ -50,19 +47,53 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(modoPassos).di
       <p class="erro" role="alert" id="e-areas" data-erro="areas"></p>
     </section>
 
-    <section data-passo="meio" aria-labelledby="q-meio">
+    <section data-passo="zona" aria-labelledby="q-zona">
+      <fieldset aria-describedby="e-zona">
+        <legend id="q-zona" class="q"><span class="n" data-n hidden></span>Onde fica o seu negócio?</legend>
+        <div class="cards">
+          {zonas.map(([v, t]) => (
+            <label class="card"><input type="radio" name="zona" value={v} required /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b></span></label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="erro" role="alert" id="e-zona" data-erro="zona"></p>
+    </section>
+
+    <section data-passo="prazo" aria-labelledby="q-prazo">
+      <fieldset aria-describedby="e-prazo">
+        <legend id="q-prazo" class="q"><span class="n" data-n hidden></span>Para quando precisa?</legend>
+        <div class="cards uma">
+          {prazos.map(([v, t]) => (
+            <label class="card"><input type="radio" name="prazo" value={v} required /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b></span></label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="erro" role="alert" id="e-prazo" data-erro="prazo"></p>
+    </section>
+
+    <section data-passo="nome" aria-labelledby="q-nome">
+      <h2 id="q-nome" class="q"><span class="n" data-n hidden></span>Como se chama?</h2>
+      <div class="campo-f">
+        <label for="f-nome">O seu nome</label>
+        <input id="f-nome" name="nome" required maxlength="80" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="e-nome" />
+        <p class="erro" role="alert" id="e-nome" data-erro="nome"></p>
+      </div>
+      <div class="campo-f">
+        <label for="f-negocio-nome">Nome do negócio <span class="opc">(opcional)</span></label>
+        <input id="f-negocio-nome" name="nomeNegocio" maxlength="80" autocomplete="organization" autocapitalize="words" enterkeyhint="next" aria-describedby="e-nomeNegocio" />
+        <p class="erro" role="alert" id="e-nomeNegocio" data-erro="nomeNegocio"></p>
+      </div>
+    </section>
+
+    <section data-passo="contacto" aria-labelledby="q-contacto">
       <fieldset aria-describedby="e-meio">
-        <legend id="q-meio" class="q">Como prefere que entremos em contacto consigo?</legend>
+        <legend id="q-contacto" class="q"><span class="n" data-n hidden></span>Como prefere que entremos em contacto consigo?</legend>
         <div class="cards duas">
           <label class="card"><input type="radio" name="meio" value="email" required /><span class="ck" set:html={check} /><span class="tx"><b>Email</b></span></label>
           <label class="card"><input type="radio" name="meio" value="telefone" /><span class="ck" set:html={check} /><span class="tx"><b>Telefone</b></span></label>
         </div>
       </fieldset>
       <p class="erro" role="alert" id="e-meio" data-erro="meio"></p>
-    </section>
-
-    <section data-passo="contacto" aria-labelledby="q-contacto">
-      <h2 id="q-contacto" class="q">Onde o podemos contactar?</h2>
       <div class="campo" data-campo="email">
         <div><label for="f-email">Email</label>
         <input id="f-email" name="email" type="email" maxlength="160" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" inputmode="email" placeholder="nome@exemplo.pt" aria-describedby="e-email" /></div>
@@ -75,9 +106,21 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(modoPassos).di
       <p class="erro" role="alert" id="e-telefone" data-erro="telefone"></p>
     </section>
 
-    <section data-passo="mensagem" aria-labelledby="q-mensagem">
-      <h2 id="q-mensagem" class="q"><label for="f-msg">Quer acrescentar alguma coisa? <span class="opc">(opcional)</span></label></h2>
-      <textarea id="f-msg" name="mensagem" rows="4" maxlength="2000" placeholder="Por exemplo: o que o levou a contactar-nos."></textarea>
+    <section data-passo="extra" aria-labelledby="q-extra">
+      <h2 id="q-extra" class="q"><span class="n" data-n hidden></span>Para terminar, duas perguntas opcionais.</h2>
+      <fieldset>
+        <legend class="q2">Como nos conheceu? <span class="opc">(opcional)</span></legend>
+        <div class="cards">
+          {origens.map(([v, t]) => (
+            <label class="card"><input type="radio" name="origem" value={v} /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b></span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="campo-f">
+        <label for="f-msg">Quer acrescentar alguma coisa? <span class="opc">(opcional)</span></label>
+        <textarea id="f-msg" name="mensagem" rows="4" maxlength="2000" placeholder="Por exemplo: o que o levou a contactar-nos." aria-describedby="e-mensagem"></textarea>
+        <p class="erro" role="alert" id="e-mensagem" data-erro="mensagem"></p>
+      </div>
     </section>
 
     <section data-passo="resumo" aria-labelledby="q-resumo">
@@ -87,9 +130,12 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(modoPassos).di
 
     <section data-passo="feito" class="feito" tabindex="-1" aria-labelledby="q-feito" hidden>
       <h2 id="q-feito" class="q">Pedido recebido.</h2>
-      <p>Obrigado pelo seu contacto. Vamos analisar a informação e entraremos em contacto através do meio que escolheu.</p>
+      <p data-feito-texto>Obrigado pelo seu contacto. Respondemos normalmente no próximo dia útil, pelo meio que escolheu.</p>
+      <p data-feito-conf hidden></p>
+      <p class="seg"><a class="link" data-feito-link href="/como-trabalhamos/">Enquanto espera, veja como trabalhamos.</a></p>
     </section>
     </div>
+    <script is:inline set:html={prePasso} />
 
     <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
     <input type="hidden" name="t" value="" />
@@ -101,7 +147,7 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(modoPassos).di
       <button class="cta" type="button" data-avancar hidden><span>Continuar</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
       <button class="cta" type="submit" id="enviar"><span>Enviar pedido</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
     </div>
-    <p class="nota">Usamos estes dados apenas para responder ao seu pedido. <a href="/privacidade/">Política de Privacidade</a>.</p>
+    <p class="nota">Usamos estes dados apenas para responder ao seu pedido e guardamo-los até 2 anos. Se escolher o email, enviamos-lhe uma confirmação. <a href="/privacidade/">Política de Privacidade</a>.</p>
   </form>
   <section class="depois" aria-labelledby="depois-t">
     <h2 id="depois-t">O que acontece depois</h2>
@@ -120,7 +166,10 @@ import '../scripts/contacto-painel';</script>
   section { display:grid; gap:12px; min-width:0; }
   fieldset { border:0; margin:0; padding:0; min-width:0; display:grid; gap:12px; }
   .q { font-size:clamp(1.375rem, 5vw, 1.75rem); line-height:1.2; letter-spacing:-.01em; font-weight:600; margin:0 0 8px; padding:0; text-wrap:balance; }
-  .q label { font:inherit; }
+  .q2 { font-size:1.125rem; font-weight:600; line-height:1.3; padding:0; margin:0 0 4px; }
+  .n { display:block; font-size:var(--t4, .9375rem); font-weight:400; color:var(--meio); letter-spacing:0; margin-bottom:4px; }
+  .campo-f { display:grid; gap:8px; }
+  .campo-f > label { font-weight:500; }
   .opc, .ajuda { color:var(--meio); font-weight:400; font-size:var(--t4, .9375rem); }
   .ajuda { margin:-12px 0 4px; }
   input:not([type=radio]):not([type=checkbox]), textarea { width:100%; box-sizing:border-box; font:inherit; font-size:max(16px, 1rem); min-height:52px; padding:12px 16px; border:1px solid var(--borda); border-radius:12px; background:var(--folha); color:var(--k); transition:border-color 200ms ease; }
@@ -132,6 +181,7 @@ import '../scripts/contacto-painel';</script>
   .cards { display:grid; gap:12px; }
   @media (min-width:560px) { .cards { grid-template-columns:1fr 1fr; } }
   .card { position:relative; display:flex; align-items:center; gap:16px; min-height:56px; padding:16px; border:1px solid var(--borda); border-radius:16px; background:var(--folha); cursor:pointer; transition:border-color 200ms ease, box-shadow 200ms ease, transform 140ms var(--e); -webkit-tap-highlight-color:transparent; }
+  .cards.uma { grid-template-columns:1fr; }
   .card.so { grid-column:1/-1; }
   .card input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
   .card .tx { display:grid; gap:2px; }
@@ -181,6 +231,7 @@ import '../scripts/contacto-painel';</script>
   .nota { font-size:var(--t4, .9375rem); color:var(--meio); margin:0; }
   .nota a { color:inherit; display:inline-block; padding-block:12px; }
   .feito p { margin:0; font-size:1.125rem; max-width:44ch; }
+  .feito .seg a { display:inline-block; padding-block:12px; min-height:44px; }
   .feito:focus { outline:none; }
   .depois { max-width:600px; padding-bottom:128px; }
   /* painel ao lado: o pedido vai-se preenchendo à medida que responde */
@@ -221,6 +272,7 @@ import '../scripts/contacto-painel';</script>
   .pf.js .campo.aberto { grid-template-rows:1fr; opacity:1; }
   .pf.js .campo:not(.aberto) { visibility:hidden; }
   .pf.js section[data-passo=contacto] { gap:0; }
+  .pf.js section[data-passo=contacto] fieldset { margin-bottom:12px; }
   .pf.js .campo.aberto + .campo, .pf.js .erro:not(:empty) { margin-top:12px; }
   @media (prefers-reduced-motion: reduce) {
     .pf.js .palco > section[data-ativo], .painel :global(.novo) { animation:none; }
