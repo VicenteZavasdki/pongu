@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-const paginas = ['/', '/o-que-fazemos/', '/como-trabalhamos/', '/restauracao/', '/projetos/', '/projetos/menu-digital/', '/sobre/', '/contacto/', '/privacidade/', '/termos/', '/cookies/'];
+const paginas = ['/', '/o-que-fazemos/', '/como-trabalhamos/', '/restauracao/', '/perfil-google/', '/menu-digital/', '/projetos/', '/projetos/menu-digital/', '/sobre/', '/contacto/', '/privacidade/', '/termos/', '/cookies/'];
 const hoje = new Date().toISOString().slice(0, 10);
 export const GET: APIRoute = ({ site }) => new Response(
 `<?xml version="1.0" encoding="UTF-8"?>
