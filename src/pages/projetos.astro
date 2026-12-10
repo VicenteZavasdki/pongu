@@ -2,10 +2,11 @@
 import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 const estrutura = ['Contexto inicial', 'Problema identificado', 'Objetivo', 'Solução desenvolvida', 'Processo de implementação', 'Resultado observado', 'Limitações ou o que ficou por resolver'];
-const preparacao = [
-  ['Website para um restaurante fictício', 'Uma página com horários, localização, menu e contacto, pensada para quem procura no telemóvel.'],
-  ['Organização de pedidos', 'Um registo único para encomendas que chegam por telefone, mensagem e balcão.'],
-  ['Protótipo de processo de atendimento', 'Os passos de um atendimento, do primeiro contacto ao seguimento, escritos de forma simples.'],
+const demos = [
+  ['Menu digital para telemóvel', 'Um menu simples e legível para um restaurante fictício, com preços em euros.', '/projetos/menu-digital/'],
+  ['Website para um restaurante fictício', 'Uma página com horários, localização, menu e contacto, pensada para quem procura no telemóvel.', '/projetos/website-restaurante/'],
+  ['Organização de pedidos', 'Um registo único para encomendas que chegam por telefone, mensagem e balcão.', '/projetos/organizacao-pedidos/'],
+  ['Processo de atendimento', 'Os passos de um atendimento, do primeiro contacto ao seguimento, escritos de forma simples.', '/projetos/processo-atendimento/'],
 ];
 ---
 <Interior title="Projetos" seo="Projetos: trabalhos e demonstrações" description="Trabalhos feitos para clientes e demonstrações conceptuais da Pongu, separados para saber sempre o que é real e o que é exemplo." intro="Separamos o que foi feito para clientes do que são demonstrações. Não misturamos as duas coisas.">
@@ -21,17 +22,12 @@ const preparacao = [
     <h2>Demonstrações conceptuais</h2>
     <div class="demos">
       <p class="nota">Exemplos feitos por nós para mostrar como pensamos. Não são trabalho para clientes reais.</p>
-      <article>
-        <p class="etiqueta">Demonstração conceptual</p>
-        <h3>Menu digital para telemóvel</h3>
-        <p>Um menu simples e legível para um restaurante fictício, com preços em euros.</p>
-        <a class="link" href="/projetos/menu-digital/">Ver demonstração</a>
-      </article>
-      {preparacao.map(([t, d]) => (
+      {demos.map(([t, d, h]) => (
         <article>
-          <p class="etiqueta">Demonstração conceptual · em preparação</p>
+          <p class="etiqueta">Demonstração conceptual</p>
           <h3>{t}</h3>
           <p>{d}</p>
+          <a class="link" href={h}>Ver demonstração</a>
         </article>
       ))}
     </div>
