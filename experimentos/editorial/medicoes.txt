@@ -1,0 +1,12 @@
+0 ficha {"lcp":944,"cls":0,"kb":46.2}
+0 editorial {"lcp":564,"cls":0,"kb":47.2}
+1 ficha {"lcp":620,"cls":0,"kb":46.2}
+1 editorial {"lcp":980,"cls":0.0001,"kb":47.1}
+2 ficha {"lcp":644,"cls":0,"kb":46.2}
+2 editorial {"lcp":560,"cls":0,"kb":47.2}
+3 ficha {"lcp":676,"cls":0.0003,"kb":46.2}
+3 editorial {"lcp":624,"cls":0,"kb":47.7}
+4 ficha {"lcp":704,"cls":0,"kb":46.3}
+4 editorial {"lcp":892,"cls":0,"kb":47.1}
+ficha mediana LCP 676 CLS máx 0.0003 KB mediana 46.2
+editorial mediana LCP 624 CLS máx 0.0001 KB mediana 47.2

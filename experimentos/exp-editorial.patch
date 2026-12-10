@@ -1,0 +1,241 @@
+diff --git a/package.json b/package.json
+index c41b2af..be2c5d0 100644
+--- a/package.json
++++ b/package.json
+@@ -13,7 +13,7 @@
+     "test": "node scripts/contacto.test.ts"
+   },
+   "dependencies": {
+-    "@fontsource/space-grotesk": "^5.3.0",
++    "@fontsource-variable/space-grotesk": "^5.3.1",
+     "astro": "^7.4.14"
+   }
+ }
+diff --git a/src/components/Topo.astro b/src/components/Topo.astro
+index f3b0094..56a3b91 100644
+--- a/src/components/Topo.astro
++++ b/src/components/Topo.astro
+@@ -4,8 +4,14 @@ import Botao from './Botao.astro';
+ <header class="wrap topo">
+   <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
+   <div class="grelha">
++  <div class="corpo">
++    <p class="sub">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes.</p>
++    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
++    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
++  </div>
++  <noscript><style>.seg{display:none}</style></noscript>
+   <figure class="ficha" data-estado="antes" aria-label="Exemplo do que um cliente vê no Google, antes e depois da Pongu">
+-    <div class="seg" role="group" aria-label="Ver a ficha" hidden><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
++    <div class="seg" role="group" aria-label="Ver a ficha" data-espera><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
+     <div class="pilha">
+     <div class="cartao antes">
+       <p class="nome">Tasca do Exemplo</p>
+@@ -30,23 +36,19 @@ import Botao from './Botao.astro';
+     </div>
+     <figcaption>Restaurante fictício. Deslize a ficha para ver a diferença.</figcaption>
+   </figure>
+-  <div class="corpo">
+-    <p class="sub">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes.</p>
+-    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
+-    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
+-  </div>
+   </div>
+ </header>
+ <style>
+   .topo { position:relative; isolation:isolate; padding-top:32px; padding-bottom:96px; }
+-  h1 { font-size:clamp(40px,6vw,80px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
++  h1 { font-size:var(--t-capa); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
+   .l1, .l2 { display:block; }
+   .l2 { color:var(--meio); }
+   .grelha { margin-top:40px; display:grid; grid-template-columns:minmax(0,1fr); gap:48px; align-items:start; }
+   @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:clamp(40px,6vw,96px); } }
+   .corpo { max-width:560px; }
+   @media (min-width:900px) { .corpo { padding-top:64px; } }
+-  @media (max-width:899px) { .corpo { order:-1; } }
++  /* o texto vem antes no HTML (telemóvel: lido e pintado primeiro); no computador a ficha passa para a esquerda */
++  @media (min-width:900px) { .ficha { order:-1; } }
+   /* momento: a ficha do Google vista de fora, com notas de revisão */
+   .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
+   .grelha > * { min-width:0; }
+@@ -88,8 +90,8 @@ import Botao from './Botao.astro';
+   .p2 { background:var(--foto-2); }
+   .p3 { background:var(--foto-3); }
+   .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:4px; border-radius:99px; background:var(--veu); font-size:12px; }
+-  .seg[hidden] { display:none; }
+-  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
++  .seg[data-espera] { visibility:hidden; } /* guarda o lugar até o JS ligar: sem salto */
++  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; min-height:44px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+   .seg button[aria-pressed=true] { color:var(--k); }
+   .seg button:active { transform:scale(.97); }
+   @media (hover:hover) and (pointer:fine) { .seg button[aria-pressed=false]:hover { color:var(--k); } }
+diff --git a/src/layouts/Base.astro b/src/layouts/Base.astro
+index 89fd776..d1f15d4 100644
+--- a/src/layouts/Base.astro
++++ b/src/layouts/Base.astro
+@@ -1,7 +1,5 @@
+ ---
+-import '@fontsource/space-grotesk/400.css';
+-import '@fontsource/space-grotesk/500.css';
+-import '@fontsource/space-grotesk/600.css';
++import '@fontsource-variable/space-grotesk/wght.css';
+ import { frase, intervir } from '../data/conteudo';
+ import { email } from '../data/contacto';
+ import Cabecalho from '../components/Cabecalho.astro';
+diff --git a/src/pages/contacto.astro b/src/pages/contacto.astro
+index b3a50f5..e6c40cb 100644
+--- a/src/pages/contacto.astro
++++ b/src/pages/contacto.astro
+@@ -9,6 +9,7 @@ const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 1
+   <aside class="painel" aria-hidden="true"><p class="pt">O seu pedido</p><dl id="espelho"></dl></aside>
+   <form class="pf" id="contacto" data-email={email} method="post" action="/api/contacto" novalidate>
+     <div id="progresso" class="prog" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" hidden><i></i></div>
++  <script is:inline>/* CSP: o hash deste script está em public/_headers; se o mudares, atualiza-o. Aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples */ var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);</script>
+ 
+     <p id="enviado" class="aviso">Pedido recebido. Obrigado pelo seu contacto: vamos responder através do meio que escolheu.</p>
+     <p id="erro" class="aviso estado erro-envio">Não foi possível enviar o pedido. Confirme que respondeu a todas as perguntas e tente novamente, ou escreva-nos para <a href={`mailto:${email}`}>{email}</a>.</p>
+@@ -98,7 +99,6 @@ const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 1
+     </div>
+     <p class="nota">Usamos estes dados apenas para responder ao seu pedido. <a href="/privacidade/">Política de Privacidade</a>.</p>
+   </form>
+-  <script is:inline>/* CSP: o hash deste script está em public/_headers; se o mudares, atualiza-o. Aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples */ var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);</script>
+   <section class="depois" aria-labelledby="depois-t">
+     <h2 id="depois-t">O que acontece depois</h2>
+     <ol>
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index 94c9d1f..2496ef9 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -19,39 +19,82 @@ const areas = [
+ <Base title="Pongu — o seu negócio visto de fora, melhorado por dentro" description={frase} inicio>
+   <main>
+     <Topo />
+-    <section class="wrap split" aria-labelledby="p1">
++    <section class="wrap indice" aria-labelledby="p1">
+       <h2 id="p1">Perguntas para começar</h2>
+       <ol class="perguntas">{perguntas.map((p) => <li>{p}</li>)}</ol>
+     </section>
+-    <section class="wrap split" aria-labelledby="p2">
++    <section class="wrap problema" aria-labelledby="p2">
++      <figure class="lugar-foto largo"><figcaption>Fotografia: a sala de uma tasca de Amarante a meio do almoço, com luz da janela e clientes de costas.</figcaption></figure>
+       <h2 id="p2">Não precisa de saber onde está o problema</h2>
+-      <div>
++      <div class="texto">
+         <p class="lead">Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva.</p>
+         <p class="m">Começamos por observar e conversar. O diagnóstico é trabalho nosso, não seu.</p>
+       </div>
+     </section>
+-    <section class="wrap split" aria-labelledby="p3">
+-      <h2 id="p3">Como podemos ajudar</h2>
+-      <div>
+-        <ul class="areas">{areas.map((a) => <li><div><a class="link" href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p>{a.d}</p></div></li>)}</ul>
+-        <a class="link" href="/o-que-fazemos/">Ver o que fazemos</a>
+-      </div>
++    <section class="wrap areas-s" aria-labelledby="p3">
++      <div class="cab"><h2 id="p3">Como podemos ajudar</h2><a class="link" href="/o-que-fazemos/">Ver o que fazemos</a></div>
++      <ol class="areas">{areas.map((a) => <li><a class="link" href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p>{a.d}</p></li>)}</ol>
+     </section>
+-    <section class="wrap split" aria-labelledby="p4">
+-      <h2 id="p4">Como trabalhamos</h2>
+-      <div>
+-        <p class="lead">Seis passos, do primeiro olhar ao acompanhamento. Nada avança sem a sua aprovação.</p>
+-        <a class="link" href="/como-trabalhamos/">Ver o método passo a passo</a>
++    <section class="banda" aria-labelledby="p4">
++      <div class="wrap">
++        <div class="texto">
++          <h2 id="p4">Como trabalhamos</h2>
++          <p class="lead">Seis passos, do primeiro olhar ao acompanhamento. Nada avança sem a sua aprovação.</p>
++          <a class="link" href="/como-trabalhamos/">Ver o método passo a passo</a>
++        </div>
++        <figure class="lugar-foto alto"><figcaption>Fotografia: o dono ao balcão a escrever o prato do dia no quadro, fotografado de lado, sem posar.</figcaption></figure>
+       </div>
+     </section>
+     <Fim />
+   </main>
+ </Base>
+ <style>
+-  .perguntas { list-style:none; margin:0; padding:0; counter-reset:q; }
+-  .perguntas li { counter-increment:q; display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:20px; line-height:1.35; }
++  /* composição editorial: cada secção com forma própria; grelha de 12 a partir de 900px */
++  section { padding-block:var(--s-sec); }
++  h2 { font-weight:500; }
++  .lead { font-size:var(--t-lead); line-height:1.5; }
+   .m { color:var(--meio); margin:16px 0 0; max-width:34em; }
+-  .areas { list-style:none; margin:0 0 16px; padding:0; }
+-  .areas li { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:20px; }
+-  .areas p { margin:4px 0 0; color:var(--meio); font-size:16px; line-height:1.5; }
++
++  /* índice de perguntas: 2x2 com números grandes */
++  .indice { border-top:1px solid var(--line); }
++  .indice h2, .areas-s h2 { font-size:var(--t-2); line-height:1.15; }
++  .perguntas { list-style:none; margin:32px 0 0; padding:0; counter-reset:q; display:grid; gap:0 24px; }
++  .perguntas li { counter-increment:q; padding:24px 0; border-top:1px solid var(--line); font-size:var(--t-lead); line-height:1.35; max-width:22em; }
++  .perguntas li::before { content:counter(q, decimal-leading-zero); display:block; margin-bottom:8px; color:var(--ot); font-size:var(--t-2); font-weight:500; line-height:1; font-variant-numeric:tabular-nums; }
++  @media (min-width:900px) { .perguntas { grid-template-columns:repeat(2,minmax(0,1fr)); } .perguntas li { max-width:none; padding-right:48px; } }
++
++  /* lugar de fotografia: proporção fixa (CLS 0), legenda a dizer o que lá vai */
++  .lugar-foto { margin:0; background:var(--cinza); border-radius:4px; display:flex; align-items:flex-end; padding:16px; }
++  .lugar-foto figcaption { font-size:var(--t-nota); color:var(--meio); max-width:36em; line-height:1.4; }
++  .largo { aspect-ratio:4/3; }
++  .alto { aspect-ratio:4/5; }
++  @media (min-width:900px) { .largo { aspect-ratio:21/9; padding:24px; } }
++
++  /* problema: fotografia, depois título à esquerda e texto deslocado à direita */
++  .problema { display:grid; gap:32px 24px; }
++  .problema h2 { font-size:var(--t-1); line-height:1.05; letter-spacing:-.03em; }
++  .problema .texto { max-width:34em; }
++  @media (min-width:900px) { .problema { grid-template-columns:repeat(12,minmax(0,1fr)); } .largo { grid-column:1/-1; } .problema h2 { grid-column:1/7; } .problema .texto { grid-column:7/13; padding-top:8px; } }
++
++  /* áreas: quatro colunas iguais com filete preto */
++  .cab { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; }
++  .areas { list-style:none; margin:32px 0 0; padding:0; counter-reset:a; display:grid; gap:32px 24px; }
++  .areas li { counter-increment:a; border-top:2px solid var(--k); padding-top:16px; }
++  .areas li::before { content:counter(a, decimal-leading-zero); display:block; font-size:var(--t-nota); font-weight:500; color:var(--ot); font-variant-numeric:tabular-nums; }
++  .areas li .link { font-size:var(--t-lead); line-height:1.3; padding-block:8px; min-height:44px; }
++  .areas p { margin:4px 0 0; color:var(--meio); line-height:1.5; }
++  @media (min-width:600px) { .areas { grid-template-columns:repeat(2,minmax(0,1fr)); } }
++  @media (min-width:1100px) { .areas { grid-template-columns:repeat(4,minmax(0,1fr)); } }
++
++  /* banda escura: o único momento escuro da página, sem botões */
++  .banda { background:var(--k); color:var(--c); }
++  .banda .wrap { display:grid; gap:48px 24px; align-items:end; }
++  .banda h2 { font-size:var(--t-1); line-height:1.05; letter-spacing:-.03em; margin-bottom:24px; }
++  .banda .lead { max-width:24em; margin:0 0 16px; }
++  .banda .link:focus-visible { outline-color:var(--o); }
++  .banda .lugar-foto { background:rgb(244 241 234/.08); }
++  .banda .lugar-foto figcaption { color:var(--claro); }
++  @media (min-width:900px) { .banda .wrap { grid-template-columns:repeat(12,minmax(0,1fr)); } .banda .texto { grid-column:1/7; padding-bottom:8px; } .banda .alto { grid-column:8/13; } }
++  /* o Fim já traz linha e espaço próprios; depois da banda escura a linha sobra */
++  .banda + :global(.fim) { border-top:0; }
+ </style>
+diff --git a/src/scripts/tasca.ts b/src/scripts/tasca.ts
+index ec7437a..b01ad9b 100644
+--- a/src/scripts/tasca.ts
++++ b/src/scripts/tasca.ts
+@@ -15,7 +15,7 @@ if (fig && seg && pilha) {
+     pill.style.width = b.offsetWidth + 'px';
+     pill.style.transform = `translateX(${b.offsetLeft - 4}px)`;
+   };
+-  seg.hidden = false;
++  seg.removeAttribute('data-espera');
+   seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => set(b.dataset.ir!)));
+   // posição inicial sem animar; volta a medir quando a fonte carrega ou a largura muda
+   const medir = () => { pill.classList.add('sem'); set(fig.dataset.estado || 'antes'); pill.offsetWidth; pill.classList.remove('sem'); };
+diff --git a/src/styles/global.css b/src/styles/global.css
+index bb2d110..b1d51a4 100644
+--- a/src/styles/global.css
++++ b/src/styles/global.css
+@@ -1,7 +1,11 @@
+-:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --folha:#FDFBF7; --meio:#55504a; --ot:#BF3A06; --e:cubic-bezier(.22,1,.36,1); --line:rgba(17,17,17,.12); --cinza:#ECE8E0; --font:'Space Grotesk',system-ui,sans-serif; --borda:#8a847b; --contorno:rgb(17 17 17/.4); --suave:rgba(17,17,17,.66); --veu:rgb(17 17 17/.06); --veu-2:rgb(17 17 17/.08); --veu-3:rgb(17 17 17/.1); --verde:#2f6b3a; --claro:#c4bfb5; --linha-escura:rgb(244 241 234/.18); --sombra-cartao:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); --sombra-pilula:0 1px 2px rgb(17 17 17/.12); --sombra-texto:0 1px 2px rgb(0 0 0/.4);
++:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --folha:#FDFBF7; --meio:#55504a; --ot:#BF3A06; --e:cubic-bezier(.22,1,.36,1); --line:rgba(17,17,17,.12); --cinza:#ECE8E0; --font:'Space Grotesk Variable',system-ui,sans-serif; --borda:#8a847b; --contorno:rgb(17 17 17/.4); --suave:rgba(17,17,17,.66); --veu:rgb(17 17 17/.06); --veu-2:rgb(17 17 17/.08); --veu-3:rgb(17 17 17/.1); --verde:#2f6b3a; --claro:#c4bfb5; --linha-escura:rgb(244 241 234/.18); --sombra-cartao:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); --sombra-pilula:0 1px 2px rgb(17 17 17/.12); --sombra-texto:0 1px 2px rgb(0 0 0/.4);
+   --foto-1:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%);
+   --foto-2:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%);
+-  --foto-3:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); --t1:clamp(42px, 8vw, 84px); --t2:clamp(30px, 5vw, 48px); --t3:20px; --t4:14px; }
++  --foto-3:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); --t1:clamp(42px, 8vw, 84px); --t2:clamp(30px, 5vw, 48px); --t3:20px; --t4:14px;
++  /* escala editorial (experimentos/DESIGN-EDITORIAL.md) */
++  --t-capa:clamp(40px,6vw,80px); --t-1:clamp(32px,4.4vw,56px); --t-2:clamp(24px,2.6vw,32px); --t-lead:20px; --t-nota:14px;
++  --s-sec:64px; }
++@media (min-width:900px) { :root { --s-sec:96px; } }
+ *,*::before,*::after { box-sizing:border-box; }
+ html { overflow-x:clip; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
+ /* toque: sem espera de duplo toque, sem selecionar o texto dos botões */
