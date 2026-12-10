@@ -1,0 +1,64 @@
+diff --git a/package-lock.json b/package-lock.json
+index 3d3cad4..8f422e6 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -7,7 +7,7 @@
+       "name": "pongu-site",
+       "license": "UNLICENSED",
+       "dependencies": {
+-        "@fontsource/space-grotesk": "^5.3.0",
++        "@fontsource-variable/space-grotesk": "^5.3.1",
+         "astro": "^7.4.14"
+       }
+     },
+@@ -612,10 +612,10 @@
+         "tslib": "^2.4.0"
+       }
+     },
+-    "node_modules/@fontsource/space-grotesk": {
+-      "version": "5.3.0",
+-      "resolved": "https://registry.npmjs.org/@fontsource/space-grotesk/-/space-grotesk-5.3.0.tgz",
+-      "integrity": "sha512-ksnGizDPXIDuvqcTYTSrmZ+evx9sDlS8rp7+42BQ7wU+spt3twEoXfbJz672C+5CLg6VeUQwRy5RXshWb67LcQ==",
++    "node_modules/@fontsource-variable/space-grotesk": {
++      "version": "5.3.1",
++      "resolved": "https://registry.npmjs.org/@fontsource-variable/space-grotesk/-/space-grotesk-5.3.1.tgz",
++      "integrity": "sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==",
+       "license": "OFL-1.1",
+       "funding": {
+         "url": "https://github.com/sponsors/ayuhito"
+diff --git a/package.json b/package.json
+index c41b2af..be2c5d0 100644
+--- a/package.json
++++ b/package.json
+@@ -13,7 +13,7 @@
+     "test": "node scripts/contacto.test.ts"
+   },
+   "dependencies": {
+-    "@fontsource/space-grotesk": "^5.3.0",
++    "@fontsource-variable/space-grotesk": "^5.3.1",
+     "astro": "^7.4.14"
+   }
+ }
+diff --git a/src/layouts/Base.astro b/src/layouts/Base.astro
+index 89fd776..d1f15d4 100644
+--- a/src/layouts/Base.astro
++++ b/src/layouts/Base.astro
+@@ -1,7 +1,5 @@
+ ---
+-import '@fontsource/space-grotesk/400.css';
+-import '@fontsource/space-grotesk/500.css';
+-import '@fontsource/space-grotesk/600.css';
++import '@fontsource-variable/space-grotesk/wght.css';
+ import { frase, intervir } from '../data/conteudo';
+ import { email } from '../data/contacto';
+ import Cabecalho from '../components/Cabecalho.astro';
+diff --git a/src/styles/global.css b/src/styles/global.css
+index bb2d110..c0daf1e 100644
+--- a/src/styles/global.css
++++ b/src/styles/global.css
+@@ -1,4 +1,4 @@
+-:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --folha:#FDFBF7; --meio:#55504a; --ot:#BF3A06; --e:cubic-bezier(.22,1,.36,1); --line:rgba(17,17,17,.12); --cinza:#ECE8E0; --font:'Space Grotesk',system-ui,sans-serif; --borda:#8a847b; --contorno:rgb(17 17 17/.4); --suave:rgba(17,17,17,.66); --veu:rgb(17 17 17/.06); --veu-2:rgb(17 17 17/.08); --veu-3:rgb(17 17 17/.1); --verde:#2f6b3a; --claro:#c4bfb5; --linha-escura:rgb(244 241 234/.18); --sombra-cartao:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); --sombra-pilula:0 1px 2px rgb(17 17 17/.12); --sombra-texto:0 1px 2px rgb(0 0 0/.4);
++:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --folha:#FDFBF7; --meio:#55504a; --ot:#BF3A06; --e:cubic-bezier(.22,1,.36,1); --line:rgba(17,17,17,.12); --cinza:#ECE8E0; --font:'Space Grotesk Variable',system-ui,sans-serif; --borda:#8a847b; --contorno:rgb(17 17 17/.4); --suave:rgba(17,17,17,.66); --veu:rgb(17 17 17/.06); --veu-2:rgb(17 17 17/.08); --veu-3:rgb(17 17 17/.1); --verde:#2f6b3a; --claro:#c4bfb5; --linha-escura:rgb(244 241 234/.18); --sombra-cartao:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); --sombra-pilula:0 1px 2px rgb(17 17 17/.12); --sombra-texto:0 1px 2px rgb(0 0 0/.4);
+   --foto-1:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%);
+   --foto-2:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%);
+   --foto-3:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); --t1:clamp(42px, 8vw, 84px); --t2:clamp(30px, 5vw, 48px); --t3:20px; --t4:14px; }
