@@ -124,7 +124,7 @@ const areas = [
     .capa, .frase, .laranja, .escuro { position:sticky; top:0; }
     .capa, .frase { background:var(--c); box-shadow:0 0 0 100vmax var(--c); clip-path:inset(0 -100vmax); }
     .frase { z-index:1; } .laranja { z-index:2; } .escuro { z-index:3; }
-    main > section:last-of-type { position:relative; z-index:4; background:var(--c); }
+    main > :global(section:last-of-type) { position:relative; z-index:4; background:var(--c); box-shadow:0 0 0 100vmax var(--c); clip-path:inset(0 -100vmax); }
   }
 
   /* Movimento ligado ao scroll: sem suporte ou com "reduzir movimento" fica o estado final. */
