@@ -1,16 +1,30 @@
 ---
 import Botao from './Botao.astro';
-import { mensagem, whatsappTexto } from '../data/contacto';
+import { mensagem, whatsappTexto, type negocios, type areas } from '../data/contacto';
+const { proximo, negocio, area } = Astro.props as {
+  proximo?: { href: string; texto: string };
+  negocio?: (typeof negocios)[number][0];
+  area?: (typeof areas)[number][0];
+};
+const qs = new URLSearchParams(Object.entries({ negocio, area }).filter(([, v]) => v) as [string, string][]).toString();
+const contacto = '/contacto/' + (qs ? `?${qs}` : '');
 ---
 <section class="wrap fim" aria-labelledby="fim">
+  {proximo && <a class="seguinte" href={proximo.href}><span>{proximo.texto}</span><i aria-hidden="true">→</i></a>}
   <h2 id="fim">Quer ver o seu negócio como um cliente o vê?</h2>
   <p class="lead">A primeira conversa é gratuita. Se fizer sentido avançar, recebe um orçamento por escrito.</p>
-  <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href={mensagem} rel="noopener">Ou por WhatsApp: {whatsappTexto}</a></div>
+  <div class="accoes"><Botao href={contacto}>Falar com a Pongu</Botao><a class="link" href={mensagem} rel="noopener">Ou por WhatsApp: {whatsappTexto}</a></div>
 </section>
 <style>
   .fim { padding-top:96px; padding-bottom:128px; border-top:1px solid var(--line); }
   @media (max-width:760px) { .fim { padding-top:64px; padding-bottom:80px; } }
   h2 { font-size:clamp(32px,5vw,56px); letter-spacing:-.03em; line-height:1.05; max-width:16em; margin:0 0 24px; }
+  .seguinte { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; margin-bottom:64px; border-bottom:1px solid var(--line); font-size:clamp(24px,3.4vw,40px); font-weight:550; letter-spacing:-.025em; line-height:1.1; text-decoration:none; color:var(--k); min-height:44px; }
+  .seguinte i { font-style:normal; transition:translate 160ms var(--e); }
+  .seguinte:hover i, .seguinte:focus-visible i { translate:8px 0; }
+  .seguinte:hover span, .seguinte:focus-visible span { text-decoration:underline; text-underline-offset:8px; text-decoration-thickness:2px; }
+  @media (max-width:760px) { .seguinte { margin-bottom:40px; } }
+  @media (prefers-reduced-motion: reduce) { .seguinte i { transition:none; } }
   .lead { margin:0 0 32px; }
   .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 32px; }
 </style>

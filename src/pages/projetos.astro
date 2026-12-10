@@ -25,7 +25,7 @@ const preparacao = [
         <p class="etiqueta">Demonstração conceptual</p>
         <h3>Menu digital para telemóvel</h3>
         <p>Um menu simples e legível para um restaurante fictício, com preços em euros.</p>
-        <a class="link" href="/projetos/menu-digital">Ver demonstração</a>
+        <a class="link" href="/projetos/menu-digital/">Ver demonstração</a>
       </article>
       {preparacao.map(([t, d]) => (
         <article>
@@ -36,7 +36,7 @@ const preparacao = [
       ))}
     </div>
   </section>
-  <Fim />
+  <Fim proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
   .demos article { border-top:1px solid var(--line); padding:24px 0 32px; }
