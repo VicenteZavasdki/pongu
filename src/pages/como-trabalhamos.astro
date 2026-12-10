@@ -12,7 +12,7 @@ const etapas: { t: string; d: string; r: string[]; nota?: string }[] = [
   { t: 'Acompanhamos', d: 'Depois da entrega, verificamos se a mudança está a funcionar como esperado.', r: ['Avaliação segundo critérios acordados', 'Identificação de problemas', 'Recomendações e próximos passos'], nota: 'Não garantimos resultados. Avaliamos com honestidade o que mudou e o que ainda pode ser feito.' },
 ];
 ---
-<Interior title="Como trabalhamos" seo="Como trabalhamos: o método em seis etapas" description="O método da Pongu em seis etapas e o que recebe em cada uma." intro="Seis etapas. Em cada uma sabe o que acontece e o que recebe. Nada avança sem a sua aprovação.">
+<Interior title="Como trabalhamos" seo="Como funciona: o método em seis etapas" description="Da primeira conversa gratuita à entrega: seis etapas, o que recebe em cada uma e nada avança sem a sua aprovação." intro="Seis etapas. Em cada uma sabe o que acontece e o que recebe. Nada avança sem a sua aprovação.">
   <section class="wrap split">
     <h2>As etapas</h2>
     <ol class="processo">
@@ -27,7 +27,7 @@ const etapas: { t: string; d: string; r: string[]; nota?: string }[] = [
       ))}
     </ol>
   </section>
-  <section class="wrap split">
+  <section class="wrap split bloco-escuro">
     <h2>Antes de começar</h2>
     <p class="lead destaque">Antes de qualquer intervenção, sabe o que será feito, quanto custa, quanto tempo demora e onde termina o trabalho.</p>
   </section>
@@ -45,4 +45,5 @@ const etapas: { t: string; d: string; r: string[]; nota?: string }[] = [
   .recebe li::before { content:''; position:absolute; left:0; top:15px; width:6px; height:6px; border-radius:50%; background:var(--o); }
   .processo .nota { color:var(--k); font-weight:500; margin-top:8px; }
   .destaque { color:var(--k); font-weight:500; }
+  .bloco-escuro .destaque { color:var(--c); }
 </style>

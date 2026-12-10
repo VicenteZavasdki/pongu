@@ -4,11 +4,6 @@ import Botao from './Botao.astro';
 <header class="wrap topo">
   <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
   <div class="grelha">
-  <div class="corpo">
-    <p class="sub">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes.</p>
-    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
-    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
-  </div>
   <figure class="ficha" data-estado="antes" aria-label="Exemplo do que um cliente vê no Google, antes e depois da Pongu">
     <div class="seg" role="group" aria-label="Ver a ficha" data-espera><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
     <div class="pilha">
@@ -35,19 +30,28 @@ import Botao from './Botao.astro';
     </div>
     <figcaption>Restaurante fictício. Deslize a ficha para ver a diferença.</figcaption>
   </figure>
+  <p class="sub">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes.</p>
+  <div class="corpo">
+    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
+    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
+  </div>
   </div>
 </header>
 <style>
-  .topo { position:relative; isolation:isolate; padding-top:32px; padding-bottom:96px; }
-  h1 { font-size:clamp(40px,6vw,80px); font-weight:500; line-height:1; letter-spacing:-.035em; max-width:13em; }
+  .topo { position:relative; isolation:isolate; padding-top:24px; padding-bottom:96px; }
+  /* capa: título enorme; no computador a ficha sobe e sobrepõe-se ao fim do título */
+  h1 { font-size:clamp(48px,10vw,160px); font-weight:680; font-stretch:112.5%; line-height:.95; letter-spacing:-.025em; }
   .l1, .l2 { display:block; }
   .l2 { color:var(--meio); }
-  .grelha { margin-top:40px; display:grid; grid-template-columns:minmax(0,1fr); gap:48px; align-items:start; }
-  @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:clamp(40px,6vw,96px); } }
+  .grelha { margin-top:24px; display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start; }
+  .sub { max-width:28em; }
+  @media (min-width:900px) {
+    .grelha { grid-template-columns:minmax(0,1fr) minmax(0,440px); grid-template-areas:"sub ficha" "corpo ficha"; gap:24px clamp(40px,6vw,96px); margin-top:-280px; }
+    .sub { grid-area:sub; padding-top:320px; }
+    .corpo { grid-area:corpo; }
+    .ficha { grid-area:ficha; transform:rotate(2deg); }
+  }
   .corpo { max-width:560px; }
-  @media (min-width:900px) { .corpo { padding-top:64px; } }
-  /* o texto vem antes no HTML (telemóvel: lido e pintado primeiro); no computador a ficha passa para a esquerda */
-  @media (min-width:900px) { .ficha { order:-1; } }
   /* momento: a ficha do Google vista de fora, com notas de revisão */
   .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
   .grelha > * { min-width:0; }
@@ -100,10 +104,10 @@ import Botao from './Botao.astro';
   .seg i { position:absolute; top:4px; bottom:4px; left:4px; border-radius:99px; background:var(--folha); box-shadow:var(--sombra-pilula); transition:transform 220ms var(--e); }
   @media (prefers-reduced-motion: reduce) { .seg i { transition:none; } }
   figcaption { margin-top:12px; font-size:14px; color:var(--meio); }
-  .sub { font-size:20px; line-height:1.5; margin:0 0 12px; }
+  .sub { font-size:20px; line-height:1.5; margin:0; }
   .oferta { font-weight:600; margin:0 0 32px; }
   .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
-  @media (max-width:760px) { .topo { padding-top:24px; padding-bottom:64px; } .grelha { margin-top:32px; } }
+  @media (max-width:760px) { .topo { padding-bottom:48px; } .sub { font-size:18px; } }
 </style>
 <script>
 import '../scripts/tasca';</script>

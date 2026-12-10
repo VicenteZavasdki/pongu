@@ -1,0 +1,168 @@
+---
+// Página de espécimes da Mona Sans (guia tipográfico, secção 9). Fora do sitemap e com noindex: só para decidir valores.
+// Independente do design final: só mostra a fonte global (definida em global.css).
+import Base from '../layouts/Base.astro';
+const pesos = [200, 300, 400, 500, 600, 700, 800, 900];
+const larguras = ['100', '105', '112_5'];
+const tracking = [['t0', '0'], ['t25', '-0.025em'], ['t45', '-0.045em']];
+const conjuntos = [
+  ['ss01', 'Diacríticos quadrados', 'Á É Í Ó Ú ã õ ç â ê ô'],
+  ['ss02', 'I maiúsculo mais largo', 'Informação Inicial'],
+  ['ss03', 'l com cauda', 'Melhorado, local, Vila Real'],
+  ['ss04', 'l com topo serifado', 'Melhorado, local, Vila Real'],
+  ['ss05', 'a de dois andares', 'a apresentação da casa'],
+  ['ss06', 'g de dois andares', 'negócio, Google, segunda'],
+  ['ss07', 'G quadrado', 'Google, Grelha'],
+  ['ss08', 'Zero com barra reta', '0123456789 · 2026 · 01 02 03'],
+  ['ss09', 'Q com braço diagonal', 'Quem procura? Qualidade'],
+  ['ss10', 'J com bojo', 'Janeiro, Jantar'],
+];
+const candidatos = [['base', 'Sem conjunto'], ['ss03', 'ss03 · l com cauda'], ['ss06', 'ss06 · g de dois andares'], ['ss07', 'ss07 · G quadrado']];
+---
+<Base title="Espécimes Mona Sans — Pongu" description="Página interna de espécimes tipográficos da Mona Sans, para decidir pesos, larguras e conjuntos." noindex>
+  <main class="wrap esp">
+    <p class="rot">Página interna · noindex · fora do sitemap</p>
+    <h1 class="display t25">O seu negócio visto de fora. Melhorado por dentro.</h1>
+    <p class="nota">Título principal: peso 680, largura 112,5%, espaçamento -0.025em. Ficheiros: largura 100 a 112,5%, com tamanho ótico.</p>
+
+    <section aria-labelledby="tr">
+      <h2 id="tr">Título principal: espaçamento entre letras</h2>
+      {tracking.map(([c, v]) => <div class="cmp"><span class="v">{v}</span><p class={`display ${c}`}>O seu negócio visto de fora.</p></div>)}
+    </section>
+
+    <section aria-labelledby="pa">
+      <h2 id="pa">Títulos de secção, texto e etiquetas</h2>
+      <p class="rot">Operação · Presença digital · Comunicação</p>
+      <div class="cmp"><span class="v">secção 100%</span><p class="t-seccao s100">Não precisa de saber onde está o problema</p></div>
+      <div class="cmp"><span class="v">secção 105%</span><p class="t-seccao s105">Não precisa de saber onde está o problema</p></div>
+      <p class="par">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes. A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
+      <p class="par">Um restaurante não precisa de mais promessas. <em>Precisa de perceber o que pode melhorar</em>, como o pode fazer e quais são os resultados que consegue realmente medir.</p>
+    </section>
+
+    <section aria-labelledby="na">
+      <h2 id="na">Navegação e botões</h2>
+      <nav class="nav-amostra" aria-label="Amostra de navegação"><a href="/o-que-fazemos/">O que fazemos</a><a href="/como-trabalhamos/">Como trabalhamos</a><a href="/restauracao/">Restauração</a><a href="/projetos/">Projetos</a><a href="/sobre/">Sobre</a></nav>
+      <a class="cta" href="/contacto/"><span>Falar com a Pongu</span><i aria-hidden="true">↗</i></a>
+    </section>
+
+    <section aria-labelledby="cd">
+      <h2 id="cd">Candidatos: ss03, ss06 e ss07 lado a lado</h2>
+      <div class="grelha-ss">
+        {candidatos.map(([c, n]) => (
+          <div class={c}>
+            <p class="rot">{n}</p>
+            <p class="t-seccao s105">Melhorado por dentro. Google, negócio, local.</p>
+            <p class="par">Quem procura o seu negócio no Google consegue encontrar a informação certa? O menu online corresponde ao que realmente serve? Em Amarante, Porto e Vila Real.</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="nu">
+      <h2 id="nu">ss08 nos números</h2>
+      <div class="cmp"><span class="v">sem</span><p class="dados">€ 3,85 · 12,5% · 180 g · 0123456789 · 2026</p></div>
+      <div class="cmp"><span class="v">ss08</span><p class="dados ss08">€ 3,85 · 12,5% · 180 g · 0123456789 · 2026</p></div>
+      <div class="cmp"><span class="v">sem</span><p class="num">01 02 03 04</p></div>
+      <div class="cmp"><span class="v">ss08</span><p class="num ss08">01 02 03 04</p></div>
+    </section>
+
+    <section aria-labelledby="ctl">
+      <h2 id="ctl">Experimentar</h2>
+      <form class="ctl" id="ctl-form">
+        <label>Peso <output id="o-w">680</output><input type="range" name="w" min="200" max="900" step="10" value="680" /></label>
+        <label>Largura <output id="o-s">112.5</output><input type="range" name="s" min="100" max="112.5" step="2.5" value="112.5" /></label>
+        <label>Tamanho <output id="o-z">72</output><input type="range" name="z" min="14" max="160" step="2" value="72" /></label>
+        <fieldset><legend>Conjuntos</legend>{conjuntos.map(([c]) => <label class="chk"><input type="checkbox" name="ss" value={c} />{c}</label>)}</fieldset>
+      </form>
+      <p class="vivo" id="vivo" contenteditable="true" spellcheck="false">Melhorar começa por compreender.</p>
+    </section>
+
+    <section aria-labelledby="pe">
+      <h2 id="pe">Pesos</h2>
+      {pesos.map((w) => <p class={`linha w${w}`}><span class="v">{w}</span>Melhorar começa por compreender. Á É ç ã õ</p>)}
+    </section>
+
+    <section aria-labelledby="la">
+      <h2 id="la">Larguras disponíveis (peso 600)</h2>
+      {larguras.map((s) => <p class={`linha s${s}`}><span class="v">{s.replace('_', '.')}</span>Como podemos ajudar</p>)}
+    </section>
+
+    <section aria-labelledby="op">
+      <h2 id="op">Tamanho ótico</h2>
+      <p class="linha-g oa"><span class="v">automático</span>Perguntas para começar</p>
+      <p class="linha-g o20"><span class="v">opsz 20</span>Perguntas para começar</p>
+      <p class="linha-g o72"><span class="v">opsz 72</span>Perguntas para começar</p>
+    </section>
+
+    <section aria-labelledby="ss">
+      <h2 id="ss">Todos os conjuntos (desligado / ligado)</h2>
+      <table class="tab">
+        <thead><tr><th scope="col">Conjunto</th><th scope="col">Desligado</th><th scope="col">Ligado</th></tr></thead>
+        <tbody>{conjuntos.map(([c, d, t]) => <tr><th scope="row">{c}<small>{d}</small></th><td>{t}</td><td class={c}>{t}</td></tr>)}</tbody>
+      </table>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  html:has(.esp) .top nav a { font-weight:550; }
+</style>
+<style>
+  .esp { padding-top:32px; padding-bottom:128px; }
+  /* Espécimes independentes do site: parte sem conjuntos, cada .ssNN liga o seu. */
+  .esp, .esp h1, .esp h2 { font-feature-settings:normal; }
+  .rot { font-size:12px; font-weight:600; letter-spacing:.045em; text-transform:uppercase; color:var(--meio); margin:0 0 16px; }
+  .display { font-size:clamp(48px,7vw,104px); font-weight:680; font-stretch:112.5%; line-height:.98; max-width:12em; margin:0; }
+  .t0 { letter-spacing:0; } .t25 { letter-spacing:-.025em; } .t45 { letter-spacing:-.045em; }
+  .nota { font-size:14px; color:var(--meio); margin:16px 0 0; }
+  section { border-top:1px solid var(--line); margin-top:64px; padding-top:24px; }
+  h2 { font-size:12px; font-weight:600; letter-spacing:.045em; text-transform:uppercase; color:var(--meio); margin-bottom:24px; }
+  .cmp { display:grid; grid-template-columns:96px minmax(0,1fr); gap:16px; align-items:baseline; margin-bottom:24px; }
+  @media (max-width:760px) { .cmp { grid-template-columns:minmax(0,1fr); gap:4px; } }
+  .cmp > p { margin:0; }
+  .v { font-size:12px; font-weight:500; color:var(--meio); font-variant-numeric:tabular-nums; }
+  .t-seccao { font-size:clamp(32px,4vw,52px); font-weight:550; line-height:1.08; letter-spacing:-.025em; margin:0 0 24px; }
+  .s100 { font-stretch:100%; } .s105 { font-stretch:105%; } .s112_5 { font-stretch:112.5%; }
+  .par { font-size:18px; line-height:1.7; max-width:36em; }
+  .nav-amostra { display:flex; flex-wrap:wrap; gap:0 24px; margin-bottom:24px; }
+  .nav-amostra a { font-size:15px; font-weight:550; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+  .cta { font-weight:580; }
+  .grelha-ss { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:32px 24px; }
+  .grelha-ss .t-seccao { font-size:clamp(28px,3vw,40px); }
+  .grelha-ss .par { font-size:17px; }
+  .dados { font-size:clamp(20px,3vw,32px); font-weight:550; font-variant-numeric:tabular-nums; }
+  .num { font-size:clamp(56px,10vw,120px); font-weight:600; line-height:1; letter-spacing:-.04em; color:var(--ot); }
+  .linha { font-size:clamp(20px,3vw,32px); margin:0 0 8px; display:flex; gap:16px; align-items:baseline; overflow-wrap:anywhere; }
+  .linha .v, .linha-g .v { flex:0 0 96px; }
+  .linha-g { font-size:clamp(32px,5vw,56px); font-weight:600; margin:0 0 8px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  .tab { width:100%; border-collapse:collapse; font-size:clamp(20px,3vw,32px); }
+  .tab th, .tab td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tab thead th { font-size:12px; font-weight:600; color:var(--meio); }
+  .tab small { display:block; font-size:12px; color:var(--meio); font-weight:400; }
+  .ctl { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); margin-bottom:24px; }
+  .ctl label { display:grid; gap:4px; font-size:14px; font-weight:500; }
+  .ctl input[type=range] { width:100%; min-height:44px; }
+  .ctl fieldset { grid-column:1/-1; border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px 16px; }
+  .ctl legend { font-size:14px; font-weight:500; margin-bottom:8px; }
+  .chk { display:inline-flex !important; align-items:center; gap:8px; min-height:44px; }
+  .vivo { font-size:72px; font-weight:680; font-stretch:112.5%; line-height:1; letter-spacing:-.025em; outline:none; overflow-wrap:anywhere; }
+  .w200 { font-weight:200; } .w300 { font-weight:300; } .w400 { font-weight:400; } .w500 { font-weight:500; } .w600 { font-weight:600; } .w700 { font-weight:700; } .w800 { font-weight:800; } .w900 { font-weight:900; }
+  .linha.s100, .linha.s105, .linha.s112_5 { font-weight:600; }
+  .oa { font-optical-sizing:auto; } .o20 { font-optical-sizing:none; font-variation-settings:'opsz' 20; } .o72 { font-optical-sizing:none; font-variation-settings:'opsz' 72; }
+  .ss01 { font-feature-settings:'ss01' on; } .ss02 { font-feature-settings:'ss02' on; } .ss03 { font-feature-settings:'ss03' on; } .ss04 { font-feature-settings:'ss04' on; } .ss05 { font-feature-settings:'ss05' on; }
+  .ss06 { font-feature-settings:'ss06' on; } .ss07 { font-feature-settings:'ss07' on; } .ss08 { font-feature-settings:'ss08' on; } .ss09 { font-feature-settings:'ss09' on; } .ss10 { font-feature-settings:'ss10' on; }
+</style>
+<script>
+  // Só altera a pré-visualização nesta página; nada é guardado nem enviado.
+  const f = document.getElementById('ctl-form') as HTMLFormElement;
+  const v = document.getElementById('vivo') as HTMLElement;
+  const atualizar = () => {
+    const d = new FormData(f);
+    v.style.fontWeight = String(d.get('w'));
+    v.style.fontStretch = `${d.get('s')}%`;
+    v.style.fontSize = `${d.get('z')}px`;
+    v.style.fontFeatureSettings = d.getAll('ss').map((s) => `"${s}" on`).join(',') || 'normal';
+    for (const k of ['w', 's', 'z']) (document.getElementById(`o-${k}`) as HTMLOutputElement).value = String(d.get(k));
+  };
+  f.addEventListener('input', atualizar);
+</script>
