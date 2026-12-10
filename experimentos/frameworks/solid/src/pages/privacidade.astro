@@ -1,0 +1,20 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { email, responsavel, nif, morada } from '../data/contacto';
+---
+<Legal title="Política de Privacidade" updated="6 de dezembro de 2026">
+  <h2>Responsável pelo tratamento</h2>
+  <p>{responsavel}, empresário em nome individual com a marca Pongu, NIF {nif}, {morada}. Contacto: <a href={`mailto:${email}`}>{email}</a>.</p>
+  <h2>Que dados tratamos</h2>
+  <p>O site não tem contas, cookies nem estatísticas. Tem um formulário de contacto, que pede o seu nome, o tipo de negócio, as áreas em que procura ajuda, o meio de contacto preferido (email ou telefone) e o respetivo endereço ou número e, se quiser, uma mensagem. Estes dados servem apenas para responder ao seu pedido: são enviados por email para {email} através da Resend, que atua como subcontratante, e não ficam guardados no site. Se nos escrever diretamente, tratamos o endereço de email, nome, empresa e o conteúdo da mensagem. O alojamento (Cloudflare) regista dados técnicos de acesso, como o endereço IP, por motivos de segurança.</p>
+  <h2>Finalidades e fundamento</h2>
+  <p>Responder ao seu contacto e preparar uma proposta, com base em diligências pré-contratuais a seu pedido (art. 6.º, n.º 1, al. b) do RGPD). Executar um contrato, se avançarmos (al. b)). Cumprir obrigações fiscais e contabilísticas (al. c)). Garantir a segurança do site (interesse legítimo, al. f)). Não usamos os dados do formulário para marketing nem os juntamos a listas de envio.</p>
+  <h2>Conservação</h2>
+  <p>Pedidos do formulário e mensagens sem seguimento: até 2 anos após o último contacto. Dados de clientes: durante o contrato e depois pelo prazo legal de 10 anos para documentos fiscais.</p>
+  <h2>Subcontratantes e transferências</h2>
+  <p>Não vendemos nem cedemos dados. Recorremos à Cloudflare (alojamento do site e processamento do formulário), à Resend (envio por email dos pedidos do formulário) e ao nosso fornecedor de caixa de correio, que tratam dados apenas por nossa conta. Alguns destes serviços podem transferir dados para fora do Espaço Económico Europeu, com base em decisões de adequação ou cláusulas contratuais-tipo aprovadas pela Comissão Europeia.</p>
+  <h2>Os seus direitos</h2>
+  <p>Pode pedir acesso, retificação, apagamento, limitação, portabilidade ou opor-se ao tratamento, escrevendo para o email acima. Respondemos no prazo de um mês. Tem ainda direito a reclamar junto da Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" rel="noopener" target="_blank">cnpd.pt</a>).</p>
+  <h2>Decisões automatizadas</h2>
+  <p>Não tomamos decisões automatizadas nem criamos perfis com os seus dados.</p>
+</Legal>

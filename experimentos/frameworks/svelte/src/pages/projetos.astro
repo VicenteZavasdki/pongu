@@ -1,0 +1,47 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+const estrutura = ['Contexto inicial', 'Problema identificado', 'Objetivo', 'Solução desenvolvida', 'Processo de implementação', 'Resultado observado', 'Limitações ou o que ficou por resolver'];
+const preparacao = [
+  ['Website para um restaurante fictício', 'Uma página com horários, localização, menu e contacto, pensada para quem procura no telemóvel.'],
+  ['Organização de pedidos', 'Um registo único para encomendas que chegam por telefone, mensagem e balcão.'],
+  ['Protótipo de processo de atendimento', 'Os passos de um atendimento, do primeiro contacto ao seguimento, escritos de forma simples.'],
+];
+---
+<Interior title="Projetos" description="Projetos realizados e demonstrações conceptuais da Pongu." intro="Separamos o que foi feito para clientes do que são demonstrações. Não misturamos as duas coisas.">
+  <section class="wrap split">
+    <h2>Projetos realizados</h2>
+    <div>
+      <p class="lead">Ainda não há projetos de clientes publicados. A Pongu é recente e não vamos inventar casos.</p>
+      <p class="nota">Cada projeto, quando existir, será apresentado com esta estrutura:</p>
+      <ol class="estr">{estrutura.map((x) => <li>{x}</li>)}</ol>
+    </div>
+  </section>
+  <section class="wrap split">
+    <h2>Demonstrações conceptuais</h2>
+    <div class="demos">
+      <p class="nota">Exemplos feitos por nós para mostrar como pensamos. Não são trabalho para clientes reais.</p>
+      <article>
+        <p class="etiqueta">Demonstração conceptual</p>
+        <h3>Menu digital para telemóvel</h3>
+        <p>Um menu simples e legível para um restaurante fictício, com preços em euros.</p>
+        <a class="link" href="/projetos/menu-digital">Ver demonstração</a>
+      </article>
+      {preparacao.map(([t, d]) => (
+        <article>
+          <p class="etiqueta">Demonstração conceptual · em preparação</p>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Fim />
+</Interior>
+<style>
+  .demos article { border-top:1px solid var(--line); padding:24px 0 32px; }
+  .demos article p:not(.etiqueta) { margin:0 0 12px; }
+  h3 { font-size:22px; font-weight:500; margin:0 0 12px; }
+  .estr { margin:0; padding-left:20px; } .estr li { padding:4px 0; }
+  .nota { color:var(--meio); margin:16px 0; }
+</style>

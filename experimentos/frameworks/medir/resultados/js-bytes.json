@@ -1,0 +1,212 @@
+{
+  "ts": {
+    "externos": [
+      {
+        "ficheiro": "/_astro/Base.astro_astro_type_script_index_0_lang.DESdr4_p.js",
+        "original": 1182,
+        "gzip": 683,
+        "brotli": 597
+      },
+      {
+        "ficheiro": "/_astro/Cabecalho.astro_astro_type_script_index_0_lang.9Z9jRIYk.js",
+        "original": 543,
+        "gzip": 309,
+        "brotli": 254
+      },
+      {
+        "ficheiro": "/_astro/contacto.2IFyy5ge.js",
+        "original": 611,
+        "gzip": 390,
+        "brotli": 353
+      },
+      {
+        "ficheiro": "/_astro/contacto.astro_astro_type_script_index_0_lang.CK3Cypyf.js",
+        "original": 8457,
+        "gzip": 3286,
+        "brotli": 2939
+      }
+    ],
+    "inline": [
+      {
+        "ficheiro": "(inline) /* CSP: o hash deste script está em publ",
+        "original": 457,
+        "gzip": 298,
+        "brotli": 238
+      }
+    ],
+    "total": {
+      "original": 11250,
+      "gzip": 4966,
+      "brotli": 4381
+    },
+    "totalExternos": {
+      "original": 10793,
+      "gzip": 4668,
+      "brotli": 4143
+    },
+    "totalInline": {
+      "original": 457,
+      "gzip": 298,
+      "brotli": 238
+    },
+    "confereComRede": "igual"
+  },
+  "svelte": {
+    "externos": [
+      {
+        "ficheiro": "/_astro/Base.astro_astro_type_script_index_0_lang.Bt80qRy8.js",
+        "original": 1182,
+        "gzip": 683,
+        "brotli": 580
+      },
+      {
+        "ficheiro": "/_astro/Cabecalho.astro_astro_type_script_index_0_lang.9Z9jRIYk.js",
+        "original": 543,
+        "gzip": 309,
+        "brotli": 254
+      },
+      {
+        "ficheiro": "/_astro/Contacto.illVOF2r.js",
+        "original": 15081,
+        "gzip": 5875,
+        "brotli": 5117
+      },
+      {
+        "ficheiro": "/_astro/client.D95uw5F0.js",
+        "original": 47652,
+        "gzip": 18541,
+        "brotli": 16759
+      },
+      {
+        "ficheiro": "/_astro/client.KgpSzffw.js",
+        "original": 1005,
+        "gzip": 551,
+        "brotli": 474
+      },
+      {
+        "ficheiro": "/_astro/contacto.CMirDfHj.js",
+        "original": 634,
+        "gzip": 410,
+        "brotli": 369
+      }
+    ],
+    "inline": [
+      {
+        "ficheiro": "(inline) (function(){let e=async e=>{await(await ",
+        "original": 135,
+        "gzip": 129,
+        "brotli": 111
+      },
+      {
+        "ficheiro": "(inline) (function(){function e(t){\"@babel/helper",
+        "original": 4917,
+        "gzip": 1942,
+        "brotli": 1693
+      },
+      {
+        "ficheiro": "(inline) /* CSP: o hash deste script está em publ",
+        "original": 457,
+        "gzip": 298,
+        "brotli": 238
+      }
+    ],
+    "total": {
+      "original": 71606,
+      "gzip": 28738,
+      "brotli": 25595
+    },
+    "totalExternos": {
+      "original": 66097,
+      "gzip": 26369,
+      "brotli": 23553
+    },
+    "totalInline": {
+      "original": 5509,
+      "gzip": 2369,
+      "brotli": 2042
+    },
+    "confereComRede": "igual"
+  },
+  "solid": {
+    "externos": [
+      {
+        "ficheiro": "/_astro/Base.astro_astro_type_script_index_0_lang.Bt80qRy8.js",
+        "original": 1182,
+        "gzip": 683,
+        "brotli": 580
+      },
+      {
+        "ficheiro": "/_astro/Cabecalho.astro_astro_type_script_index_0_lang.9Z9jRIYk.js",
+        "original": 543,
+        "gzip": 309,
+        "brotli": 254
+      },
+      {
+        "ficheiro": "/_astro/Contacto.Cma22M_N.js",
+        "original": 15165,
+        "gzip": 5943,
+        "brotli": 5296
+      },
+      {
+        "ficheiro": "/_astro/client.B0A5Mnbu.js",
+        "original": 924,
+        "gzip": 568,
+        "brotli": 490
+      },
+      {
+        "ficheiro": "/_astro/contacto.CMirDfHj.js",
+        "original": 634,
+        "gzip": 410,
+        "brotli": 369
+      },
+      {
+        "ficheiro": "/_astro/web.DragBuVR.js",
+        "original": 78691,
+        "gzip": 29652,
+        "brotli": 27040
+      }
+    ],
+    "inline": [
+      {
+        "ficheiro": "(inline) (function(){let e=async e=>{await(await ",
+        "original": 135,
+        "gzip": 129,
+        "brotli": 111
+      },
+      {
+        "ficheiro": "(inline) (function(){function e(t){\"@babel/helper",
+        "original": 4917,
+        "gzip": 1942,
+        "brotli": 1693
+      },
+      {
+        "ficheiro": "(inline) window._$HY||(e=>{let t=e=>e&&e.hasAttri",
+        "original": 443,
+        "gzip": 323,
+        "brotli": 269
+      },
+      {
+        "ficheiro": "(inline) /* CSP: o hash deste script está em publ",
+        "original": 457,
+        "gzip": 298,
+        "brotli": 238
+      }
+    ],
+    "total": {
+      "original": 103091,
+      "gzip": 40257,
+      "brotli": 36340
+    },
+    "totalExternos": {
+      "original": 97139,
+      "gzip": 37565,
+      "brotli": 34029
+    },
+    "totalInline": {
+      "original": 5952,
+      "gzip": 2692,
+      "brotli": 2311
+    },
+    "confereComRede": "igual"
+  }
+}

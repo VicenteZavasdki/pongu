@@ -1,0 +1,4 @@
+Contact: mailto:ola@pongu.pt
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://pongu.pt/.well-known/security.txt

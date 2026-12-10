@@ -1,0 +1,113 @@
+---
+import Interior from '../layouts/Interior.astro';
+import { email, negocios, areas } from '../data/contacto';
+import '../styles/contacto-form.css';
+
+const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg>';
+---
+<Interior title="Contacto" description="Marcar uma primeira conversa com a Pongu." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
+  <div class="wrap dividido">
+  <aside class="painel" aria-hidden="true"><p class="pt">O seu pedido</p><dl id="espelho"></dl></aside>
+  <form class="pf" id="contacto" data-email={email} method="post" action="/api/contacto" novalidate>
+    <div id="progresso" class="prog" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" hidden><i></i></div>
+
+    <p id="enviado" class="aviso">Pedido recebido. Obrigado pelo seu contacto: vamos responder através do meio que escolheu.</p>
+    <p id="erro" class="aviso estado erro-envio">Não foi possível enviar o pedido. Confirme que respondeu a todas as perguntas e tente novamente, ou escreva-nos para <a href={`mailto:${email}`}>{email}</a>.</p>
+
+    <div class="palco">
+    <section data-passo="nome" data-ativo aria-labelledby="q-nome">
+      <h2 id="q-nome" class="q"><label for="f-nome">Antes de mais, como se chama?</label></h2>
+      <input id="f-nome" name="nome" required maxlength="80" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="e-nome" />
+      <p class="erro" role="alert" id="e-nome" data-erro="nome"></p>
+    </section>
+
+    <section data-passo="negocio" aria-labelledby="q-negocio">
+      <fieldset aria-describedby="e-negocio">
+        <legend id="q-negocio" class="q">Que tipo de negócio tem?</legend>
+        <div class="cards">
+          {negocios.map(([v, t, s]) => (
+            <label class="card"><input type="radio" name="negocio" value={v} required /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b><small>{s}</small></span></label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="erro" role="alert" id="e-negocio" data-erro="negocio"></p>
+    </section>
+
+    <section data-passo="areas" aria-labelledby="q-areas">
+      <fieldset aria-describedby="h-areas e-areas">
+        <legend id="q-areas" class="q">O que gostaria de melhorar no seu negócio?</legend>
+        <p class="ajuda" id="h-areas">Pode escolher mais do que uma opção.</p>
+        <div class="cards">
+          {areas.map(([v, t]) => (
+            <label class:list={['card', { so: v === 'nao-sei' }]}><input type="checkbox" name="areas" value={v} /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b></span></label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="erro" role="alert" id="e-areas" data-erro="areas"></p>
+    </section>
+
+    <section data-passo="meio" aria-labelledby="q-meio">
+      <fieldset aria-describedby="e-meio">
+        <legend id="q-meio" class="q">Como prefere que entremos em contacto consigo?</legend>
+        <div class="cards duas">
+          <label class="card"><input type="radio" name="meio" value="email" required /><span class="ck" set:html={check} /><span class="tx"><b>Email</b></span></label>
+          <label class="card"><input type="radio" name="meio" value="telefone" /><span class="ck" set:html={check} /><span class="tx"><b>Telefone</b></span></label>
+        </div>
+      </fieldset>
+      <p class="erro" role="alert" id="e-meio" data-erro="meio"></p>
+    </section>
+
+    <section data-passo="contacto" aria-labelledby="q-contacto">
+      <h2 id="q-contacto" class="q">Onde o podemos contactar?</h2>
+      <div class="campo" data-campo="email">
+        <div><label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" maxlength="160" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" inputmode="email" placeholder="nome@exemplo.pt" aria-describedby="e-email" /></div>
+      </div>
+      <div class="campo" data-campo="telefone">
+        <div><label for="f-tel">Telefone</label>
+        <input id="f-tel" name="telefone" type="tel" maxlength="20" autocomplete="tel" enterkeyhint="next" inputmode="tel" placeholder="912 345 678" aria-describedby="e-telefone" /></div>
+      </div>
+      <p class="erro" role="alert" id="e-email" data-erro="email"></p>
+      <p class="erro" role="alert" id="e-telefone" data-erro="telefone"></p>
+    </section>
+
+    <section data-passo="mensagem" aria-labelledby="q-mensagem">
+      <h2 id="q-mensagem" class="q"><label for="f-msg">Quer acrescentar alguma coisa? <span class="opc">(opcional)</span></label></h2>
+      <textarea id="f-msg" name="mensagem" rows="4" maxlength="2000" placeholder="Por exemplo: o que o levou a contactar-nos."></textarea>
+    </section>
+
+    <section data-passo="resumo" aria-labelledby="q-resumo">
+      <h2 id="q-resumo" class="q">Confirme o seu pedido</h2>
+      <dl class="resumo" id="resumo"></dl>
+    </section>
+
+    <section data-passo="feito" class="feito" tabindex="-1" aria-labelledby="q-feito" hidden>
+      <h2 id="q-feito" class="q">Pedido recebido.</h2>
+      <p>Obrigado pelo seu contacto. Vamos analisar a informação e entraremos em contacto através do meio que escolheu.</p>
+    </section>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <input type="hidden" name="t" value="" />
+
+    <p class="estado" id="estado" role="status" aria-live="polite" tabindex="-1"></p>
+
+    <div class="acoes">
+      <button class="cta sec" type="button" data-voltar hidden>Voltar</button>
+      <button class="cta" type="button" data-avancar hidden><span>Continuar</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+      <button class="cta" type="submit" id="enviar"><span>Enviar pedido</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+    </div>
+    <p class="nota">Usamos estes dados apenas para responder ao seu pedido. <a href="/privacidade/">Política de Privacidade</a>.</p>
+  </form>
+  <script is:inline>/* CSP: o hash deste script está em public/_headers; se o mudares, atualiza-o. Aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples */ var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);</script>
+  <section class="depois" aria-labelledby="depois-t">
+    <h2 id="depois-t">O que acontece depois</h2>
+    <ol>
+      <li>Respondemos normalmente no próximo dia útil.</li>
+      <li>Marcamos uma primeira conversa, gratuita e sem compromisso. Se for perto, pode ser à volta de um café.</li>
+      <li>Se fizer sentido, segue uma proposta escrita.</li>
+    </ol>
+  </section></div>
+</Interior>
+<script>import '../scripts/contacto';
+import '../scripts/contacto-painel';</script>

@@ -1,0 +1,15 @@
+ts      #1 perf 100 a11y 100 LCP 1001 TBT 39 CLS 0 total 70939 js 6521
+svelte  #1 perf 99 a11y 100 LCP 912 TBT 92 CLS 0 total 96653 js 30777
+solid   #1 perf 94 a11y 100 LCP 986 TBT 215 CLS 0.0979 total 109082 js 42072
+ts      #2 perf 93 a11y 100 LCP 887 TBT 308 CLS 0 total 70925 js 6537
+svelte  #2 perf 99 a11y 100 LCP 914 TBT 148 CLS 0 total 96621 js 30778
+solid   #2 perf 96 a11y 100 LCP 962 TBT 226 CLS 0 total 109741 js 42083
+ts      #3 perf 98 a11y 100 LCP 1020 TBT 19 CLS 0.0979 total 70906 js 6486
+svelte  #3 perf 97 a11y 100 LCP 923 TBT 209 CLS 0 total 96640 js 30831
+solid   #3 perf 95 a11y 100 LCP 887 TBT 265 CLS 0 total 111118 js 43448
+ts      #4 perf 100 a11y 100 LCP 976 TBT 56 CLS 0 total 69802 js 6524
+svelte  #4 perf 98 a11y 100 LCP 956 TBT 157 CLS 0 total 96617 js 30213
+solid   #4 perf 98 a11y 100 LCP 863 TBT 172 CLS 0 total 112438 js 44110
+ts      #5 perf 100 a11y 100 LCP 1156 TBT 13 CLS 0 total 69841 js 6580
+svelte  #5 perf 100 a11y 100 LCP 955 TBT 89 CLS 0 total 96024 js 30217
+solid   #5 perf 98 a11y 100 LCP 980 TBT 14 CLS 0.0979 total 109099 js 42822

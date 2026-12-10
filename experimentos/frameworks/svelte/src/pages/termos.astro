@@ -1,0 +1,18 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { email, responsavel, nif, morada } from '../data/contacto';
+---
+<Legal title="Termos e Informação Legal" updated="2 de dezembro de 2026">
+  <h2>Identificação</h2>
+  <p>Pongu é a marca comercial de {responsavel}, empresário em nome individual, NIF {nif}, com sede em {morada}. Contacto: <a href={`mailto:${email}`}>{email}</a>.</p>
+  <h2>Objeto do site</h2>
+  <p>Este site apresenta os serviços da Pongu a empresas. A informação aqui publicada é geral e não constitui proposta contratual. Cada trabalho é acordado por escrito, com âmbito e preço definidos antes de começar.</p>
+  <h2>Propriedade intelectual</h2>
+  <p>Textos, logótipo e elementos gráficos pertencem à Pongu. Não podem ser reproduzidos para fins comerciais sem autorização escrita.</p>
+  <h2>Responsabilidade</h2>
+  <p>Procuramos manter a informação correta e atualizada, mas não garantimos a ausência de erros. Não somos responsáveis por sites externos para os quais existam ligações.</p>
+  <h2>Reclamações e resolução de litígios</h2>
+  <p>Pode apresentar reclamação no <a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações Eletrónico</a>. Em caso de litígio de consumo, pode recorrer a uma entidade de resolução alternativa de litígios, como o Centro de Informação de Consumo e Arbitragem do Porto, CICAP (<a href="https://www.cicap.pt" rel="noopener" target="_blank">cicap.pt</a>). Mais informação no <a href="https://www.consumidor.gov.pt" rel="noopener" target="_blank">Portal do Consumidor</a>.</p>
+  <h2>Lei aplicável</h2>
+  <p>Aplica-se a lei portuguesa. Para qualquer litígio é competente o foro da comarca do Porto Este, sem prejuízo das regras legais imperativas.</p>
+</Legal>

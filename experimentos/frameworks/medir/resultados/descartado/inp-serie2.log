@@ -1,0 +1,3 @@
+ts      INP mediana 72 ms [120, 72, 72, 72, 104] | pior clique 72 | pior tecla 40 | pronto 718 ms [1116, 629, 692, 718, 735]
+svelte  INP mediana 96 ms [128, 96, 96, 104, 80] | pior clique 96 | pior tecla 48 | pronto 1010 ms [1030, 1010, 971, 1060, 848]
+solid   INP mediana 104 ms [176, 104, 112, 80, 80] | pior clique 104 | pior tecla 72 | pronto 952 ms [1040, 1154, 951, 852, 952]

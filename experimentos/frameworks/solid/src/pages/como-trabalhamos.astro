@@ -1,0 +1,48 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+import { faq } from '../data/conteudo';
+
+const etapas: { t: string; d: string; r: string[]; nota?: string }[] = [
+  { t: 'Observamos', d: 'Olhamos para o negócio como um cliente o vê: site, Google, redes sociais, menus e canais de contacto.', r: ['Análise da presença digital pública', 'Verificação da informação e comunicação', 'Identificação de possíveis pontos de fricção'] },
+  { t: 'Conversamos', d: 'Falamos consigo para perceber como o negócio funciona no dia a dia e o que mais o preocupa.', r: ['Compreensão do funcionamento do negócio', 'Contextualização dos problemas', 'Identificação das prioridades do responsável'] },
+  { t: 'Identificamos', d: 'Juntamos o que observámos e o que nos contou num diagnóstico claro.', r: ['Problemas identificados', 'Oportunidades de melhoria', 'Priorização por impacto, esforço e viabilidade'] },
+  { t: 'Propomos', d: 'Entregamos um documento com tudo o que propomos fazer. Só avançamos depois da sua aprovação.', r: ['Trabalho a realizar', 'Objetivos', 'Entregáveis', 'Prazo estimado', 'Preço', 'O que está incluído', 'O que fica excluído'], nota: 'A execução só começa depois de aprovar a proposta.' },
+  { t: 'Implementamos', d: 'Fazemos o trabalho acordado e validamos consigo antes de dar por concluído.', r: ['Desenvolvimento da solução acordada', 'Validação consigo', 'Ajustes dentro do âmbito definido'] },
+  { t: 'Acompanhamos', d: 'Depois da entrega, verificamos se a mudança está a funcionar como esperado.', r: ['Avaliação segundo critérios acordados', 'Identificação de problemas', 'Recomendações e próximos passos'], nota: 'Não garantimos resultados. Avaliamos com honestidade o que mudou e o que ainda pode ser feito.' },
+];
+---
+<Interior title="Como trabalhamos" description="O método da Pongu em seis etapas e o que recebe em cada uma." intro="Seis etapas. Em cada uma sabe o que acontece e o que recebe. Nada avança sem a sua aprovação.">
+  <section class="wrap split">
+    <h2>As etapas</h2>
+    <ol class="processo">
+      {etapas.map((e) => (
+        <li><div>
+          <h3>{e.t}</h3>
+          <p>{e.d}</p>
+          <p class="etiqueta">O que recebe</p>
+          <ul class="recebe">{e.r.map((x) => <li>{x}</li>)}</ul>
+          {e.nota && <p class="nota">{e.nota}</p>}
+        </div></li>
+      ))}
+    </ol>
+  </section>
+  <section class="wrap split">
+    <h2>Antes de começar</h2>
+    <p class="lead destaque">Antes de qualquer intervenção, sabe o que será feito, quanto custa, quanto tempo demora e onde termina o trabalho.</p>
+  </section>
+  <section class="wrap split" aria-labelledby="faq">
+    <h2 id="faq">Perguntas frequentes</h2>
+    <div class="faq">{faq.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}</div>
+  </section>
+  <Fim />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })} />
+</Interior>
+<style>
+  .processo .etiqueta { margin:8px 0 4px; }
+  .recebe { list-style:none; margin:0 0 8px; padding:0; }
+  .recebe li { padding:8px 0 8px 20px; position:relative; color:var(--k); }
+  .recebe li::before { content:''; position:absolute; left:0; top:15px; width:6px; height:6px; border-radius:50%; background:var(--o); }
+  .processo .nota { color:var(--k); font-weight:500; margin-top:8px; }
+  .destaque { color:var(--k); font-weight:500; }
+</style>

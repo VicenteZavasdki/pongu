@@ -1,0 +1,14 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { email } from '../data/contacto';
+---
+<Legal title="Política de Cookies" updated="2 de dezembro de 2026">
+  <h2>Usamos cookies?</h2>
+  <p>Não. Este site não instala cookies nem tecnologias semelhantes no seu dispositivo, e não usa ferramentas de estatística, publicidade ou redes sociais.</p>
+  <h2>Porque não vê um aviso de cookies</h2>
+  <p>A lei (Lei n.º 41/2004 e Regulamento Geral sobre a Proteção de Dados) só exige consentimento quando são guardados ou lidos dados no seu dispositivo. Como isso não acontece, não há nada para aceitar ou recusar.</p>
+  <h2>Recursos externos</h2>
+  <p>Fontes, imagens e restantes ficheiros são servidos pelo próprio site. O site está alojado na Cloudflare, que não instala cookies para esta finalidade. Não fazemos pedidos a serviços de terceiros enquanto navega.</p>
+  <h2>Alterações</h2>
+  <p>Se um dia passarmos a usar cookies, esta página será atualizada e pediremos o seu consentimento antes de os instalar. Dúvidas: <a href={`mailto:${email}`}>{email}</a>.</p>
+</Legal>

@@ -1,0 +1,18 @@
+ts      #1 INP 88 (#contacto>div.acoes>button.cta>span) pior 88 pointerdown span | ≥16ms: 30 | clique 88 tecla 48 | pronto 776 ms
+svelte  #1 INP 88 (#contacto>div.acoes>button.cta>span) pior 88 pointerdown span | ≥16ms: 30 | clique 88 tecla 40 | pronto 889 ms
+solid   #1 INP 72 (#contacto>div.acoes>button.cta>span) pior 72 pointerdown span | ≥16ms: 32 | clique 72 tecla 32 | pronto 734 ms
+solid   #2 INP 72 (#contacto>div.acoes>button.cta>span) pior 72 pointerdown span | ≥16ms: 33 | clique 72 tecla 40 | pronto 929 ms
+svelte  #2 INP 72 (#contacto>div.acoes>button.cta>span) pior 72 pointerdown span | ≥16ms: 30 | clique 72 tecla 40 | pronto 776 ms
+ts      #2 INP 80 (#contacto>div.acoes>button.cta>span) pior 80 pointerdown span | ≥16ms: 29 | clique 80 tecla 40 | pronto 965 ms
+ts      #3 INP 72 (#contacto>div.acoes>button.cta>span) pior 72 pointerdown span | ≥16ms: 28 | clique 72 tecla 32 | pronto 666 ms
+svelte  #3 INP 80 (#contacto>div.acoes>button.cta>span) pior 80 pointerdown span | ≥16ms: 29 | clique 80 tecla 32 | pronto 1099 ms
+solid   #3 INP 96 (#contacto>div.acoes>button.cta>span) pior 96 pointerdown span | ≥16ms: 30 | clique 96 tecla 40 | pronto 699 ms
+solid   #4 INP 80 (#contacto>div.acoes>button.cta>span) pior 80 pointerdown span | ≥16ms: 29 | clique 80 tecla 32 | pronto 866 ms
+svelte  #4 INP 96 (#contacto>div.acoes>button.cta>span) pior 96 pointerdown span | ≥16ms: 30 | clique 96 tecla 64 | pronto 879 ms
+ts      #4 INP 88 (#contacto>div.acoes>button.cta>span) pior 88 pointerdown span | ≥16ms: 29 | clique 88 tecla 40 | pronto 811 ms
+ts      #5 INP 104 (#contacto>div.acoes>button.cta>span) pior 104 pointerdown span | ≥16ms: 31 | clique 104 tecla 48 | pronto 688 ms
+svelte  #5 INP 64 (#contacto>div.acoes>button.cta>span) pior 64 pointerdown span | ≥16ms: 29 | clique 64 tecla 40 | pronto 860 ms
+solid   #5 INP 96 (#f-tel) pior 96 keydown #f-tel | ≥16ms: 29 | clique 88 tecla 96 | pronto 657 ms
+ts      INP mediana 88 ms [88, 80, 72, 88, 104] | pior clique 88 | pior tecla 40 | pronto 776 ms [776, 965, 666, 811, 688]
+svelte  INP mediana 80 ms [88, 72, 80, 96, 64] | pior clique 80 | pior tecla 40 | pronto 879 ms [889, 776, 1099, 879, 860]
+solid   INP mediana 80 ms [72, 72, 96, 80, 96] | pior clique 80 | pior tecla 40 | pronto 734 ms [734, 929, 699, 866, 657]

@@ -1,0 +1,73 @@
+---
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import { frase, intervir } from '../data/conteudo';
+import { email } from '../data/contacto';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import '../styles/global.css';
+const { title, description, noindex = false, inicio = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/brand/pongu-og.png?v=4', Astro.site).href;
+const org = new URL('#organizacao', Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': org,
+      name: 'Pongu',
+      url: Astro.site.href,
+      logo: new URL('/brand/pongu-icone.svg', Astro.site).href,
+      image: og,
+      email,
+      description: frase,
+      serviceType: 'Consultoria para pequenos negócios, a começar pela restauração',
+      knowsAbout: intervir,
+      areaServed: ['Amarante', 'Porto', 'Vila Real'],
+      address: { '@type': 'PostalAddress', addressLocality: 'Amarante', addressCountry: 'PT' },
+    },
+    { '@type': 'WebSite', url: Astro.site.href, name: 'Pongu', inLanguage: 'pt-PT', publisher: { '@id': org } },
+    ...(!inicio && !noindex ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: Astro.site.href },
+        { '@type': 'ListItem', position: 2, name: title.replace(/ — Pongu$/, ''), item: canonical.href },
+      ],
+    }] : []),
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#F4F1EA" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:site_name" content="Pongu" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pongu — o seu negócio visto de fora. Melhorado por dentro." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script>import "../scripts/webmcp";</script>
+</head>
+<body>
+  <Cabecalho />
+  <slot />
+  <Rodape />
+</body>
+</html>

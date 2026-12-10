@@ -1,0 +1,119 @@
+/* CSS do formulário de contacto, partilhado pelas 3 variantes (ts, svelte, solid).
+   É o <style> de src/pages/contacto.astro sem :global(), aninhado em .dividido em vez do âmbito do Astro
+   (os elementos das ilhas não recebem data-astro-cid), para não vazar para o resto da página. */
+@keyframes roda { to { rotate:360deg; } }
+@keyframes linha { from { opacity:0; transform:translateY(4px); } }
+@keyframes entra { from { opacity:0; transform:translateY(12px); } }
+@keyframes entra-r { from { opacity:0; transform:translateY(-12px); } }
+.dividido {
+  .pf { --dur:240ms; display:grid; gap:24px; max-width:600px; padding-bottom:64px; }
+  .palco { display:grid; gap:40px; }
+  section { display:grid; gap:12px; min-width:0; }
+  fieldset { border:0; margin:0; padding:0; min-width:0; display:grid; gap:12px; }
+  .q { font-size:clamp(1.375rem, 5vw, 1.75rem); line-height:1.2; letter-spacing:-.01em; font-weight:600; margin:0 0 8px; padding:0; text-wrap:balance; }
+  .q label { font:inherit; }
+  .opc, .ajuda { color:var(--meio); font-weight:400; font-size:var(--t4, .9375rem); }
+  .ajuda { margin:-12px 0 4px; }
+  input:not([type=radio]):not([type=checkbox]), textarea { width:100%; box-sizing:border-box; font:inherit; font-size:max(16px, 1rem); min-height:52px; padding:12px 16px; border:1px solid var(--borda); border-radius:12px; background:var(--folha); color:var(--k); transition:border-color 200ms ease; }
+  textarea { resize:vertical; }
+  input:focus-visible, textarea:focus-visible { outline:2px solid var(--ot); outline-offset:2px; border-color:var(--k); }
+  [aria-invalid=true] { border-color:var(--ot) !important; }
+  .campo label { display:block; font-weight:500; margin-bottom:8px; }
+
+  .cards { display:grid; gap:12px; }
+  @media (min-width:560px) { .cards { grid-template-columns:1fr 1fr; } }
+  .card { position:relative; display:flex; align-items:center; gap:16px; min-height:56px; padding:16px; border:1px solid var(--borda); border-radius:16px; background:var(--folha); cursor:pointer; transition:border-color 200ms ease, box-shadow 200ms ease, transform 140ms var(--e); -webkit-tap-highlight-color:transparent; }
+  .card.so { grid-column:1/-1; }
+  .card input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .card .tx { display:grid; gap:2px; }
+  .card b { font-weight:600; }
+  .card small { color:var(--meio); font-size:.875rem; }
+  .ck { flex:none; width:24px; height:24px; border-radius:50%; border:1.5px solid var(--borda); display:grid; place-items:center; transition:background-color 200ms ease, border-color 200ms ease; }
+  input[type=checkbox] + .ck { border-radius:7px; }
+  .ck svg { width:14px; height:14px; fill:none; stroke:var(--k); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:scale(.6); transition:opacity 200ms var(--e), transform 200ms var(--e); }
+  .card:has(input:checked) { border-color:var(--k); box-shadow:inset 0 0 0 1px var(--k); }
+  .card:has(input:checked) .ck { background:var(--o); border-color:var(--k); }
+  .card:has(input:checked) .ck svg { opacity:1; transform:none; }
+  .card:has(input:focus-visible) { outline:2px solid var(--ot); outline-offset:2px; }
+  .card:active { transform:scale(.985); }
+  @media (hover:hover) and (pointer:fine) { .card:hover { border-color:var(--meio); } }
+
+  .erro { margin:0; color:var(--ot); font-weight:500; font-size:.9375rem; }
+  .erro:empty { display:none; }
+  .erro:not(:empty) { animation:linha 160ms var(--e) both; }
+
+  .resumo { margin:0; display:grid; border-top:1px solid var(--line); }
+  .resumo > div { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:12px 0; border-bottom:1px solid var(--line); align-items:start; }
+  .resumo dt { color:var(--meio); font-size:.875rem; grid-column:1; }
+  .resumo dd { margin:0; grid-column:1; overflow-wrap:anywhere; }
+  .resumo button { grid-column:2; grid-row:1/3; font:inherit; font-weight:500; background:none; border:0; color:var(--k); text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:5px; min-height:44px; min-width:44px; padding:0 4px; cursor:pointer; }
+  .resumo button:focus-visible { outline:2px solid var(--ot); outline-offset:2px; border-radius:4px; }
+
+  /* ao focar um campo, o browser rola até ele; esta margem deixa o botão Continuar visível acima do teclado */
+  .pf input:not([type=radio]):not([type=checkbox]), .pf textarea { scroll-margin-bottom:96px; }
+  .acoes { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .acoes .cta { background:none; cursor:pointer; font-family:inherit; }
+  .acoes [data-avancar], .acoes #enviar { margin-left:auto; }
+  @media (max-width:480px) { .acoes #enviar { order:-1; width:100%; margin-left:0; justify-content:space-between; } }
+  .cta:disabled { background:var(--cinza); color:var(--meio); border-color:var(--line); cursor:wait; }
+  .cta:disabled i { background:var(--claro); }
+  .cta[aria-busy=true] i { animation:roda 900ms linear infinite; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .estado { margin:0; }
+  /* regresso do envio sem JS: o servidor redireciona para #enviado ou #erro */
+  .aviso { display:none; margin:0; font-size:1.125rem; }
+  .pf:not(.js) .aviso:target { display:block; }
+  &:has(.pf:not(.js)) .painel { display:none; }
+  .estado:empty { display:none; }
+  .estado:focus { outline:none; }
+  .estado.erro-envio { animation:linha 200ms var(--e) both; padding:16px; border-radius:12px; border:1px solid var(--ot); background:var(--folha); }
+  .estado a { color:inherit; font-weight:600; display:inline-block; padding-block:12px; }
+  .nota { font-size:var(--t4, .9375rem); color:var(--meio); margin:0; }
+  .nota a { color:inherit; display:inline-block; padding-block:12px; }
+  .feito p { margin:0; font-size:1.125rem; max-width:44ch; }
+  .feito:focus { outline:none; }
+  .depois { max-width:600px; padding-bottom:128px; }
+  /* painel ao lado: o pedido vai-se preenchendo à medida que responde */
+  .painel { background:var(--k); color:var(--c); border-radius:24px; padding:28px; align-self:start; }
+  .painel .pt { margin:0 0 16px; font-size:20px; font-weight:500; }
+  .painel .pd { margin:16px 0 0; font-size:14px; color:var(--claro); }
+  .painel dl { margin:0; display:grid; }
+  .painel dl:empty::before { content:'Ainda vazio. Vai-se preenchendo à medida que responde.'; color:var(--claro); font-size:15px; }
+  .painel dl div { padding:12px 0; border-top:1px solid var(--linha-escura); }
+  .painel dt { font-size:13px; color:var(--claro); }
+  .painel dd { margin:2px 0 0; overflow-wrap:anywhere; }
+  .painel dd.msg { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .painel .novo { animation:linha 240ms var(--e) both; }
+  @media (min-width:900px) {
+    & { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr); column-gap:64px; }
+    .painel { grid-column:2; grid-row:1 / 3; position:sticky; top:24px; }
+    .pf, .depois { grid-column:1; }
+  }
+  @media (max-width:899px) { .painel { padding:20px; margin-bottom:32px; } .painel .pd { display:none; } &:has(section[data-passo=resumo][data-ativo]) .painel, &:has(section[data-passo=feito][data-ativo]) .painel { display:none; } }
+  .depois ol { margin:0; padding-left:1.25em; display:grid; gap:8px; }
+
+  .pf [hidden] { display:none !important; }
+  .pf:not(.js) [data-passo=resumo], .pf:not(.js) [data-passo=feito] { display:none; }
+  /* ---- Com JS: um passo de cada vez ---- */
+  .pf.js .palco { display:grid; }
+  .pf.js .palco > section { grid-area:1/1; }
+  .pf.js .palco > section:not([data-ativo]) { display:none; }
+  .pf.js .palco > section[data-ativo] { animation:entra var(--dur) var(--e) both; }
+  .pf.js.recua .palco > section[data-ativo] { animation-name:entra-r; }
+  .prog { height:3px; border-radius:3px; background:var(--veu-3); overflow:hidden; }
+  .prog i { display:block; height:100%; width:100%; background:var(--o); transform-origin:left; transform:scaleX(var(--p, .14)); transition:transform var(--dur) var(--e); }
+  /* Campo dinâmico: expansão suave com grid-template-rows */
+  .pf.js .campo { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows var(--dur) var(--e), opacity var(--dur) var(--e); }
+  .pf.js .campo > div { overflow:hidden; min-height:0; padding:2px; margin:-2px; }
+  .pf.js .campo.aberto { grid-template-rows:1fr; opacity:1; }
+  .pf.js .campo:not(.aberto) { visibility:hidden; }
+  .pf.js section[data-passo=contacto] { gap:0; }
+  .pf.js .campo.aberto + .campo, .pf.js .erro:not(:empty) { margin-top:12px; }
+  @media (prefers-reduced-motion: reduce) {
+    .pf.js .palco > section[data-ativo], .painel .novo { animation:none; }
+    .pf.js .campo, .prog i, .ck svg { transition:none; }
+    .card { transition-property:border-color, box-shadow; }
+    .card:active { transform:none; }
+    .cta[aria-busy=true] i { animation:none; }
+  }
+}

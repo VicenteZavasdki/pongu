@@ -1,0 +1,203 @@
+{
+  "ts": [
+    {
+      "inp": 120,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 120,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 33,
+      "piorClique": 120,
+      "piorTecla": 56,
+      "prontoMs": 1116
+    },
+    {
+      "inp": 72,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 72,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 31,
+      "piorClique": 72,
+      "piorTecla": 40,
+      "prontoMs": 629
+    },
+    {
+      "inp": 72,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 72,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 72,
+      "piorTecla": 40,
+      "prontoMs": 692
+    },
+    {
+      "inp": 72,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 72,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 72,
+      "piorTecla": 32,
+      "prontoMs": 718
+    },
+    {
+      "inp": 104,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 104,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 104,
+      "piorTecla": 40,
+      "prontoMs": 735
+    }
+  ],
+  "svelte": [
+    {
+      "inp": 128,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 128,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 31,
+      "piorClique": 128,
+      "piorTecla": 80,
+      "prontoMs": 1030
+    },
+    {
+      "inp": 96,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 96,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 96,
+      "piorTecla": 32,
+      "prontoMs": 1010
+    },
+    {
+      "inp": 96,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 96,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 31,
+      "piorClique": 96,
+      "piorTecla": 40,
+      "prontoMs": 971
+    },
+    {
+      "inp": 104,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 104,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 31,
+      "piorClique": 104,
+      "piorTecla": 48,
+      "prontoMs": 1060
+    },
+    {
+      "inp": 80,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 80,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 28,
+      "piorClique": 80,
+      "piorTecla": 48,
+      "prontoMs": 848
+    }
+  ],
+  "solid": [
+    {
+      "inp": 176,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 176,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 33,
+      "piorClique": 176,
+      "piorTecla": 72,
+      "prontoMs": 1040
+    },
+    {
+      "inp": 104,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 104,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 33,
+      "piorClique": 104,
+      "piorTecla": 80,
+      "prontoMs": 1154
+    },
+    {
+      "inp": 112,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 112,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 31,
+      "piorClique": 112,
+      "piorTecla": 72,
+      "prontoMs": 951
+    },
+    {
+      "inp": 80,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 80,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 32,
+      "piorClique": 80,
+      "piorTecla": 40,
+      "prontoMs": 852
+    },
+    {
+      "inp": 80,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 80,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 80,
+      "piorTecla": 40,
+      "prontoMs": 952
+    }
+  ]
+}

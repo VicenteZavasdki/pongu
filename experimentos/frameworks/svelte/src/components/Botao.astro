@@ -1,0 +1,4 @@
+---
+const { href, class: extra = '', ...resto } = Astro.props;
+---
+<a class:list={['cta', extra]} href={href} {...resto}><span><slot /></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>

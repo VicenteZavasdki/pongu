@@ -1,0 +1,18 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Contacto from '../components/Contacto.tsx';
+import '../styles/contacto-form.css';
+---
+<Interior title="Contacto" description="Marcar uma primeira conversa com a Pongu." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
+  <div class="wrap dividido">
+  <Contacto client:load />
+  <script is:inline>/* CSP: o hash deste script está em public/_headers; se o mudares, atualiza-o. Aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples */ var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);</script>
+  <section class="depois" aria-labelledby="depois-t">
+    <h2 id="depois-t">O que acontece depois</h2>
+    <ol>
+      <li>Respondemos normalmente no próximo dia útil.</li>
+      <li>Marcamos uma primeira conversa, gratuita e sem compromisso. Se for perto, pode ser à volta de um café.</li>
+      <li>Se fizer sentido, segue uma proposta escrita.</li>
+    </ol>
+  </section></div>
+</Interior>

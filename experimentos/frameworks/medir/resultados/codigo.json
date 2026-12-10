@@ -1,0 +1,99 @@
+{
+  "ts": {
+    "porFicheiro": {
+      "src/pages/contacto.astro": {
+        "linhas": 113,
+        "naoVazias": 100,
+        "bytes": 7212
+      },
+      "src/scripts/contacto.ts": {
+        "linhas": 249,
+        "naoVazias": 232,
+        "bytes": 12011
+      },
+      "src/scripts/contacto-painel.ts": {
+        "linhas": 31,
+        "naoVazias": 30,
+        "bytes": 2037
+      }
+    },
+    "total": {
+      "linhas": 393,
+      "naoVazias": 362,
+      "bytes": 21260
+    },
+    "dependenciasDiretas": [
+      "@fontsource/space-grotesk",
+      "astro"
+    ],
+    "pacotesNodeModules": 186,
+    "mbNodeModules": 118.8
+  },
+  "svelte": {
+    "porFicheiro": {
+      "src/pages/contacto.astro": {
+        "linhas": 18,
+        "naoVazias": 18,
+        "bytes": 1309
+      },
+      "src/components/Contacto.svelte": {
+        "linhas": 288,
+        "naoVazias": 258,
+        "bytes": 17106
+      }
+    },
+    "total": {
+      "linhas": 306,
+      "naoVazias": 276,
+      "bytes": 18415
+    },
+    "dependenciasDiretas": [
+      "@astrojs/svelte",
+      "@fontsource/space-grotesk",
+      "astro",
+      "svelte"
+    ],
+    "pacotesNodeModules": 207,
+    "mbNodeModules": 149.9
+  },
+  "solid": {
+    "porFicheiro": {
+      "src/pages/contacto.astro": {
+        "linhas": 18,
+        "naoVazias": 18,
+        "bytes": 1306
+      },
+      "src/components/Contacto.tsx": {
+        "linhas": 298,
+        "naoVazias": 269,
+        "bytes": 18536
+      }
+    },
+    "total": {
+      "linhas": 316,
+      "naoVazias": 287,
+      "bytes": 19842
+    },
+    "dependenciasDiretas": [
+      "@astrojs/solid-js",
+      "@fontsource/space-grotesk",
+      "@solidjs/web",
+      "astro",
+      "solid-js"
+    ],
+    "pacotesNodeModules": 211,
+    "mbNodeModules": 151.9
+  },
+  "partilhados": {
+    "src/data/contacto.ts": {
+      "linhas": 28,
+      "naoVazias": 26,
+      "bytes": 1236
+    },
+    "src/styles/contacto-form.css": {
+      "linhas": 119,
+      "naoVazias": 114,
+      "bytes": 8923
+    }
+  }
+}

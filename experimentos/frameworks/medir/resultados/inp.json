@@ -1,0 +1,203 @@
+{
+  "ts": [
+    {
+      "inp": 88,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 88,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 88,
+      "piorTecla": 48,
+      "prontoMs": 776
+    },
+    {
+      "inp": 80,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 80,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 80,
+      "piorTecla": 40,
+      "prontoMs": 965
+    },
+    {
+      "inp": 72,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 72,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 28,
+      "piorClique": 72,
+      "piorTecla": 32,
+      "prontoMs": 666
+    },
+    {
+      "inp": 88,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 88,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 88,
+      "piorTecla": 40,
+      "prontoMs": 811
+    },
+    {
+      "inp": 104,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 104,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 31,
+      "piorClique": 104,
+      "piorTecla": 48,
+      "prontoMs": 688
+    }
+  ],
+  "svelte": [
+    {
+      "inp": 88,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 88,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 88,
+      "piorTecla": 40,
+      "prontoMs": 889
+    },
+    {
+      "inp": 72,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 72,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 72,
+      "piorTecla": 40,
+      "prontoMs": 776
+    },
+    {
+      "inp": 80,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 80,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 80,
+      "piorTecla": 32,
+      "prontoMs": 1099
+    },
+    {
+      "inp": 96,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 96,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 96,
+      "piorTecla": 64,
+      "prontoMs": 879
+    },
+    {
+      "inp": 64,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 64,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 64,
+      "piorTecla": 40,
+      "prontoMs": 860
+    }
+  ],
+  "solid": [
+    {
+      "inp": 72,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 72,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 32,
+      "piorClique": 72,
+      "piorTecla": 32,
+      "prontoMs": 734
+    },
+    {
+      "inp": 72,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 72,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 33,
+      "piorClique": 72,
+      "piorTecla": 40,
+      "prontoMs": 929
+    },
+    {
+      "inp": 96,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 96,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 96,
+      "piorTecla": 40,
+      "prontoMs": 699
+    },
+    {
+      "inp": 80,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 80,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 80,
+      "piorTecla": 32,
+      "prontoMs": 866
+    },
+    {
+      "inp": 96,
+      "inpAlvo": "#f-tel",
+      "pior": {
+        "dur": 96,
+        "nome": "keydown",
+        "alvo": "#f-tel"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 88,
+      "piorTecla": 96,
+      "prontoMs": 657
+    }
+  ]
+}
