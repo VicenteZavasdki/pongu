@@ -39,4 +39,4 @@ Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 ## Próximos passos
 1. Reverificar o nível do Cloudflare Agent Readiness (a instância "Search for agents" foi apagada a 10 dez).
 2. Sem issues abertas; milestone "Novo design" fechado.
-- Adiado pelo Vicente (10 dez): falhas dos 10 restaurantes no Google Maps, visitas aos donos, modelo de preço, conselho, fase 2/3 do plano r5.
+- Adiado pelo Vicente (10 dez): falhas dos 10 restaurantes no Google Maps, visitas aos donos, modelo de preço, fase 2/3 do plano r5.

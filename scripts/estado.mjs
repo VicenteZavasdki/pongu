@@ -1,4 +1,4 @@
-// Resumo curto para começar uma sessão sem gastar tokens: ramo, commits, pendentes, estado do conselho.
+// Resumo curto para começar uma sessão sem gastar tokens: ramo, commits, pendentes.
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 execSync('git fetch -q', { stdio: 'ignore' });
@@ -20,9 +20,5 @@ if (existsSync('docs/estado.md')) {
   const bloco = (t) => (e.split(`## ${t}`)[1] || '').split('\n## ')[0].trim();
   out.push('Próximos passos (docs/estado.md):\n' + bloco('Próximos passos').split('\n').slice(0, 8).join('\n'));
   out.push('Decisões pendentes:\n' + bloco('Decisões pendentes').split('\n').slice(0, 6).join('\n'));
-}
-if (existsSync('founder/board.md')) {
-  const b = readFileSync('founder/board.md', 'utf8').split('\n## ').pop().split('\n').slice(0, 3).join(' ').slice(0, 240);
-  out.push('Conselho (última ronda): ' + b);
 }
 console.log(out.join('\n'));
