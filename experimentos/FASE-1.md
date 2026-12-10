@@ -38,3 +38,17 @@ Data: 10 dez 2026. Medido a partir do contentor da sessão (servidor da Cloudfla
 - O JS já sai minificado, o HTML comprimido (`compressHTML`), sem source maps em produção.
 - A divisão de código já acontece: `contacto.2IFyy5ge.js` é partilhado entre o formulário e o WebMCP.
 - **Conclusão: o Rust já faz o trabalho pesado. Não há razão para juntar Rust próprio.**
+
+## 4. Pré-visualizações na Cloudflare (medido do PC do Vicente, servidor de Lisboa `cf-ray …-LIS`)
+Medido a 10 dez 2026: 1 pedido de aquecimento e depois 9 corridas por URL, com `Accept-Encoding: br, gzip`. Valores em mediana.
+
+| Cenário | `/` TTFB (mediana, intervalo) | `/contacto/` TTFB | Tamanho de `/` |
+|---|---|---|---|
+| Produção `pongu.pt` (com a middleware) | 189 ms (158–359) | 172 ms (155–190) | 9,3 KB br |
+| `exp-atual.pongu.pages.dev` (igual à produção) | 152 ms (144–267) | 156 ms (144–180) | 8,6 KB br |
+| `exp-sem-mw.pongu.pages.dev` (sem `_middleware.ts`) | 182 ms (132–237) | 154 ms (133–237) | 8,6 KB br |
+
+- **Tirar a middleware não trouxe ganho mensurável** (diferença dentro do ruído). A hipótese da secção 2 fica **rejeitada**: a middleware não é o que atrasa o HTML.
+- Os endereços `*.pages.dev` não enviam `cf-cache-status`. Para comparar a cache a sério, é preciso uma pré-visualização num subdomínio do pongu.pt.
+- O tamanho difere entre `pongu.pt` e `pages.dev` (9,3 contra 8,6 KB). É provável que a zona `pongu.pt` tenha regras próprias (Brotli feito na hora, cabeçalhos). Fica por confirmar no painel.
+- Limites desta medição: só mede o TTFB a partir de uma ligação, sem browser. Ainda falta medir LCP, INP e CLS no browser.
