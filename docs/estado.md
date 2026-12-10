@@ -3,25 +3,14 @@
 Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
-- pongu.pt = `main` (PR #53, publicado a 10 dez). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
-- Preview: `npm run deploy:preview` → https://proposta.pongu.pages.dev
-- Navbar fixa (esconde ao descer), Contacto discreto só depois do 1.º ecrã, menu do telemóvel em ecrã inteiro.
-- Ficha da Tasca: interruptor + deslizar com o dedo (src/scripts/tasca.ts).
-- Repositório arrumado (PR #3): docs/, design/arquivo/, `npm run estado|deploy|deploy:preview`, ferramentas de OCR/transcrição/documentos (ferramentas/README.md).
-- WhatsApp 911 027 933 no bloco final de todas as páginas (Fim.astro), com "primeira conversa gratuita, orçamento por escrito".
-- Oferta no topo da home e de /restauracao/: primeira conversa gratuita (pode ser no restaurante) e orçamento por escrito (PR #15).
-- /contacto/ sem salto ao carregar (CLS 0,23 → 0); o script inline está autorizado por hash na CSP (public/_headers): se mudar, atualizar o hash (PR #12, #14).
-- Formulário aceita emails com apóstrofo; envio só pela Resend; `npm test` testa a validação (PR #12, #13).
-- Auditoria web (Lighthouse telemóvel): 100 em tudo nas 4 páginas principais (6 dez).
-- Auditoria (6 dez, PR #25): formulário funciona sem JS (#enviado/#erro por :target), mesma validação de email no browser e servidor, testes do anti-spam, listas do formulário só em src/data/contacto.ts, regresso ao modo simples se o script falhar. Envio real pela Resend confirmado.
-- Texto r6 (PR #26) e polimento (PR #29): topo "Vemos o seu negócio como um cliente o vê…", Fim "Quer ver o seu negócio como um cliente o vê?", Pongu (não PONGU), menos números e bolinhas, método da home numa frase, sem "Uma nota honesta", CTA e menu móvel com animações afinadas.
-- Auditorias Hallmark (7 dez, PR #41, issues #31–#40): borda dos campos a 3:1, cores em tokens, botão desativado visível, interruptor/FAQ só transform/opacity, títulos das secções maiores, topo da home cabe em 1280×800, sem travessões, espaçamento 4px. Relatório local: .hallmark/ (não vai para o git).
-- Auditoria ponytail (PR #46): o build falha se o script inline não tiver o hash no CSP; teste do formulário sem JS (14 casos).
-- Regras novas no DESIGN.md (PR #47): espaçamento em múltiplos de 4px; nunca travessão no texto visível (o build falha se houver). /termos/ sem travessão no CICAP.
-- Prontidão para agentes de IA (PR #48–#51): Content-Signal no robots.txt (ai-train=no), Markdown com `Accept: text/markdown` (scripts/markdown.mjs gera index.md no build; functions/_middleware.ts serve-o), Link header na home (llms.txt, sitemap), WebMCP `pedir_contacto` (src/scripts/webmcp.ts → /api/contacto). Cloudflare Agent Readiness: nível 1 5/5. Scanner: isitagentready.com/api/scan.
-- Experiências de stack (9–10 dez, ramo `ccr-a928c9d6-kudnqb`, relatório `experimentos/RELATORIO-FINAL.md`, interativo https://claude.ai/artifact/1VxLq79HSbQ1LSRtGGoUSK). PR #53 no ar: CLS 0 (3 causas corrigidas), fonte variável, CSP do Astro (`security.csp`; o build lê os hashes do `<meta>` de cada página; script `is:inline` precisa de `Astro.csp.insertScriptHash`), Speculation Rules. Produção: 45 KB por página (era 77), navegação 296 ms (era 619), 0 violações de CSP.
-- Cloudflare (10 dez): pré-visualizações `exp-*` apagadas; desligados detetor de robôs por JS, ofuscação de email e proteção de hotlink; apagada a instância AI Search "Search for agents" (tirou as metas `agent:` e o `/.webmcp/bridge.js` da Cloudflare). O WebMCP próprio (`pedir_contacto`) e o llms.txt continuam no ar. Zstandard testado e rejeitado (7–8% pior que Brotli).
-- Sem aurora nem brilho no botão (o Vicente não gostou: "não ficou com charme").
+- pongu.pt = `main` (novo design, PR #68, publicado a 10 dez). Pages por upload direto: `npm run deploy`; preview `npm run deploy:preview` → https://proposta.pongu.pages.dev
+- Novo design: Mona Sans variável local (158 KB, preload, cache 1 ano; ss03 texto, ss06 títulos, ss05 global corrige o "a" acentuado), capas numeradas, bloco laranja (máx. 1 por página), faixa escura, movimento ligado ao scroll só em CSS (estado final sem suporte ou com reduzir movimento), capas presas no computador. Plano: docs/plano-design.md; direção: design/direcao-2027.md; desempenho: docs/desempenho-fonte.md (Lighthouse 100).
+- Títulos e descrições por intenção de pesquisa (docs/mapa-pesquisa.md). O build falha sem título, descrição única, canonical, 1 H1, alt ou com link interno partido.
+- CI: GitHub Action `verificar` (build + testes) em cada PR e push para main (PR #67).
+- /type-specimen/ público mas noindex e fora do sitemap.
+- Dependências: override css-what ^8.1.0 (PR #69); retirar quando o svgo atualizar. 0 alertas Dependabot.
+- Antes: formulário sem JS + Resend, CSP do Astro com hashes, WebMCP `pedir_contacto`, llms.txt, Markdown para agentes, Content-Signal. Ficha da Tasca com interruptor e gesto (src/scripts/tasca.ts).
+- Teste Safari: WebKit do Playwright corre localmente (libs copiadas para ~/.cache/ms-playwright/webkit-2388/minibrowser-*/sys/lib; usar PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1).
 
 ## Decisões tomadas
 - Um só pedido de contacto no 1.º ecrã (saiu o Contacto do topo).
@@ -39,20 +28,14 @@ Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Ferramentas: graphify instalado (grafo em graphify-out/, ignorado no git). n8n só depois do 1.º cliente pago; ECC e REA não servem; taste-skill só quando voltar ao design.
 - Agentes de IA: só o que é verdadeiro para um site de apresentação. WebMCP sim ("faz o webmcp"); API Catalog, OAuth, auth.md, MCP, A2A, Web Bot Auth e DNS-AID não (não há API pública, login nem agente).
 - Stack fica: Astro, TS, CSS próprio, JS nativo, npm, Cloudflare Pages. Svelte/Solid/Tailwind/Bun testados e rejeitados (6–8× mais JS, sem ganho). Integrar o exp-final e limpar a Cloudflare: "Sim".
+- Novo design (10 dez): design editorial rejeitado ("parece tudo a mesma coisa"); laranja em blocos grandes e cada secção com forma própria; Mona Sans no lugar da Space Grotesk ("Autorizo a substituição"); ss03 + ss06 + ss05, zero sem traço; publicar ("Sim continue").
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
 ## Decisões pendentes
 - Modelo de preço: o site/DESIGN.md dizem "orçamento por escrito" caso a caso, o plano diz mensalidade. Decidir antes das visitas.
-- Design editorial (`experimentos/DESIGN-EDITORIAL.md`, patch `exp-editorial.patch`): sim ou não. Fotografias reais seguem o guia lá.
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
 ## Próximos passos
-1. Novo design publicado em pongu.pt a 10 dez (PR #68). Falta: teste num iPhone real (#64), registo no Search Console e Bing (#62, Vicente). Dependabot (#66): esperar nova versão do svgo.
-2. Reverificar o nível do Cloudflare Agent Readiness (a instância "Search for agents" foi apagada a 10 dez).
+1. Reverificar o nível do Cloudflare Agent Readiness (a instância "Search for agents" foi apagada a 10 dez).
+2. Sem issues abertas; milestone "Novo design" fechado.
 - Adiado pelo Vicente (10 dez): falhas dos 10 restaurantes no Google Maps, visitas aos donos, modelo de preço, conselho, fase 2/3 do plano r5.
-
-## Onde está o quê
-- Regras de gosto e texto: DESIGN.md (ler antes de mexer no design).
-- Conselho (3 lentes): founder/board.md + founder/board/ (local, não vai para o git).
-- Auditorias antigas: docs/revisao-design.md. Notas soltas: docs/notas/.
-- Protótipos de direções antigas: design/arquivo/versoes/ (não usados no site).
