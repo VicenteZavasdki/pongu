@@ -9,7 +9,7 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   <details class="mob">
     <summary aria-label="Abrir menu"><span class="abrir">Menu</span><span class="fechar">Fechar</span></summary>
     <div class="folha">
-      <ul>{links.map(([h, t], i) => <li style={`--i:${i}`}><a href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}</ul>
+      <ul>{links.map(([h, t], i) => <li><a href={h} aria-current={aqui === h ? 'page' : undefined}>{t}</a></li>)}</ul>
       <a class="cta" href="/contacto/"><span>Falar com a Pongu</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
     </div>
   </details>
@@ -60,6 +60,7 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   /* fecho: a folha desvanece em 150ms antes de o details esconder o conteúdo */
   .mob::details-content { transition:content-visibility 150ms allow-discrete; }
   .mob:not([open]) .folha { opacity:0; transition:opacity 150ms ease-out; }
+  .folha li { --i:0; } .folha li:nth-child(2) { --i:1; } .folha li:nth-child(3) { --i:2; } .folha li:nth-child(4) { --i:3; } .folha li:nth-child(5) { --i:4; }
   .mob[open] .folha li { animation:linha-menu 240ms var(--e) both; animation-delay:calc(var(--i) * 30ms + 40ms); }
   @keyframes folha { from { opacity:0; } }
   @keyframes linha-menu { from { opacity:0; transform:translateY(8px); } }

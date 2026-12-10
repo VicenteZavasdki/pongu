@@ -15,7 +15,7 @@ if (fig && seg && pilha) {
     pill.style.width = b.offsetWidth + 'px';
     pill.style.transform = `translateX(${b.offsetLeft - 4}px)`;
   };
-  seg.hidden = false;
+  seg.removeAttribute('data-espera');
   seg.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => set(b.dataset.ir!)));
   // posição inicial sem animar; volta a medir quando a fonte carrega ou a largura muda
   const medir = () => { pill.classList.add('sem'); set(fig.dataset.estado || 'antes'); pill.offsetWidth; pill.classList.remove('sem'); };
