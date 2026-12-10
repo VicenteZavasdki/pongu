@@ -4,6 +4,7 @@ import { email } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import '../styles/global.css';
+import monaSans from '../assets/fonts/mona-sans-vf.woff2?url';
 const { title, migalha = title.replace(/ — Pongu$/, ''), description, noindex = false, inicio = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/pongu-og.png?v=4', Astro.site).href;
@@ -46,6 +47,7 @@ Astro.csp?.insertScriptHash(`sha256-${hashCsp('sha256').update(especulacao).dige
   <script type="speculationrules" is:inline set:html={especulacao} />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <link rel="preload" href={monaSans} as="font" type="font/woff2" crossorigin />
   <title>{title}</title>
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
