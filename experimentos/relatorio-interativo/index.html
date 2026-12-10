@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PONGU · Relatório das experiências</title>
+<meta name="claude:search" content="Relatório interativo de experiências de desempenho de um site em Astro. Mostra gráficos de peso, velocidade de navegação e saltos de layout, compara frameworks e lista um plano de ações. Parecido com um painel de resultados ou um explicador técnico.">
+<meta name="description" content="Relatório interativo: até onde levar o Astro e a arquitetura do site da PONGU.">
+<style>
+:root{--k:#111;--o:#FF5A1F;--ot:#BF3A06;--c:#F4F1EA;--folha:#FDFBF7;--meio:#55504a;--linha:rgb(17 17 17/.12);--verde:#2f6b3a;--claro:#c4bfb5;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;background:var(--c);color:var(--k);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--ot);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+
+/* topo */
+nav.indice{position:sticky;top:0;z-index:20;background:rgb(244 241 234/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+nav.indice .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.indice a{white-space:nowrap;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;color:var(--meio)}
+nav.indice a.ativo{background:var(--k);color:var(--c)}
+header.capa{padding:72px 0 48px}
+.etq{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--meio);margin-bottom:16px}
+.etq::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--o)}
+.capa h1{font-size:clamp(44px,8vw,92px);font-weight:600;max-width:12em}
+.capa h1 span{color:var(--meio)}
+.capa .lead{font-size:20px;max-width:36em;margin:28px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
+.kpi{background:var(--folha);border:1px solid var(--linha);border-radius:20px;padding:20px}
+.kpi b{display:block;font-size:44px;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--meio);font-size:14px}
+.kpi .d{color:var(--verde);font-weight:600}
+section.bloco{padding:72px 0;border-top:1px solid var(--linha);scroll-margin-top:56px}
+.bloco h2{font-size:clamp(30px,5vw,48px);font-weight:600;margin-bottom:12px}
+.bloco .sub{color:var(--meio);max-width:40em;margin:0 0 32px;font-size:18px}
+.cartao{background:var(--folha);border:1px solid var(--linha);border-radius:24px;padding:24px}
+.grelha2{display:grid;gap:16px}
+@media(min-width:860px){.grelha2{grid-template-columns:1fr 1fr}}
+.nota{font-size:14px;color:var(--meio);margin:12px 0 0}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:rgb(17 17 17/.06);margin-bottom:20px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:10px 16px;border-radius:99px;color:var(--meio);font-weight:500;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--folha);color:var(--k);box-shadow:0 1px 2px rgb(17 17 17/.12)}
+
+/* veredito */
+.stack{display:grid;gap:10px}
+.camada{display:grid;grid-template-columns:140px 1fr 1fr;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--folha);border:1px solid var(--linha)}
+.camada .n{font-size:13px;color:var(--meio)}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:500}
+.pill.fica{background:#e3eedf;color:var(--verde)}
+.pill.nao{background:#f6e1d6;color:var(--ot);text-decoration:line-through;text-decoration-thickness:1.5px}
+@media(max-width:620px){.camada{grid-template-columns:1fr}}
+
+/* salto */
+.telemovel{width:260px;height:470px;border:10px solid var(--k);border-radius:36px;background:var(--c);overflow:hidden;position:relative;margin:0 auto}
+.telemovel .ecra{padding:14px;display:grid;gap:10px;transition:transform .45s var(--e)}
+.ph{border-radius:8px;background:rgb(17 17 17/.08)}
+.ph.t{height:26px;width:85%}.ph.l{height:10px}.ph.btn{height:34px;width:60%;border-radius:99px;background:var(--k)}
+.ficha{border-radius:14px;background:var(--folha);border:1px solid var(--linha);padding:10px;display:grid;gap:6px}
+.dedo{position:absolute;width:44px;height:44px;border-radius:50%;background:rgb(255 90 31/.35);border:2px solid var(--o);left:50%;top:250px;translate:-50% 0;transition:opacity .3s}
+.dedo.falhou{animation:falha .5s}
+@keyframes falha{50%{scale:1.4}}
+.resultado{min-height:48px;margin-top:16px;font-weight:600}
+.barra-cls{height:12px;border-radius:99px;background:rgb(17 17 17/.08);overflow:hidden;margin-top:8px}
+.barra-cls i{display:block;height:100%;background:var(--ot);transition:width .6s var(--e)}
+
+/* gráficos */
+.graf{display:grid;gap:14px}
+.linha-g{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;font-size:15px}
+.linha-g .trilho{height:28px;border-radius:8px;background:rgb(17 17 17/.06);overflow:hidden;position:relative}
+.linha-g .trilho i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--k);transition:width .8s var(--e)}
+.linha-g.melhor .trilho i{background:var(--o)}
+.linha-g b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.linha-g{grid-template-columns:1fr 60px}.linha-g .trilho{grid-column:1/-1;grid-row:2}}
+.empilhado{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:8px 0}
+.empilhado span{display:grid;place-items:center;font-size:12px;color:#fff;font-weight:600;transition:flex-grow .8s var(--e);min-width:0;overflow:hidden;white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--meio)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* corrida */
+.pista{display:grid;gap:14px}
+.raia{display:grid;grid-template-columns:130px 1fr 74px;gap:12px;align-items:center}
+.raia .chao{height:40px;border-radius:12px;background:rgb(17 17 17/.06);position:relative;overflow:hidden}
+.raia .corredor{position:absolute;left:0;top:4px;bottom:4px;width:60px;border-radius:9px;background:var(--k);color:var(--c);font-size:12px;display:grid;place-items:center;font-weight:600}
+.raia.v .corredor{background:var(--o);color:var(--k)}
+.raia .t{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.primario{border:0;border-radius:99px;background:var(--k);color:var(--c);padding:0 22px;min-height:48px;font-weight:600;display:inline-flex;align-items:center;gap:10px}
+.primario i{width:28px;height:28px;border-radius:50%;background:var(--o);color:var(--k);display:grid;place-items:center;font-style:normal}
+
+/* frameworks */
+.fw{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.fw{grid-template-columns:1fr}}
+.fwc{border-radius:20px;padding:20px;background:var(--folha);border:1px solid var(--linha);position:relative}
+.fwc.gan{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.fwc h3{font-size:22px}
+.fwc .big{font-size:40px;font-weight:600;letter-spacing:-.04em;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.coroa{position:absolute;top:16px;right:16px;font-size:12px;font-weight:600;background:var(--o);border-radius:99px;padding:3px 10px}
+.blocos{display:flex;flex-wrap:wrap;gap:3px;margin-top:12px}
+.blocos i{width:12px;height:12px;border-radius:3px;background:var(--k);opacity:0;animation:entra .3s var(--e) forwards}
+@keyframes entra{to{opacity:1}}
+
+/* cloudflare */
+.camadas-cf{display:grid;gap:10px}
+.cf{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:var(--folha);border:1px solid var(--linha);cursor:pointer;text-align:left;width:100%;color:inherit}
+.cf .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700}
+.cf.ok .ic{background:#e3eedf;color:var(--verde)}.cf.mau .ic{background:#f6e1d6;color:var(--ot)}.cf.aviso .ic{background:#f5ead0;color:#7a5a00}
+.cf p{margin:6px 0 0;color:var(--meio);font-size:15px;display:none}
+.cf[aria-expanded=true] p{display:block}
+.cf strong{display:block}
+
+/* pipeline */
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.no{padding:12px 16px;border-radius:14px;background:var(--folha);border:1px solid var(--linha);font-weight:500}
+.no.rust{background:#2b1a12;color:#ffd9c7;border-color:#2b1a12}
+.no small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.seta{color:var(--meio)}
+
+/* plano */
+.plano{display:grid;gap:10px;counter-reset:p}
+.passo{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:18px;border-radius:18px;background:var(--folha);border:1px solid var(--linha)}
+.passo input{width:24px;height:24px;accent-color:var(--o);margin-top:2px}
+.passo:has(input:checked){opacity:.55}
+.passo:has(input:checked) b{text-decoration:line-through}
+.passo small{display:block;color:var(--meio)}
+.prog{height:6px;border-radius:99px;background:rgb(17 17 17/.08);overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;width:0;background:var(--o);transition:width .4s var(--e)}
+
+.limites li{margin-bottom:8px}
+footer{padding:48px 0 80px;color:var(--meio);font-size:14px;border-top:1px solid var(--linha)}
+.escuro{background:var(--k);color:var(--c);border-radius:28px;padding:32px}
+.escuro .sub,.escuro .nota{color:var(--claro)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--linha)}
+th{font-size:13px;color:var(--meio);font-weight:500}
+td.bom{color:var(--verde);font-weight:600}td.mau{color:var(--ot);font-weight:600}
+.tabela{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="indice" aria-label="Secções"><div class="wrap">
+  <a href="#inicio">Início</a><a href="#veredito">Veredito</a><a href="#salto">Saltos</a><a href="#peso">Peso</a><a href="#navegar">Navegação</a><a href="#frameworks">Frameworks</a><a href="#cloudflare">Cloudflare</a><a href="#build">Build</a><a href="#tudo">Números</a><a href="#plano">Plano</a>
+</div></nav>
+
+<main>
+<header class="capa wrap" id="inicio">
+  <span class="etq">Relatório das experiências · 9 e 10 dez 2026</span>
+  <h1>Não era preciso mudar de stack. <span>Era preciso afinar a que já existe.</span></h1>
+  <p class="lead">Testámos Svelte, Solid, Tailwind, Bun e as funcionalidades recentes do Astro, sempre através da Cloudflare, 5 corridas por cenário, com mediana. O site atual ganhou ou empatou em tudo. Quatro afinações pequenas tornaram-no mais leve, estável e rápido.</p>
+  <div class="kpis">
+    <div class="kpi"><b data-conta="0">0</b><small>saltos ao carregar <span class="d">(era 0,42)</span></small></div>
+    <div class="kpi"><b data-conta="-40" data-suf="%">0</b><small>de peso por página <span class="d">(77 → 45 KB)</span></small></div>
+    <div class="kpi"><b data-conta="-54" data-suf="%">0</b><small>a mudar de página <span class="d">(619 → 282 ms)</span></small></div>
+    <div class="kpi"><b data-conta="0">0</b><small>violações de segurança <span class="d">(eram 2)</span></small></div>
+  </div>
+</header>
+
+<section class="bloco wrap" id="veredito">
+  <span class="etq">Veredito</span>
+  <h2>A stack fica. As novidades ficam de fora.</h2>
+  <p class="sub">Cada camada foi testada com e sem a alternativa. Carregue numa linha para ver porquê.</p>
+  <div class="stack" id="stack"></div>
+</section>
+
+<section class="bloco wrap" id="salto">
+  <span class="etq">O problema real</span>
+  <h2>O site saltava quando o cliente ia tocar.</h2>
+  <p class="sub">Em rede lenta, o formulário e a ficha "Antes / Com a Pongu" desciam depois de aparecer. O dedo acertava no sítio errado. Experimente.</p>
+  <div class="grelha2">
+    <div class="cartao">
+      <div class="seg" role="group" aria-label="Versão"><button type="button" data-v="antes" aria-pressed="true">pongu.pt hoje</button><button type="button" data-v="depois" aria-pressed="false">Com a correção</button></div>
+      <div class="telemovel" aria-hidden="true"><div class="ecra" id="ecra">
+        <div class="ph t"></div><div class="ph l"></div><div class="ph l" style="width:70%"></div>
+        <div id="intruso" class="ficha" style="display:none"><div class="ph l" style="width:50%"></div><div class="ph l"></div><div class="ph l"></div><div class="ph l" style="width:80%"></div></div>
+        <div class="ph btn" id="alvo"></div><div class="ph l"></div><div class="ph l" style="width:60%"></div>
+      </div><div class="dedo" id="dedo"></div></div>
+      <div style="text-align:center;margin-top:18px"><button class="primario" type="button" id="carregar">Carregar a página <i>↻</i></button></div>
+      <p class="resultado" id="res-salto" role="status" aria-live="polite"></p>
+    </div>
+    <div class="cartao">
+      <h3 style="font-size:22px;margin-bottom:12px">As três causas</h3>
+      <ol style="padding-left:20px;margin:0;display:grid;gap:12px">
+        <li><b>O interruptor aparecia depois.</b> Começava escondido e o JavaScript mostrava-o, empurrando a ficha. Agora o lugar fica reservado.</li>
+        <li><b>A ordem do texto.</b> No telemóvel o texto vinha visualmente primeiro, mas no HTML vinha depois. A ficha era pintada e descia 424 px.</li>
+        <li><b>O script do formulário no fim.</b> O formulário aparecia inteiro e depois encolhia 170 px. O mesmo script passou para o início.</li>
+      </ol>
+      <h3 style="font-size:18px;margin:24px 0 8px">Salto medido (CLS, pior de 5 corridas)</h3>
+      <div><small>Contacto, hoje: 0,422</small><div class="barra-cls"><i style="width:100%"></i></div></div>
+      <div style="margin-top:10px"><small>Contacto, corrigido: 0</small><div class="barra-cls"><i style="width:0"></i></div></div>
+      <p class="nota">O Lighthouse quase não via isto (1 em 5 corridas). Só apareceu com rede lenta real.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco wrap" id="peso">
+  <span class="etq">Peso</span>
+  <h2>Menos 40% por visita, sem mudar o aspeto.</h2>
+  <p class="sub">O que cada versão transfere na página inicial. A maior fatia saiu da fonte; a Cloudflare acrescenta 15 KB por fora.</p>
+  <div class="cartao">
+    <div class="seg" role="group" aria-label="Página"><button type="button" data-p="inicio" aria-pressed="true">Página inicial</button><button type="button" data-p="contacto" aria-pressed="false">Contacto</button></div>
+    <div id="pesos"></div>
+    <div class="leg"><span><i style="background:#111"></i>HTML e CSS</span><span><i style="background:#8a847b"></i>Fontes</span><span><i style="background:#FF5A1F"></i>JS próprio</span><span><i style="background:#BF3A06"></i>Injetado pela Cloudflare</span></div>
+    <p class="nota">Medido com rede lenta (150 ms, 1,6 Mbps), CPU 4×, sem cache, 5 corridas, mediana. Divisão aproximada a partir dos pedidos de rede.</p>
+  </div>
+</section>
+
+<section class="bloco wrap" id="navegar">
+  <span class="etq">Navegação</span>
+  <h2>A página seguinte já vem a caminho.</h2>
+  <p class="sub">As Speculation Rules pedem ao browser que prepare a página quando o rato ou o dedo se aproxima. Zero JavaScript. Veja a corrida do clique até o título aparecer.</p>
+  <div class="cartao">
+    <div class="seg" role="group" aria-label="Dispositivo"><button type="button" data-d="rato" aria-pressed="true">Computador (rato)</button><button type="button" data-d="toque" aria-pressed="false">Telemóvel (toque)</button></div>
+    <div class="pista" id="pista"></div>
+    <div style="margin-top:20px"><button class="primario" type="button" id="partida">Partida <i>▶</i></button></div>
+    <p class="nota">O prefetch do próprio Astro também foi testado: 495 ms, igual a não ter nada. O Safari e o Firefox ignoram as Speculation Rules e ficam como hoje.</p>
+  </div>
+</section>
+
+<section class="bloco wrap" id="frameworks">
+  <span class="etq">Frameworks</span>
+  <h2>O mesmo formulário, três vezes.</h2>
+  <p class="sub">Mesmo HTML, mesmo CSS, mesma segurança, envio sem JavaScript. Mudou só a tecnologia. Escolha a métrica.</p>
+  <div class="seg" role="group" aria-label="Métrica" id="metricas"></div>
+  <div class="fw" id="fw"></div>
+  <p class="nota">Cada quadrado = 1 KB de JavaScript comprimido. INP com CPU 4× mais lento: todas abaixo de 200 ms (bom). O TS nativo ganha no peso; no que o cliente sente, empatam.</p>
+</section>
+
+<section class="bloco wrap" id="cloudflare">
+  <div class="escuro">
+    <span class="etq" style="color:var(--claro)">Cloudflare</span>
+    <h2>O que acontece entre o servidor e o cliente.</h2>
+    <p class="sub">Lido pela API da zona pongu.pt e medido com pedidos reais. Carregue para ver o detalhe.</p>
+    <div class="camadas-cf" id="cf"></div>
+  </div>
+</section>
+
+<section class="bloco wrap" id="build">
+  <span class="etq">Pipeline</span>
+  <h2>O Rust já cá está.</h2>
+  <p class="sub">O Vite 8 trocou o esbuild e o Rollup por ferramentas em Rust. Não há nada a acrescentar.</p>
+  <div class="pipe">
+    <div class="no">Código<small>.astro · .ts · .css</small></div><span class="seta">→</span>
+    <div class="no">Vite 8.4<small>orquestra</small></div><span class="seta">→</span>
+    <div class="no rust">Oxc<small>TypeScript e minificação · Rust</small></div><span class="seta">→</span>
+    <div class="no rust">Rolldown 1.3<small>junta e divide o JS · Rust</small></div><span class="seta">→</span>
+    <div class="no rust">Lightning CSS 1.33<small>minifica o CSS · Rust</small></div><span class="seta">→</span>
+    <div class="no">dist/<small>2,0 s</small></div>
+  </div>
+  <div class="grelha2" style="margin-top:24px">
+    <div class="cartao"><h3 style="font-size:20px">Imagens com Astro</h3><p class="nota" style="font-size:15px">Uma imagem de teste 1200×630:</p><div id="img"></div><p class="nota">O site ainda não tem fotografias. O componente <code>Foto.astro</code> está pronto para quando houver.</p></div>
+    <div class="cartao"><h3 style="font-size:20px">Funcionalidades do Astro</h3><div class="tabela"><table><tbody id="astro"></tbody></table></div></div>
+  </div>
+</section>
+
+<section class="bloco wrap" id="tudo">
+  <span class="etq">Todos os números</span>
+  <h2>A comparação final.</h2>
+  <p class="sub">Rede lenta, 5 corridas, mediana. "Código atual" é o mesmo código do pongu.pt servido sem as adições da Cloudflare.</p>
+  <div class="cartao tabela"><table>
+    <thead><tr><th></th><th>pongu.pt</th><th>Código atual</th><th>exp-final</th></tr></thead>
+    <tbody>
+      <tr><td>LCP inicial</td><td>512 ms</td><td>524 ms</td><td>508 ms</td></tr>
+      <tr><td>LCP contacto</td><td>472 ms</td><td>480 ms</td><td class="bom">428 ms</td></tr>
+      <tr><td>CLS contacto (pior)</td><td class="mau">0,098</td><td class="mau">0,098</td><td class="bom">0</td></tr>
+      <tr><td>CLS inicial</td><td class="mau">0,015</td><td class="mau">0,015</td><td class="bom">0</td></tr>
+      <tr><td>Transferido, inicial</td><td class="mau">76,7 KB</td><td>61,9 KB</td><td class="bom">44,9 KB</td></tr>
+      <tr><td>Navegação, rato</td><td>619 ms</td><td>484 ms</td><td class="bom">282 ms</td></tr>
+      <tr><td>Navegação, toque</td><td>643 ms</td><td>491 ms</td><td class="bom">374 ms</td></tr>
+      <tr><td>INP do formulário</td><td>64 ms</td><td>56 ms</td><td>64 ms</td></tr>
+      <tr><td>Violações de CSP</td><td class="mau">2</td><td>0</td><td class="bom">0</td></tr>
+      <tr><td>JS próprio</td><td>3,9 KB</td><td>3,9 KB</td><td>3,9 KB</td></tr>
+      <tr><td>Build · testes</td><td>—</td><td>2,0 s · ✅</td><td>2,0 s · ✅</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="bloco wrap" id="plano">
+  <span class="etq">Plano</span>
+  <h2>O que fazer, por ordem.</h2>
+  <p class="sub">Marque o que já estiver feito. Fica guardado neste browser.</p>
+  <div class="prog"><i id="barra"></i></div>
+  <div class="plano" id="lista"></div>
+  <h3 style="font-size:22px;margin:40px 0 12px">Limites (ditos às claras)</h3>
+  <ul class="limites">
+    <li>Tudo medido numa só máquina e numa só rede, em Lisboa. Não há dados de visitantes reais.</li>
+    <li>Só Chromium. Safari, Firefox e leitor de ecrã ficaram por testar.</li>
+    <li>O INP é de laboratório, num percurso do formulário.</li>
+    <li>No browser de teste as Speculation Rules pré-carregaram mas não pré-renderizaram. Num Chrome normal o ganho pode ser maior.</li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap">Relatório completo: <code>experimentos/RELATORIO-FINAL.md</code> · ramo <code>ccr-a928c9d6-kudnqb</code> · produção não alterada.</div></footer>
+
+<script>
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, el = document) => el.querySelector(s);
+const seg = (grupo, fn) => grupo.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  grupo.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); fn(b);
+}));
+
+// contadores
+const contar = el => { const alvo = +el.dataset.conta, suf = el.dataset.suf || ''; if (reduz || !alvo) { el.textContent = alvo + suf; return; }
+  const t0 = performance.now(); const passo = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(alvo * (1 - (1 - p) ** 3)) + suf; if (p < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); };
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { contar(e.target); o.unobserve(e.target); } })).observe && document.querySelectorAll('[data-conta]').forEach(el => new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { contar(e.target); o.disconnect(); } })).observe(el));
+
+// veredito
+const camadas = [
+  ['Framework', 'Astro 7', 'fica', 'Gera HTML estático. Usado pelos dois lados da comparação.'],
+  ['Linguagem', 'TypeScript', 'fica', 'Igual na proposta.'],
+  ['Interatividade', 'JS nativo', 'fica', 'Svelte 5: 6× mais JS. Solid 2: 8× mais. Sem ganho em LCP, CLS ou INP.', 'Svelte / Solid'],
+  ['CSS', 'CSS próprio', 'fica', 'Tailwind obrigava a reescrever tudo e enchia o HTML de classes. Sem ganho medido.', 'Tailwind 4'],
+  ['Pacotes', 'npm', 'fica', 'Bun: build igual (~1 s), mais risco de compatibilidade.', 'Bun'],
+  ['Alojamento', 'Cloudflare Pages', 'fica', 'Já é o atual. Falta só afinar o painel.'],
+];
+$('#stack').innerHTML = camadas.map(([n, v, , porque, alt]) => `<div class="camada"><span class="n">${n}</span><span><span class="pill fica">${v}</span>${alt ? ` <span class="pill nao">${alt}</span>` : ''}</span><span style="font-size:15px;color:var(--meio)">${porque}</span></div>`).join('');
+
+// salto
+let versao = 'antes';
+seg($('#salto .seg'), b => { versao = b.dataset.v; $('#res-salto').textContent = ''; reset(); });
+const reset = () => { $('#intruso').style.display = 'none'; $('#ecra').style.transform = ''; $('#dedo').classList.remove('falhou'); };
+$('#carregar').addEventListener('click', () => {
+  reset();
+  const alvo = $('#alvo'), dedo = $('#dedo'), intruso = $('#intruso');
+  if (versao === 'depois') intruso.style.display = 'grid';
+  const topoAlvo = alvo.offsetTop + 14;
+  dedo.style.top = topoAlvo + 'px';
+  $('#res-salto').textContent = 'A carregar…';
+  setTimeout(() => {
+    if (versao === 'antes') {
+      intruso.style.display = 'grid';
+      dedo.classList.add('falhou');
+      $('#res-salto').innerHTML = '<span style="color:var(--ot)">✗ O conteúdo desceu. O dedo tocou no sítio errado.</span>';
+    } else {
+      $('#res-salto').innerHTML = '<span style="color:var(--verde)">✓ Nada se mexeu. O toque acertou no botão.</span>';
+    }
+  }, reduz ? 0 : 700);
+});
+
+// peso
+const pesos = {
+  inicio: [['pongu.pt', 22.9, 41.6, 3.9, 8.3], ['Código atual', 16.4, 41.6, 3.9, 0], ['exp-final', 18.4, 22.6, 3.9, 0]],
+  contacto: [['pongu.pt', 18.5, 40.5, 6.4, 15.3], ['Código atual', 19.1, 40.5, 6.4, 0], ['exp-final', 20.4, 22.1, 6.4, 0]],
+};
+const cores = ['#111', '#8a847b', '#FF5A1F', '#BF3A06'];
+const desenhaPeso = p => { const max = Math.max(...pesos.inicio.concat(pesos.contacto).map(r => r.slice(1).reduce((a, b) => a + b)));
+  $('#pesos').innerHTML = pesos[p].map(([n, ...v]) => { const t = v.reduce((a, b) => a + b); return `<div style="margin-bottom:18px"><div style="display:flex;justify-content:space-between"><b>${n}</b><b>${t.toFixed(1)} KB</b></div><div class="empilhado" style="width:${t / max * 100}%">${v.map((x, i) => x ? `<span style="flex-grow:${x};background:${cores[i]}">${x >= 6 ? x.toFixed(0) : ''}</span>` : '').join('')}</div></div>`; }).join(''); };
+desenhaPeso('inicio'); seg($('#peso .seg'), b => desenhaPeso(b.dataset.p));
+
+// corrida
+const nav = { rato: [['pongu.pt', 619], ['Código atual', 484], ['exp-final', 282, 1]], toque: [['pongu.pt', 643], ['Código atual', 491], ['exp-final', 374, 1]] };
+let disp = 'rato';
+const desenhaPista = () => { $('#pista').innerHTML = nav[disp].map(([n, t, v]) => `<div class="raia${v ? ' v' : ''}"><span>${n}</span><div class="chao"><div class="corredor" data-t="${t}">clique</div></div><span class="t">—</span></div>`).join(''); };
+desenhaPista(); seg($('#navegar .seg'), b => { disp = b.dataset.d; desenhaPista(); });
+$('#partida').addEventListener('click', () => {
+  desenhaPista(); const raias = [...document.querySelectorAll('.raia')], esc = 4;
+  raias.forEach(r => { const c = $('.corredor', r), t = +c.dataset.t, w = $('.chao', r).clientWidth - 60;
+    if (reduz) { c.style.left = w + 'px'; c.textContent = 'título'; $('.t', r).textContent = t + ' ms'; return; }
+    c.animate([{ left: '0px' }, { left: w + 'px' }], { duration: t * esc, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    const t0 = performance.now(); const tick = n => { const e = Math.min(t, Math.round((n - t0) / esc)); $('.t', r).textContent = e + ' ms'; if (e < t) requestAnimationFrame(tick); else c.textContent = 'título'; }; requestAnimationFrame(tick); });
+});
+
+// frameworks
+const fws = [
+  { n: 'TS nativo', js: 4.3, tbt: 39, inp: 88, lcp: 1001, linhas: 393, build: 2.9, peso: 70.9 },
+  { n: 'Svelte 5', js: 25.0, tbt: 148, inp: 80, lcp: 923, linhas: 306, build: 4.0, peso: 96.6 },
+  { n: 'Solid 2', js: 35.5, tbt: 215, inp: 80, lcp: 962, linhas: 316, build: 3.4, peso: 109.7 },
+];
+const mets = [['js', 'JavaScript', ' KB'], ['peso', 'Peso total', ' KB'], ['tbt', 'Bloqueio (TBT)', ' ms'], ['inp', 'INP', ' ms'], ['lcp', 'LCP', ' ms'], ['linhas', 'Linhas de código', ''], ['build', 'Build', ' s']];
+$('#metricas').innerHTML = mets.map(([k, n], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${n}</button>`).join('');
+const desenhaFw = m => { const [, , suf] = mets.find(x => x[0] === m); const min = Math.min(...fws.map(f => f[m]));
+  $('#fw').innerHTML = fws.map(f => `<div class="fwc${f[m] === min ? ' gan' : ''}">${f[m] === min ? '<span class="coroa">melhor</span>' : ''}<h3>${f.n}</h3><div class="big">${String(f[m]).replace('.', ',')}${suf}</div><small style="color:var(--meio)">${f.n === 'TS nativo' ? 'o atual' : 'ilha client:load'}</small><div class="blocos">${Array.from({ length: Math.round(f.js) }, (_, i) => `<i style="animation-delay:${i * 15}ms"></i>`).join('')}</div></div>`).join(''); };
+desenhaFw('js'); seg($('#metricas'), b => desenhaFw(b.dataset.m));
+
+// cloudflare
+const cf = [
+  ['ok', '✓', 'Brotli e gzip negociados', 'O browser pede "zstd, br, gzip" e recebe br. Página inicial: 38,9 KB → 9,3 KB.'],
+  ['aviso', '!', 'Zstandard desligado', 'Quem só aceita zstd recebe o ficheiro sem compressão. Ativa-se com uma Compression Rule no painel (plano Free). Não mexemos.'],
+  ['ok', '✓', 'Cache de 1 ano nos ficheiros /_astro/', 'JS, CSS e fontes com immutable: HIT na borda, 144 ms.'],
+  ['ok', '✓', 'A middleware de Markdown não atrasa', 'Tirá-la não mudou o tempo (152 contra 182 ms, dentro do ruído). Hipótese rejeitada.'],
+  ['mau', '✗', 'A Cloudflare injeta scripts no pongu.pt', 'Uma ponte para agentes (/.webmcp/bridge.js, 13,7 KB) e um detetor de robôs. O detetor é um script inline que viola a tua CSP: 2 violações por visita. Desliga-se no painel.'],
+  ['mau', '✗', 'As pré-visualizações podem enviar emails', 'A RESEND_API_KEY também está no ambiente preview. Os 16 endereços exp-* são públicos. Recomendado: apagá-los ou tirar a chave do preview.'],
+];
+$('#cf').innerHTML = cf.map(([c, i, t, d]) => `<button type="button" class="cf ${c}" aria-expanded="false"><span class="ic">${i}</span><span><strong>${t}</strong><p>${d}</p></span></button>`).join('');
+document.querySelectorAll('.cf').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
+
+// imagens
+const imgs = [['PNG original', 194], ['WebP', 22], ['AVIF', 12]];
+$('#img').innerHTML = '<div class="graf">' + imgs.map(([n, k], i) => `<div class="linha-g${i === 2 ? ' melhor' : ''}"><span>${n}</span><div class="trilho"><i style="width:${k / 194 * 100}%"></i></div><b>${k} KB</b></div>`).join('') + '</div>';
+
+// astro
+const astro = [['Fonte variável', '✅', '−19 KB'], ['CSP do Astro', '✅', '0 violações'], ['Speculation Rules', '✅', '−42% navegação'], ['Transição CSS', '✅', '0 JS'], ['Picture / Assets', '✅', 'quando houver fotos'], ['Fonts API', '⏸', 'sem ganho claro'], ['Prefetch do Astro', '❌', 'igual a nada'], ['ClientRouter', '❌', 'JS desnecessário'], ['Content Collections', '❌', 'sem conteúdo para isso']];
+$('#astro').innerHTML = astro.map(([n, s, d]) => `<tr><td>${s} ${n}</td><td style="color:var(--meio)">${d}</td></tr>`).join('');
+
+// plano
+const plano = [
+  ['Integrar o exp-final no pongu.pt', 'Correções de saltos, fonte variável, CSP do Astro, Speculation Rules. Patch testado sobre o main.'],
+  ['Apagar as pré-visualizações exp-*', 'Ou tirar a RESEND_API_KEY do ambiente preview.'],
+  ['Decidir sobre os scripts injetados pela Cloudflare', 'Ponte de agentes e detetor de robôs: −15 KB e 0 violações de CSP.'],
+  ['Ativar o Zstandard', 'Compression Rule na zona pongu.pt.'],
+  ['Fotografias reais', 'Seguir o guia em DESIGN-EDITORIAL.md e usar Foto.astro.'],
+  ['Decidir o design editorial', 'Ver exp-editorial.pongu.pages.dev e as capturas.'],
+];
+const guardado = JSON.parse(localStorage.getItem('pongu-plano') || '[]');
+$('#lista').innerHTML = plano.map(([t, d], i) => `<label class="passo"><input type="checkbox" data-i="${i}" ${guardado.includes(i) ? 'checked' : ''}><span><b>${i + 1}. ${t}</b><small>${d}</small></span></label>`).join('');
+const atualiza = () => { const f = [...document.querySelectorAll('#lista input:checked')].map(x => +x.dataset.i); localStorage.setItem('pongu-plano', JSON.stringify(f)); $('#barra').style.width = f.length / plano.length * 100 + '%'; };
+$('#lista').addEventListener('change', atualiza); atualiza();
+
+// índice ativo
+const links = [...document.querySelectorAll('nav.indice a')];
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('ativo', a.hash === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' })
+  && document.querySelectorAll('main > [id]').forEach(s => new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('ativo', a.hash === '#' + s.id)); }), { rootMargin: '-40% 0px -55% 0px' }).observe(s));
+</script>
+</body>
+</html>
