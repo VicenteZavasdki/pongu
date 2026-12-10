@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Topo from '../components/Topo.astro';
 import Fim from '../components/Fim.astro';
-import { frase } from '../data/conteudo';
 const perguntas = [
   'Quem procura o seu negócio no Google consegue encontrar a informação certa?',
   'O menu online corresponde ao que realmente serve?',
@@ -117,6 +116,14 @@ const areas = [
     .mini:nth-child(1) { transform:translateX(-112px) rotate(-6deg); }
     .mini:nth-child(3) { transform:translateX(112px) rotate(6deg); }
   }
+  /* Capas: no computador cada secção numerada fica presa e a seguinte passa por cima (todas cabem no ecrã). */
+  @media (min-width:900px) and (min-height:760px) {
+    .capa, .frase, .laranja, .escuro { position:sticky; top:0; }
+    .capa, .frase { background:var(--c); box-shadow:0 0 0 100vmax var(--c); clip-path:inset(0 -100vmax); }
+    .frase { z-index:1; } .laranja { z-index:2; } .escuro { z-index:3; }
+    main > section:last-of-type { position:relative; z-index:4; background:var(--c); }
+  }
+
   /* Movimento ligado ao scroll: sem suporte ou com "reduzir movimento" fica o estado final. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
