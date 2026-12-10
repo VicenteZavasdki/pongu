@@ -182,17 +182,15 @@ Correções ao plano vindas das especificações:
 6. **Fora do site** (Vicente): perfil Google, Search Console, pedir links aos parceiros, perguntas de preço nas conversas.
 7. **Medir sem cookies**: envios por "Como nos conheceu?" e por `?origem=`; rever ao fim de 10 pedidos.
 
-## 11. Decisões do Vicente
-- A frase da marca: aprovar ou corrigir o rascunho.
-- Zona: Amarante, Porto e Vila Real são as servidas? O que se responde fora delas?
-- Perguntas novas do formulário (zona, prazo, nome do negócio, origem): todas, ou cortar alguma?
-- Email automático de confirmação: sim/não, assinado "Vicente, fundador"?
-- Páginas novas `/perfil-google/` e `/menu-digital/`: sim/não?
-- A Pongu já tem perfil Google e Search Console?
-- Vinculado a alguma entidade RAL? Registado na plataforma do Livro de Reclamações?
-- "Fora da zona + próximos meses" conta como morno?
-- Cartão "Prefiro não dizer" em "Como nos conheceu?"; tirar "menos de 1 minuto" (sem medição)?
-- Manter "conhecemos o setor por dentro" nas páginas novas?
-- Por onde começamos.
+## 11. Decisões do Vicente (10 dez)
+- Frase da marca: usar o rascunho, marcada como provisória.
+- Formulário: todas as perguntas novas; zonas Amarante, Porto, Vila Real, Outro; fora da zona + próximos meses = morno; "Prefiro não dizer" na origem; sem "menos de 1 minuto".
+- Email de confirmação: sim, assinado "Vicente, fundador".
+- Páginas /perfil-google/ e /menu-digital/: sim; "conhecemos o setor por dentro" não se repete nelas.
+- Entidade RAL: TRIAVE (o Vicente ainda tem de aderir).
+- Perfil Google e Search Console: já existem. Livro de Reclamações: falta registar na plataforma digital.
+- Entrega: subagentes em worktrees, um PR e preview; produção só com ordem do Vicente.
+
+Por fazer pelo Vicente (fora do site): aderir à TRIAVE; registar na plataforma do Livro de Reclamações; ligar o perfil Google ao site e submeter o sitemap no Search Console quando as páginas novas estiverem no ar.
 
 Fontes: [CrazyEgg, estatísticas de formulários](https://www.crazyegg.com/blog/form-statistics/) · [Baymard, rótulos](https://baymard.com/blog/mobile-forms-avoid-inline-labels) · [Baymard, validação](https://baymard.com/blog/inline-form-validation) · [Quo, qualificação](https://www.quo.com/blog/inbound-lead-qualification/) · [WPForms, checklist](https://wpforms.com/lead-qualification-checklist/) · [EDPB, guia RGPD para PME](https://www.edpb.europa.eu/sme-data-protection-guide/respect-individuals-rights_pt) · [Lei 58/2019](https://diariodarepublica.pt/dr/detalhe/lei/58-2019-123815982) · [Iubenda, Lei Europeia da Acessibilidade](https://www.iubenda.com/pt/help/179096-eaa-compliance) · Guia de marca, preço, venda e Google (documento do Vicente, 10 dez)
