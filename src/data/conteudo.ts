@@ -1,4 +1,5 @@
-export const frase = 'A Pongu observa o seu negócio de fora, encontra o que pode funcionar melhor e ajuda a tratar disso consigo.';
+// frase da marca provisória (10 dez)
+export const frase = 'Para donos de restaurantes e pequenos negócios da zona de Amarante que não têm tempo para o digital, somos a consultoria local que vê o negócio de fora e trata do Google, do menu e das mensagens. Ao contrário de uma agência à distância, vamos ao negócio e conhecemos a restauração por dentro.';
 export const perguntas = [
   'Quem procura o seu negócio consegue encontrá-lo?',
   'A informação que apresenta corresponde à realidade?',
@@ -9,9 +10,9 @@ export const fazemos = ['Observamos o negócio', 'Identificamos oportunidades', 
 export const intervir = ['Apresentação e presença', 'Comunicação e clientes', 'Captação e oportunidades', 'Organização e melhoria'];
 export const metodo = ['Conhecer', 'Identificar', 'Propor', 'Implementar', 'Acompanhar'];
 export const areas = [
-  { id: 'apresentacao', t: 'Apresentação e presença', c: ['Informação no Google e noutros canais', 'Websites e páginas informativas', 'Menus digitais', 'Fotografias e apresentação dos produtos', 'Horários, contactos e informação atualizada'], r: 'Ajudar os clientes a encontrar e compreender o negócio.' },
+  { id: 'presenca', t: 'Apresentação e presença', c: ['Informação no Google e noutros canais', 'Websites e páginas informativas', 'Menus digitais', 'Fotografias e apresentação dos produtos', 'Horários, contactos e informação atualizada'], r: 'Ajudar os clientes a encontrar e compreender o negócio.' },
   { id: 'comunicacao', t: 'Comunicação e clientes', c: ['Organização dos canais de comunicação', 'Respostas a perguntas frequentes', 'Informação repetida e processos de atendimento', 'Gestão de avaliações e feedback', 'Organização dos pedidos dos clientes'], r: 'Reduzir tarefas repetitivas e melhorar a experiência do cliente.' },
-  { id: 'captacao', t: 'Captação e oportunidades', c: ['Catering e eventos', 'Encomendas e reservas', 'Campanhas sazonais', 'Páginas específicas para serviços', 'Identificação da origem dos pedidos'], r: 'Aproveitar oportunidades comerciais que podem estar a passar despercebidas.' },
+  { id: 'reservas', t: 'Captação e oportunidades', c: ['Catering e eventos', 'Encomendas e reservas', 'Campanhas sazonais', 'Páginas específicas para serviços', 'Identificação da origem dos pedidos'], r: 'Aproveitar oportunidades comerciais que podem estar a passar despercebidas.' },
   { id: 'organizacao', t: 'Organização e melhoria', c: ['Processos internos', 'Registos e controlo de informação', 'Organização de tarefas', 'Identificação de desperdícios', 'Ferramentas digitais simples'], r: 'Melhorar a organização e dar mais visibilidade ao funcionamento do negócio.' },
 ];
 export const passosDetalhe = [

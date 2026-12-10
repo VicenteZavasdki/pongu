@@ -1,5 +1,6 @@
 ---
 import Interior from '../../layouts/Interior.astro';
+import Fim from '../../components/Fim.astro';
 const menu = [
   ['Entradas', [['Pão da casa com manteiga', 'Pão de forno a lenha', '2,50'], ['Azeitonas temperadas', 'Alho, orégãos e casca de laranja', '3,00'], ['Caldo verde', 'Couve, batata e rodela de chouriço', '3,50']]],
   ['Pratos', [['Frango no churrasco', 'Meio frango, batata frita e salada', '9,50'], ['Bacalhau à casa', 'Com grão, ovo e azeite', '13,00'], ['Prato vegetariano do dia', 'Pergunte à equipa', '10,00']]],
@@ -30,8 +31,9 @@ const menu = [
       ))}
       <p class="rodape">Preços com IVA incluído. Informe a equipa sobre alergias.</p>
     </div>
-    <p><a class="link" href="/projetos">Voltar a Projetos</a></p>
+    <p><a class="link" href="/projetos/">Voltar a Projetos</a></p>
   </section>
+  <Fim negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
   .aviso { border:1px solid var(--line); padding:12px 16px; margin:0 0 32px; font-size:var(--t4); }

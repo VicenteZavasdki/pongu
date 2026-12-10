@@ -9,13 +9,14 @@ const perguntas = [
   'Sabe quais são as tarefas que mais tempo retiram à sua equipa?',
 ];
 const areas = [
-  { t: 'Presença e apresentação', d: 'Como o negócio aparece online e o que os clientes encontram quando o procuram.', s: 'apresentacao' },
+  { t: 'Presença e apresentação', d: 'Como o negócio aparece online e o que os clientes encontram quando o procuram.', s: 'presenca' },
   { t: 'Comunicação e relação com clientes', d: 'Como os clientes falam consigo e como recebem resposta.', s: 'comunicacao' },
-  { t: 'Captação de oportunidades', d: 'Como chegam novos clientes, encomendas e reservas.', s: 'captacao' },
+  { t: 'Captação de oportunidades', d: 'Como chegam novos clientes, encomendas e reservas.', s: 'reservas' },
   { t: 'Organização e melhoria de processos', d: 'Tarefas repetidas, informação dispersa e tempo que se pode recuperar.', s: 'organizacao' },
 ];
 ---
-<Base title="Pongu: consultoria para pequenos negócios em Amarante" description="Ajudamos pequenos negócios e restaurantes de Amarante a aparecer no Google, comunicar com clientes e organizar pedidos. Primeira conversa gratuita." inicio>
+<!-- frase da marca provisória (10 dez) -->
+<Base title="Pongu: consultoria para pequenos negócios em Amarante" description="Consultoria local para donos de restaurantes e pequenos negócios de Amarante: tratamos do Google, do menu e das mensagens. Primeira conversa gratuita." inicio>
   <main>
     <Topo />
     <section class="capa wrap" aria-labelledby="p1">
@@ -50,7 +51,7 @@ const areas = [
         </div>
       </div>
     </section>
-    <Fim />
+    <Fim proximo={{ href: '/restauracao/', texto: 'Ver o que muda num restaurante' }} />
   </main>
 </Base>
 <style>
