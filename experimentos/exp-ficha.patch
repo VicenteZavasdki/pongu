@@ -12,10 +12,10 @@ index c41b2af..be2c5d0 100644
    }
  }
 diff --git a/src/components/Topo.astro b/src/components/Topo.astro
-index f3b0094..d479bd2 100644
+index f3b0094..4e75fa5 100644
 --- a/src/components/Topo.astro
 +++ b/src/components/Topo.astro
-@@ -4,8 +4,14 @@ import Botao from './Botao.astro';
+@@ -4,8 +4,13 @@ import Botao from './Botao.astro';
  <header class="wrap topo">
    <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
    <div class="grelha">
@@ -24,14 +24,13 @@ index f3b0094..d479bd2 100644
 +    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
 +    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
 +  </div>
-+  <noscript><style>.seg{display:none}</style></noscript>
    <figure class="ficha" data-estado="antes" aria-label="Exemplo do que um cliente vê no Google, antes e depois da Pongu">
 -    <div class="seg" role="group" aria-label="Ver a ficha" hidden><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
 +    <div class="seg" role="group" aria-label="Ver a ficha" data-espera><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
      <div class="pilha">
      <div class="cartao antes">
        <p class="nome">Tasca do Exemplo</p>
-@@ -30,11 +36,6 @@ import Botao from './Botao.astro';
+@@ -30,11 +35,6 @@ import Botao from './Botao.astro';
      </div>
      <figcaption>Restaurante fictício. Deslize a ficha para ver a diferença.</figcaption>
    </figure>
@@ -43,7 +42,7 @@ index f3b0094..d479bd2 100644
    </div>
  </header>
  <style>
-@@ -46,7 +47,8 @@ import Botao from './Botao.astro';
+@@ -46,7 +46,8 @@ import Botao from './Botao.astro';
    @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:clamp(40px,6vw,96px); } }
    .corpo { max-width:560px; }
    @media (min-width:900px) { .corpo { padding-top:64px; } }
@@ -53,7 +52,7 @@ index f3b0094..d479bd2 100644
    /* momento: a ficha do Google vista de fora, com notas de revisão */
    .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
    .grelha > * { min-width:0; }
-@@ -88,7 +90,7 @@ import Botao from './Botao.astro';
+@@ -88,7 +89,7 @@ import Botao from './Botao.astro';
    .p2 { background:var(--foto-2); }
    .p3 { background:var(--foto-3); }
    .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:4px; border-radius:99px; background:var(--veu); font-size:12px; }
