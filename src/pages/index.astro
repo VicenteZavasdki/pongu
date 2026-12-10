@@ -19,39 +19,102 @@ const areas = [
 <Base title="Pongu — o seu negócio visto de fora, melhorado por dentro" description={frase} inicio>
   <main>
     <Topo />
-    <section class="wrap split" aria-labelledby="p1">
+    <section class="capa wrap" aria-labelledby="p1">
+      <p class="num" aria-hidden="true">01</p>
       <h2 id="p1">Perguntas para começar</h2>
-      <ol class="perguntas">{perguntas.map((p) => <li>{p}</li>)}</ol>
+      <ol class="cartas">{perguntas.map((q, i) => <li><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{q}</li>)}</ol>
     </section>
-    <section class="wrap split" aria-labelledby="p2">
-      <h2 id="p2">Não precisa de saber onde está o problema</h2>
-      <div>
-        <p class="lead">Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva.</p>
-        <p class="m">Começamos por observar e conversar. O diagnóstico é trabalho nosso, não seu.</p>
+    <section class="frase wrap" aria-labelledby="p2">
+      <p class="num" aria-hidden="true">02</p>
+      <h2 id="p2">Não precisa de saber onde está o problema.</h2>
+      <p class="lead">Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva. O diagnóstico é trabalho nosso, não seu.</p>
+    </section>
+    <section class="laranja" aria-labelledby="p3">
+      <div class="wrap">
+        <div class="cab3"><p class="num" aria-hidden="true">03</p><h2 id="p3">Como podemos ajudar</h2></div>
+        <ul class="areas">{areas.map((a) => <li><a href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p>{a.d}</p></li>)}</ul>
+        <a class="mais" href="/o-que-fazemos/">Ver o que fazemos</a>
       </div>
     </section>
-    <section class="wrap split" aria-labelledby="p3">
-      <h2 id="p3">Como podemos ajudar</h2>
-      <div>
-        <ul class="areas">{areas.map((a) => <li><div><a class="link" href={`/o-que-fazemos/#${a.s}`}>{a.t}</a><p>{a.d}</p></div></li>)}</ul>
-        <a class="link" href="/o-que-fazemos/">Ver o que fazemos</a>
-      </div>
-    </section>
-    <section class="wrap split" aria-labelledby="p4">
-      <h2 id="p4">Como trabalhamos</h2>
-      <div>
-        <p class="lead">Seis passos, do primeiro olhar ao acompanhamento. Nada avança sem a sua aprovação.</p>
-        <a class="link" href="/como-trabalhamos/">Ver o método passo a passo</a>
+    <section class="escuro" aria-labelledby="p4">
+      <div class="wrap metodo">
+        <div>
+          <p class="num" aria-hidden="true">04</p>
+          <h2 id="p4">Como trabalhamos</h2>
+          <p class="lead">Seis passos, do primeiro olhar ao acompanhamento. Nada avança sem a sua aprovação.</p>
+          <a class="mais" href="/como-trabalhamos/">Ver o método passo a passo</a>
+        </div>
+        <div class="leque" aria-hidden="true">
+          <div class="mini"><b>Google</b><span>Horário certo</span></div>
+          <div class="mini"><b>Menu</b><span>Preços atuais</span></div>
+          <div class="mini"><b>Mensagens</b><span>Um só canal</span></div>
+        </div>
       </div>
     </section>
     <Fim />
   </main>
 </Base>
 <style>
-  .perguntas { list-style:none; margin:0; padding:0; counter-reset:q; }
-  .perguntas li { counter-increment:q; display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:20px; line-height:1.35; }
-  .m { color:var(--meio); margin:16px 0 0; max-width:34em; }
-  .areas { list-style:none; margin:0 0 16px; padding:0; }
-  .areas li { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-size:20px; }
-  .areas p { margin:4px 0 0; color:var(--meio); font-size:16px; line-height:1.5; }
+  .num { margin:0; font-size:clamp(72px,14vw,176px); font-weight:500; line-height:.85; letter-spacing:-.05em; color:var(--ot); font-variant-numeric:tabular-nums; }
+  section h2 { font-size:clamp(32px,5vw,64px); font-weight:500; line-height:1; letter-spacing:-.035em; }
+  .lead { font-size:20px; line-height:1.5; max-width:32em; margin:24px 0 0; }
+
+  /* 01: número enorme e quatro cartas; no telemóvel deslizam para o lado */
+  .capa { padding-top:96px; padding-bottom:96px; display:grid; gap:24px; }
+  .cartas { list-style:none; margin:16px 0 0; padding:0; display:grid; grid-auto-flow:column; grid-auto-columns:80%; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+  .cartas li { scroll-snap-align:start; background:var(--folha); border:1px solid var(--line); border-radius:16px; padding:20px; min-height:176px; display:flex; flex-direction:column; justify-content:space-between; gap:24px; font-size:20px; line-height:1.3; }
+  .cartas .n { order:-1; color:var(--ot); font-weight:500; font-size:14px; }
+  @media (min-width:900px) {
+    .capa { grid-template-columns:minmax(0,1fr) minmax(0,2fr); column-gap:48px; }
+    .capa .num { grid-row:span 2; }
+    .cartas { grid-auto-flow:row; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; }
+  }
+
+  /* 02: só a frase, enorme */
+  .frase { padding-top:64px; padding-bottom:128px; }
+  .frase .num { font-size:clamp(40px,6vw,72px); margin-bottom:24px; }
+  .frase h2 { font-size:clamp(44px,8.5vw,128px); line-height:.95; letter-spacing:-.045em; max-width:11em; }
+
+  /* 03: bloco laranja, texto preto (contraste 6,1:1) */
+  .laranja { background:var(--o); color:var(--k); padding:80px 0; }
+  .laranja .num { color:var(--k); }
+  .cab3 { display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap; }
+  .areas { list-style:none; margin:48px 0 40px; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; }
+  .areas li { border-top:2px solid var(--k); padding:16px 0 32px; }
+  .areas a { color:var(--k); font-size:clamp(18px,2.2vw,28px); font-weight:500; line-height:1.15; text-decoration:none; display:block; min-height:44px; }
+  .areas p { margin:8px 0 0; font-size:16px; line-height:1.5; max-width:24em; }
+  @media (max-width:760px) { .areas p { display:none; } }
+  .mais { display:inline-flex; align-items:center; min-height:44px; font-weight:600; color:inherit; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+  .laranja .mais { text-decoration-color:var(--k); }
+
+  /* 04: faixa escura com as fichas em leque */
+  .escuro { background:var(--k); color:var(--c); padding:96px 0; overflow:hidden; }
+  .escuro .num { color:var(--o); }
+  .escuro .lead { color:var(--claro); }
+  .escuro .mais { text-decoration-color:var(--o); margin-top:24px; }
+  .metodo { display:grid; gap:64px; align-items:center; }
+  @media (min-width:900px) { .metodo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+  .leque { position:relative; height:240px; }
+  .mini { position:absolute; left:50%; top:24px; width:200px; margin-left:-100px; height:176px; background:var(--folha); color:var(--k); border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:var(--sombra-cartao); }
+  .mini b { font-weight:500; font-size:20px; }
+  .mini span { color:var(--verde); font-weight:500; font-size:14px; }
+  .mini span::before { content:'✓ '; }
+  .mini:nth-child(1) { transform:translateX(-168px) rotate(-8deg); }
+  .mini:nth-child(2) { transform:translateY(-8px); z-index:1; }
+  .mini:nth-child(3) { transform:translateX(168px) rotate(8deg); z-index:2; }
+  @media (max-width:760px) {
+    .capa { padding-top:64px; padding-bottom:64px; }
+    .frase { padding-top:48px; padding-bottom:80px; }
+    .laranja { padding:64px 0; }
+    .areas { margin:32px 0 24px; }
+    .escuro { padding:64px 0; }
+    .metodo { gap:32px; }
+    .leque { height:200px; }
+    /* cartas mais estreitas e mais abertas: o texto de cada uma fica à vista */
+    .mini { width:108px; margin-left:-54px; height:148px; padding:12px; }
+    .mini b { font-size:16px; }
+    .mini span { font-size:13px; }
+    .mini:nth-child(1) { transform:translateX(-112px) rotate(-6deg); }
+    .mini:nth-child(3) { transform:translateX(112px) rotate(6deg); }
+  }
 </style>

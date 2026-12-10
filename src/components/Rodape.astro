@@ -14,5 +14,11 @@ import { email } from '../data/contacto';
   .t { color:var(--k); font-weight:500; margin:0 0 4px !important; }
   .grelha a { padding-block:4px; min-height:44px; }
   .c { margin-top:40px; }
-  @media (max-width:760px) { .grelha { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; } .grelha > :first-child { grid-column:1/-1; } }
+  @media (max-width:760px) {
+    .grelha { grid-template-columns:minmax(0,1fr); gap:16px; }
+    /* links lado a lado: cada um mantém os 44px de toque, mas a lista ocupa metade da altura */
+    .grelha > nav, .grelha > div:not(:first-child) { flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:20px; }
+    .t { flex-basis:100%; }
+    .c { margin-top:24px; }
+  }
 </style>

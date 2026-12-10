@@ -14,6 +14,15 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
   Porquê: três botões de contacto sem fazer scroll incomodam o Vicente.
   <!-- "na pagina principal sem scrollar ja temos tres botoes de contacto e isso me incomoda" -->
 
+## Composição
+
+- **Cada secção tem forma própria (capas numeradas, blocos de cor, cartões a deslizar); nunca três secções seguidas com a mesma estrutura. O telemóvel tem composição própria, não a do computador empilhada.**
+  Porquê: no telemóvel tudo ficava na mesma coluna e parecia a mesma coisa.
+  <!-- 2026-12-10: "tá tudo parece que é a mesma coisa... no mobile tá tudo encaixado na mesma coluna" -->
+- **O laranja `#FF5A1F` pode ocupar áreas grandes, no máximo um bloco por página, com texto preto por cima.**
+  Porquê: decisão do Vicente a partir das referências (lab.). Texto branco sobre laranja falha o contraste (3,1:1).
+  <!-- 2026-12-10: "Sim para o laranja" -->
+
 ## Espaço
 
 - **Painéis laterais e elementos `position: sticky` terminam pelo menos 128px antes do rodapé.**
