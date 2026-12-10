@@ -10,19 +10,38 @@ index c0ac3b2..f458d12 100644
 +  security: { csp: { directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"] } },
    vite: { build: { assetsInlineLimit: 0 } },
  });
+diff --git a/package-lock.json b/package-lock.json
+index 3d3cad4..8f422e6 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -7,7 +7,7 @@
+       "name": "pongu-site",
+       "license": "UNLICENSED",
+       "dependencies": {
+-        "@fontsource/space-grotesk": "^5.3.0",
++        "@fontsource-variable/space-grotesk": "^5.3.1",
+         "astro": "^7.4.14"
+       }
+     },
+@@ -612,10 +612,10 @@
+         "tslib": "^2.4.0"
+       }
+     },
+-    "node_modules/@fontsource/space-grotesk": {
+-      "version": "5.3.0",
+-      "resolved": "https://registry.npmjs.org/@fontsource/space-grotesk/-/space-grotesk-5.3.0.tgz",
+-      "integrity": "sha512-ksnGizDPXIDuvqcTYTSrmZ+evx9sDlS8rp7+42BQ7wU+spt3twEoXfbJz672C+5CLg6VeUQwRy5RXshWb67LcQ==",
++    "node_modules/@fontsource-variable/space-grotesk": {
++      "version": "5.3.1",
++      "resolved": "https://registry.npmjs.org/@fontsource-variable/space-grotesk/-/space-grotesk-5.3.1.tgz",
++      "integrity": "sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==",
+       "license": "OFL-1.1",
+       "funding": {
+         "url": "https://github.com/sponsors/ayuhito"
 diff --git a/package.json b/package.json
-index c41b2af..6c2ffca 100644
+index c41b2af..be2c5d0 100644
 --- a/package.json
 +++ b/package.json
-@@ -5,7 +5,7 @@
-   "license": "UNLICENSED",
-   "scripts": {
-     "dev": "astro dev",
--    "build": "astro build && node scripts/markdown.mjs && node scripts/verificar-privado.mjs",
-+    "build": "astro build && node scripts/markdown.mjs && CSP_ASTRO=1 node scripts/verificar-privado.mjs",
-     "preview": "astro preview",
-     "deploy:preview": "npm run build && npx wrangler pages deploy dist --project-name pongu --branch proposta --commit-dirty=true",
-     "deploy": "npm run build && npx wrangler pages deploy dist --project-name pongu --branch main",
 @@ -13,7 +13,7 @@
      "test": "node scripts/contacto.test.ts"
    },
@@ -45,15 +64,17 @@ index 57da860..d3b886a 100644
    X-Frame-Options: DENY
    Cross-Origin-Opener-Policy: same-origin
 diff --git a/scripts/verificar-privado.mjs b/scripts/verificar-privado.mjs
-index f6e5874..b792c6b 100644
+index f6e5874..e321021 100644
 --- a/scripts/verificar-privado.mjs
 +++ b/scripts/verificar-privado.mjs
-@@ -19,7 +19,7 @@ for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
+@@ -19,7 +19,9 @@ for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
    for (const [, attrs, corpo] of readFileSync(f, 'utf8').matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
      if (attrs.includes('ld+json')) continue;
      const hash = `sha256-${createHash('sha256').update(corpo).digest('base64')}`;
 -    if (!csp.includes(hash)) { console.error(`✗ script inline sem hash no CSP em ${f}: ${hash}`); erros++; }
-+    if (!csp.includes(hash) && !process.env.CSP_ASTRO) { console.error(`✗ script inline sem hash no CSP em ${f}: ${hash}`); erros++; }
++    // Com a CSP do Astro (security.csp), os hashes vivem no <meta> da própria página: é aí que se verifica.
++    const meta = readFileSync(f, 'utf8').match(/<meta http-equiv="content-security-policy" content="([^"]*)"/)?.[1] ?? '';
++    if (!csp.includes(hash) && !meta.includes(hash)) { console.error(`✗ script inline sem hash no CSP em ${f}: ${hash}`); erros++; }
    }
  }
  // Texto: sem travessões no texto visível (DESIGN.md › Texto). O <head> (title, og) fica de fora.
@@ -79,7 +100,7 @@ index fb52e5a..2b4dd82 100644
    @keyframes folha { from { opacity:0; } }
    @keyframes linha-menu { from { opacity:0; transform:translateY(8px); } }
 diff --git a/src/components/Topo.astro b/src/components/Topo.astro
-index f3b0094..4e75fa5 100644
+index f3b0094..2817a73 100644
 --- a/src/components/Topo.astro
 +++ b/src/components/Topo.astro
 @@ -4,8 +4,13 @@ import Botao from './Botao.astro';
@@ -119,12 +140,13 @@ index f3b0094..4e75fa5 100644
    /* momento: a ficha do Google vista de fora, com notas de revisão */
    .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
    .grelha > * { min-width:0; }
-@@ -88,7 +89,7 @@ import Botao from './Botao.astro';
+@@ -88,7 +89,8 @@ import Botao from './Botao.astro';
    .p2 { background:var(--foto-2); }
    .p3 { background:var(--foto-3); }
    .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:4px; border-radius:99px; background:var(--veu); font-size:12px; }
 -  .seg[hidden] { display:none; }
 +  .seg[data-espera] { visibility:hidden; } /* guarda o lugar até o JS ligar: sem salto */
++  @media (scripting: none) { .seg { display:none; } } /* sem JS não há interruptor nem espaço vazio */
    .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
    .seg button[aria-pressed=true] { color:var(--k); }
    .seg button:active { transform:scale(.97); }

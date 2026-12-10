@@ -1,3 +1,31 @@
+diff --git a/package-lock.json b/package-lock.json
+index 3d3cad4..8f422e6 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -7,7 +7,7 @@
+       "name": "pongu-site",
+       "license": "UNLICENSED",
+       "dependencies": {
+-        "@fontsource/space-grotesk": "^5.3.0",
++        "@fontsource-variable/space-grotesk": "^5.3.1",
+         "astro": "^7.4.14"
+       }
+     },
+@@ -612,10 +612,10 @@
+         "tslib": "^2.4.0"
+       }
+     },
+-    "node_modules/@fontsource/space-grotesk": {
+-      "version": "5.3.0",
+-      "resolved": "https://registry.npmjs.org/@fontsource/space-grotesk/-/space-grotesk-5.3.0.tgz",
+-      "integrity": "sha512-ksnGizDPXIDuvqcTYTSrmZ+evx9sDlS8rp7+42BQ7wU+spt3twEoXfbJz672C+5CLg6VeUQwRy5RXshWb67LcQ==",
++    "node_modules/@fontsource-variable/space-grotesk": {
++      "version": "5.3.1",
++      "resolved": "https://registry.npmjs.org/@fontsource-variable/space-grotesk/-/space-grotesk-5.3.1.tgz",
++      "integrity": "sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==",
+       "license": "OFL-1.1",
+       "funding": {
+         "url": "https://github.com/sponsors/ayuhito"
 diff --git a/package.json b/package.json
 index c41b2af..be2c5d0 100644
 --- a/package.json
@@ -12,7 +40,7 @@ index c41b2af..be2c5d0 100644
    }
  }
 diff --git a/src/components/Topo.astro b/src/components/Topo.astro
-index f3b0094..4e75fa5 100644
+index f3b0094..2817a73 100644
 --- a/src/components/Topo.astro
 +++ b/src/components/Topo.astro
 @@ -4,8 +4,13 @@ import Botao from './Botao.astro';
@@ -52,12 +80,13 @@ index f3b0094..4e75fa5 100644
    /* momento: a ficha do Google vista de fora, com notas de revisão */
    .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
    .grelha > * { min-width:0; }
-@@ -88,7 +89,7 @@ import Botao from './Botao.astro';
+@@ -88,7 +89,8 @@ import Botao from './Botao.astro';
    .p2 { background:var(--foto-2); }
    .p3 { background:var(--foto-3); }
    .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:4px; border-radius:99px; background:var(--veu); font-size:12px; }
 -  .seg[hidden] { display:none; }
 +  .seg[data-espera] { visibility:hidden; } /* guarda o lugar até o JS ligar: sem salto */
++  @media (scripting: none) { .seg { display:none; } } /* sem JS não há interruptor nem espaço vazio */
    .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
    .seg button[aria-pressed=true] { color:var(--k); }
    .seg button:active { transform:scale(.97); }

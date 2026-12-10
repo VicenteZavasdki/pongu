@@ -1,0 +1,203 @@
+{
+  "pongu.pt": [
+    {
+      "inp": 56,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 56,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 56,
+      "piorTecla": 32,
+      "prontoMs": 895
+    },
+    {
+      "inp": 64,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 64,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 64,
+      "piorTecla": 32,
+      "prontoMs": 631
+    },
+    {
+      "inp": 80,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 80,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 80,
+      "piorTecla": 56,
+      "prontoMs": 629
+    },
+    {
+      "inp": 56,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 56,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 28,
+      "piorClique": 56,
+      "piorTecla": 32,
+      "prontoMs": 643
+    },
+    {
+      "inp": 80,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 80,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 30,
+      "piorClique": 80,
+      "piorTecla": 32,
+      "prontoMs": 594
+    }
+  ],
+  "exp-atual.pongu.pages.dev": [
+    {
+      "inp": 64,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 64,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 64,
+      "piorTecla": 48,
+      "prontoMs": 601
+    },
+    {
+      "inp": 64,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 64,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 64,
+      "piorTecla": 32,
+      "prontoMs": 567
+    },
+    {
+      "inp": 56,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 56,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 28,
+      "piorClique": 56,
+      "piorTecla": 32,
+      "prontoMs": 572
+    },
+    {
+      "inp": 56,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 56,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 56,
+      "piorTecla": 32,
+      "prontoMs": 604
+    },
+    {
+      "inp": 56,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 56,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 31,
+      "piorClique": 56,
+      "piorTecla": 32,
+      "prontoMs": 587
+    }
+  ],
+  "exp-final.pongu.pages.dev": [
+    {
+      "inp": 72,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 72,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 28,
+      "piorClique": 72,
+      "piorTecla": 40,
+      "prontoMs": 661
+    },
+    {
+      "inp": 64,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 64,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 28,
+      "piorClique": 64,
+      "piorTecla": 32,
+      "prontoMs": 577
+    },
+    {
+      "inp": 64,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 64,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 28,
+      "piorClique": 64,
+      "piorTecla": 40,
+      "prontoMs": 557
+    },
+    {
+      "inp": 64,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 64,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 28,
+      "piorClique": 64,
+      "piorTecla": 32,
+      "prontoMs": 601
+    },
+    {
+      "inp": 64,
+      "inpAlvo": "#contacto>div.acoes>button.cta>span",
+      "pior": {
+        "dur": 64,
+        "nome": "pointerdown",
+        "alvo": "span"
+      },
+      "interacoesAcima16": 29,
+      "piorClique": 64,
+      "piorTecla": 56,
+      "prontoMs": 610
+    }
+  ]
+}
