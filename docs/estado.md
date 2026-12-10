@@ -1,9 +1,9 @@
 # Estado do projeto Pongu
 
-Atualizado a 7 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
+Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
-- pongu.pt = `main` (PR #51, publicado a 7 dez). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
+- pongu.pt = `main` (PR #53, publicado a 10 dez). Cloudflare Pages por upload direto (sem Git): `npm run deploy`.
 - Preview: `npm run deploy:preview` → https://proposta.pongu.pages.dev
 - Navbar fixa (esconde ao descer), Contacto discreto só depois do 1.º ecrã, menu do telemóvel em ecrã inteiro.
 - Ficha da Tasca: interruptor + deslizar com o dedo (src/scripts/tasca.ts).
@@ -19,6 +19,8 @@ Atualizado a 7 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - Auditoria ponytail (PR #46): o build falha se o script inline não tiver o hash no CSP; teste do formulário sem JS (14 casos).
 - Regras novas no DESIGN.md (PR #47): espaçamento em múltiplos de 4px; nunca travessão no texto visível (o build falha se houver). /termos/ sem travessão no CICAP.
 - Prontidão para agentes de IA (PR #48–#51): Content-Signal no robots.txt (ai-train=no), Markdown com `Accept: text/markdown` (scripts/markdown.mjs gera index.md no build; functions/_middleware.ts serve-o), Link header na home (llms.txt, sitemap), WebMCP `pedir_contacto` (src/scripts/webmcp.ts → /api/contacto). Cloudflare Agent Readiness: nível 1 5/5. Scanner: isitagentready.com/api/scan.
+- Experiências de stack (9–10 dez, ramo `ccr-a928c9d6-kudnqb`, relatório `experimentos/RELATORIO-FINAL.md`, interativo https://claude.ai/artifact/1VxLq79HSbQ1LSRtGGoUSK). PR #53 no ar: CLS 0 (3 causas corrigidas), fonte variável, CSP do Astro (`security.csp`; o build lê os hashes do `<meta>` de cada página; script `is:inline` precisa de `Astro.csp.insertScriptHash`), Speculation Rules. Produção: 45 KB por página (era 77), navegação 296 ms (era 619), 0 violações de CSP.
+- Cloudflare (10 dez): pré-visualizações `exp-*` apagadas; desligados detetor de robôs por JS, ofuscação de email e proteção de hotlink; apagada a instância AI Search "Search for agents" (tirou as metas `agent:` e o `/.webmcp/bridge.js` da Cloudflare). O WebMCP próprio (`pedir_contacto`) e o llms.txt continuam no ar. Zstandard testado e rejeitado (7–8% pior que Brotli).
 - Sem aurora nem brilho no botão (o Vicente não gostou: "não ficou com charme").
 
 ## Decisões tomadas
@@ -36,13 +38,16 @@ Atualizado a 7 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `
 - Controlo de tempo do formulário sem JS: risco de spam aceite ("aceito", #44).
 - Ferramentas: graphify instalado (grafo em graphify-out/, ignorado no git). n8n só depois do 1.º cliente pago; ECC e REA não servem; taste-skill só quando voltar ao design.
 - Agentes de IA: só o que é verdadeiro para um site de apresentação. WebMCP sim ("faz o webmcp"); API Catalog, OAuth, auth.md, MCP, A2A, Web Bot Auth e DNS-AID não (não há API pública, login nem agente).
+- Stack fica: Astro, TS, CSS próprio, JS nativo, npm, Cloudflare Pages. Svelte/Solid/Tailwind/Bun testados e rejeitados (6–8× mais JS, sem ganho). Integrar o exp-final e limpar a Cloudflare: "Sim".
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
 ## Decisões pendentes
 - Modelo de preço: o site/DESIGN.md dizem "orçamento por escrito" caso a caso, o plano diz mensalidade. Decidir antes das visitas.
+- Design editorial (`experimentos/DESIGN-EDITORIAL.md`, patch `exp-editorial.patch`): sim ou não. Fotografias reais seguem o guia lá.
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
 ## Próximos passos
+0. Reverificar o nível do Cloudflare Agent Readiness (a instância "Search for agents" foi apagada a 10 dez). Ver se alguma sessão volta a ligar definições na zona.
 1. Hoje: anotar a falha de 10 restaurantes de Amarante no Google Maps (conselho r5).
 2. Dias 2–14: visitar donos. O site não é o gargalo (conselho r6: 3/4/3). Sem issues abertas.
 3. Adiado até haver cliente pago: fase 2/3 do plano (founder/board/plano-r5.md).
