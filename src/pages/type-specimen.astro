@@ -1,0 +1,150 @@
+---
+// Página de espécimes da Mona Sans (guia tipográfico, secção 9). Fora do sitemap e com noindex: só para decidir valores.
+import Base from '../layouts/Base.astro';
+const pesos = [200, 300, 400, 500, 600, 700, 800, 900];
+const larguras = [75, 87.5, 100, 112.5, 125];
+const conjuntos = [
+  ['ss01', 'Diacríticos quadrados', 'Á É Í Ó Ú ã õ ç â ê ô'],
+  ['ss02', 'I maiúsculo mais largo', 'Informação Inicial'],
+  ['ss03', 'l com cauda', 'Melhorado, local, Vila Real'],
+  ['ss04', 'l com topo serifado', 'Melhorado, local, Vila Real'],
+  ['ss05', 'a de dois andares', 'a apresentação da casa'],
+  ['ss06', 'g de dois andares', 'negócio, Google, segunda'],
+  ['ss07', 'G quadrado', 'Google, Grelha'],
+  ['ss08', 'Zero com barra reta', '0123456789 · 2026 · 01 02 03'],
+  ['ss09', 'Q com braço diagonal', 'Quem procura? Qualidade'],
+  ['ss10', 'J com bojo', 'Janeiro, Jantar'],
+];
+---
+<Base title="Espécimes Mona Sans — Pongu" description="Página interna de espécimes tipográficos da Mona Sans, para decidir pesos, larguras e conjuntos." noindex>
+  <main class="wrap esp">
+    <p class="rot">Página interna · noindex · fora do sitemap</p>
+    <h1 class="display">O seu negócio visto de fora. Melhorado por dentro.</h1>
+
+    <section aria-labelledby="ctl">
+      <h2 id="ctl">Experimentar</h2>
+      <form class="ctl" id="ctl-form">
+        <label>Peso <output id="o-w">680</output><input type="range" name="w" min="200" max="900" step="10" value="680" /></label>
+        <label>Largura <output id="o-s">112.5</output><input type="range" name="s" min="75" max="125" step="2.5" value="112.5" /></label>
+        <label>Tamanho <output id="o-z">72</output><input type="range" name="z" min="14" max="160" step="2" value="72" /></label>
+        <fieldset><legend>Conjuntos</legend>{conjuntos.map(([c]) => <label class="chk"><input type="checkbox" name="ss" value={c} />{c}</label>)}</fieldset>
+      </form>
+      <p class="vivo" id="vivo" contenteditable="true" spellcheck="false">Melhorar começa por compreender.</p>
+    </section>
+
+    <section aria-labelledby="pe">
+      <h2 id="pe">Pesos</h2>
+      {pesos.map((w) => <p class={`linha w${w}`}><span class="v">{w}</span>Melhorar começa por compreender. Á É ç ã õ</p>)}
+    </section>
+
+    <section aria-labelledby="la">
+      <h2 id="la">Larguras (peso 600)</h2>
+      {larguras.map((s) => <p class={`linha s${String(s).replace('.', '_')}`}><span class="v">{s}</span>Como podemos ajudar</p>)}
+    </section>
+
+    <section aria-labelledby="it">
+      <h2 id="it">Normal e itálico</h2>
+      <p class="par">Um restaurante não precisa de mais promessas. <em>Precisa de perceber o que pode melhorar</em>, como o pode fazer e quais são os resultados que consegue realmente medir.</p>
+    </section>
+
+    <section aria-labelledby="op">
+      <h2 id="op">Tamanho ótico</h2>
+      <div class="opsz">
+        <p class="oa"><span class="v">automático</span>Perguntas para começar</p>
+        <p class="o20"><span class="v">opsz 20</span>Perguntas para começar</p>
+        <p class="o72"><span class="v">opsz 72</span>Perguntas para começar</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="ss">
+      <h2 id="ss">Conjuntos estilísticos (desligado / ligado)</h2>
+      <table class="tab">
+        <thead><tr><th scope="col">Conjunto</th><th scope="col">Desligado</th><th scope="col">Ligado</th></tr></thead>
+        <tbody>{conjuntos.map(([c, d, t]) => <tr><th scope="row">{c}<small>{d}</small></th><td>{t}</td><td class={c}>{t}</td></tr>)}</tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="pa">
+      <h2 id="pa">Papéis no site</h2>
+      <p class="rot">Operação · Presença digital · Comunicação</p>
+      <p class="t-pagina">Como trabalhamos</p>
+      <p class="t-seccao">Não precisa de saber onde está o problema</p>
+      <p class="par">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes. A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa.</p>
+      <p class="dados">€ 3,85 · 12,5% · 180 g · 0123456789</p>
+      <p class="acc">Á É Í Ó Ú · ã õ ç · â ê ô · “aspas” ‘simples’ … ! ? ( ) [ ] / @ &amp;</p>
+      <a class="cta" href="/contacto/"><span>Falar com a Pongu</span><i aria-hidden="true">↗</i></a>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  @font-face { font-family:"Mona Sans"; src:url("/fonts/mona-sans/mona-sans-vf.woff2") format("woff2"); font-style:normal; font-weight:200 900; font-stretch:75% 125%; font-display:swap; }
+  @font-face { font-family:"Mona Sans"; src:url("/fonts/mona-sans/mona-sans-vf-italic.woff2") format("woff2"); font-style:italic; font-weight:200 900; font-stretch:75% 125%; font-display:swap; }
+  html:has(.esp) { --font:"Mona Sans",system-ui,sans-serif; font-optical-sizing:auto; font-synthesis:none; }
+  html:has(.esp) body, html:has(.esp) :is(h1,h2,h3,button,input,a) { font-family:var(--font); }
+</style>
+<style>
+  .esp { padding-top:32px; padding-bottom:128px; }
+  .rot { font-size:12px; font-weight:600; font-stretch:87.5%; letter-spacing:.045em; text-transform:uppercase; color:var(--meio); margin:0 0 16px; }
+  .display { font-size:clamp(48px,7vw,104px); font-weight:680; font-stretch:112.5%; line-height:.98; letter-spacing:-.025em; max-width:12em; }
+  section { border-top:1px solid var(--line); margin-top:64px; padding-top:24px; }
+  h2 { font-size:14px; font-weight:600; font-stretch:87.5%; letter-spacing:.045em; text-transform:uppercase; color:var(--meio); margin-bottom:24px; }
+  .linha { font-size:clamp(20px,3vw,32px); margin:0 0 8px; display:flex; gap:16px; align-items:baseline; overflow-wrap:anywhere; }
+  .v { flex:0 0 96px; font-size:12px; font-weight:500; font-stretch:100%; color:var(--meio); font-variant-numeric:tabular-nums; }
+  .par { font-size:18px; line-height:1.7; max-width:36em; }
+  .opsz p { font-size:56px; font-weight:600; margin:0 0 8px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  .tab { width:100%; border-collapse:collapse; font-size:clamp(20px,3vw,32px); }
+  .tab th, .tab td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tab thead th { font-size:12px; font-weight:600; color:var(--meio); }
+  .tab small { display:block; font-size:12px; color:var(--meio); font-weight:400; }
+  .t-pagina { font-size:clamp(40px,5vw,72px); font-weight:620; font-stretch:105%; line-height:1.02; letter-spacing:-.035em; margin:0 0 24px; }
+  .t-seccao { font-size:clamp(32px,4vw,52px); font-weight:550; line-height:1.08; letter-spacing:-.025em; margin:0 0 24px; }
+  .dados { font-size:24px; font-weight:550; font-variant-numeric:tabular-nums; }
+  .acc { font-size:20px; }
+  .cta { font-weight:580; font-stretch:97.5%; }
+  .ctl { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); margin-bottom:24px; }
+  .ctl label { display:grid; gap:4px; font-size:14px; font-weight:500; }
+  .ctl input[type=range] { width:100%; min-height:44px; }
+  .ctl fieldset { grid-column:1/-1; border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px 16px; }
+  .ctl legend { font-size:14px; font-weight:500; margin-bottom:8px; }
+  .chk { display:inline-flex !important; grid-auto-flow:column; align-items:center; gap:8px; min-height:44px; }
+  .w200 { font-weight:200; }
+  .w300 { font-weight:300; }
+  .w400 { font-weight:400; }
+  .w500 { font-weight:500; }
+  .w600 { font-weight:600; }
+  .w700 { font-weight:700; }
+  .w800 { font-weight:800; }
+  .w900 { font-weight:900; }
+  .s75 { font-stretch:75%; font-weight:600; }
+  .s87_5 { font-stretch:87.5%; font-weight:600; }
+  .s100 { font-stretch:100%; font-weight:600; }
+  .s112_5 { font-stretch:112.5%; font-weight:600; }
+  .s125 { font-stretch:125%; font-weight:600; }
+  .oa { font-optical-sizing:auto; } .o20 { font-optical-sizing:none; font-variation-settings:'opsz' 20; } .o72 { font-optical-sizing:none; font-variation-settings:'opsz' 72; }
+  .ss01 { font-feature-settings:'ss01' on; }
+  .ss02 { font-feature-settings:'ss02' on; }
+  .ss03 { font-feature-settings:'ss03' on; }
+  .ss04 { font-feature-settings:'ss04' on; }
+  .ss05 { font-feature-settings:'ss05' on; }
+  .ss06 { font-feature-settings:'ss06' on; }
+  .ss07 { font-feature-settings:'ss07' on; }
+  .ss08 { font-feature-settings:'ss08' on; }
+  .ss09 { font-feature-settings:'ss09' on; }
+  .ss10 { font-feature-settings:'ss10' on; }
+  .vivo { font-size:72px; font-weight:680; font-stretch:112.5%; line-height:1; letter-spacing:-.03em; outline:none; overflow-wrap:anywhere; }
+</style>
+<script>
+  // Só altera a pré-visualização nesta página; nada é guardado nem enviado.
+  const f = document.getElementById('ctl-form') as HTMLFormElement;
+  const v = document.getElementById('vivo') as HTMLElement;
+  const atualizar = () => {
+    const d = new FormData(f);
+    v.style.fontWeight = String(d.get('w'));
+    v.style.fontStretch = `${d.get('s')}%`;
+    v.style.fontSize = `${d.get('z')}px`;
+    v.style.fontFeatureSettings = d.getAll('ss').map((s) => `"${s}" on`).join(',') || 'normal';
+    for (const k of ['w', 's', 'z']) (document.getElementById(`o-${k}`) as HTMLOutputElement).value = String(d.get(k));
+  };
+  f.addEventListener('input', atualizar);
+</script>

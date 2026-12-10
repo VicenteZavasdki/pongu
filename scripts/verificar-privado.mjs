@@ -38,7 +38,8 @@ for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
   if (!/<title>[^<]+<\/title>/.test(html)) falta('sem <title>');
   const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   if (!desc) falta('sem descrição'); else if (descricoes.has(desc)) falta(`descrição igual a ${descricoes.get(desc)}`); else descricoes.set(desc, f);
-  if (!f.endsWith('404.html') && !/rel="canonical"/.test(html)) falta('sem canonical');
+  const noindex = /<meta name="robots" content="noindex"/.test(html);
+  if (!noindex && !/rel="canonical"/.test(html)) falta('sem canonical');
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) falta('não tem exatamente um <h1>');
   if (/<img(?![^>]*\balt=)[^>]*>/.test(html)) falta('<img> sem alt');
   for (const [, p] of html.matchAll(/href="(\/[^"#?]*)/g)) {
