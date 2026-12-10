@@ -26,7 +26,7 @@ const areas = [
     </section>
     <section class="frase wrap" aria-labelledby="p2">
       <p class="num" aria-hidden="true">02</p>
-      <h2 id="p2">Não precisa de saber onde está o problema.</h2>
+      <h2 id="p2"><span class="pal p1">Não</span> <span class="pal p2">precisa</span> <span class="pal p3">de</span> <span class="pal p4">saber</span> <span class="pal p5">onde</span> <span class="pal p6">está</span> <span class="pal p7">o</span> <span class="pal p8">problema.</span></h2>
       <p class="lead">Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva. O diagnóstico é trabalho nosso, não seu.</p>
     </section>
     <section class="laranja" aria-labelledby="p3">
@@ -88,7 +88,7 @@ const areas = [
   .laranja .mais { text-decoration-color:var(--k); }
 
   /* 04: faixa escura com as fichas em leque */
-  .escuro { background:var(--k); color:var(--c); padding:96px 0; overflow:hidden; }
+  .escuro { background:var(--k); color:var(--c); padding:96px 0; overflow:clip; }
   .escuro .num { color:var(--o); }
   .escuro .lead { color:var(--claro); }
   .escuro .mais { text-decoration-color:var(--o); margin-top:24px; }
@@ -117,4 +117,23 @@ const areas = [
     .mini:nth-child(1) { transform:translateX(-112px) rotate(-6deg); }
     .mini:nth-child(3) { transform:translateX(112px) rotate(6deg); }
   }
+  /* Movimento ligado ao scroll: sem suporte ou com "reduzir movimento" fica o estado final. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .num { animation-name:capa; animation-fill-mode:both; animation-timing-function:linear; animation-timeline:view(); animation-range:entry 0% entry 100%; }
+      .pal { animation-name:acende; animation-fill-mode:both; animation-timing-function:linear; animation-timeline:view(); }
+      .p1 { animation-range:cover 10% cover 22%; }
+      .p2 { animation-range:cover 13% cover 25%; }
+      .p3 { animation-range:cover 16% cover 28%; }
+      .p4 { animation-range:cover 19% cover 31%; }
+      .p5 { animation-range:cover 22% cover 34%; }
+      .p6 { animation-range:cover 25% cover 37%; }
+      .p7 { animation-range:cover 28% cover 40%; }
+      .p8 { animation-range:cover 31% cover 43%; }
+      .mini { animation-name:abrir; animation-fill-mode:both; animation-timing-function:linear; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+    }
+  }
+  @keyframes capa { from { opacity:0; transform:translateY(32px); } }
+  @keyframes acende { from { opacity:.16; } }
+  @keyframes abrir { from { transform:translateY(16px) rotate(0); } }
 </style>
