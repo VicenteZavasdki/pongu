@@ -76,9 +76,10 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .etiqueta::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--o); margin-right:8px; vertical-align:2px; }
 /* processo numerado */
 .processo { list-style:none; margin:0; padding:0; counter-reset:p; }
-.processo > li { counter-increment:p; display:grid; grid-template-columns:48px 1fr; gap:0 16px; padding:24px 0; border-top:1px solid var(--line); }
-.processo > li::before { content:counter(p, decimal-leading-zero); color:var(--ot); font-weight:500; font-variant-numeric:tabular-nums; grid-row:span 3; }
-.processo h3 { font-size:20px; font-weight:500; margin:0 0 8px; }
+.processo > li { counter-increment:p; display:grid; grid-template-columns:80px 1fr; gap:0 16px; padding:24px 0; border-top:1px solid var(--line); }
+.processo > li::before { content:counter(p, decimal-leading-zero); color:var(--ot); font-size:44px; font-weight:600; font-stretch:112.5%; line-height:.9; letter-spacing:-.04em; font-variant-numeric:tabular-nums; grid-row:span 3; }
+@media (max-width:600px) { .processo > li { grid-template-columns:56px 1fr; } .processo > li::before { font-size:32px; } }
+.processo h3 { font-size:22px; font-weight:550; font-stretch:105%; margin:0 0 8px; }
 .processo p { margin:0 0 8px; color:var(--meio); }
 /* perguntas */
 .faq details { border-bottom:1px solid var(--line); }
