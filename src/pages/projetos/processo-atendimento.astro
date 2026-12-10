@@ -1,0 +1,75 @@
+---
+import Interior from '../../layouts/Interior.astro';
+import Fim from '../../components/Fim.astro';
+const passos = [
+  ['Primeira resposta', 'Obrigado pela mensagem! Somos a Tasca do Exemplo. Diga-nos só quantas pessoas são e para que dia, e vemos o que há.', 'Quem escreve quer saber que alguém leu. Agradecer e fazer logo a pergunta útil poupa mensagens.'],
+  ['Perguntas que fecham', 'Para quantas pessoas, e em que dia e a que horas pensam vir?', 'Com número, dia e hora a equipa já consegue dizer sim ou não. O resto pode esperar.'],
+  ['Confirmar por escrito', 'Fica confirmado: mesa para 8 pessoas, sábado às 20h, em nome da Sra. Exemplo. Se algo mudar, avise-nos aqui.', 'Escrito, ninguém depende da memória de ninguém. Cliente e equipa vêem o mesmo.'],
+  ['Lembrete na véspera', 'Boa tarde! Lembramos a reserva de amanhã, às 20h, para 8 pessoas. Conta-se com todos?', 'Um lembrete evita mesas vazias e dá hipótese de ajustar o número de pessoas.'],
+  ['Depois da visita', 'Obrigado por ter vindo! Se gostou, ajuda-nos muito uma opinião no Google. Basta uma frase.', 'Uma opinião de quem acabou de vir pesa mais do que um pedido feito semanas depois.'],
+] as const;
+const conversa = [
+  ['cl', 'Boa tarde, queríamos reservar para um jantar de grupo.'],
+  ['eq', 'Obrigado pela mensagem! Somos a Tasca do Exemplo. Diga-nos só quantas pessoas são e para que dia, e vemos o que há.'],
+  ['cl', 'Somos 8, no sábado.'],
+  ['eq', 'Para sábado temos mesa. A que horas pensam vir?'],
+  ['cl', 'Às 20h.'],
+  ['eq', 'Fica confirmado: mesa para 8 pessoas, sábado às 20h, em nome da Sra. Exemplo. Se algo mudar, avise-nos aqui.'],
+  ['eq', 'Sexta, 17h: Lembramos a reserva de amanhã, às 20h, para 8 pessoas. Conta-se com todos?'],
+  ['cl', 'Sim, até amanhã!'],
+  ['eq', 'Domingo: Obrigado por ter vindo! Se gostou, ajuda-nos muito uma opinião no Google. Basta uma frase.'],
+] as const;
+---
+<Interior title="Demonstração de processo de atendimento" seo="Demonstração de guia de atendimento para uma reserva de grupo" description="Exemplo de guia de atendimento para a equipa de um restaurante fictício, com frases-modelo para cada passo de uma reserva de grupo." intro="Exemplo de como a equipa pode responder sempre da mesma maneira a um pedido de reserva de grupo.">
+  <section class="wrap">
+    <p class="aviso" role="note">Demonstração conceptual: restaurante fictício. Nomes e mensagens são inventados.</p>
+    <h2 class="tit">Guia da equipa: reserva de grupo por mensagem</h2>
+    <p class="serv">Tasca do Exemplo. Cinco passos, cada um com a frase que usamos e o motivo.</p>
+    <ol class="passos">
+      {passos.map(([t, f, p], i) => (
+        <li>
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <h3>{t}</h3>
+          <blockquote>{f}</blockquote>
+          <p class="porque"><strong>Porquê:</strong> {p}{i === 4 && <> <a class="link" href="/perfil-google/">Ver como cuidamos do perfil Google</a>.</>}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="bloco" aria-labelledby="conv">
+    <div class="wrap">
+      <h2 id="conv">A mesma reserva, numa conversa</h2>
+      <p class="sub">Mensagens inventadas, a seguir o guia do primeiro ao último passo.</p>
+      <ul class="chat" aria-label="Conversa de exemplo">
+        {conversa.map(([q, m]) => <li class={q}>{m}</li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="wrap fecho">
+    <p><a class="link" href="/projetos/">Voltar a Projetos</a></p>
+  </section>
+  <Fim negocio="restauracao" area="comunicacao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
+</Interior>
+<style>
+  .aviso { border:1px solid var(--line); padding:12px 16px; margin:0 0 32px; font-size:var(--t4); }
+  .tit { font-size:clamp(24px,3.4vw,32px); font-weight:500; letter-spacing:-.02em; margin:0 0 8px; }
+  .serv { color:var(--meio); margin:0 0 40px; }
+  .passos { list-style:none; margin:0 0 64px; padding:0; max-width:760px; }
+  .passos li { display:grid; grid-template-columns:64px 1fr; column-gap:16px; padding:24px 0; border-top:1px solid var(--line); }
+  .num { grid-row:1 / span 3; font-size:48px; line-height:1; font-weight:500; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+  h3 { font-size:20px; font-weight:500; margin:0 0 12px; }
+  blockquote { margin:0 0 12px; padding:12px 16px; border-left:4px solid var(--k); background:var(--veu); }
+  .porque { color:var(--meio); font-size:var(--t4); margin:0; }
+  @media (max-width:560px) {
+    .passos li { grid-template-columns:1fr; }
+    .num { grid-row:auto; font-size:32px; margin-bottom:8px; }
+  }
+  .bloco { background:var(--o); color:var(--k); padding:64px 0; }
+  .bloco h2 { font-size:clamp(24px,3.4vw,32px); font-weight:500; letter-spacing:-.02em; margin:0 0 8px; }
+  .sub { margin:0 0 32px; }
+  .chat { list-style:none; margin:0; padding:0; max-width:520px; display:flex; flex-direction:column; gap:8px; }
+  .chat li { max-width:85%; padding:12px 16px; font-size:16px; background:var(--folha); border-radius:16px; }
+  .chat .cl { align-self:flex-start; border-bottom-left-radius:4px; }
+  .chat .eq { align-self:flex-end; border-bottom-right-radius:4px; background:var(--k); color:var(--folha); }
+  .fecho { padding-top:32px; }
+</style>
