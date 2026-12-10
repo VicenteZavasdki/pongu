@@ -1,7 +1,5 @@
 ---
-import '@fontsource/space-grotesk/400.css';
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/600.css';
+import '@fontsource-variable/space-grotesk/wght.css';
 import { frase, intervir } from '../data/conteudo';
 import { email } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
@@ -38,10 +36,15 @@ const ld = {
     }] : []),
   ],
 };
+import { createHash as hashCsp } from 'node:crypto';
+// Pré-carrega a página seguinte quando o rato/dedo se aproxima de um link (nativo do browser, 0 JS).
+const especulacao = JSON.stringify({ prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+Astro.csp?.insertScriptHash(`sha256-${hashCsp('sha256').update(especulacao).digest('base64')}`);
 ---
 <!doctype html>
 <html lang="pt-PT">
 <head>
+  <script type="speculationrules" is:inline set:html={especulacao} />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
   <title>{title}</title>

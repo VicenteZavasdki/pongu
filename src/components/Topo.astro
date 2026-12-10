@@ -4,8 +4,13 @@ import Botao from './Botao.astro';
 <header class="wrap topo">
   <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
   <div class="grelha">
+  <div class="corpo">
+    <p class="sub">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes.</p>
+    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
+    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
+  </div>
   <figure class="ficha" data-estado="antes" aria-label="Exemplo do que um cliente vê no Google, antes e depois da Pongu">
-    <div class="seg" role="group" aria-label="Ver a ficha" hidden><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
+    <div class="seg" role="group" aria-label="Ver a ficha" data-espera><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
     <div class="pilha">
     <div class="cartao antes">
       <p class="nome">Tasca do Exemplo</p>
@@ -30,11 +35,6 @@ import Botao from './Botao.astro';
     </div>
     <figcaption>Restaurante fictício. Deslize a ficha para ver a diferença.</figcaption>
   </figure>
-  <div class="corpo">
-    <p class="sub">Vemos o seu negócio como um cliente o vê, no Google, no menu e ao telefone, e corrigimos o que está a afastar clientes.</p>
-    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
-    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
-  </div>
   </div>
 </header>
 <style>
@@ -46,7 +46,8 @@ import Botao from './Botao.astro';
   @media (min-width:900px) { .grelha { grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:clamp(40px,6vw,96px); } }
   .corpo { max-width:560px; }
   @media (min-width:900px) { .corpo { padding-top:64px; } }
-  @media (max-width:899px) { .corpo { order:-1; } }
+  /* o texto vem antes no HTML (telemóvel: lido e pintado primeiro); no computador a ficha passa para a esquerda */
+  @media (min-width:900px) { .ficha { order:-1; } }
   /* momento: a ficha do Google vista de fora, com notas de revisão */
   .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
   .grelha > * { min-width:0; }
@@ -88,7 +89,8 @@ import Botao from './Botao.astro';
   .p2 { background:var(--foto-2); }
   .p3 { background:var(--foto-3); }
   .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:4px; border-radius:99px; background:var(--veu); font-size:12px; }
-  .seg[hidden] { display:none; }
+  .seg[data-espera] { visibility:hidden; } /* guarda o lugar até o JS ligar: sem salto */
+  @media (scripting: none) { .seg { display:none; } } /* sem JS não há interruptor nem espaço vazio */
   .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
   .seg button[aria-pressed=true] { color:var(--k); }
   .seg button:active { transform:scale(.97); }

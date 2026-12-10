@@ -19,7 +19,9 @@ for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
   for (const [, attrs, corpo] of readFileSync(f, 'utf8').matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
     if (attrs.includes('ld+json')) continue;
     const hash = `sha256-${createHash('sha256').update(corpo).digest('base64')}`;
-    if (!csp.includes(hash)) { console.error(`✗ script inline sem hash no CSP em ${f}: ${hash}`); erros++; }
+    // Com a CSP do Astro (security.csp), os hashes vivem no <meta> da própria página: é aí que se verifica.
+    const meta = readFileSync(f, 'utf8').match(/<meta http-equiv="content-security-policy" content="([^"]*)"/)?.[1] ?? '';
+    if (!csp.includes(hash) && !meta.includes(hash)) { console.error(`✗ script inline sem hash no CSP em ${f}: ${hash}`); erros++; }
   }
 }
 // Texto: sem travessões no texto visível (DESIGN.md › Texto). O <head> (title, og) fica de fora.
