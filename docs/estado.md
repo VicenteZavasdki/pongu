@@ -29,6 +29,7 @@ Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Agentes de IA: só o que é verdadeiro para um site de apresentação. WebMCP sim ("faz o webmcp"); API Catalog, OAuth, auth.md, MCP, A2A, Web Bot Auth e DNS-AID não (não há API pública, login nem agente).
 - Stack fica: Astro, TS, CSS próprio, JS nativo, npm, Cloudflare Pages. Svelte/Solid/Tailwind/Bun testados e rejeitados (6–8× mais JS, sem ganho). Integrar o exp-final e limpar a Cloudflare: "Sim".
 - Novo design (10 dez): design editorial rejeitado ("parece tudo a mesma coisa"); laranja em blocos grandes e cada secção com forma própria; Mona Sans no lugar da Space Grotesk ("Autorizo a substituição"); ss03 + ss06 + ss05, zero sem traço; publicar ("Sim continue").
+- `/fechar-sessao` faz commit e push do estado sozinha e arruma o que a sessão abriu ("deixar as coisas mais automatizadas"). A skill vive em .claude/ (fora do git).
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
 ## Decisões pendentes
