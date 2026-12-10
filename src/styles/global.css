@@ -1,4 +1,8 @@
-:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --folha:#FDFBF7; --meio:#55504a; --ot:#BF3A06; --e:cubic-bezier(.22,1,.36,1); --line:rgba(17,17,17,.12); --cinza:#ECE8E0; --font:'Space Grotesk Variable',system-ui,sans-serif; --borda:#8a847b; --contorno:rgb(17 17 17/.4); --suave:rgba(17,17,17,.66); --veu:rgb(17 17 17/.06); --veu-2:rgb(17 17 17/.08); --veu-3:rgb(17 17 17/.1); --verde:#2f6b3a; --claro:#c4bfb5; --linha-escura:rgb(244 241 234/.18); --sombra-cartao:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); --sombra-pilula:0 1px 2px rgb(17 17 17/.12); --sombra-texto:0 1px 2px rgb(0 0 0/.4);
+/* Mona Sans (OFL, github/mona-sans v2.0.27): só latim, largura 100 a 112,5%, com tamanho ótico. O Vite dá-lhe nome com hash: cache de um ano. */
+@font-face { font-family:'Mona Sans'; src:url('../assets/fonts/mona-sans-vf.woff2') format('woff2'); font-style:normal; font-weight:200 900; font-stretch:100% 112.5%; font-display:swap; }
+@font-face { font-family:'Mona Sans'; src:url('../assets/fonts/mona-sans-vf-italic.woff2') format('woff2'); font-style:italic; font-weight:200 900; font-stretch:100% 112.5%; font-display:swap; }
+html { font-optical-sizing:auto; font-synthesis:none; }
+:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --folha:#FDFBF7; --meio:#55504a; --ot:#BF3A06; --e:cubic-bezier(.22,1,.36,1); --line:rgba(17,17,17,.12); --cinza:#ECE8E0; --font:'Mona Sans',system-ui,sans-serif; --borda:#8a847b; --contorno:rgb(17 17 17/.4); --suave:rgba(17,17,17,.66); --veu:rgb(17 17 17/.06); --veu-2:rgb(17 17 17/.08); --veu-3:rgb(17 17 17/.1); --verde:#2f6b3a; --claro:#c4bfb5; --linha-escura:rgb(244 241 234/.18); --sombra-cartao:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); --sombra-pilula:0 1px 2px rgb(17 17 17/.12); --sombra-texto:0 1px 2px rgb(0 0 0/.4);
   --foto-1:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%);
   --foto-2:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%);
   --foto-3:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); --t1:clamp(42px, 8vw, 84px); --t2:clamp(30px, 5vw, 48px); --t3:20px; --t4:14px; }
@@ -9,7 +13,7 @@ button, a, label, [role=button] { touch-action:manipulation; }
 button, .cta { -webkit-user-select:none; user-select:none; }
 html { scroll-behavior:smooth; }
 body { margin:0; overflow-x:clip; font-family:var(--font); font-weight:400; color:var(--k); background:var(--c); line-height:1.6; -webkit-font-smoothing:antialiased; }
-h1,h2,h3 { font-weight:600; letter-spacing:-.03em; line-height:1.05; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0; }
+h1,h2,h3 { font-weight:600; letter-spacing:-.025em; line-height:1.05; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0; }
 p { text-wrap:pretty; }
 a { color:inherit; }
 .wrap { max-width:1248px; margin:0 auto; padding:0 24px; }

@@ -12,7 +12,7 @@
 | Linhas | `#111` a 12% | separadores |
 
 ## Tipografia
-Space Grotesk, pesos 400 (corpo), 500 (títulos), 600 (botões). Títulos até 96px; corpo 16–20px; legendas 13–14px.
+Mona Sans (variável, OFL), uma só família desde dez 2026. Título principal 680 a 112,5% e espaçamento -0.025em; títulos de página 620 a 105%; títulos de secção 550 a 105%; texto 400 a 100%; etiquetas a 100%. Ficheiro só com latim e largura 100 a 112,5% (158KB). Nenhum conjunto estilístico ligado. Espécimes em /type-specimen/ (noindex).
 
 ## Grelha
 Largura máxima 1248px, margem 24px. Cada secção da página inicial tem forma própria (ver `design/direcao-2027.md`); as páginas interiores ainda usam duas colunas (1:2) até à fase 4. No telemóvel, composição desenhada à parte. Espaços em múltiplos de 4.

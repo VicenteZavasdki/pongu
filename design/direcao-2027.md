@@ -6,7 +6,7 @@ Decidido pelo Vicente a 10 dez 2026: o laranja pode ocupar áreas grandes; cada 
 Uma página que se lê como uma sequência de capas: cada secção é um ecrã com uma composição diferente e um número grande. A "imagem" da Pongu é o próprio produto: as fichas da Tasca do Exemplo (Google, menu, mensagens), até haver fotografias reais.
 
 ## Tipografia
-- Continua Space Grotesk (sem segunda fonte: zero custo de carregamento).
+- Mona Sans, uma só família (decidido a 10 dez, ver `design/identidade.md`).
 - Títulos de capa muito maiores: `clamp(56px, 12vw, 176px)`, peso 500, entrelinha 0.92, espaçamento entre letras -0.03em.
 - Números de secção (`01`, `02`…) do mesmo tamanho que os títulos de capa, em laranja texto ou no fundo.
 - Corpo 18 a 20px, nunca mais de 36em de largura.
