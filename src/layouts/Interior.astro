@@ -1,8 +1,8 @@
 ---
 import Base from './Base.astro';
-const { title, description, intro, oferta } = Astro.props;
+const { title, seo, description, intro, oferta } = Astro.props;
 ---
-<Base title={`${title} — Pongu`} description={description}>
+<Base title={`${seo ?? title} — Pongu`} migalha={title} description={description}>
   <main>
     <header class="wrap cab">
       <nav class="migalhas" aria-label="Está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{title}</li></ol></nav>

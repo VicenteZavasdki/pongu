@@ -91,7 +91,7 @@ import Botao from './Botao.astro';
   .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:4px; border-radius:99px; background:var(--veu); font-size:12px; }
   .seg[data-espera] { visibility:hidden; } /* guarda o lugar até o JS ligar: sem salto */
   @media (scripting: none) { .seg { display:none; } } /* sem JS não há interruptor nem espaço vazio */
-  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; min-height:44px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
   .seg button[aria-pressed=true] { color:var(--k); }
   .seg button:active { transform:scale(.97); }
   @media (hover:hover) and (pointer:fine) { .seg button[aria-pressed=false]:hover { color:var(--k); } }

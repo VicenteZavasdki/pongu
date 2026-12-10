@@ -30,5 +30,20 @@ for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
   const m = corpo.match(/.{0,30}[–—].{0,30}/);
   if (m) { console.error(`✗ travessão no texto de ${f}: "${m[0].trim()}"`); erros++; }
 }
+// SEO: cada página com título, descrição única, canonical, um só H1, imagens com alt e links internos que existem.
+const descricoes = new Map();
+for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
+  const html = readFileSync(f, 'utf8');
+  const falta = (o) => { console.error(`✗ SEO em ${f}: ${o}`); erros++; };
+  if (!/<title>[^<]+<\/title>/.test(html)) falta('sem <title>');
+  const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  if (!desc) falta('sem descrição'); else if (descricoes.has(desc)) falta(`descrição igual a ${descricoes.get(desc)}`); else descricoes.set(desc, f);
+  if (!f.endsWith('404.html') && !/rel="canonical"/.test(html)) falta('sem canonical');
+  if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) falta('não tem exatamente um <h1>');
+  if (/<img(?![^>]*\balt=)[^>]*>/.test(html)) falta('<img> sem alt');
+  for (const [, p] of html.matchAll(/href="(\/[^"#?]*)/g)) {
+    if (![p, join(p, 'index.html'), p.replace(/\/$/, '') + '.html'].some((c) => { try { return statSync(join('dist', c)).isFile(); } catch { return false; } })) falta(`link interno partido: ${p}`);
+  }
+}
 if (erros) process.exit(1);
-console.log('✓ sem NIF nem nome completo no site; scripts inline com hash no CSP; texto sem travessões');
+console.log('✓ sem NIF nem nome completo no site; scripts inline com hash no CSP; texto sem travessões; SEO das páginas');

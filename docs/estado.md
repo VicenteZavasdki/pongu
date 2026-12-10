@@ -47,10 +47,9 @@ Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
 ## Próximos passos
-0. Reverificar o nível do Cloudflare Agent Readiness (a instância "Search for agents" foi apagada a 10 dez). Ver se alguma sessão volta a ligar definições na zona.
-1. Hoje: anotar a falha de 10 restaurantes de Amarante no Google Maps (conselho r5).
-2. Dias 2–14: visitar donos. O site não é o gargalo (conselho r6: 3/4/3). Sem issues abertas.
-3. Adiado até haver cliente pago: fase 2/3 do plano (founder/board/plano-r5.md).
+1. Seguir `docs/plano-design.md` (novo design, SEO, telemóvel), fase a fase; issues no milestone "Novo design".
+2. Reverificar o nível do Cloudflare Agent Readiness (a instância "Search for agents" foi apagada a 10 dez).
+- Adiado pelo Vicente (10 dez): falhas dos 10 restaurantes no Google Maps, visitas aos donos, modelo de preço, conselho, fase 2/3 do plano r5.
 
 ## Onde está o quê
 - Regras de gosto e texto: DESIGN.md (ler antes de mexer no design).
