@@ -31,7 +31,7 @@ ${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 - [Restauração](${new URL('/restauracao/', site)})
 - [Perfil da Empresa no Google](${new URL('/perfil-google/', site)})
 - [Menu digital e código QR](${new URL('/menu-digital/', site)})
-- [Projetos](${new URL('/projetos/', site)})
+- [Projetos](${new URL('/projetos/', site)}): trabalhos de clientes (ainda nenhum publicado) e demonstrações conceptuais com um restaurante fictício: [menu digital](${new URL('/projetos/menu-digital/', site)}), [website](${new URL('/projetos/website-restaurante/', site)}), [organização de pedidos](${new URL('/projetos/organizacao-pedidos/', site)}), [processo de atendimento](${new URL('/projetos/processo-atendimento/', site)})
 - [Sobre](${new URL('/sobre/', site)})
 - [Contacto](${new URL('/contacto/', site)})
 - [Termos e informação legal](${new URL('/termos/', site)})
