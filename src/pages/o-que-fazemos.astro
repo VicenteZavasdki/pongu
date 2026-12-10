@@ -3,7 +3,7 @@ import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 import { areas } from '../data/conteudo';
 ---
-<Interior title="O que fazemos" seo="Consultoria para pequenos negócios em Amarante" description="Presença no Google, comunicação com clientes, captação de pedidos e organização interna, para pequenos negócios em Amarante, Porto e Vila Real." intro="Trabalhamos em diferentes áreas do negócio. A solução depende do que precisa de ser melhorado, não de um pacote predefinido.">
+<Interior title="O que fazemos" seo="Serviços para pequenos negócios em Amarante" description="Presença no Google, comunicação com clientes, captação de pedidos e organização interna, para pequenos negócios em Amarante, Porto e Vila Real." intro="Trabalhamos em diferentes áreas do negócio. A solução depende do que precisa de ser melhorado, não de um pacote predefinido.">
   {areas.map((a, i) => (
     <section class="wrap area" id={a.id}>
       <h2><span>{String(i + 1).padStart(2, '0')}</span>{a.t}</h2>

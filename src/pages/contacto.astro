@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 const modoPassos = '/* CSP: o hash deste script está em public/_headers; se o mudares, atualiza-o. Aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples */ var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);';
 Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(modoPassos).digest('base64')}`);
 ---
-<Interior title="Contacto" seo="Contacto: primeira conversa gratuita" description="Marque uma primeira conversa gratuita com a Pongu, em Amarante, Porto ou Vila Real." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
+<Interior title="Contacto" seo="Contacto: primeira conversa gratuita em Amarante" description="Marque uma primeira conversa gratuita com a Pongu, em Amarante, Porto ou Vila Real." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
   <div class="wrap dividido">
   <aside class="painel" aria-hidden="true"><p class="pt">O seu pedido</p><dl id="espelho"></dl></aside>
   <form class="pf" id="contacto" data-email={email} method="post" action="/api/contacto" novalidate>
