@@ -32,16 +32,18 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   ver();
 </script>
 <style>
-  .top { position:sticky; top:0; z-index:40; background:var(--c); transition:transform 240ms var(--e), box-shadow 200ms ease; }
-  .top[data-rolou] { box-shadow:0 1px 0 var(--line); }
-  .top[data-esconde] { transform:translateY(-100%); }
+  /* barra em pílula de vidro, a flutuar; sombras em camadas */
+  .top { position:sticky; top:0; z-index:40; padding-top:12px; transition:transform 240ms var(--e); }
+  .top > :global(.wrap) { height:64px !important; max-width:1248px; padding:0 8px 0 24px; border-radius:99px; background:rgb(251 248 241/.72); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4); border:1px solid rgb(255 255 255/.6); box-shadow:var(--camadas), var(--brilho); transition:box-shadow 200ms ease; }
+  .top[data-rolou] > :global(.wrap) { box-shadow:var(--camadas-alto), var(--brilho); }
+  .top[data-esconde] { transform:translateY(-120%); }
   :global(html[data-menu]) { overflow:hidden; }
   .desk { display:flex; gap:28px; list-style:none; margin:0 auto 0 56px; padding:0; font-size:15px; }
-  .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:16px; transition:color .15s ease; }
+  .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:12px; transition:color .15s ease; }
   .l[aria-current] { color:var(--k); text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:6px; }
   @media (hover:hover) and (pointer:fine) { .l:hover { color:var(--k); } }
   /* Contacto: link discreto, só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
-  .falar { text-decoration:none; color:var(--k); font-weight:500; font-size:15px; padding:12px 0; opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity 200ms var(--e), transform 200ms var(--e), visibility 200ms; }
+  .falar { text-decoration:none; color:var(--c); background:var(--k); border-radius:99px; font-weight:600; font-size:15px; padding:12px 20px; box-shadow:var(--camadas); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity 200ms var(--e), transform 200ms var(--e), visibility 200ms; }
   .top[data-rolou] .falar, .falar[aria-current] { opacity:1; visibility:visible; transform:none; }
   .mob { display:none; }
   .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid var(--contorno); border-radius:99px; font-weight:600; font-size:15px; transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); touch-action:manipulation; }
@@ -51,7 +53,7 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   .mob[open] .fechar { display:inline; }
   .mob[open] summary { background:var(--k); color:var(--c); border-color:var(--k); }
   /* telemóvel: folha que ocupa o ecrã por baixo da barra, links grandes e o pedido de contacto no fundo */
-  .folha { position:fixed; inset:72px 0 0; z-index:39; background:var(--c); border-top:1px solid var(--line); display:flex; flex-direction:column; padding:8px 24px max(24px, env(safe-area-inset-bottom)); overflow-y:auto; }
+  .folha { position:fixed; inset:80px 0 0; z-index:39; background:var(--c); border-top:1px solid var(--line); display:flex; flex-direction:column; padding:8px 24px max(24px, env(safe-area-inset-bottom)); overflow-y:auto; }
   .folha ul { list-style:none; margin:0; padding:0; }
   .folha li a { display:block; padding:16px 0; font-size:28px; font-weight:500; letter-spacing:-.02em; color:var(--k); text-decoration:none; border-bottom:1px solid var(--line); }
   .folha li a[aria-current] { color:var(--ot); }
@@ -73,6 +75,6 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   @media (max-width:960px) {
     .desk, .falar { display:none; }
     .mob { display:block; }
-    .top :global(.wrap) { height:72px; }
+    .top > :global(.wrap) { height:56px !important; margin-inline:12px; padding:0 6px 0 20px; }
   }
 </style>

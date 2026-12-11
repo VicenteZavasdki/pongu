@@ -24,19 +24,23 @@ import Botao from './Botao.astro';
   </figure>
 </header>
 <style>
-  .topo { padding-top:48px; padding-bottom:96px; display:grid; grid-template-columns:minmax(0,1fr); gap:40px; align-items:center; }
+  /* moldura do topo: gradiente claro de lavanda e pêssego sobre creme, com grão; sombras em camadas */
+  .topo { margin-top:16px; border-radius:32px; border:1px solid rgb(255 255 255/.7); box-shadow:var(--camadas-alto), var(--brilho);
+    background:var(--grao), radial-gradient(55% 70% at 12% 85%, rgb(185 176 245/1), transparent 70%), radial-gradient(40% 55% at 88% 12%, rgb(245 170 125/.85), transparent 70%), radial-gradient(50% 60% at 60% 60%, rgb(251 248 241/.9), transparent 75%), linear-gradient(160deg, #F7F1E6, #EDE7F7);
+    background-blend-mode:soft-light, normal, normal, normal, normal;
+    padding:48px clamp(24px,5vw,72px) 96px; display:grid; grid-template-columns:minmax(0,1fr); gap:40px; align-items:center; }
   .esq { display:grid; gap:24px; justify-items:start; }
   .quem { margin:0; font-size:16px; color:var(--meio); }
   .quem::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--o); margin-right:12px; vertical-align:2px; }
-  h1 { font-size:clamp(48px,7.2vw,112px); font-weight:500; line-height:.98; letter-spacing:-.025em; margin-bottom:16px; }
+  h1 { font-size:clamp(44px,6vw,96px); font-weight:500; line-height:.98; letter-spacing:-.025em; margin-bottom:16px; }
   .l1, .l2 { display:block; }
   .l2 { color:var(--meio); }
-  @media (min-width:900px) { .topo { grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:clamp(40px,6vw,96px); min-height:calc(100svh - 88px); padding-top:24px; } }
+  @media (min-width:900px) { .topo { grid-template-columns:minmax(0,1fr) minmax(0,440px); gap:clamp(40px,6vw,96px); min-height:calc(100svh - 112px); padding-top:24px; padding-bottom:48px; } }
   /* momento: a ficha do Google vista de fora, com notas de revisão */
   .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
   .topo > * { min-width:0; }
   .cartao dl div > * { min-width:0; }
-  .cartao { background:var(--folha); border:1px solid var(--line); border-radius:16px; padding:20px 24px; box-shadow:var(--sombra-cartao); }
+  .cartao { background:var(--folha); border:1px solid rgb(255 255 255/.8); border-radius:20px; padding:20px 24px; box-shadow:var(--camadas-alto), var(--brilho); }
   .nome { margin:0; font-size:20px; font-weight:500; }
   .meta { margin:4px 0 0; color:var(--meio); font-size:14px; font-variant-numeric:tabular-nums; }
   .nota { color:var(--k); font-weight:500; }
@@ -91,7 +95,7 @@ import Botao from './Botao.astro';
   .p2 { background:var(--foto-2); }
   .p3 { background:var(--foto-3); }
   figcaption { margin-top:12px; font-size:14px; color:var(--meio); }
-  @media (max-width:760px) { .topo { padding-top:24px; padding-bottom:48px; } .quem { font-size:14px; } .quem::before { margin-right:8px; } }
+  @media (max-width:760px) { .topo { margin-inline:12px; border-radius:24px; padding:24px 20px 32px; } .quem { font-size:14px; } .quem::before { margin-right:8px; } }
 </style>
 <script>
   // corre a sequência quando a ficha entra no ecrã; "Ver outra vez" recomeça

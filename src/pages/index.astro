@@ -26,13 +26,18 @@ import Fim from '../components/Fim.astro';
 </Base>
 <style>
   /* bloco do meio: a frase acende palavra a palavra; depois, os cartões do que muda */
-  .escuro { background:var(--k); color:var(--c); padding:128px 0; overflow:clip; }
+  /* moldura violeta com o mesmo grão e brilhos do topo */
+  .escuro { color:var(--c); padding:128px 0; overflow:clip; max-width:1248px; margin:24px auto 0; border-radius:32px; box-shadow:var(--camadas-alto), inset 0 1px 0 rgb(255 255 255/.12);
+    background:var(--grao), radial-gradient(50% 60% at 85% 90%, rgb(245 170 125/.45), transparent 70%), radial-gradient(55% 65% at 10% 10%, rgb(140 125 230/.6), transparent 70%), linear-gradient(160deg, #2E2760, #1E1B3A);
+    background-blend-mode:soft-light, normal, normal, normal; }
+  .escuro .meio { padding-inline:clamp(20px,5vw,72px); }
+  @media (max-width:1272px) { .escuro { margin-inline:12px; } }
   .meio { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; }
   .meio h2 { font-size:clamp(40px,7vw,104px); font-weight:500; line-height:.98; max-width:11em; }
   .lead { font-size:21px; line-height:1.5; max-width:32em; margin:0; color:var(--claro); }
   /* cartões de cor: cada um mostra, em miniatura, o que muda */
   .cartoes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:32px; }
-  .cc { position:relative; display:flex; flex-direction:column; gap:4px; min-height:320px; padding:20px; border-radius:20px; color:var(--k); text-decoration:none; overflow:hidden; box-shadow:0 24px 48px -24px rgb(0 0 0/.5); transition:translate 260ms var(--e), box-shadow 260ms var(--e); }
+  .cc { position:relative; display:flex; flex-direction:column; gap:4px; min-height:320px; padding:20px; border-radius:20px; color:var(--k); text-decoration:none; overflow:hidden; box-shadow:0 1px 1px rgb(0 0 0/.12), 0 2px 2px rgb(0 0 0/.12), 0 4px 4px rgb(0 0 0/.12), 0 8px 8px rgb(0 0 0/.12), 0 16px 16px rgb(0 0 0/.12), inset 0 1px 0 rgb(255 255 255/.5); transition:translate 260ms var(--e), box-shadow 260ms var(--e); }
   .cc.g { background:var(--lav); } .cc.m { background:var(--o); } .cc.s { background:#CFE0CF; }
   .cc b { font-family:var(--serif); font-weight:500; font-size:26px; line-height:1.1; }
   .cc > span { font-size:15px; color:rgb(30 27 46/.75); }
@@ -50,13 +55,13 @@ import Fim from '../components/Fim.astro';
   .ele { background:var(--cinza); border-bottom-left-radius:4px; }
   .nos { background:var(--k); color:var(--c); margin-left:auto !important; border-bottom-right-radius:4px; }
   @media (hover:hover) and (pointer:fine) {
-    .cc:hover { translate:0 -8px; box-shadow:0 32px 56px -24px rgb(0 0 0/.6); }
+    .cc:hover { translate:0 -8px; box-shadow:0 1px 1px rgb(0 0 0/.1), 0 2px 2px rgb(0 0 0/.1), 0 4px 4px rgb(0 0 0/.1), 0 8px 8px rgb(0 0 0/.1), 0 16px 16px rgb(0 0 0/.1), 0 32px 32px rgb(0 0 0/.1), inset 0 1px 0 rgb(255 255 255/.5); }
     .cc:hover .mock { translate:0 0; }
   }
   @media (prefers-reduced-motion:reduce) { .cc, .mock { transition:none; } }
   .mais { justify-self:start; display:inline-flex; align-items:center; min-height:44px; font-weight:600; color:inherit; text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:2px; text-underline-offset:6px; }
   @media (max-width:760px) {
-    .escuro { padding:80px 0; }
+    .escuro { padding:80px 0; border-radius:24px; }
     .meio { gap:24px; }
     /* telemóvel: os cartões deslizam para o lado */
     .cartoes { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:64%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:8px -24px 0; padding:8px 24px 24px; }
