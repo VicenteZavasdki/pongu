@@ -33,6 +33,7 @@ Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
 - Vídeos (11 dez): guião objeção/resposta do Sr. José rejeitado ("horrendo" para hero/comercial); escolhida a storyline A "A rua" (filme do fundador, voz do Vicente gravada). ElevenLabs Starter assinado; Higgsfield com conta (CLI ligado).
+- Limpeza (11 dez): GitHub só com pongu, dotfiles e perfil (README novo focado na Pongu, histórico reescrito sem dados antigos); tarot, portfolio e ai-dev-workflow apagados. mailflare fica (da Pongu). Skills de vídeo mudadas para ~/pongu-videos/.claude. Sem selos de confiança no rodapé, só "Avalie-nos no Google".
 - Sessão 10-11 dez: sem /conselho nem conselhos não pedidos (skill apagada). Funil: todas as perguntas novas, confirmação por email, páginas de serviço novas, frase da marca provisória, TRIAVE como entidade RAL. Livro de Reclamações registado.
 
 ## Decisões pendentes
@@ -41,7 +42,8 @@ Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
 ## Próximos passos
-0. Vídeo "A rua" (fora do repo, ~/pongu-videos/a-rua/SPEC.md; storylines em ~/pongu-videos/STORYLINES.md): decidir Higgsfield só com imagens (créditos grátis) ou plano Plus para vídeo; Vicente grava a voz do SPEC; confirmar se o vídeo pode dizer que trabalha numa churrasqueira. Protótipo 3D do Sr. José em ~/pongu-videos/sr-jose (voz ElevenLabs).
+- Parado (11 dez, decisão do Vicente): vídeo "A rua" e Sr. José (~/pongu-videos). Mais tarde: Remotion/HyperFrames + Higgsfield para tutoriais e posts do blog. Não propor até ele pedir.
+0. PRs abertos: #72 (link "Avalie-nos no Google" no rodapé, preview em proposta.pongu.pages.dev, publicar com "põe no ar") e #73 (.gitignore de experimentos/.agents).
 1. Funil, páginas /perfil-google/ e /menu-digital/, 4 demonstrações da Tasca e ícones novos no ar desde 11 dez (PR #70). Falta o Vicente testar um envio real do formulário em pongu.pt/contacto/ (email interno + confirmação).
 2. Vicente: enviar a adesão assinada ao TRIAVE; depois, mudar nos Termos "entidade competente" para "aderiu ao TRIAVE". Submeter https://pongu.pt/sitemap.xml no Search Console.
 3. Respostas para as páginas novas (docs/funil/seo.md, D1 a D4): de quem fica o perfil e o menu; onde fica o menu e quem o edita; QR fixo; trabalho fora de Amarante. A frase da marca está provisória.
