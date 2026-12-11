@@ -27,6 +27,7 @@ Nada foi para produção nem para o main. Ramos locais `prototipos-ausencia` e `
 - [x] 12. Página /perfil-google/ com o teste do item 7 embutido (preview).
 - [x] 13. Revisão de texto das 7 respostas novas da FAQ contra as regras do DESIGN.md (secção Texto).
 - [x] 14. Previews das frases B e C (ramos ausencia-frase-b e -c).
+- [ ] 15. Ideia: página /menu-digital/ com a demonstração da Tasca embutida em moldura de telemóvel no primeiro ecrã (em vez de só link). Depende de D4.
 
 ## Registo
 - 1 (16:50): artefacto das decisões D1-D5 com 2 opções cada e rascunho de texto: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (fonte em .prototipos/decisoes.html). Decide: escolher uma opção por decisão e colar o resumo no chat.
