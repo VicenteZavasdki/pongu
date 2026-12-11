@@ -1,284 +1,135 @@
 ---
+// Contacto em forma de frase: o visitante escreve o pedido como uma frase e, ao lado, a ficha mostra o que chega à Pongu.
+// Um ecrã só. Sem JS é um formulário normal (POST para /api/contacto, campos com os mesmos nomes); com JS envia JSON, guarda as respostas e preenche a ficha.
 import Interior from '../layouts/Interior.astro';
-import { email, negocios, areas, zonas, prazos, origens, mensagem, whatsappTexto } from '../data/contacto';
-import { createHash } from 'node:crypto';
-
-const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg>';
-// Scripts inline: o Astro calcula o hash de cada um com insertScriptHash e junta-o sozinho à CSP (security.csp); mudar o texto não pede nenhuma ação manual.
-// 1.º: aplica já o modo passo-a-passo para o formulário não encolher depois (CLS); se o script principal não carregar em 4 s, volta ao modo simples.
-const modoPassos = 'var f=document.getElementById("contacto");f.classList.add("js");document.getElementById("progresso").hidden=false;f.dataset.t=setTimeout(function(){f.classList.remove("js");document.getElementById("progresso").hidden=true},4000);';
-// 2.º: com ?negocio= válido, marca o rádio e abre já o passo 2, sem o salto visível do passo 1 (o script de módulo corre depois do primeiro desenho).
-const prePasso = `var N=${JSON.stringify(negocios.map((x) => x[0]))},v=new URLSearchParams(location.search).get("negocio"),f=document.getElementById("contacto");if(v!==null&&N.indexOf(v)>-1){f.querySelectorAll("input[name=negocio]").forEach(function(i){i.checked=i.value===v});f.querySelector('[data-passo=negocio]').removeAttribute("data-ativo");f.querySelector('[data-passo=areas]').setAttribute("data-ativo","")}`;
-for (const s of [modoPassos, prePasso]) Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(s).digest('base64')}`);
+import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto';
 ---
 <Interior title="Contacto" seo="Contacto: primeira conversa gratuita em Amarante" description="Marque uma primeira conversa gratuita com a Pongu, em Amarante, Porto ou Vila Real." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
-  <div class="wrap dividido">
-  <aside class="painel" aria-hidden="true"><p class="pt">O seu pedido</p><dl id="espelho"></dl></aside>
-  <form class="pf" id="contacto" data-email={email} data-wa={mensagem} data-wa-texto={whatsappTexto} method="post" action="/api/contacto" novalidate>
-    <div id="progresso" class="prog" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" hidden><i></i></div>
-  <script is:inline set:html={modoPassos} />
+  <div class="wrap contacto">
+    <form class="frase-f" id="contacto" method="post" action="/api/contacto">
+      <p id="enviado" class="aviso" tabindex="-1">Pedido recebido. Obrigado pelo seu contacto: vamos responder através do meio que escolheu. Enquanto espera, veja <a href="/como-trabalhamos/">como trabalhamos</a>.</p>
+      <p id="erro" class="aviso">Não foi possível enviar o pedido. Confirme que respondeu a todas as perguntas e tente novamente, ou escreva-nos para <a href={`mailto:${email}`}>{email}</a>.</p>
 
-    <p id="enviado" class="aviso">Pedido recebido. Obrigado pelo seu contacto: vamos responder através do meio que escolheu. Enquanto espera, veja <a href="/como-trabalhamos/">como trabalhamos</a>.</p>
-    <p id="erro" class="aviso estado erro-envio">Não foi possível enviar o pedido. Confirme que respondeu a todas as perguntas e tente novamente, ou escreva-nos para <a href={`mailto:${email}`}>{email}</a>.</p>
+      <p class="linha">Olá, chamo-me <label class="sr" for="f-nome">O seu nome</label><input id="f-nome" name="nome" required maxlength="80" autocomplete="name" autocapitalize="words" placeholder="o seu nome" size="10" />.</p>
 
-    <div class="palco">
-    <section data-passo="negocio" data-ativo aria-labelledby="q-negocio">
-      <fieldset aria-describedby="e-negocio">
-        <legend id="q-negocio" class="q"><span class="n" data-n hidden></span>Que tipo de negócio tem?</legend>
-        <div class="cards">
-          {negocios.map(([v, t, s]) => (
-            <label class="card"><input type="radio" name="negocio" value={v} required /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b><small>{s}</small></span></label>
-          ))}
+      <p class="linha">Tenho um negócio de <label class="sr" for="f-negocio">Tipo de negócio</label><select id="f-negocio" name="negocio" required><option value="" selected disabled>escolher</option>{negocios.map(([v, t]) => <option value={v}>{t.toLowerCase()}</option>)}</select>
+        em <label class="sr" for="f-zona">Onde fica</label><select id="f-zona" name="zona" required><option value="" selected disabled>escolher</option>{zonas.map(([v, t]) => <option value={v}>{t}</option>)}</select>.</p>
+
+      <p class="linha">Chama-se <label class="sr" for="f-nn">Nome do negócio (opcional)</label><input id="f-nn" name="nomeNegocio" maxlength="80" autocomplete="organization" autocapitalize="words" placeholder="nome do negócio" size="14" /> <span class="opc">(opcional)</span>.</p>
+
+      <fieldset class="linha areas">
+        <legend>Gostava de melhorar</legend>
+        <div class="chips">
+          {areas.map(([v, t]) => <label class:list={['chip', { so: v === 'nao-sei' }]}><input type="checkbox" name="areas" value={v} /><span>{t}</span></label>)}
         </div>
       </fieldset>
-      <p class="erro" role="alert" id="e-negocio" data-erro="negocio"></p>
-    </section>
 
-    <section data-passo="areas" aria-labelledby="q-areas">
-      <fieldset aria-describedby="h-areas e-areas">
-        <legend id="q-areas" class="q"><span class="n" data-n hidden></span>O que gostaria de melhorar no seu negócio?</legend>
-        <p class="ajuda" id="h-areas">Pode escolher mais do que uma opção.</p>
-        <div class="cards">
-          {areas.map(([v, t]) => (
-            <label class:list={['card', { so: v === 'nao-sei' }]}><input type="checkbox" name="areas" value={v} /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b></span></label>
-          ))}
-        </div>
-      </fieldset>
-      <p class="erro" role="alert" id="e-areas" data-erro="areas"></p>
-    </section>
+      <p class="linha">Para quando? <label class="sr" for="f-prazo">Para quando</label><select id="f-prazo" name="prazo" required><option value="" selected disabled>escolher</option>{prazos.map(([v, t]) => <option value={v}>{t}</option>)}</select>.</p>
 
-    <section data-passo="zona" aria-labelledby="q-zona">
-      <fieldset aria-describedby="e-zona">
-        <legend id="q-zona" class="q"><span class="n" data-n hidden></span>Onde fica o seu negócio?</legend>
-        <div class="cards">
-          {zonas.map(([v, t]) => (
-            <label class="card"><input type="radio" name="zona" value={v} required /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b></span></label>
-          ))}
-        </div>
-      </fieldset>
-      <p class="erro" role="alert" id="e-zona" data-erro="zona"></p>
-    </section>
+      <p class="linha">Falem comigo por <label class="sr" for="f-meio">Meio de contacto</label><select id="f-meio" name="meio" required><option value="email" selected>email</option><option value="telefone">telefone</option></select>:
+        <label class="sr" for="f-contacto">Email ou telefone</label><input id="f-contacto" name="contacto" required maxlength="160" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nome@exemplo.pt" size="16" />.</p>
 
-    <section data-passo="prazo" aria-labelledby="q-prazo">
-      <fieldset aria-describedby="e-prazo">
-        <legend id="q-prazo" class="q"><span class="n" data-n hidden></span>Para quando precisa?</legend>
-        <div class="cards uma">
-          {prazos.map(([v, t]) => (
-            <label class="card"><input type="radio" name="prazo" value={v} required /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b></span></label>
-          ))}
-        </div>
-      </fieldset>
-      <p class="erro" role="alert" id="e-prazo" data-erro="prazo"></p>
-    </section>
+      <details class="mais">
+        <summary>Mais alguma coisa? <span class="opc">(opcional)</span></summary>
+        <p class="linha pequena">Conheci a Pongu por <label class="sr" for="f-origem">Como nos conheceu (opcional)</label><select id="f-origem" name="origem"><option value="" selected>escolher</option>{origens.map(([v, t]) => <option value={v}>{t.toLowerCase()}</option>)}</select>.</p>
+        <label class="sr" for="f-msg">Mensagem (opcional)</label>
+        <textarea id="f-msg" name="mensagem" rows="3" maxlength="2000" placeholder="Por exemplo: o que o levou a contactar-nos."></textarea>
+      </details>
 
-    <section data-passo="nome" aria-labelledby="q-nome">
-      <h2 id="q-nome" class="q"><span class="n" data-n hidden></span>Como se chama?</h2>
-      <div class="campo-f">
-        <label for="f-nome">O seu nome</label>
-        <input id="f-nome" name="nome" required maxlength="80" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="e-nome" />
-        <p class="erro" role="alert" id="e-nome" data-erro="nome"></p>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <input type="hidden" name="t" value="" />
+
+      <div class="enviar">
+        <button class="cta" type="submit" id="enviar"><span>Enviar pedido</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+        <p class="estado" id="estado" role="status" aria-live="polite" tabindex="-1"></p>
       </div>
-      <div class="campo-f">
-        <label for="f-negocio-nome">Nome do negócio <span class="opc">(opcional)</span></label>
-        <input id="f-negocio-nome" name="nomeNegocio" maxlength="80" autocomplete="organization" autocapitalize="words" enterkeyhint="next" aria-describedby="e-nomeNegocio" />
-        <p class="erro" role="alert" id="e-nomeNegocio" data-erro="nomeNegocio"></p>
+      <p class="nota">Usamos estes dados apenas para responder ao seu pedido e guardamo-los até 2 anos. Se escolher o email, enviamos-lhe uma confirmação. <a href="/privacidade/">Política de Privacidade</a>.</p>
+    </form>
+
+    <aside class="ficha-p" aria-label="O seu pedido, como chega à Pongu">
+      <p class="fp-cab">Assim chega à Pongu <span id="faltam" hidden></span></p>
+      <div class="fp">
+        <p class="fp-quem" data-f="quem" data-vazio>O seu negócio</p>
+        <p class="fp-meta" data-f="meta" data-vazio>tipo · zona · prazo</p>
+        <dl>
+          <div><dt>Nome</dt><dd data-f="nome" data-vazio>por preencher</dd></div>
+          <div><dt>Quer melhorar</dt><dd data-f="areas" data-vazio>por preencher</dd></div>
+          <div><dt>Contacto</dt><dd data-f="contacto" data-vazio>por preencher</dd></div>
+          <div data-msg hidden><dt>Mensagem</dt><dd data-f="mensagem"></dd></div>
+        </dl>
       </div>
-    </section>
-
-    <section data-passo="contacto" aria-labelledby="q-contacto">
-      <fieldset aria-describedby="e-meio">
-        <legend id="q-contacto" class="q"><span class="n" data-n hidden></span>Como prefere que entremos em contacto consigo?</legend>
-        <div class="cards duas">
-          <label class="card"><input type="radio" name="meio" value="email" required /><span class="ck" set:html={check} /><span class="tx"><b>Email</b></span></label>
-          <label class="card"><input type="radio" name="meio" value="telefone" /><span class="ck" set:html={check} /><span class="tx"><b>Telefone</b></span></label>
-        </div>
-      </fieldset>
-      <p class="erro" role="alert" id="e-meio" data-erro="meio"></p>
-      <div class="campo" data-campo="email">
-        <div><label for="f-email">Email</label>
-        <input id="f-email" name="email" type="email" maxlength="160" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" inputmode="email" placeholder="nome@exemplo.pt" aria-describedby="e-email" /></div>
-      </div>
-      <div class="campo" data-campo="telefone">
-        <div><label for="f-tel">Telefone</label>
-        <input id="f-tel" name="telefone" type="tel" maxlength="20" autocomplete="tel" enterkeyhint="next" inputmode="tel" placeholder="912 345 678" aria-describedby="e-telefone" /></div>
-      </div>
-      <p class="erro" role="alert" id="e-email" data-erro="email"></p>
-      <p class="erro" role="alert" id="e-telefone" data-erro="telefone"></p>
-    </section>
-
-    <section data-passo="extra" aria-labelledby="q-extra">
-      <h2 id="q-extra" class="q"><span class="n" data-n hidden></span>Para terminar, duas perguntas opcionais.</h2>
-      <fieldset>
-        <legend class="q2">Como nos conheceu? <span class="opc">(opcional)</span></legend>
-        <div class="cards">
-          {origens.map(([v, t]) => (
-            <label class="card"><input type="radio" name="origem" value={v} /><span class="ck" set:html={check} /><span class="tx"><b>{t}</b></span></label>
-          ))}
-        </div>
-      </fieldset>
-      <div class="campo-f">
-        <label for="f-msg">Quer acrescentar alguma coisa? <span class="opc">(opcional)</span></label>
-        <textarea id="f-msg" name="mensagem" rows="4" maxlength="2000" placeholder="Por exemplo: o que o levou a contactar-nos." aria-describedby="e-mensagem"></textarea>
-        <p class="erro" role="alert" id="e-mensagem" data-erro="mensagem"></p>
-      </div>
-    </section>
-
-    <section data-passo="resumo" aria-labelledby="q-resumo">
-      <h2 id="q-resumo" class="q">Confirme o seu pedido</h2>
-      <dl class="resumo" id="resumo"></dl>
-    </section>
-
-    <section data-passo="feito" class="feito" tabindex="-1" aria-labelledby="q-feito" hidden>
-      <h2 id="q-feito" class="q">Pedido recebido.</h2>
-      <p data-feito-texto>Obrigado pelo seu contacto. Respondemos normalmente no próximo dia útil, pelo meio que escolheu.</p>
-      <p data-feito-conf hidden></p>
-      <p class="seg"><a class="link" data-feito-link href="/como-trabalhamos/">Enquanto espera, veja como trabalhamos.</a></p>
-    </section>
-    </div>
-    <script is:inline set:html={prePasso} />
-
-    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
-    <input type="hidden" name="t" value="" />
-
-    <p class="estado" id="estado" role="status" aria-live="polite" tabindex="-1"></p>
-
-    <div class="acoes">
-      <button class="cta sec" type="button" data-voltar hidden>Voltar</button>
-      <button class="cta" type="button" data-avancar hidden><span>Continuar</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
-      <button class="cta" type="submit" id="enviar"><span>Enviar pedido</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
-    </div>
-    <p class="nota">Usamos estes dados apenas para responder ao seu pedido e guardamo-los até 2 anos. Se escolher o email, enviamos-lhe uma confirmação. <a href="/privacidade/">Política de Privacidade</a>.</p>
-  </form>
-  <section class="depois" aria-labelledby="depois-t">
-    <h2 id="depois-t">O que acontece depois</h2>
-    <ol>
-      <li>Respondemos normalmente no próximo dia útil.</li>
-      <li>Marcamos uma primeira conversa, gratuita e sem compromisso. Se for perto, pode ser à volta de um café.</li>
-      <li>Se fizer sentido, segue uma proposta escrita.</li>
-    </ol>
-  </section></div>
+      <ol class="depois">
+        <li>Respondemos normalmente no próximo dia útil.</li>
+        <li>Marcamos uma primeira conversa, gratuita e sem compromisso. Se for perto, pode ser à volta de um café.</li>
+        <li>Se fizer sentido, segue uma proposta escrita.</li>
+      </ol>
+    </aside>
+  </div>
 </Interior>
-<script>import '../scripts/contacto';
-import '../scripts/contacto-painel';</script>
+<script>import '../scripts/contacto';</script>
 <style>
-  .pf { --dur:240ms; display:grid; gap:24px; max-width:600px; padding-bottom:64px; }
-  .palco { display:grid; gap:40px; }
-  section { display:grid; gap:12px; min-width:0; }
-  fieldset { border:0; margin:0; padding:0; min-width:0; display:grid; gap:12px; }
-  .q { font-size:clamp(1.375rem, 5vw, 1.75rem); line-height:1.2; letter-spacing:-.01em; font-weight:600; margin:0 0 8px; padding:0; text-wrap:balance; }
-  .q2 { font-size:1.125rem; font-weight:600; line-height:1.3; padding:0; margin:0 0 4px; }
-  .n { display:block; font-size:var(--t4, .9375rem); font-weight:400; color:var(--meio); letter-spacing:0; margin-bottom:4px; }
-  .campo-f { display:grid; gap:8px; }
-  .campo-f > label { font-weight:500; }
-  .opc, .ajuda { color:var(--meio); font-weight:400; font-size:var(--t4, .9375rem); }
-  .ajuda { margin:-12px 0 4px; }
-  input:not([type=radio]):not([type=checkbox]), textarea { width:100%; box-sizing:border-box; font:inherit; font-size:max(16px, 1rem); min-height:52px; padding:12px 16px; border:1px solid var(--borda); border-radius:12px; background:var(--folha); color:var(--k); transition:border-color 200ms ease; }
-  textarea { resize:vertical; }
-  input:focus-visible, textarea:focus-visible { outline:2px solid var(--ot); outline-offset:2px; border-color:var(--k); }
-  [aria-invalid=true] { border-color:var(--ot) !important; }
-  .campo label { display:block; font-weight:500; margin-bottom:8px; }
+  .contacto { display:grid; grid-template-columns:minmax(0,1fr); gap:48px; padding-bottom:128px; }
+  @media (min-width:960px) { .contacto { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:64px; align-items:start; } .ficha-p { position:sticky; top:96px; } }
 
-  .cards { display:grid; gap:12px; }
-  @media (min-width:560px) { .cards { grid-template-columns:1fr 1fr; } }
-  .card { position:relative; display:flex; align-items:center; gap:16px; min-height:56px; padding:16px; border:1px solid var(--borda); border-radius:16px; background:var(--folha); cursor:pointer; transition:border-color 200ms ease, box-shadow 200ms ease, transform 140ms var(--e); -webkit-tap-highlight-color:transparent; }
-  .cards.uma { grid-template-columns:1fr; }
-  .card.so { grid-column:1/-1; }
-  .card input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
-  .card .tx { display:grid; gap:2px; }
-  .card b { font-weight:600; }
-  .card small { color:var(--meio); font-size:.875rem; }
-  .ck { flex:none; width:24px; height:24px; border-radius:50%; border:1.5px solid var(--borda); display:grid; place-items:center; transition:background-color 200ms ease, border-color 200ms ease; }
-  input[type=checkbox] + .ck { border-radius:7px; }
-  .ck :global(svg) { width:14px; height:14px; fill:none; stroke:var(--k); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:scale(.6); transition:opacity 200ms var(--e), transform 200ms var(--e); }
-  .card:has(input:checked) { border-color:var(--k); box-shadow:inset 0 0 0 1px var(--k); }
-  .card:has(input:checked) .ck { background:var(--o); border-color:var(--k); }
-  .card:has(input:checked) .ck :global(svg) { opacity:1; transform:none; }
-  .card:has(input:focus-visible) { outline:2px solid var(--ot); outline-offset:2px; }
-  .card:active { transform:scale(.985); }
-  @media (hover:hover) and (pointer:fine) { .card:hover { border-color:var(--meio); } }
+  /* a frase: letra grande em Fraunces; os campos são espaços sublinhados dentro do texto */
+  .frase-f { display:grid; gap:24px; }
+  .linha { margin:0; font-family:var(--serif); font-size:clamp(26px,3.4vw,40px); line-height:1.5; letter-spacing:-.01em; }
+  .linha.pequena { font-size:var(--tx-l); margin-top:16px; }
+  .frase-f input:not([type=checkbox]), .frase-f select { font:inherit; color:var(--lav-t); background:transparent; border:0; border-bottom:2px dashed var(--borda); border-radius:0; padding:0 4px; min-height:var(--toque); max-width:100%; field-sizing:content; min-width:4ch; transition:border-color .16s ease, background-color .16s ease; }
+  .frase-f select { -webkit-appearance:none; appearance:none; cursor:pointer; padding-right:24px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B4FB8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat; }
+  .frase-f select:invalid { color:var(--borda); font-style:italic; }
+  .frase-f input::placeholder { color:var(--borda); font-style:italic; }
+  .frase-f :is(input, select):focus { outline:none; border-bottom-style:solid; border-color:var(--lav-t); background-color:var(--lav-claro); }
+  .frase-f :is(input, select):user-invalid { border-color:var(--ot); }
+  /* preenchido: deixa de ser tracejado, fica sublinhado a marcador */
+  .frase-f input:not([type=checkbox]):not(:placeholder-shown) { border-bottom-color:transparent; background:linear-gradient(transparent 72%, var(--lav) 72% 94%, transparent 94%); }
+  .frase-f select:valid { border-bottom-color:transparent; background:linear-gradient(transparent 72%, var(--lav) 72% 94%, transparent 94%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B4FB8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat; }
+  #f-origem:has(option[value='']:checked) { color:var(--borda); font-style:italic; }
+  .opc { font-family:var(--font); font-size:var(--tx-s); color:var(--meio); }
 
-  .erro { margin:0; color:var(--ot); font-weight:500; font-size:.9375rem; }
-  .erro:empty { display:none; }
-  .erro:not(:empty) { animation:linha 160ms var(--e) both; }
+  /* áreas: fichas de escolher, várias */
+  .areas { border:0; padding:0; margin:0; min-width:0; }
+  .areas legend { padding:0; margin-bottom:12px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; font-family:var(--font); font-size:var(--tx-s); line-height:1.3; letter-spacing:0; }
+  .chip { position:relative; display:inline-flex; align-items:center; min-height:var(--toque); padding:8px 16px; border-radius:var(--r-pilula); background:var(--folha); border:1px solid var(--line); box-shadow:var(--camadas), var(--brilho); cursor:pointer; transition:background-color .16s ease, color .16s ease, transform .16s var(--e); }
+  .chip input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .chip:has(:checked) { background:var(--k); color:var(--c); border-color:var(--k); }
+  .chip:has(:checked) span::before { content:'✓ '; }
+  .chip:has(:focus-visible) { outline:2px solid var(--lav-t); outline-offset:2px; }
+  .chip:active { transform:scale(.97); }
+  @media (prefers-reduced-motion: reduce) { .chip:active { transform:none; } }
 
-  .resumo { margin:0; display:grid; border-top:1px solid var(--line); }
-  .resumo > :global(div) { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:12px 0; border-bottom:1px solid var(--line); align-items:start; }
-  .resumo :global(dt) { color:var(--meio); font-size:.875rem; grid-column:1; }
-  .resumo :global(dd) { margin:0; grid-column:1; overflow-wrap:anywhere; }
-  .resumo :global(button) { grid-column:2; grid-row:1/3; font:inherit; font-weight:500; background:none; border:0; color:var(--k); text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:5px; min-height:44px; min-width:44px; padding:0 4px; cursor:pointer; }
-  .resumo :global(button:focus-visible) { outline:2px solid var(--ot); outline-offset:2px; border-radius:4px; }
+  .mais summary { cursor:pointer; list-style:none; font-family:var(--serif); font-style:italic; font-size:var(--tx-l); color:var(--meio); min-height:var(--toque); display:flex; align-items:center; gap:8px; }
+  .mais summary::-webkit-details-marker { display:none; }
+  .mais summary::before { content:'+'; font-style:normal; color:var(--ot); transition:rotate .25s var(--e); }
+  .mais[open] summary::before { rotate:45deg; }
+  .mais textarea { width:100%; margin-top:16px; font:inherit; font-size:var(--tx); padding:0 16px; border-radius:var(--r-m); border:1px solid var(--line); background:var(--folha) var(--pauta); line-height:32px; resize:vertical; }
+  .mais textarea:focus { outline:2px solid var(--lav-t); outline-offset:2px; }
 
-  /* ao focar um campo, o browser rola até ele; esta margem deixa o botão Continuar visível acima do teclado */
-  .pf input:not([type=radio]):not([type=checkbox]), .pf textarea { scroll-margin-bottom:96px; }
-  .acoes { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .acoes .cta { background:none; cursor:pointer; font-family:inherit; }
-  .acoes [data-avancar], .acoes #enviar { margin-left:auto; }
-  @media (max-width:480px) { .acoes #enviar { order:-1; width:100%; margin-left:0; justify-content:space-between; } }
-  .cta:disabled { background:var(--cinza); color:var(--meio); border-color:var(--line); cursor:wait; }
-  .cta:disabled i { background:var(--claro); }
-  .cta[aria-busy=true] i { animation:roda 900ms linear infinite; }
-  @keyframes roda { to { rotate:360deg; } }
-  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .estado { margin:0; }
-  /* regresso do envio sem JS: o servidor redireciona para #enviado ou #erro */
-  .aviso { display:none; margin:0; font-size:1.125rem; }
-  .pf:not(.js) .aviso:target { display:block; }
-  .dividido:has(.pf:not(.js)) .painel { display:none; }
-  .estado:empty { display:none; }
-  .estado:focus { outline:none; }
-  .estado.erro-envio { animation:linha 200ms var(--e) both; padding:16px; border-radius:12px; border:1px solid var(--ot); background:var(--folha); }
-  .estado a { color:inherit; font-weight:600; display:inline-block; padding-block:12px; }
-  .nota { font-size:var(--t4, .9375rem); color:var(--meio); margin:0; }
+  .enviar { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin-top:8px; }
+  .estado { margin:0; font-size:var(--tx-s); color:var(--meio); }
+  .estado.erro { color:var(--ot); }
+  .nota { font-size:var(--tx-xs); color:var(--meio); margin:0; max-width:40em; }
   .nota a { color:inherit; display:inline-block; padding-block:12px; }
-  .feito p { margin:0; font-size:1.125rem; max-width:44ch; }
-  .feito .seg a { display:inline-block; padding-block:12px; min-height:44px; }
-  .feito:focus { outline:none; }
-  .depois { max-width:600px; padding-bottom:128px; }
-  /* painel ao lado: o pedido vai-se preenchendo à medida que responde */
-  .painel { background:var(--k); color:var(--c); border-radius:24px; padding:28px; align-self:start; }
-  .painel .pt { margin:0 0 16px; font-size:var(--tx); font-weight:500; }
-  .painel .pd { margin:16px 0 0; font-size:var(--tx-xs); color:var(--claro); }
-  .painel dl { margin:0; display:grid; }
-  .painel dl:empty::before { content:'Ainda vazio. Vai-se preenchendo à medida que responde.'; color:var(--claro); font-size:var(--tx-s); }
-  .painel :global(dl div) { padding:12px 0; border-top:1px solid var(--linha-escura); }
-  .painel :global(dt) { font-size:var(--tx-xs); color:var(--claro); }
-  .painel :global(dd) { margin:2px 0 0; overflow-wrap:anywhere; }
-  .painel :global(dd.msg) { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .painel :global(.novo) { animation:linha 240ms var(--e) both; }
-  @keyframes linha { from { opacity:0; transform:translateY(4px); } }
-  @media (min-width:900px) {
-    .dividido { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr); column-gap:64px; }
-    .painel { grid-column:2; grid-row:1 / 3; position:sticky; top:24px; }
-    .pf, .depois { grid-column:1; }
-  }
-  @media (max-width:899px) { .painel { padding:20px; margin-bottom:32px; } .painel .pd { display:none; } .dividido:has(section[data-passo=resumo][data-ativo]) .painel, .dividido:has(section[data-passo=feito][data-ativo]) .painel { display:none; } }
-  .depois ol { margin:0; padding-left:1.25em; display:grid; gap:8px; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .aviso { display:none; margin:0; font-size:var(--tx-l); padding:16px 20px; border-radius:var(--r-l); background:var(--folha); box-shadow:var(--camadas); }
+  .aviso:target, .aviso.ver { display:block; }
 
-  .pf [hidden] { display:none !important; }
-  .pf:not(.js) [data-passo=resumo], .pf:not(.js) [data-passo=feito] { display:none; }
-  /* ---- Com JS: um passo de cada vez ---- */
-  .pf.js .palco { display:grid; }
-  .pf.js .palco > section { grid-area:1/1; }
-  .pf.js .palco > section:not([data-ativo]) { display:none; }
-  .pf.js .palco > section[data-ativo] { animation:entra var(--dur) var(--e) both; }
-  .pf.js.recua .palco > section[data-ativo] { animation-name:entra-r; }
-  @keyframes entra { from { opacity:0; transform:translateY(12px); } }
-  @keyframes entra-r { from { opacity:0; transform:translateY(-12px); } }
-  .prog { height:3px; border-radius:3px; background:var(--veu-3); overflow:hidden; }
-  .prog i { display:block; height:100%; width:100%; background:var(--o); transform-origin:left; transform:scaleX(var(--p, .14)); transition:transform var(--dur) var(--e); }
-  /* Campo dinâmico: expansão suave com grid-template-rows */
-  .pf.js .campo { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows var(--dur) var(--e), opacity var(--dur) var(--e); }
-  .pf.js .campo > div { overflow:hidden; min-height:0; padding:2px; margin:-2px; }
-  .pf.js .campo.aberto { grid-template-rows:1fr; opacity:1; }
-  .pf.js .campo:not(.aberto) { visibility:hidden; }
-  .pf.js section[data-passo=contacto] { gap:0; }
-  .pf.js section[data-passo=contacto] fieldset { margin-bottom:12px; }
-  .pf.js .campo.aberto + .campo, .pf.js .erro:not(:empty) { margin-top:12px; }
-  @media (prefers-reduced-motion: reduce) {
-    .pf.js .palco > section[data-ativo], .painel :global(.novo) { animation:none; }
-    .pf.js .campo, .prog i, .ck :global(svg) { transition:none; }
-    .card { transition-property:border-color, box-shadow; }
-    .card:active { transform:none; }
-    .cta[aria-busy=true] i { animation:none; }
-  }
+  /* ficha ao lado: o que chega ao inbox, a encher-se */
+  .fp-cab { margin:0 0 12px; font-size:var(--tx-s); color:var(--meio); display:flex; justify-content:space-between; gap:12px; }
+  #faltam { color:var(--ot); font-weight:500; }
+  .fp { background:var(--folha); border:1px solid rgb(255 255 255/.8); border-radius:var(--r-l); padding:24px; box-shadow:var(--camadas-alto), var(--brilho); transition:box-shadow .3s var(--e); }
+  .fp-quem { margin:0; font-family:var(--serif); font-size:var(--tx-xl); line-height:1.2; }
+  .fp-meta { margin:4px 0 16px; color:var(--meio); font-size:var(--tx-s); }
+  .fp dl { margin:0; display:grid; }
+  .fp dl div { display:grid; grid-template-columns:112px minmax(0,1fr); gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:var(--tx-s); }
+  .fp dl div[hidden] { display:none; }
+  .fp dt { color:var(--meio); }
+  .fp dd { margin:0; overflow-wrap:anywhere; }
+  .fp [data-vazio] { color:var(--borda); font-style:italic; }
+  @media (prefers-reduced-motion: no-preference) { .fp .acabou { animation:escreve .6s var(--e) both; } }
+  @keyframes escreve { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+  .depois { margin:24px 0 0; padding-left:1.25em; display:grid; gap:8px; font-size:var(--tx-s); color:var(--meio); }
+  .ficha-p.pronta .fp { box-shadow:var(--camadas-alto), 0 0 0 3px var(--verde); }
+  @media (max-width:959px) { .linha { font-size:clamp(24px,6.4vw,32px); } }
 </style>

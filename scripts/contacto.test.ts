@@ -1,7 +1,7 @@
 // Corre com: npm test. Fica fora de functions/ para o Pages não o tornar numa rota.
 import assert from 'node:assert/strict';
 import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoConfirmacao } from '../functions/api/contacto.ts';
-import { lerLink, contador } from '../src/data/contacto.ts';
+import { lerLink } from '../src/data/contacto.ts';
 
 const base = { nome: 'Ana', negocio: 'restauracao', areas: ['presenca'], zona: 'amarante', prazo: 'ja', nomeNegocio: '', meio: 'email', contacto: 'ana@exemplo.pt', origem: '', mensagem: '', website: '', t: '5000', semJs: false };
 const campo = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); return 'campo' in r ? r.campo : 'ok'; };
@@ -71,14 +71,6 @@ assert.deepEqual(lerLink('?negocio=comercio&negocio=outro'), { negocio: 'comerci
 assert.deepEqual(lerLink('?area=nao-sei'), { area: 'nao-sei' });
 console.log('✓ lerLink');
 
-// Contador.
-assert.deepEqual(contador('negocio', []), { x: 1, n: 7 });
-assert.deepEqual(contador('extra', []), { x: 7, n: 7 });
-assert.equal(contador('resumo', []), null);
-assert.deepEqual(contador('areas', ['negocio']), { x: 1, n: 6 });
-assert.deepEqual(contador('extra', ['negocio']), { x: 6, n: 6 });
-assert.equal(contador('negocio', ['negocio']), null);
-console.log('✓ contador');
 
 // Anti-spam e envio: captura o corpo de cada chamada à Resend.
 const chamadas: any[] = [];

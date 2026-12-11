@@ -44,9 +44,6 @@ export const origens = [
   ['nao-dizer', 'Prefiro não dizer'],
 ] as const;
 
-export const PASSOS = ['negocio', 'areas', 'zona', 'prazo', 'nome', 'contacto', 'extra', 'resumo'] as const;
-export type Passo = (typeof PASSOS)[number];
-
 // Pré-preenchimento pelo link (?negocio=, ?area=, ?origem=): só vale um valor que seja exatamente uma chave da lista.
 export function lerLink(search: string): { negocio?: string; area?: string; origem?: string } {
   const p = new URLSearchParams(search);
@@ -56,13 +53,6 @@ export function lerLink(search: string): { negocio?: string; area?: string; orig
   };
   const r = { negocio: aceita('negocio', negocios), area: aceita('area', areas), origem: aceita('origem', origens) };
   return Object.fromEntries(Object.entries(r).filter(([, v]) => v !== undefined));
-}
-
-// "Pergunta X de N": N conta só perguntas (sem o resumo nem os passos saltados).
-export function contador(passo: string, saltados: readonly string[]): { x: number; n: number } | null {
-  const perguntas = PASSOS.filter((q) => q !== 'resumo' && !saltados.includes(q));
-  const x = perguntas.indexOf(passo as Passo) + 1;
-  return x ? { x, n: perguntas.length } : null;
 }
 
 // Mesma regra no browser e no servidor.
