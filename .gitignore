@@ -13,3 +13,9 @@ founder/
 .hallmark/
 
 graphify-out/
+
+# pesados ou de outras sessões, nunca commitar
+experimentos/
+prototipo-nativo/
+.agents/
+skills-lock.json
