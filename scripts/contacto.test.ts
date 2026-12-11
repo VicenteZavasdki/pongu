@@ -143,3 +143,37 @@ const rSem = await enviarForm({ zona: '' });
 assert.equal(rSem.headers.get('location'), '/contacto/#erro');
 assert.equal(chamadas.length, n1 + 1);
 console.log('✓ sem JavaScript');
+
+// Leads: D1 falsa e ntfy. Dados fictícios.
+const linhasD1: any[][] = [];
+const LEADS = { prepare: (sql: string) => ({ bind: (...v: any[]) => ({ run: async () => { assert.ok(sql.startsWith('INSERT')); linhasD1.push(v); } }) }) };
+const ntfy: { url: string; init: any }[] = [];
+globalThis.fetch = (async (u: string, init: any) => {
+  if (String(u).startsWith('https://ntfy.sh/')) ntfy.push({ url: String(u), init });
+  return new Response('{}', { status: 200 });
+}) as typeof fetch;
+const pedirL = (m: Record<string, unknown>, env: Record<string, unknown> = {}) => (tratar as any)({ env: { RESEND_API_KEY: 'x', LEADS, NTFY_TOPIC: 'topico-teste', ...env }, request: new Request('https://pongu.pt/api/contacto', {
+  method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...base, contacto: 'lead@exemplo.pt', ...m }) }) }).then((r: Response) => r.json());
+assert.deepEqual(await pedirL({}), { ok: true });
+assert.equal(linhasD1.length, 1);
+assert.equal(linhasD1[0][7], 'Quente'); assert.equal(linhasD1[0][12], 'novo');
+assert.equal(ntfy.length, 1);
+assert.equal(ntfy[0].url, 'https://ntfy.sh/topico-teste');
+assert.equal(ntfy[0].init.headers.Title, 'Lead quente'); assert.equal(ntfy[0].init.headers.Priority, 'high');
+assert.ok(!ntfy[0].init.body.includes('lead@exemplo.pt') && !ntfy[0].init.body.includes('Ana'), ntfy[0].init.body);
+assert.deepEqual(await pedirL({ prazo: 'a-explorar', contacto: 'lead2@exemplo.pt' }), { ok: true });
+assert.equal(linhasD1.length, 2); assert.equal(linhasD1[1][7], 'Morno'); assert.equal(ntfy.length, 1);
+// Falha da D1 não falha o pedido; sem LEADS não grava.
+const rotoD1 = { prepare: () => { throw new Error('d1 em baixo'); } };
+assert.deepEqual(await pedirL({ contacto: 'lead3@exemplo.pt' }, { LEADS: rotoD1 }), { ok: true });
+assert.deepEqual(await pedirL({ contacto: 'lead4@exemplo.pt' }, { LEADS: undefined }), { ok: true });
+assert.equal(linhasD1.length, 2);
+console.log('✓ leads D1 e ntfy');
+
+// /crm: sem JWT (ou sem configuração) → 403, em GET e POST.
+const crm = await import('../functions/crm/index.ts');
+const env403 = { LEADS, ACCESS_TEAM: 'equipa', ACCESS_AUD: 'aud' };
+assert.equal((await (crm.onRequestGet as any)({ env: env403, request: new Request('https://pongu.pt/crm/') })).status, 403);
+assert.equal((await (crm.onRequestGet as any)({ env: { LEADS }, request: new Request('https://pongu.pt/crm/', { headers: { 'cf-access-jwt-assertion': 'a.b.c' } }) })).status, 403);
+assert.equal((await (crm.onRequestPost as any)({ env: env403, request: new Request('https://pongu.pt/crm/', { method: 'POST' }) })).status, 403);
+console.log('✓ crm: 403 sem JWT');

@@ -8,6 +8,8 @@ import { negocios, areas, zonas, prazos, origens, RE_EMAIL, RE_CAMPANHA } from '
 interface Env {
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string; // remetente num domínio verificado; por omissão site@pongu.pt
+  LEADS?: D1Database; // binding D1 (ops/d1/0001_leads.sql); sem ele, não se guarda nada
+  NTFY_TOPIC?: string; // tópico ntfy.sh para avisar de leads quentes
 }
 
 const DESTINO = 'ola@pongu.pt';
@@ -235,6 +237,34 @@ async function confirmar(r: Pedido, key: string, from: string) {
   }
 }
 
+// Guarda o lead na D1. Falha só é logada (mensagem técnica, nunca dados) e nunca falha o pedido.
+async function guardarLead(db: D1Database, p: Pedido, classe: Classe) {
+  try {
+    const agora = new Date().toISOString();
+    await db.prepare(
+      'INSERT INTO leads (criado, negocio, tipo, areas, zona, prazo, origem, prioridade, nome, meio, contacto, mensagem, estado, atualizado) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+    ).bind(agora, p.nomeNegocio || p.nome, NEGOCIO_CURTO[p.negocio], p.areas.map((a) => AREAS[a]).join(' · '), ZONAS[p.zona],
+      PRAZOS[p.prazo], p.origem ? ORIGENS[p.origem] : '', classe, p.nome, MEIOS[p.meio], p.contacto, p.mensagem, 'novo', agora).run();
+  } catch (e) {
+    console.error('contacto: falha ao guardar lead', (e as Error).message);
+  }
+}
+
+// Aviso de lead quente: uma linha, sem nome, email nem telefone. Melhor esforço.
+async function avisarQuente(topic: string, p: Pedido) {
+  try {
+    const curtas = p.areas.map((a) => AREAS[a].split(/ e |\./)[0]).join(', ');
+    const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+      method: 'POST',
+      headers: { Title: 'Lead quente', Priority: 'high' },
+      body: linha(`${p.nomeNegocio || NEGOCIO_CURTO[p.negocio]}, ${ZONAS[p.zona]}, quer ${curtas}, responder hoje`),
+    });
+    if (!res.ok) console.error('contacto: falha no aviso', res.status);
+  } catch {
+    console.error('contacto: falha no aviso', 'rede');
+  }
+}
+
 // Sem JS o navegador recebe um redirect para a página de contacto, em vez de JSON cru.
 export const onRequest: PagesFunction<Env> = async (ctx) => {
   const r = await tratar(ctx);
@@ -243,7 +273,8 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   return new Response(null, { status: 303, headers: { location: `/contacto/#${ok ? 'enviado' : 'erro'}`, 'cache-control': 'no-store' } });
 };
 
-export const tratar: PagesFunction<Env> = async ({ request, env }) => {
+export const tratar: PagesFunction<Env> = async (ctx) => {
+  const { request, env } = ctx;
   if (request.method !== 'POST') return falha(405, 'metodo');
 
   const origem = request.headers.get('origin');
@@ -270,6 +301,14 @@ export const tratar: PagesFunction<Env> = async ({ request, env }) => {
 
   const ip = request.headers.get('cf-connecting-ip');
   if (ip && excedeLimite(ip, Date.now())) return falha(429, 'limite');
+
+  // Antes do email: um lead nunca se perde por falha do Resend.
+  const classe = classificar(r.zona, r.prazo);
+  const extra: Promise<void>[] = [];
+  if (env.LEADS) extra.push(guardarLead(env.LEADS, r, classe));
+  if (classe === 'Quente' && env.NTFY_TOPIC) extra.push(avisarQuente(env.NTFY_TOPIC, r));
+  // shortcut: sem waitUntil (testes) espera-se; em produção corre depois da resposta.
+  if (ctx.waitUntil) extra.forEach((p) => ctx.waitUntil(p)); else await Promise.all(extra);
 
   const { assunto, texto } = compor(r);
   const from = env.EMAIL_FROM || 'site@pongu.pt';

@@ -1,0 +1,34 @@
+# Operação: leads e CRM
+
+O formulário (`functions/api/contacto.ts`) grava cada pedido válido na D1 e avisa por ntfy se for "Quente". O CRM é `/crm/` (`functions/crm/index.ts`), atrás do Cloudflare Access.
+
+## Montar (uma vez)
+
+1. Criar a base e aplicar o SQL:
+   ```sh
+   npx wrangler d1 create pongu-leads
+   npx wrangler d1 execute pongu-leads --remote --file=ops/d1/0001_leads.sql
+   ```
+2. No painel do projeto Pages `pongu` (Settings > Bindings, em Production e Preview): D1 database, nome `LEADS`, base `pongu-leads`.
+3. Segredos (por ambiente, `--env` não existe no Pages: repetir no painel para Preview se for preciso):
+   ```sh
+   npx wrangler pages secret put NTFY_TOPIC --project-name pongu    # tópico longo e imprevisível
+   npx wrangler pages secret put ACCESS_TEAM --project-name pongu   # só o nome: <nome>.cloudflareaccess.com
+   npx wrangler pages secret put ACCESS_AUD --project-name pongu    # AUD tag da aplicação Access
+   ```
+4. Zero Trust > Access > Applications > Self-hosted, com os destinos `pongu.pt/crm*` e `proposta.pongu.pages.dev/crm*`. Política Allow só para o email do Vicente. Copiar a AUD tag para `ACCESS_AUD`.
+5. Instalar a app ntfy no telemóvel e subscrever o mesmo tópico.
+
+Sem `ACCESS_TEAM`/`ACCESS_AUD` o `/crm/` responde sempre 403. Sem `LEADS` o formulário continua a funcionar, só não guarda.
+
+## Testar no preview
+
+```sh
+npm run deploy:preview
+```
+
+Abrir https://proposta.pongu.pages.dev/contacto/ e enviar um pedido fictício (nome "Teste", zona Amarante, prazo "Já", email `teste@exemplo.pt`). Esperar: email em ola@pongu.pt, notificação ntfy "Lead quente" sem contactos, linha em `/crm/` (depois do login Access) com estado `novo`. Mudar o estado e confirmar que grava. Apagar a linha de teste:
+
+```sh
+npx wrangler d1 execute pongu-leads --remote --command "DELETE FROM leads WHERE contacto='teste@exemplo.pt'"
+```
