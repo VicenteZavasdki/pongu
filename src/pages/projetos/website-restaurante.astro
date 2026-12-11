@@ -1,6 +1,7 @@
 ---
 import Interior from '../../layouts/Interior.astro';
 import Fim from '../../components/Fim.astro';
+import Serie from '../../components/Serie.astro';
 const notas = [
   ['Horário no topo', 'É o que mais se procura no telemóvel, por isso aparece antes de tudo o resto.'],
   ['Morada em texto', 'Quem chega a pé ou de carro copia a morada. Sem mapa pesado a atrasar a página.'],
@@ -42,8 +43,8 @@ const notas = [
         </ol>
       </div>
     </div>
-    <p><a class="link" href="/projetos/">Voltar a Projetos</a></p>
   </section>
+  <Serie />
   <Fim negocio="restauracao" proximo={{ href: '/projetos/organizacao-pedidos/', texto: 'Ver a organização de pedidos' }} />
 </Interior>
 <style>

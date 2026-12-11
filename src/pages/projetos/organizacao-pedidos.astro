@@ -1,6 +1,7 @@
 ---
 import Interior from '../../layouts/Interior.astro';
 import Fim from '../../components/Fim.astro';
+import Serie from '../../components/Serie.astro';
 // hora, nome, pedido, canal, estado
 const pedidos = [
   ['12h15', 'Cliente Um', '2 frango no churrasco, 1 arroz doce', 'Telefone', 'Pronto'],
@@ -57,8 +58,8 @@ const forma: Record<string, string> = { Telefone: 'Recado de telefone', Mensagem
       <li><b>Vê-se o que falta.</b> Por hora de recolha e por estado, a cozinha sabe o que vem a seguir sem perguntar.</li>
       <li><b>Nada se perde entre canais.</b> O recado, a mensagem e o papel do balcão passam a ser a mesma linha.</li>
     </ol>
-    <p><a class="link" href="/projetos/">Voltar a Projetos</a></p>
   </section>
+  <Serie />
   <Fim negocio="restauracao" area="organizacao" proximo={{ href: '/projetos/processo-atendimento/', texto: 'Ver o processo de atendimento' }} />
 </Interior>
 <style>

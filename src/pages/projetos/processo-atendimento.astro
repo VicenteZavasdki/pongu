@@ -1,6 +1,7 @@
 ---
 import Interior from '../../layouts/Interior.astro';
 import Fim from '../../components/Fim.astro';
+import Serie from '../../components/Serie.astro';
 const passos = [
   ['Primeira resposta', 'Obrigado pela mensagem! Somos a Tasca do Exemplo. Diga-nos só quantas pessoas são e para que dia, e vemos o que há.', 'Quem escreve quer saber que alguém leu. Agradecer e fazer logo a pergunta útil poupa mensagens.'],
   ['Perguntas que fecham', 'Para quantas pessoas, e em que dia e a que horas pensam vir?', 'Com número, dia e hora a equipa já consegue dizer sim ou não. O resto pode esperar.'],
@@ -45,9 +46,7 @@ const conversa = [
       </ul>
     </div>
   </section>
-  <section class="wrap fecho">
-    <p><a class="link" href="/projetos/">Voltar a Projetos</a></p>
-  </section>
+  <Serie />
   <Fim negocio="restauracao" area="comunicacao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
@@ -71,5 +70,4 @@ const conversa = [
   .chat li { max-width:85%; padding:12px 16px; font-size:16px; background:var(--folha); border-radius:16px; }
   .chat .cl { align-self:flex-start; border-bottom-left-radius:4px; }
   .chat .eq { align-self:flex-end; border-bottom-right-radius:4px; background:var(--k); color:var(--folha); }
-  .fecho { padding-top:32px; }
 </style>

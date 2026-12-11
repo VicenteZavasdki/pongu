@@ -42,3 +42,11 @@ export const faq = [
   ['Que informação do negócio recolhem?', 'Só a necessária para o trabalho combinado. Não a partilhamos com terceiros e apagamo-la quando deixar de ser precisa. Há acordo de confidencialidade se o pedir.'],
 ];
 export const publico = 'Pequenos negócios, a começar pela restauração.';
+
+// A Tasca do Exemplo: demonstrações conceptuais, pela ordem da série. area = id em `areas`.
+export const demos = [
+  { href: '/projetos/menu-digital/', t: 'Menu digital para telemóvel', d: 'Um menu simples e legível para um restaurante fictício, com preços em euros.', area: 'presenca' },
+  { href: '/projetos/website-restaurante/', t: 'Website de uma página', d: 'Horários, localização, menu e contacto, pensados para quem procura no telemóvel.', area: 'presenca' },
+  { href: '/projetos/organizacao-pedidos/', t: 'Organização de pedidos', d: 'Um registo único para encomendas que chegam por telefone, mensagem e balcão.', area: 'organizacao' },
+  { href: '/projetos/processo-atendimento/', t: 'Processo de atendimento', d: 'Os passos de uma reserva de grupo, do primeiro contacto ao seguimento, com frases-modelo.', area: 'comunicacao' },
+];

@@ -1,0 +1,21 @@
+---
+import { demos } from '../data/conteudo';
+const aqui = Astro.url.pathname;
+---
+<nav class="wrap serie" aria-labelledby="serie-t">
+  <p class="t" id="serie-t">A Tasca do Exemplo: um restaurante fictício, {demos.length} demonstrações</p>
+  <ol>{demos.map((x, i) => (
+    <li><a href={x.href} aria-current={aqui === x.href ? 'page' : undefined}><span>{String(i + 1).padStart(2, '0')}</span>{x.t}</a></li>
+  ))}</ol>
+</nav>
+<style>
+  .serie { padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
+  .t { margin:0 0 16px; font-size:var(--t4); color:var(--ot); }
+  ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  a { display:flex; gap:12px; align-items:baseline; min-height:48px; padding:16px; border:1px solid var(--line); border-radius:12px; color:var(--k); text-decoration:none; font-weight:500; }
+  a:hover { border-color:var(--k); }
+  a[aria-current] { background:var(--k); color:var(--c); border-color:var(--k); }
+  span { color:var(--o); font-variant-numeric:tabular-nums; }
+  @media (max-width:900px) { ol { grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px) { ol { grid-template-columns:1fr; } }
+</style>
