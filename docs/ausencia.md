@@ -14,9 +14,9 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 - [x] 8. Folheto A6 para deixar nos restaurantes, com QR para /contacto/?origem=folheto. Protótipo HTML para imprimir.
 - [x] 9. Variante da página inicial com a frase A no título, em preview separado (ramo ausencia-frase).
 - [x] 10. Mensagem modelo para parceiros (secção 6.3 do seo.md), pronta a copiar.
-- [ ] 11. Lacuna: o formulário só aceita origem = recomendacao/parceiro/google/redes/outro/nao-dizer (src/data/contacto.ts:38). `?origem=folheto`, `teste-perfil` e `parceiro-nome` (seo.md 6.3) são ignorados. Protótipo: aceitar no link um valor escondido `campanha` (sem mudar as opções que o cliente vê), com teste em `npm test`. Só no ramo, sem deploy de produção.
-- [ ] 12. Página /perfil-google/ com o teste do item 7 embutido (preview).
-- [ ] 13. Revisão de texto das 7 respostas novas da FAQ contra as regras do DESIGN.md (secção Texto).
+- [x] 11. Lacuna: o formulário só aceita origem = recomendacao/parceiro/google/redes/outro/nao-dizer (src/data/contacto.ts:38). `?origem=folheto`, `teste-perfil` e `parceiro-nome` (seo.md 6.3) são ignorados. Protótipo: aceitar no link um valor escondido `campanha` (sem mudar as opções que o cliente vê), com teste em `npm test`. Só no ramo, sem deploy de produção.
+- [x] 12. Página /perfil-google/ com o teste do item 7 embutido (preview).
+- [x] 13. Revisão de texto das 7 respostas novas da FAQ contra as regras do DESIGN.md (secção Texto).
 
 ## Registo
 - 1 (16:50): artefacto das decisões D1-D5 com 2 opções cada e rascunho de texto: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (fonte em .prototipos/decisoes.html). Decide: escolher uma opção por decisão e colar o resumo no chat.
@@ -33,3 +33,6 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 - 9 (17:00): página inicial com a frase A no subtítulo (o H1 grande fica igual): https://ausencia-frase.pongu.pages.dev (ramo `ausencia-frase`, 1 commit). Decide: A, B, C ou a atual.
 - 10 (17:01): mensagem modelo para parceiros (3 frases, seo.md 6.3). Troca [página] e [texto] pela linha da tabela do tipo de parceiro:
   > Olá, [nome]. Sou o Vicente, da Pongu: tratamos do Google, do menu e das mensagens de restaurantes e pequenos negócios de Amarante. Se fizer sentido para quem o segue, agradecia uma ligação para pongu.pt[página]?origem=[parceiro], com o texto "[texto]". E se algum cliente seu precisar, conte connosco.
+- 13 (17:05): as 7 respostas novas da FAQ cumprem as regras de texto do DESIGN.md (sem travessões, sem preço, sem experiência atribuída, sem NIF; o build confirma). Única ressalva: a opção A de D1 no artefacto atribui-te trabalho numa churrasqueira; só entra se quiseres.
+- 11 (17:08): commit ffaba56. Um link com `?origem=folheto` ou `?campanha=folheto` passa a chegar ao email interno como "Campanha: folheto", sem mudar as opções que o cliente vê. Só aceita a-z, 0-9 e hífen, até 40 caracteres; os testes cobrem os valores inválidos. `npm test` e o build passam. Limite: sem JavaScript, a campanha perde-se. Não está em nenhum preview com envio real. Decide: se avança (mexe na API do formulário; merece revisão tua).
+- 12 (17:10): teste de 6 pontos embutido em /perfil-google/ só com CSS (contador de caixas marcadas, sem script): https://ausencia.pongu.pages.dev/perfil-google/#teste. Confirmado no navegador ("2 de 6 pontos certos"). Ressalva: fica ao lado de "O que fazemos", com a mesma forma (título à esquerda, lista à direita). O DESIGN.md pede formas diferentes; se entrar, mudo-lhe a forma.
