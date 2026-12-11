@@ -17,6 +17,10 @@ html { font-synthesis:none; }
   --camadas-alto:0 1px 1px rgb(30 27 46/.04), 0 2px 2px rgb(30 27 46/.04), 0 4px 4px rgb(30 27 46/.04), 0 8px 8px rgb(30 27 46/.04), 0 16px 16px rgb(30 27 46/.04), 0 32px 32px rgb(30 27 46/.04), 0 64px 64px rgb(30 27 46/.04);
   --brilho:inset 0 1px 0 rgb(255 255 255/.7);
   --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  /* Medidas (design/medidas.md): letra em 5 degraus + títulos fluidos; espaço em múltiplos de 4; raios concêntricos. */
+  --tx-xs:14px; --tx-s:16px; --tx:19px; --tx-l:23px; --tx-xl:28px; --tx-h2:clamp(32px,5vw,56px); --tx-h1:clamp(44px,6vw,96px);
+  --r-s:8px; --r-m:12px; --r-l:20px; --r-xl:32px; --r-pilula:99px;
+  --logo:24px; --toque:44px; --largura:1248px;
   --font:Plex,system-ui,sans-serif; --serif:Fraunces,Georgia,serif;
   --t1:clamp(44px,8vw,88px); --t2:clamp(32px,5vw,52px); --t3:21px; --t4:16px; }
 *,*::before,*::after { box-sizing:border-box; }
@@ -25,7 +29,7 @@ html { overflow-x:clip; -webkit-text-size-adjust:100%; -webkit-tap-highlight-col
 button, a, label, [role=button] { touch-action:manipulation; }
 button, .cta { -webkit-user-select:none; user-select:none; }
 html { scroll-behavior:smooth; }
-body { margin:0; overflow-x:clip; font-family:var(--font); font-size:19px; font-weight:400; color:var(--k); background:var(--c); line-height:1.6; -webkit-font-smoothing:antialiased; }
+body { margin:0; overflow-x:clip; font-family:var(--font); font-size:var(--tx); font-weight:400; color:var(--k); background:var(--c); line-height:1.6; -webkit-font-smoothing:antialiased; }
 h1,h2 { font-family:var(--serif); }
 h1,h2,h3 { font-weight:500; letter-spacing:-.02em; line-height:1.05; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0; }
 p { text-wrap:pretty; }
@@ -38,8 +42,8 @@ a { color:inherit; }
 @media (prefers-reduced-motion: reduce) { ::details-content { transition:none !important; } }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .top .wrap { display:flex; align-items:center; justify-content:space-between; height:88px; }
-.top img { height:32px; width:auto; display:block; }
-.top a:first-child { display:block; padding-block:8px; }
+.top img { height:var(--logo); width:auto; display:block; }
+.top a:first-child { display:block; padding-block:12px; }
 .foot { border-top:1px solid var(--line); padding:40px 0 0; overflow:hidden; font-size:var(--t4); color:var(--suave); }
 .foot .wrap { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; }
 .foot nav { display:flex; flex-wrap:wrap; gap:8px 20px; }
@@ -61,7 +65,7 @@ section[id], section[aria-labelledby] { scroll-margin-top:96px; }
 h3 { font-size:var(--t3); line-height:1.4; }
 .lead { margin:0; font-size:var(--t3); max-width:34em; }
 /* botão que enche de tinta */
-.cta { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; gap:12px; height:48px; padding:0 8px 0 22px; border:1px solid rgb(30 27 46/.12); border-radius:99px; background:var(--folha); box-shadow:var(--camadas), var(--brilho); text-decoration:none; font-weight:600; font-size:15px; white-space:nowrap; }
+.cta { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; gap:12px; height:48px; padding:0 8px 0 22px; border:1px solid rgb(30 27 46/.12); border-radius:99px; background:var(--folha); box-shadow:var(--camadas), var(--brilho); text-decoration:none; font-weight:600; font-size:var(--tx-s); white-space:nowrap; }
 .cta::before { content:''; position:absolute; z-index:-1; right:8px; top:5px; width:32px; height:32px; border-radius:50%; background:var(--k); transform:scale(0); transition:transform .25s var(--e); }
 .cta i { width:32px; height:32px; border-radius:50%; background:var(--o); color:var(--k); display:grid; place-items:center; }
 .cta svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -85,7 +89,7 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .link { font-weight:500; text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:5px; display:inline-block; padding-block:12px; }
 .link:hover { text-decoration-color:var(--k); }
 /* etiqueta pequena */
-.etiqueta { display:inline-block; font-size:13px; font-weight:500; color:var(--meio); margin:0 0 12px; }
+.etiqueta { display:inline-block; font-size:var(--tx-xs); font-weight:500; color:var(--meio); margin:0 0 12px; }
 .casos dt.etiqueta::before { display:none; }
 .etiqueta::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--o); margin-right:8px; vertical-align:2px; }
 /* processo numerado */
@@ -93,13 +97,13 @@ h3 { font-size:var(--t3); line-height:1.4; }
 .processo > li { counter-increment:p; display:grid; grid-template-columns:80px 1fr; gap:0 16px; padding:24px 0; border-top:1px solid var(--line); }
 .processo > li::before { content:counter(p, decimal-leading-zero); color:var(--ot); font-family:var(--serif); font-style:italic; font-size:44px; font-weight:400; line-height:.9; letter-spacing:-.04em; grid-row:span 3; }
 @media (max-width:600px) { .processo > li { grid-template-columns:56px 1fr; } .processo > li::before { font-size:32px; } }
-.processo h3 { font-size:22px; font-weight:550; margin:0 0 8px; }
+.processo h3 { font-size:var(--tx-l); font-weight:550; margin:0 0 8px; }
 .processo p { margin:0 0 8px; color:var(--meio); }
 /* perguntas */
 .faq details { border-bottom:1px solid var(--line); }
 .faq summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:500; display:flex; justify-content:space-between; gap:16px; min-height:44px; }
 .faq summary::-webkit-details-marker { display:none; }
-.faq summary::after { content:'+'; color:var(--ot); font-size:20px; line-height:1; transition:rotate .25s var(--e); }
+.faq summary::after { content:'+'; color:var(--ot); font-size:var(--tx); line-height:1; transition:rotate .25s var(--e); }
 .faq details[open] summary::after { rotate:45deg; }
 .faq details[open] p { animation:faq-abre .25s var(--e); }
 @keyframes faq-abre { from { opacity:0; transform:translateY(-4px); } }

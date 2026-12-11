@@ -30,7 +30,7 @@ import Botao from './Botao.astro';
     background-blend-mode:soft-light, normal, normal, normal, normal;
     padding:48px clamp(24px,5vw,72px) 96px; display:grid; grid-template-columns:minmax(0,1fr); gap:40px; align-items:center; }
   .esq { display:grid; gap:24px; justify-items:start; }
-  .quem { margin:0; font-size:16px; color:var(--meio); }
+  .quem { margin:0; font-size:var(--tx-s); color:var(--meio); }
   .quem::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--o); margin-right:12px; vertical-align:2px; }
   h1 { font-size:clamp(44px,6vw,96px); font-weight:500; line-height:.98; letter-spacing:-.025em; margin-bottom:16px; }
   .l1, .l2 { display:block; }
@@ -41,27 +41,27 @@ import Botao from './Botao.astro';
   .topo > * { min-width:0; }
   .cartao dl div > * { min-width:0; }
   .cartao { background:var(--folha); border:1px solid rgb(255 255 255/.8); border-radius:20px; padding:20px 24px; box-shadow:var(--camadas-alto), var(--brilho); }
-  .nome { margin:0; font-size:20px; font-weight:500; }
-  .meta { margin:4px 0 0; color:var(--meio); font-size:14px; font-variant-numeric:tabular-nums; }
+  .nome { margin:0; font-size:var(--tx); font-weight:500; }
+  .meta { margin:4px 0 0; color:var(--meio); font-size:var(--tx-xs); font-variant-numeric:tabular-nums; }
   .nota { color:var(--k); font-weight:500; }
   .est { color:var(--meio); }
   .cartao dl { margin:16px 0 0; display:grid; }
-  .cartao dl div { display:grid; grid-template-columns:64px 1fr; column-gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14px; }
+  .cartao dl div { display:grid; grid-template-columns:64px 1fr; column-gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:var(--tx-xs); }
   .cartao dt { color:var(--meio); grid-row:1 / 4; }
   .cartao dd { grid-column:2; }
   .cartao dd { margin:0; }
   /* nota de revisão escrita à mão, com seta */
-  .rev { margin-top:4px !important; font-family:var(--serif); font-style:italic; font-size:16px; color:var(--ot); }
+  .rev { margin-top:4px !important; font-family:var(--serif); font-style:italic; font-size:var(--tx-s); color:var(--ot); }
   .rev::before { content:"↖ "; font-style:normal; }
   .fotos { display:flex; gap:4px; }
   /* caderno: vemos o erro, riscamos, escrevemos a correção; linha a linha, em sequência */
   .ficha { --d:.5s; }
-  .passos { list-style:none; margin:0 0 12px; padding:0; display:flex; gap:8px; font-size:13px; counter-reset:ps; }
-  .passos li { counter-increment:ps; padding:6px 12px; border-radius:99px; background:var(--veu); color:var(--meio); }
+  .passos { list-style:none; margin:0 0 12px; padding:0; display:flex; gap:8px; font-size:var(--tx-xs); counter-reset:ps; }
+  .passos li { counter-increment:ps; padding:8px 12px; border-radius:99px; background:var(--veu); color:var(--meio); }
   .passos li::before { content:counter(ps) '. '; }
   .ficha s { text-decoration:none; position:relative; color:var(--meio); }
   .ficha s::after { content:''; position:absolute; left:-2px; right:-2px; top:55%; height:2.5px; border-radius:2px; background:var(--ot); transform-origin:left; rotate:-1.5deg; }
-  .cor { font-family:var(--serif); font-style:italic; font-size:17px; color:var(--verde); margin-top:4px !important; }
+  .cor { font-family:var(--serif); font-style:italic; font-size:var(--tx-s); color:var(--verde); margin-top:4px !important; }
   .cor::before { content:'✓ '; font-style:normal; }
   .r3 .fotos .f { opacity:1; }
   @media (prefers-reduced-motion: no-preference) {
@@ -90,12 +90,12 @@ import Botao from './Botao.astro';
   .outra:focus-visible { outline:2px solid var(--ot); outline-offset:2px; }
   .outra[hidden] { display:none; }
   .fotos .f { position:relative; flex:1 1 0; min-width:0; max-width:76px; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 8px; box-sizing:border-box; }
-  .fotos .f small { color:var(--folha); font-size:11px; line-height:1.1; font-weight:500; text-shadow:var(--sombra-texto); }
+  .fotos .f small { color:var(--folha); font-size:var(--tx-xs); line-height:1.1; font-weight:500; text-shadow:var(--sombra-texto); }
   .p1 { background:var(--foto-1); }
   .p2 { background:var(--foto-2); }
   .p3 { background:var(--foto-3); }
-  figcaption { margin-top:12px; font-size:14px; color:var(--meio); }
-  @media (max-width:760px) { .topo { margin-inline:12px; border-radius:24px; padding:24px 20px 32px; } .quem { font-size:14px; } .quem::before { margin-right:8px; } }
+  figcaption { margin-top:12px; font-size:var(--tx-xs); color:var(--meio); }
+  @media (max-width:760px) { .topo { margin-inline:12px; border-radius:24px; padding:24px 20px 32px; } .quem { font-size:var(--tx-xs); } .quem::before { margin-right:8px; } }
 </style>
 <script>
   // corre a sequência quando a ficha entra no ecrã; "Ver outra vez" recomeça

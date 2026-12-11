@@ -19,8 +19,14 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Cada secção tem forma própria (capas numeradas, blocos de cor, cartões a deslizar); nunca três secções seguidas com a mesma estrutura. O telemóvel tem composição própria, não a do computador empilhada.**
   Porquê: no telemóvel tudo ficava na mesma coluna e parecia a mesma coisa.
   <!-- 2026-12-10: "tá tudo parece que é a mesma coisa... no mobile tá tudo encaixado na mesma coluna" -->
-- **O laranja `#FF5A1F` pode ocupar áreas grandes, no máximo um bloco por página, com texto preto por cima.**
-  Porquê: decisão do Vicente a partir das referências (lab.). Texto branco sobre laranja falha o contraste (3,1:1).
+- **Estilo "caderno de campo" (dez 2026): papel `#F3EEE3`, tinta `#1E1B2E`, marcador lavanda `#C9C3F5`, pêssego `#F5B48C`. Títulos e notas à mão em Fraunces, texto em IBM Plex Sans. O laranja `#FF5A1F` fica só no ponto da lente do logótipo.**
+  Porquê: o Vicente escolheu a direção "Caderno de campo" e aprovou o protótipo ("adorei esse design").
+  <!-- 2026-12-11 -->
+- **O pêssego pode ocupar áreas grandes, no máximo um bloco por página, com texto escuro por cima.**
+  Porquê: herdado da regra do laranja; tinta sobre pêssego dá 9,4:1.
+- **Medidas (letra, espaço, raios, sombras, logótipo): seguir `design/medidas.md`, sempre pelos tokens de `:root`.**
+  Porquê: o Vicente pediu "coerência no site todo, como regrinha".
+  <!-- 2026-12-11: "faça uma teoria de como tudo se mede" -->
   <!-- 2026-12-10: "Sim para o laranja" -->
 
 ## Espaço

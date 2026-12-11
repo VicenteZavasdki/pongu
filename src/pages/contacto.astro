@@ -236,12 +236,12 @@ import '../scripts/contacto-painel';</script>
   .depois { max-width:600px; padding-bottom:128px; }
   /* painel ao lado: o pedido vai-se preenchendo à medida que responde */
   .painel { background:var(--k); color:var(--c); border-radius:24px; padding:28px; align-self:start; }
-  .painel .pt { margin:0 0 16px; font-size:20px; font-weight:500; }
-  .painel .pd { margin:16px 0 0; font-size:14px; color:var(--claro); }
+  .painel .pt { margin:0 0 16px; font-size:var(--tx); font-weight:500; }
+  .painel .pd { margin:16px 0 0; font-size:var(--tx-xs); color:var(--claro); }
   .painel dl { margin:0; display:grid; }
-  .painel dl:empty::before { content:'Ainda vazio. Vai-se preenchendo à medida que responde.'; color:var(--claro); font-size:15px; }
+  .painel dl:empty::before { content:'Ainda vazio. Vai-se preenchendo à medida que responde.'; color:var(--claro); font-size:var(--tx-s); }
   .painel :global(dl div) { padding:12px 0; border-top:1px solid var(--linha-escura); }
-  .painel :global(dt) { font-size:13px; color:var(--claro); }
+  .painel :global(dt) { font-size:var(--tx-xs); color:var(--claro); }
   .painel :global(dd) { margin:2px 0 0; overflow-wrap:anywhere; }
   .painel :global(dd.msg) { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .painel :global(.novo) { animation:linha 240ms var(--e) both; }

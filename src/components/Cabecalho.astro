@@ -3,7 +3,7 @@ const aqui = Astro.url.pathname;
 const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Como trabalhamos'], ['/restauracao/', 'Restauração'], ['/projetos/', 'Projetos'], ['/sobre/', 'Sobre']];
 ---
 <nav class="top" aria-label="Principal"><div class="wrap">
-  <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg?v=2" alt="Pongu" width="120" height="32" /></a>
+  <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg?v=2" alt="Pongu" width="90" height="24" /></a>
   <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h || (h !== '/' && aqui.startsWith(h)) ? 'page' : undefined}>{t}</a></li>)}</ul>
   <a class="falar" href="/contacto/" aria-current={aqui === '/contacto/' ? 'page' : undefined}>Contacto</a>
   <details class="mob">
@@ -38,15 +38,15 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   .top[data-rolou] > :global(.wrap) { box-shadow:var(--camadas-alto), var(--brilho); }
   .top[data-esconde] { transform:translateY(-120%); }
   :global(html[data-menu]) { overflow:hidden; }
-  .desk { display:flex; gap:28px; list-style:none; margin:0 auto 0 56px; padding:0; font-size:15px; }
+  .desk { display:flex; gap:28px; list-style:none; margin:0 auto 0 56px; padding:0; font-size:var(--tx-s); }
   .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:12px; transition:color .15s ease; }
   .l[aria-current] { color:var(--k); text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:6px; }
   @media (hover:hover) and (pointer:fine) { .l:hover { color:var(--k); } }
   /* Contacto: link discreto, só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
-  .falar { text-decoration:none; color:var(--c); background:var(--k); border-radius:99px; font-weight:600; font-size:15px; padding:12px 20px; box-shadow:var(--camadas); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity 200ms var(--e), transform 200ms var(--e), visibility 200ms; }
+  .falar { text-decoration:none; color:var(--c); background:var(--k); border-radius:99px; font-weight:600; font-size:var(--tx-s); padding:12px 20px; box-shadow:var(--camadas); opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity 200ms var(--e), transform 200ms var(--e), visibility 200ms; }
   .top[data-rolou] .falar, .falar[aria-current] { opacity:1; visibility:visible; transform:none; }
   .mob { display:none; }
-  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid var(--contorno); border-radius:99px; font-weight:600; font-size:15px; transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); touch-action:manipulation; }
+  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid var(--contorno); border-radius:99px; font-weight:600; font-size:var(--tx-s); transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); touch-action:manipulation; }
   .mob summary::-webkit-details-marker { display:none; }
   .mob summary:active { transform:scale(.97); }
   .mob .fechar, .mob[open] .abrir { display:none; }
@@ -55,7 +55,7 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   /* telemóvel: folha que ocupa o ecrã por baixo da barra, links grandes e o pedido de contacto no fundo */
   .folha { position:fixed; inset:80px 0 0; z-index:39; background:var(--c); border-top:1px solid var(--line); display:flex; flex-direction:column; padding:8px 24px max(24px, env(safe-area-inset-bottom)); overflow-y:auto; }
   .folha ul { list-style:none; margin:0; padding:0; }
-  .folha li a { display:block; padding:16px 0; font-size:28px; font-weight:500; letter-spacing:-.02em; color:var(--k); text-decoration:none; border-bottom:1px solid var(--line); }
+  .folha li a { display:block; padding:16px 0; font-size:var(--tx-xl); font-weight:500; letter-spacing:-.02em; color:var(--k); text-decoration:none; border-bottom:1px solid var(--line); }
   .folha li a[aria-current] { color:var(--ot); }
   .folha .cta { margin-top:auto; align-self:stretch; justify-content:space-between; }
   .mob[open] .folha { animation:folha 200ms var(--e); }
@@ -75,6 +75,6 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   @media (max-width:960px) {
     .desk, .falar { display:none; }
     .mob { display:block; }
-    .top > :global(.wrap) { height:56px !important; margin-inline:12px; padding:0 6px 0 20px; }
+    .top > :global(.wrap) { height:56px !important; margin-inline:12px; padding:0 8px 0 20px; }
   }
 </style>
