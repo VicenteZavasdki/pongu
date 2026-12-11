@@ -6,7 +6,7 @@ import { email } from '../data/contacto';
   <nav aria-label="Páginas"><p class="t">Páginas</p><a href="/o-que-fazemos/">O que fazemos</a><a href="/como-trabalhamos/">Como trabalhamos</a><a href="/restauracao/">Restauração</a><a href="/projetos/">Projetos</a><a href="/sobre/">Sobre</a></nav>
   <div><p class="t">Contacto</p><a href={`mailto:${email}`}>{email}</a><a href="/contacto/">Formulário</a></div>
   <nav aria-label="Legal"><p class="t">Legal</p><a href="/termos/">Termos e informação legal</a><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações<span class="sr"> (abre numa nova janela)</span></a></nav>
-</div><div class="wrap c">© {new Date().getFullYear()} Pongu</div></footer>
+</div><div class="wrap c">© {new Date().getFullYear()} Pongu</div><p class="gigante" aria-hidden="true">pongu</p></footer>
 <style>
   .grelha { display:grid !important; grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)); gap:32px; }
   .grelha > * { display:flex; flex-direction:column; align-items:flex-start; }
@@ -14,6 +14,8 @@ import { email } from '../data/contacto';
   .t { color:var(--k); font-weight:500; margin:0 0 4px !important; }
   .grelha a { padding-block:4px; min-height:44px; }
   .c { margin-top:40px; }
+  /* assinatura: a palavra enorme em contorno, cortada pelo fim da página */
+  .gigante { font-family:var(--serif); font-weight:600; font-size:clamp(120px,30vw,440px); letter-spacing:-.05em; line-height:.8; text-align:center; margin:48px 0 -.14em; color:transparent; -webkit-text-stroke:1.5px rgb(30 27 46/.2); user-select:none; overflow:hidden; }
   @media (max-width:760px) {
     .grelha { grid-template-columns:minmax(0,1fr); gap:16px; }
     /* links lado a lado: cada um mantém os 44px de toque, mas a lista ocupa metade da altura */
