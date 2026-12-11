@@ -7,7 +7,7 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 1. Decisões D1-D5: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (desbloqueia quase tudo o resto)
 2. Modelo de preço: https://claude.ai/artifact/21PVCWWqjEB3HatzCiGuF2
 3. Preview com FAQ novas + teste no perfil: https://ausencia.pongu.pages.dev/menu-digital/ e /perfil-google/
-4. Frase da marca A: https://ausencia-frase.pongu.pages.dev (B e C escritas abaixo)
+4. Frase da marca: A https://ausencia-frase.pongu.pages.dev · B https://ausencia-frase-b.pongu.pages.dev · C https://ausencia-frase-c.pongu.pages.dev
 5. Folheto A6: https://claude.ai/artifact/QcKQGrM6iFq4pzo1gMMPEG · Teste avulso: https://claude.ai/artifact/PinTeoDiCpbgz9xYJqShck
 6. Formulário com campanha no link (commit ffaba56): rever o diff da API antes de aceitar.
 Nada foi para produção nem para o main. Ramos locais `prototipos-ausencia` e `ausencia-frase` (o push foi bloqueado; pede-o se quiseres).
@@ -26,6 +26,7 @@ Nada foi para produção nem para o main. Ramos locais `prototipos-ausencia` e `
 - [x] 11. Lacuna: o formulário só aceita origem = recomendacao/parceiro/google/redes/outro/nao-dizer (src/data/contacto.ts:38). `?origem=folheto`, `teste-perfil` e `parceiro-nome` (seo.md 6.3) são ignorados. Protótipo: aceitar no link um valor escondido `campanha` (sem mudar as opções que o cliente vê), com teste em `npm test`. Só no ramo, sem deploy de produção.
 - [x] 12. Página /perfil-google/ com o teste do item 7 embutido (preview).
 - [x] 13. Revisão de texto das 7 respostas novas da FAQ contra as regras do DESIGN.md (secção Texto).
+- [x] 14. Previews das frases B e C (ramos ausencia-frase-b e -c).
 
 ## Registo
 - 1 (16:50): artefacto das decisões D1-D5 com 2 opções cada e rascunho de texto: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (fonte em .prototipos/decisoes.html). Decide: escolher uma opção por decisão e colar o resumo no chat.
@@ -45,3 +46,4 @@ Nada foi para produção nem para o main. Ramos locais `prototipos-ausencia` e `
 - 13 (17:05): as 7 respostas novas da FAQ cumprem as regras de texto do DESIGN.md (sem travessões, sem preço, sem experiência atribuída, sem NIF; o build confirma). Única ressalva: a opção A de D1 no artefacto atribui-te trabalho numa churrasqueira; só entra se quiseres.
 - 11 (17:08): commit ffaba56. Um link com `?origem=folheto` ou `?campanha=folheto` passa a chegar ao email interno como "Campanha: folheto", sem mudar as opções que o cliente vê. Só aceita a-z, 0-9 e hífen, até 40 caracteres; os testes cobrem os valores inválidos. `npm test` e o build passam. Limite: sem JavaScript, a campanha perde-se. Não está em nenhum preview com envio real. Decide: se avança (mexe na API do formulário; merece revisão tua).
 - 12 (17:10): teste de 6 pontos embutido em /perfil-google/ só com CSS (contador de caixas marcadas, sem script): https://ausencia.pongu.pages.dev/perfil-google/#teste. Confirmado no navegador ("2 de 6 pontos certos"). Ressalva: fica ao lado de "O que fazemos", com a mesma forma (título à esquerda, lista à direita). O DESIGN.md pede formas diferentes; se entrar, mudo-lhe a forma.
+- 14 (17:14): frases B e C em preview, para comparares as três no telemóvel. Decide: A, B, C ou a atual.
