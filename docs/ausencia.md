@@ -1,0 +1,14 @@
+# Trabalho em ausência (11 dez 2026)
+
+Ramo `prototipos-ausencia`. Nada vai para produção; tudo fica para revermos juntos.
+Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão tua.
+
+## Lista
+- [ ] 1. D1 a D4 (docs/funil/seo.md): rascunho de 2 respostas possíveis para cada decisão, num artefacto para escolheres.
+- [ ] 2. Protótipo das FAQ de /menu-digital/ e /perfil-google/ com as respostas dependentes de D2-D4 (variante A), em preview.
+- [ ] 3. Modelo de preço: página comparando "orçamento por escrito" vs "mensalidade" (como ficaria o texto do site em cada um).
+- [ ] 4. Revisão em telemóvel (`scripts/largura.js`) das páginas novas; registar problemas, corrigir só os óbvios.
+- [ ] 5. 3 alternativas para a frase da marca (provisória), respeitando DESIGN.md.
+- [ ] 6. Ideias novas (só escritas, não construídas).
+
+## Registo
