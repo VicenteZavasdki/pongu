@@ -1,9 +1,9 @@
 # Estado do projeto Pongu
 
-Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
+Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
-- pongu.pt = `main` (novo design, PR #68, publicado a 10 dez). Pages por upload direto: `npm run deploy`; preview `npm run deploy:preview` → https://proposta.pongu.pages.dev
+- pongu.pt = `main` (funil, PR #70, publicado a 11 dez: formulário de 8 passos com zona/prazo/origem, email de confirmação, assunto classificado; /perfil-google/, /menu-digital/; 4 demonstrações da Tasca do Exemplo em série; ícones do navegador completos; Termos com TRIAVE). Antes: novo design (PR #68). Pages por upload direto: `npm run deploy`; preview `npm run deploy:preview` → https://proposta.pongu.pages.dev
 - Novo design: Mona Sans variável local (158 KB, preload, cache 1 ano; ss03 texto, ss06 títulos, ss05 global corrige o "a" acentuado), capas numeradas, bloco laranja (máx. 1 por página), faixa escura, movimento ligado ao scroll só em CSS (estado final sem suporte ou com reduzir movimento), capas presas no computador. Plano: docs/plano-design.md; direção: design/direcao-2027.md; desempenho: docs/desempenho-fonte.md (Lighthouse 100).
 - Títulos e descrições por intenção de pesquisa (docs/mapa-pesquisa.md). O build falha sem título, descrição única, canonical, 1 H1, alt ou com link interno partido.
 - CI: GitHub Action `verificar` (build + testes) em cada PR e push para main (PR #67).
@@ -32,7 +32,10 @@ Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - `/fechar-sessao` faz commit e push do estado sozinha e arruma o que a sessão abriu ("deixar as coisas mais automatizadas"). A skill vive em .claude/ (fora do git).
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
+- Sessão 10-11 dez: sem /conselho nem conselhos não pedidos (skill apagada). Funil: todas as perguntas novas, confirmação por email, páginas de serviço novas, frase da marca provisória, TRIAVE como entidade RAL. Livro de Reclamações registado.
+
 ## Decisões pendentes
+- Respostas para as páginas novas (docs/funil/seo.md, D1 a D4).
 - Modelo de preço: o site/DESIGN.md dizem "orçamento por escrito" caso a caso, o plano diz mensalidade. Decidir antes das visitas.
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
