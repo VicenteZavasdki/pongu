@@ -10,7 +10,7 @@ Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - /type-specimen/ público mas noindex e fora do sitemap.
 - Dependências: override css-what ^8.1.0 (PR #69); retirar quando o svgo atualizar. 0 alertas Dependabot.
 - Antes: formulário sem JS + Resend, CSP do Astro com hashes, WebMCP `pedir_contacto`, llms.txt, Markdown para agentes, Content-Signal. Ficha da Tasca com interruptor e gesto (src/scripts/tasca.ts).
-- Teste Safari: WebKit do Playwright corre localmente (libs copiadas para ~/.cache/ms-playwright/webkit-2388/minibrowser-*/sys/lib; usar PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1).
+- Teste Safari: WebKit do Playwright local (PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1).
 
 ## Decisões tomadas
 - Um só pedido de contacto no 1.º ecrã (saiu o Contacto do topo).
@@ -32,6 +32,7 @@ Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - `/fechar-sessao` faz commit e push do estado sozinha e arruma o que a sessão abriu ("deixar as coisas mais automatizadas"). A skill vive em .claude/ (fora do git).
 - Plugins: ponytail (lite) e web-quality-skills instalados; caveman e o setup do vibe-coding-toolkit recusados (mexem demais na máquina).
 
+- Vídeos (11 dez): guião objeção/resposta do Sr. José rejeitado ("horrendo" para hero/comercial); escolhida a storyline A "A rua" (filme do fundador, voz do Vicente gravada). ElevenLabs Starter assinado; Higgsfield com conta (CLI ligado).
 - Sessão 10-11 dez: sem /conselho nem conselhos não pedidos (skill apagada). Funil: todas as perguntas novas, confirmação por email, páginas de serviço novas, frase da marca provisória, TRIAVE como entidade RAL. Livro de Reclamações registado.
 
 ## Decisões pendentes
@@ -40,6 +41,7 @@ Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
 ## Próximos passos
+0. Vídeo "A rua" (fora do repo, ~/pongu-videos/a-rua/SPEC.md; storylines em ~/pongu-videos/STORYLINES.md): decidir Higgsfield só com imagens (créditos grátis) ou plano Plus para vídeo; Vicente grava a voz do SPEC; confirmar se o vídeo pode dizer que trabalha numa churrasqueira. Protótipo 3D do Sr. José em ~/pongu-videos/sr-jose (voz ElevenLabs).
 1. Funil, páginas /perfil-google/ e /menu-digital/, 4 demonstrações da Tasca e ícones novos no ar desde 11 dez (PR #70). Falta o Vicente testar um envio real do formulário em pongu.pt/contacto/ (email interno + confirmação).
 2. Vicente: enviar a adesão assinada ao TRIAVE; depois, mudar nos Termos "entidade competente" para "aderiu ao TRIAVE". Submeter https://pongu.pt/sitemap.xml no Search Console.
 3. Respostas para as páginas novas (docs/funil/seo.md, D1 a D4): de quem fica o perfil e o menu; onde fica o menu e quem o edita; QR fixo; trabalho fora de Amarante. A frase da marca está provisória.
