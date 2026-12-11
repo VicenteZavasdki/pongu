@@ -37,8 +37,7 @@ Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
 ## Próximos passos
-1. PR #70 (funil) em rascunho, preview em proposta.pongu.pages.dev. Antes de pôr no ar: o Vicente testa um envio real no preview (email interno + confirmação).
-2. Vicente, fora do site: aderir à TRIAVE e confirmar que cobre Amarante; acabar o registo no Livro de Reclamações (entidade: ASAE; CAE o das Finanças).
+1. Funil, páginas /perfil-google/ e /menu-digital/, 4 demonstrações da Tasca e ícones novos no ar desde 11 dez (PR #70). Falta o Vicente testar um envio real do formulário em pongu.pt/contacto/ (email interno + confirmação).
+2. Vicente: enviar a adesão assinada ao TRIAVE; depois, mudar nos Termos "entidade competente" para "aderiu ao TRIAVE". Submeter https://pongu.pt/sitemap.xml no Search Console.
 3. Respostas para as páginas novas (docs/funil/seo.md, D1 a D4): de quem fica o perfil e o menu; onde fica o menu e quem o edita; QR fixo; trabalho fora de Amarante. A frase da marca está provisória.
-4. Depois do merge: apagar as worktrees em .claude/worktrees/ e os ramos funil-form, funil-percurso, funil-seo; submeter o sitemap no Search Console.
-- Plano: docs/plano-funil.md. Adiado: visitas aos donos, modelo de preço (perguntas de preço na 1.ª conversa, secção 8 do plano).
+- Plano: docs/plano-funil.md. Adiado: visitas aos donos, modelo de preço (secção 8 do plano).
