@@ -38,7 +38,14 @@ const combos: [string, string, string][] = [
 for (const [z, p, c] of combos) assert.equal(classificar(z, p), c, `${z}/${p}`);
 const ped = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); assert.ok(!('campo' in r)); return r as Exclude<typeof r, { campo: string }>; };
 const { assunto } = compor(ped({ nome: 'Ana\r\nBcc: x@y.pt' }));
-assert.ok(assunto.startsWith('[Quente] Restauração · Amarante · Já · Ana'));
+assert.ok(assunto.startsWith('🔴 Ana'), assunto);
+// assunto começa pelo negócio quando existe, depois o que quer
+assert.ok(compor(ped({ nomeNegocio: 'Tasca do Zé', areas: ['presenca', 'reservas'] })).assunto.startsWith('🔴 Tasca do Zé · Google e website +1 · Quente · Amarante'));
+assert.ok(compor(ped({ zona: 'outro', prazo: 'a-explorar' })).assunto.startsWith('⚪'));
+assert.ok(!/[\r\n]/.test(compor(ped({ nomeNegocio: 'Tasca\r\nBcc: x@y.pt' })).assunto));
+// HTML escapa o que vem do visitante
+const h = compor(ped({ mensagem: '<script>x</script>', nomeNegocio: '<b>T</b>' })).html;
+assert.ok(!h.includes('<script>') && h.includes('&lt;script&gt;') && h.includes('&lt;b&gt;T'));
 assert.ok(!/[—–\r\n]/.test(assunto));
 const interno = compor(ped({ zona: 'outro', prazo: 'a-explorar', origem: 'redes', nomeNegocio: 'Tasca' })).texto;
 for (const s of ['Prioridade: Fora', 'Onde fica: Outro', 'Para quando: Só a explorar', 'Nome do negócio: Tasca', 'Como nos conheceu: Redes sociais']) assert.ok(interno.includes(s), s);
