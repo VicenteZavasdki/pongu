@@ -40,7 +40,7 @@ import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto
       <input type="hidden" name="t" value="" />
 
       <div class="enviar">
-        <button class="cta" type="submit" id="enviar"><span>Enviar pedido</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+        <button class="cta" type="submit" id="enviar"><span>Enviar pedido</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
         <p class="estado" id="estado" role="status" aria-live="polite" tabindex="-1"></p>
       </div>
       <p class="nota">Usamos estes dados apenas para responder ao seu pedido e guardamo-los até 2 anos. Se escolher o email, enviamos-lhe uma confirmação. <a href="/privacidade/">Política de Privacidade</a>.</p>
@@ -48,7 +48,7 @@ import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto
 
     <aside class="ficha-p" aria-label="O seu pedido, como chega à Pongu">
       <p class="fp-cab">Assim chega à Pongu <span id="faltam" hidden></span></p>
-      <div class="fp">
+      <div class="fp comanda">
         <p class="fp-quem" data-f="quem" data-vazio>O seu negócio</p>
         <p class="fp-meta" data-f="meta" data-vazio>tipo · zona · prazo</p>
         <dl>
@@ -71,65 +71,62 @@ import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto
   .contacto { display:grid; grid-template-columns:minmax(0,1fr); gap:48px; padding-bottom:128px; }
   @media (min-width:960px) { .contacto { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:64px; align-items:start; } .ficha-p { position:sticky; top:96px; } }
 
-  /* a frase: letra grande em Fraunces; os campos são espaços sublinhados dentro do texto */
+  /* a frase: letra grande; os campos são espaços sublinhados dentro do texto */
   .frase-f { display:grid; gap:24px; }
-  .linha { margin:0; font-family:var(--serif); font-size:clamp(26px,3.4vw,40px); line-height:1.5; letter-spacing:-.01em; }
+  .linha { margin:0; font-size:clamp(26px,3.4vw,36px); line-height:1.5; letter-spacing:-.015em; }
   .linha.pequena { font-size:var(--tx-l); margin-top:16px; }
-  .frase-f input:not([type=checkbox]), .frase-f select { font:inherit; color:var(--lav-t); background:transparent; border:0; border-bottom:2px dashed var(--borda); border-radius:0; padding:0 4px; min-height:var(--toque); max-width:100%; field-sizing:content; min-width:4ch; transition:border-color .16s ease, background-color .16s ease; }
-  .frase-f select { -webkit-appearance:none; appearance:none; cursor:pointer; padding-right:24px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B4FB8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat; }
-  .frase-f select:invalid { color:var(--borda); font-style:italic; }
-  .frase-f input::placeholder { color:var(--borda); font-style:italic; }
-  .frase-f :is(input, select):focus { outline:none; border-bottom-style:solid; border-color:var(--lav-t); background-color:var(--lav-claro); }
-  .frase-f :is(input, select):user-invalid { border-color:var(--ot); }
-  /* preenchido: deixa de ser tracejado, fica sublinhado a marcador */
-  .frase-f input:not([type=checkbox]):not(:placeholder-shown) { border-bottom-color:transparent; background:linear-gradient(transparent 72%, var(--lav) 72% 94%, transparent 94%); }
-  .frase-f select:valid { border-bottom-color:transparent; background:linear-gradient(transparent 72%, var(--lav) 72% 94%, transparent 94%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B4FB8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat; }
-  #f-origem:has(option[value='']:checked) { color:var(--borda); font-style:italic; }
-  .opc { font-family:var(--font); font-size:var(--tx-s); color:var(--meio); }
+  .frase-f input:not([type=checkbox]), .frase-f select { font:inherit; color:var(--k); background:transparent; border:0; border-bottom:1.5px solid var(--muted); border-radius:0; padding:0 4px; min-height:var(--toque); max-width:100%; field-sizing:content; min-width:4ch; transition:border-color .16s ease; }
+  .frase-f select { -webkit-appearance:none; appearance:none; cursor:pointer; padding-right:24px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1A17' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat; }
+  .frase-f select:invalid { color:var(--meio); }
+  .frase-f input::placeholder { color:var(--meio); }
+  .frase-f :is(input, select):focus { outline:none; border-bottom:2px solid var(--k); }
+  .frase-f :is(input, select):user-invalid { border-color:var(--acento); }
+  /* preenchido: o sublinhado fica a tinta */
+  .frase-f input:not([type=checkbox]):not(:placeholder-shown), .frase-f select:valid { border-bottom-color:var(--k); }
+  #f-origem:has(X; }
+  .opc { font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); letter-spacing:0; }
 
   /* áreas: fichas de escolher, várias */
   .areas { border:0; padding:0; margin:0; min-width:0; }
   .areas legend { padding:0; margin-bottom:12px; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; font-family:var(--font); font-size:var(--tx-s); line-height:1.3; letter-spacing:0; }
-  .chip { position:relative; display:inline-flex; align-items:center; min-height:var(--toque); padding:8px 16px; border-radius:var(--r-pilula); background:var(--folha); border:1px solid var(--line); box-shadow:var(--camadas), var(--brilho); cursor:pointer; transition:background-color .16s ease, color .16s ease, transform .16s var(--e); }
+  .chip { position:relative; display:inline-flex; align-items:center; min-height:var(--toque); padding:8px 16px; border-radius:var(--r-c); background:var(--folha); border:1px solid var(--line); cursor:pointer; transition:background-color .16s ease, color .16s ease; }
   .chip input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
-  .chip:has(:checked) { background:var(--k); color:var(--c); border-color:var(--k); }
+  .chip:has(:checked) { background:var(--k); color:var(--folha); border-color:var(--k); }
   .chip:has(:checked) span::before { content:'✓ '; }
-  .chip:has(:focus-visible) { outline:2px solid var(--lav-t); outline-offset:2px; }
-  .chip:active { transform:scale(.97); }
-  @media (prefers-reduced-motion: reduce) { .chip:active { transform:none; } }
+  .chip:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; }
 
-  .mais summary { cursor:pointer; list-style:none; font-family:var(--serif); font-style:italic; font-size:var(--tx-l); color:var(--meio); min-height:var(--toque); display:flex; align-items:center; gap:8px; }
+  .mais summary { cursor:pointer; list-style:none; font-size:var(--tx-l); color:var(--meio); min-height:var(--toque); display:flex; align-items:center; gap:8px; }
   .mais summary::-webkit-details-marker { display:none; }
-  .mais summary::before { content:'+'; font-style:normal; color:var(--ot); transition:rotate .25s var(--e); }
+  .mais summary::before { content:'+'; color:var(--acento); transition:rotate .25s var(--e); }
   .mais[open] summary::before { rotate:45deg; }
-  .mais textarea { width:100%; margin-top:16px; font:inherit; font-size:var(--tx); padding:0 16px; border-radius:var(--r-m); border:1px solid var(--line); background:var(--folha) var(--pauta); line-height:32px; resize:vertical; }
-  .mais textarea:focus { outline:2px solid var(--lav-t); outline-offset:2px; }
+  .mais textarea { width:100%; margin-top:16px; font:inherit; font-size:var(--tx); padding:12px 16px; border-radius:var(--r-c); border:1px solid var(--muted); background:var(--folha); line-height:1.5; resize:vertical; }
+  .mais textarea:focus { outline:2px solid var(--k); outline-offset:2px; }
 
   .enviar { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin-top:8px; }
   .estado { margin:0; font-size:var(--tx-s); color:var(--meio); }
-  .estado.erro { color:var(--ot); }
+  .estado.erro { color:var(--acento); }
   .nota { font-size:var(--tx-xs); color:var(--meio); margin:0; max-width:40em; }
   .nota a { color:inherit; display:inline-block; padding-block:12px; }
   .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .aviso { display:none; margin:0; font-size:var(--tx-l); padding:16px 20px; border-radius:var(--r-l); background:var(--folha); box-shadow:var(--camadas); }
+  .aviso { display:none; margin:0; font-size:var(--tx-l); padding:16px 20px; border-radius:var(--r-p); background:var(--folha); border:1px solid var(--line); box-shadow:var(--sombra-papel); }
   .aviso:target, .aviso.ver { display:block; }
 
-  /* ficha ao lado: o que chega ao inbox, a encher-se */
-  .fp-cab { margin:0 0 12px; font-size:var(--tx-s); color:var(--meio); display:flex; justify-content:space-between; gap:12px; }
-  #faltam { color:var(--ot); font-weight:500; }
-  .fp { background:var(--folha); border:1px solid rgb(255 255 255/.8); border-radius:var(--r-l); padding:24px; box-shadow:var(--camadas-alto), var(--brilho); transition:box-shadow .3s var(--e); }
-  .fp-quem { margin:0; font-family:var(--serif); font-size:var(--tx-xl); line-height:1.2; }
-  .fp-meta { margin:4px 0 16px; color:var(--meio); font-size:var(--tx-s); }
+  /* ficha ao lado: a comanda do que chega à Pongu, a encher-se */
+  .fp-cab { margin:0 0 12px; font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); display:flex; justify-content:space-between; gap:12px; }
+  #faltam { color:var(--acento); font-weight:500; }
+  .fp { padding:24px; transition:box-shadow .3s var(--e); }
+  .fp-quem { margin:0; font-size:var(--tx-xl); font-weight:500; line-height:1.2; }
+  .fp-meta { margin:4px 0 16px; color:var(--meio); font-family:var(--mono); font-size:var(--tx-xs); }
   .fp dl { margin:0; display:grid; }
   .fp dl div { display:grid; grid-template-columns:112px minmax(0,1fr); gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:var(--tx-s); }
   .fp dl div[hidden] { display:none; }
-  .fp dt { color:var(--meio); }
+  .fp dt { color:var(--meio); font-family:var(--mono); font-size:var(--tx-xs); line-height:24px; }
   .fp dd { margin:0; overflow-wrap:anywhere; }
-  .fp [data-vazio] { color:var(--borda); font-style:italic; }
+  .fp [data-vazio] { color:var(--meio); }
   @media (prefers-reduced-motion: no-preference) { .fp .acabou { animation:escreve .6s var(--e) both; } }
   @keyframes escreve { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
   .depois { margin:24px 0 0; padding-left:1.25em; display:grid; gap:8px; font-size:var(--tx-s); color:var(--meio); }
-  .ficha-p.pronta .fp { box-shadow:var(--camadas-alto), 0 0 0 3px var(--verde); }
+  .ficha-p.pronta .fp { box-shadow:var(--sombra-papel), 0 0 0 2px var(--verde); }
   @media (max-width:959px) { .linha { font-size:clamp(24px,6.4vw,32px); } }
 </style>

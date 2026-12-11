@@ -19,11 +19,11 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Cada secção tem forma própria (capas numeradas, blocos de cor, cartões a deslizar); nunca três secções seguidas com a mesma estrutura. O telemóvel tem composição própria, não a do computador empilhada.**
   Porquê: no telemóvel tudo ficava na mesma coluna e parecia a mesma coisa.
   <!-- 2026-12-10: "tá tudo parece que é a mesma coisa... no mobile tá tudo encaixado na mesma coluna" -->
-- **Estilo "caderno de campo" (dez 2026): papel `#F3EEE3`, tinta `#1E1B2E`, marcador lavanda `#C9C3F5`, pêssego `#F5B48C`. Títulos e notas à mão em Fraunces, texto em IBM Plex Sans. O laranja `#FF5A1F` fica só no ponto da lente do logótipo.**
-  Porquê: o Vicente escolheu a direção "Caderno de campo" e aprovou o protótipo ("adorei esse design").
-  <!-- 2026-12-11 -->
-- **O pêssego pode ocupar áreas grandes, no máximo um bloco por página, com texto escuro por cima.**
-  Porquê: herdado da regra do laranja; tinta sobre pêssego dá 9,4:1.
+- **Estilo "Comanda e caneta" (dez 2026): o papel do restaurante. Fundo `#F6F3EC`, papel elevado `#FFFDF8`, tinta `#1B1A17`, secundário `#5A564D`, muted `#8A857A` (só texto grande e linhas). Um só acento: vermelho caneta `#C8321E` (4,8:1 sobre o fundo, serve para texto). Verde `#2F6B3A` só para "corrigido". O laranja `#FF5A1F` fica só no ponto da lente do logótipo.**
+  Porquê: o site parecia um template (manchas, grão, vidro). Agora tem um mundo: bloco de comandas, talão, ementa impressa e a caneta vermelha que corrige.
+- **A assinatura (círculo, risco, visto a caneta vermelha, em SVG inline, desenhado com stroke-dashoffset) só aparece onde a Pongu corrige algo.** Nunca como enfeite.
+- **Letra: IBM Plex Sans em texto e títulos (peso 500), IBM Plex Mono em rótulos, números, metadados e talões, Caveat só nas notas à mão dentro das correções. Sem itálico decorativo. Sem sombras em camadas, sem gradientes, sem vidro: uma sombra pequena e neutra só nos objetos de papel.**
+- **Secções sem caixas: separadas por espaço e linhas finas. Cartões e papel com raio 4px, controlos 8px, nada em pílula. A comanda (ficha do início e do contacto) não tem rotação: o Vicente pediu que não ficasse torta.**
 - **Medidas (letra, espaço, raios, sombras, logótipo): seguir `design/medidas.md`, sempre pelos tokens de `:root`.**
   Porquê: o Vicente pediu "coerência no site todo, como regrinha".
   <!-- 2026-12-11: "faça uma teoria de como tudo se mede" -->

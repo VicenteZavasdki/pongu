@@ -56,7 +56,7 @@ const perguntas = [
       <p>Não precisa de saber onde está o problema. Procuramo-lo consigo.</p>
     </div>
   </section>
-  <section class="wrap split bloco-escuro moldura escura">
+  <section class="wrap split bloco-escuro">
     <h2>Antes de começar</h2>
     <p class="lead destaque">Antes de qualquer intervenção, sabe o que será feito, quanto custa, quanto tempo demora e onde termina o trabalho.</p>
   </section>
@@ -73,23 +73,22 @@ const perguntas = [
 <style>
   /* Primeira conversa: linha do tempo no telemóvel, três colunas no computador. */
   .conversa { padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
-  .conversa h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; line-height:1.02; letter-spacing:-.025em; margin:0 0 32px; }
-  .conversa ol { list-style:none; margin:0; padding:0 0 0 24px; border-left:2px solid var(--o); display:grid; gap:32px; }
+  .conversa h2 { font-size:clamp(28px,3.4vw,40px); margin:0 0 32px; }
+  .conversa ol { list-style:none; margin:0; padding:0 0 0 24px; border-left:1px solid var(--muted); display:grid; gap:32px; }
   .conversa li { position:relative; }
   .conversa li::before { content:''; position:absolute; left:-31px; top:8px; width:12px; height:12px; border-radius:50%; background:var(--k); }
-  .conversa h3 { margin:0 0 8px; font-size:var(--tx-xl); font-weight:550; }
+  .conversa h3 { margin:0 0 8px; font-size:var(--tx-xl); }
   .conversa p { margin:0; max-width:30em; }
-  @media (min-width:900px) { .conversa ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px; border-left:0; padding:32px 0 0; border-top:2px solid var(--o); } .conversa li::before { left:0; top:-39px; } }
+  @media (min-width:900px) { .conversa ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px; border-left:0; padding:32px 0 0; border-top:1px solid var(--muted); } .conversa li::before { left:0; top:-39px; } }
   .itens { list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
-  .itens li { margin:0; padding:8px 16px; border:1px solid var(--line); border-radius:99px; }
+  .itens li { margin:0; padding:8px 16px; border:1px solid var(--line); border-radius:var(--r-c); background:var(--folha); }
   .seguinte { padding-top:32px; padding-bottom:32px; }
   .seguinte p { margin:0; max-width:44em; }
   .processo .etiqueta { margin:8px 0 4px; }
-  /* o que recebe: folha pautada com caixas, como uma lista de caderno */
-  .recebe { list-style:none; margin:0 0 8px; padding:0 20px; background:var(--folha) var(--pauta); border:1px solid var(--line); border-radius:var(--r-m); box-shadow:var(--camadas); max-width:32em; }
-  .recebe li { min-height:32px; line-height:32px; padding-left:28px; position:relative; color:var(--k); font-size:var(--tx-s); }
+  /* o que recebe: checklist simples com caixas de 16px */
+  .recebe { list-style:none; margin:0 0 8px; padding:0; max-width:32em; }
+  .recebe li { padding:4px 0 4px 28px; position:relative; color:var(--k); font-size:var(--tx-s); line-height:1.5; }
   .recebe li::before { content:''; position:absolute; left:0; top:8px; width:16px; height:16px; border:1.5px solid var(--k); border-radius:4px; }
   .processo .nota { color:var(--k); font-weight:500; margin-top:8px; }
   .destaque { color:var(--k); font-weight:500; }
-  .bloco-escuro .destaque { color:var(--c); }
 </style>

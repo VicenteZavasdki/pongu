@@ -4,7 +4,6 @@ import { email } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import '../styles/global.css';
-import fraunces from '../assets/fonts/fraunces.woff2?url';
 const { title, migalha = title.replace(/ — Pongu$/, ''), description, noindex = false, inicio = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/pongu-og.png?v=4', Astro.site).href;
@@ -47,12 +46,11 @@ Astro.csp?.insertScriptHash(`sha256-${hashCsp('sha256').update(especulacao).dige
   <script type="speculationrules" is:inline set:html={especulacao} />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
-  <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
   <title>{title}</title>
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
-  <meta name="theme-color" content="#F3EEE3" />
+  <meta name="theme-color" content="#F6F3EC" />
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
   <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />

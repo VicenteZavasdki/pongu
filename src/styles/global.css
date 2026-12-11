@@ -1,28 +1,23 @@
-/* Caderno de campo (dez 2026). Fraunces (títulos, notas à mão) e IBM Plex Sans (texto), ambas OFL, só latim. O Vite dá-lhes nome com hash: cache de um ano. */
-@font-face { font-family:Fraunces; src:url('../assets/fonts/fraunces.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
-@font-face { font-family:Fraunces; src:url('../assets/fonts/fraunces-italic.woff2') format('woff2'); font-style:italic; font-weight:100 900; font-display:swap; }
+/* Comanda e caneta (dez 2026). IBM Plex Sans (texto e títulos), IBM Plex Mono (rótulos, números, talões) e Caveat (notas à mão, só nas correções), todas OFL, só latim. O Vite dá-lhes nome com hash: cache de um ano. */
 @font-face { font-family:Plex; src:url('../assets/fonts/plex-sans.woff2') format('woff2'); font-weight:100 700; font-display:swap; }
+@font-face { font-family:PlexMono; src:url('../assets/fonts/plex-mono-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:PlexMono; src:url('../assets/fonts/plex-mono-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
+@font-face { font-family:Caveat; src:url('../assets/fonts/caveat-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
 html { font-synthesis:none; }
-/* Paleta: papel creme, tinta ardósia, marcador lavanda, pêssego. --o = pêssego (áreas grandes, texto escuro por cima); --ot = pêssego escuro para texto. */
-:root { --k:#1E1B2E; --o:#F5B48C; --ot:#9A4016; --c:#F3EEE3; --folha:#FBF8F1; --meio:#55506A; --lav:#C9C3F5; --lav-claro:#ECE8FB; --lav-t:#5B4FB8;
-  --e:cubic-bezier(.22,1,.36,1); --line:rgb(30 27 46/.13); --cinza:#E9E3D6; --borda:#8a8499; --contorno:rgb(30 27 46/.4); --suave:rgba(30,27,46,.68);
-  --veu:rgb(30 27 46/.06); --veu-2:rgb(30 27 46/.08); --veu-3:rgb(30 27 46/.1); --verde:#2f6b3a; --claro:#C9C4D6; --linha-escura:rgb(243 238 227/.18);
-  --sombra-cartao:0 1px 2px rgb(30 27 46/.05), 0 16px 40px -12px rgb(30 27 46/.16); --sombra-pilula:0 1px 2px rgb(30 27 46/.14); --sombra-texto:0 1px 2px rgb(0 0 0/.4);
-  --pauta:repeating-linear-gradient(transparent 0 31px, rgb(91 79 184/.12) 31px 32px);
+/* Papel e caneta: fundo, papel elevado, tinta, secundário, muted, linhas. Um só acento, o vermelho caneta (4,8:1 sobre o fundo; só texto e traços). Verde só para "corrigido". */
+:root { --c:#F6F3EC; --folha:#FFFDF8; --k:#1B1A17; --meio:#5A564D; --muted:#8A857A; --line:rgb(27 26 23/.10);
+  --acento:#C8321E; --verde:#2F6B3A; --tinta-hover:#33312C;
+  --e:cubic-bezier(.2,.7,.2,1);
+  --sombra-papel:0 1px 2px rgb(0 0 0/.06), 0 8px 24px -12px rgb(0 0 0/.18);
   --foto-1:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%);
   --foto-2:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%);
   --foto-3:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%);
-  /* sombras em camadas: cada uma dobra a anterior, dá profundidade suave (técnica "layered shadows") */
-  --camadas:0 1px 1px rgb(30 27 46/.05), 0 2px 2px rgb(30 27 46/.05), 0 4px 4px rgb(30 27 46/.05), 0 8px 8px rgb(30 27 46/.05), 0 16px 16px rgb(30 27 46/.05);
-  --camadas-alto:0 1px 1px rgb(30 27 46/.04), 0 2px 2px rgb(30 27 46/.04), 0 4px 4px rgb(30 27 46/.04), 0 8px 8px rgb(30 27 46/.04), 0 16px 16px rgb(30 27 46/.04), 0 32px 32px rgb(30 27 46/.04), 0 64px 64px rgb(30 27 46/.04);
-  --brilho:inset 0 1px 0 rgb(255 255 255/.7);
-  --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
-  /* Medidas (design/medidas.md): letra em 5 degraus + títulos fluidos; espaço em múltiplos de 4; raios concêntricos. */
-  --tx-xs:14px; --tx-s:16px; --tx:19px; --tx-l:23px; --tx-xl:28px; --tx-h2:clamp(32px,5vw,56px); --tx-h1:clamp(44px,6vw,96px);
-  --r-s:8px; --r-m:12px; --r-l:20px; --r-xl:32px; --r-pilula:99px;
+  /* Medidas (design/medidas.md): letra em 5 degraus + títulos fluidos; espaço em múltiplos de 4; controlos 8px, papel 4px. */
+  --tx-xs:14px; --tx-s:16px; --tx:19px; --tx-l:23px; --tx-xl:28px; --tx-h2:clamp(32px,4.4vw,44px); --tx-h1:clamp(44px,6vw,72px);
+  --r-c:8px; --r-p:4px;
   --logo:24px; --toque:44px; --largura:1248px;
-  --font:Plex,system-ui,sans-serif; --serif:Fraunces,Georgia,serif;
-  --t1:clamp(44px,8vw,88px); --t2:clamp(32px,5vw,52px); --t3:21px; --t4:16px; }
+  --font:Plex,system-ui,sans-serif; --mono:PlexMono,ui-monospace,monospace; --mao:Caveat,cursive;
+  --t1:clamp(44px,8vw,72px); --t2:clamp(32px,5vw,44px); --t3:21px; --t4:16px; }
 *,*::before,*::after { box-sizing:border-box; }
 html { overflow-x:clip; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
 /* toque: sem espera de duplo toque, sem selecionar o texto dos botões */
@@ -30,124 +25,83 @@ button, a, label, [role=button] { touch-action:manipulation; }
 button, .cta { -webkit-user-select:none; user-select:none; }
 html { scroll-behavior:smooth; }
 body { margin:0; overflow-x:clip; font-family:var(--font); font-size:var(--tx); font-weight:400; color:var(--k); background:var(--c); line-height:1.6; -webkit-font-smoothing:antialiased; }
-h1,h2 { font-family:var(--serif); }
-h1,h2,h3 { font-weight:500; letter-spacing:-.02em; line-height:1.05; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0; }
+h1,h2,h3 { font-weight:500; letter-spacing:-.01em; line-height:1.1; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0; }
+h1 { letter-spacing:-.03em; line-height:1.02; }
+h2 { letter-spacing:-.02em; line-height:1.08; }
 p { text-wrap:pretty; }
 a { color:inherit; }
 .wrap { max-width:1248px; margin:0 auto; padding:0 24px; }
-:focus-visible { outline:3px solid var(--ot); outline-offset:3px; }
+:focus-visible { outline:3px solid var(--acento); outline-offset:3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
-  html { scroll-behavior:auto; }
-  .cta::before, .cta svg, .cta, .faq summary::after { transition-property:color, background-color, opacity !important; } }
+  html { scroll-behavior:auto; } }
 @media (prefers-reduced-motion: reduce) { ::details-content { transition:none !important; } }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.top .wrap { display:flex; align-items:center; justify-content:space-between; height:88px; }
 .top img { height:var(--logo); width:auto; display:block; }
-.top a:first-child { display:block; padding-block:12px; }
-.foot { border-top:1px solid var(--line); padding:40px 0 0; overflow:hidden; font-size:var(--t4); color:var(--suave); }
-.foot .wrap { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; }
-.foot nav { display:flex; flex-wrap:wrap; gap:8px 20px; }
-.foot a { text-decoration:none; display:inline-block; padding-block:12px; } .foot a:hover { color:var(--k); }
+.foot { border-top:1px solid var(--line); padding:64px 0 32px; font-size:var(--t4); color:var(--meio); }
+.foot a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; } .foot a:hover { color:var(--k); }
 
-/* partilhado entre secções */
+/* partilhado entre secções: espaço e linhas finas, sem caixas */
 section[id], section[aria-labelledby] { scroll-margin-top:96px; }
-.split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
-.faixa + .split, .cab + .split { border-top:0; }
-.split h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; line-height:1.02; letter-spacing:-.025em; }
-/* Blocos de cor a toda a largura: no máximo um laranja por página (DESIGN.md). */
-.bloco-laranja, .bloco-escuro { grid-template-columns:1fr; gap:24px; border-top:0; padding-top:80px; padding-bottom:80px; margin-block:48px; }
-/* os blocos usam as molduras: .bloco-laranja = pêssego, .bloco-escuro = violeta (ver .moldura) */
-.bloco-laranja h2, .bloco-escuro h2 { font-size:clamp(40px,6vw,88px); font-weight:600; line-height:.98; }
+.split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:64px; padding-bottom:64px; border-top:1px solid var(--line); }
+.cab + .split { border-top:0; }
+.split h2 { font-size:clamp(28px,3.4vw,40px); }
+/* Faixa de papel elevado com linha fina (substitui os blocos de cor). */
+.bloco-laranja, .bloco-escuro { grid-template-columns:1fr; gap:24px; padding:64px clamp(24px,5vw,64px); margin-block:64px; width:min(1200px, calc(100% - 24px)); max-width:none; background:var(--folha); border:1px solid var(--line); border-radius:var(--r-p); box-shadow:var(--sombra-papel); }
+.bloco-laranja h2, .bloco-escuro h2 { font-size:var(--tx-h2); }
 .bloco-laranja .lead, .bloco-escuro .lead { color:inherit; }
 .bloco-laranja + *, .bloco-escuro + * { border-top:0; }
-@media (max-width:900px) { .bloco-laranja, .bloco-escuro { padding-top:64px; padding-bottom:64px; margin-inline:12px; } }
-h3 { font-size:var(--t3); line-height:1.4; }
+h3 { font-size:var(--t3); line-height:1.4; letter-spacing:0; }
 .lead { margin:0; font-size:var(--t3); max-width:34em; }
-/* botão que enche de tinta */
-.cta { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; gap:12px; height:48px; padding:0 8px 0 22px; border:1px solid rgb(30 27 46/.12); border-radius:99px; background:var(--folha); box-shadow:var(--camadas), var(--brilho); text-decoration:none; font-weight:600; font-size:var(--tx-s); white-space:nowrap; }
-.cta::before { content:''; position:absolute; z-index:-1; right:8px; top:5px; width:32px; height:32px; border-radius:50%; background:var(--k); transform:scale(0); transition:transform .25s var(--e); }
-.cta i { width:32px; height:32px; border-radius:50%; background:var(--o); color:var(--k); display:grid; place-items:center; }
+/* botão: tinta com seta; hover só muda a cor de fundo */
+.cta { display:inline-flex; align-items:center; gap:12px; height:48px; padding:0 20px; border:0; border-radius:var(--r-c); background:var(--k); color:var(--folha); text-decoration:none; font:inherit; font-weight:500; font-size:var(--tx-s); white-space:nowrap; cursor:pointer; transition:background-color .2s var(--e); }
+.cta i { display:grid; place-items:center; }
 .cta svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-@media (hover:hover) and (pointer:fine) { .cta:hover { color:var(--c); } .cta:hover::before { transform:scale(16); } }
-.cta:focus-visible { color:var(--c); }
-.cta:focus-visible::before { transform:scale(16); }
-@media (max-width: 760px) { .split { grid-template-columns:1fr; } }
-/* saída mais curta que a entrada */
-@media (hover:hover) and (pointer:fine) { .cta:hover::before { transition-duration:.3s; } }
-/* seta acertada a olho dentro do círculo */
-.cta svg { translate:-.5px .5px; }
-/* rodapé: alvos de toque de 44px */
-.foot a { display:inline-flex; align-items:center; min-height:44px; }
-
-/* botão secundário: contorno, sem disco */
-.cta.sec { padding:0 20px; }
-.cta.sec::before, .cta.sec i { display:none; }
-@media (hover:hover) and (pointer:fine) { .cta.sec:hover { color:var(--k); border-color:var(--k); } }
-.cta.sec:focus-visible { color:var(--k); }
+@media (hover:hover) and (pointer:fine) { .cta:hover { background:var(--tinta-hover); } }
+.cta:focus-visible { background:var(--tinta-hover); }
+@media (max-width: 760px) { .split { grid-template-columns:1fr; padding-top:48px; padding-bottom:48px; } }
+/* botão secundário: link sublinhado */
+.cta.sec { height:auto; min-height:44px; padding:0; background:none; color:var(--k); text-decoration:underline; text-decoration-color:var(--acento); text-decoration-thickness:1.5px; text-underline-offset:5px; }
+.cta.sec i { display:none; }
 /* link textual */
-.link { font-weight:500; text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:5px; display:inline-block; padding-block:12px; }
+.link { font-weight:500; text-decoration:underline; text-decoration-color:var(--acento); text-decoration-thickness:1.5px; text-underline-offset:5px; display:inline-block; padding-block:12px; }
 .link:hover { text-decoration-color:var(--k); }
-/* etiqueta pequena */
-.etiqueta { display:inline-block; font-size:var(--tx-xs); font-weight:500; color:var(--meio); margin:0 0 12px; }
-.casos dt.etiqueta::before { display:none; }
-.etiqueta::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--o); margin-right:8px; vertical-align:2px; }
+/* rótulo pequeno */
+.etiqueta { display:inline-block; font-family:var(--mono); font-size:var(--tx-xs); font-weight:400; color:var(--meio); margin:0 0 12px; }
 /* processo numerado */
 .processo { list-style:none; margin:0; padding:0; counter-reset:p; }
 .processo > li { counter-increment:p; display:grid; grid-template-columns:80px 1fr; gap:0 16px; padding:24px 0; border-top:1px solid var(--line); }
-.processo > li::before { content:counter(p, decimal-leading-zero); color:var(--ot); font-family:var(--serif); font-style:italic; font-size:44px; font-weight:400; line-height:.9; letter-spacing:-.04em; grid-row:span 3; }
-@media (max-width:600px) { .processo > li { grid-template-columns:56px 1fr; } .processo > li::before { font-size:32px; } }
-.processo h3 { font-size:var(--tx-l); font-weight:550; margin:0 0 8px; }
+.processo > li::before { content:counter(p, decimal-leading-zero); color:var(--muted); font-family:var(--mono); font-size:28px; font-weight:400; line-height:1.2; grid-row:span 3; }
+@media (max-width:600px) { .processo > li { grid-template-columns:56px 1fr; } .processo > li::before { font-size:24px; } }
+.processo h3 { font-size:var(--tx-l); font-weight:500; margin:0 0 8px; }
 .processo p { margin:0 0 8px; color:var(--meio); }
 /* perguntas */
 .faq details { border-bottom:1px solid var(--line); }
 .faq summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:500; display:flex; justify-content:space-between; gap:16px; min-height:44px; }
 .faq summary::-webkit-details-marker { display:none; }
-.faq summary::after { content:'+'; color:var(--ot); font-size:var(--tx); line-height:1; transition:rotate .25s var(--e); }
+.faq summary::after { content:'+'; color:var(--acento); font-size:var(--tx); line-height:1; transition:rotate .25s var(--e); }
 .faq details[open] summary::after { rotate:45deg; }
-.faq details[open] p { animation:faq-abre .25s var(--e); }
+@media (prefers-reduced-motion: no-preference) { .faq details[open] p { animation:faq-abre .25s var(--e); } }
 @keyframes faq-abre { from { opacity:0; transform:translateY(-4px); } }
 .faq p { margin:0 0 20px; max-width:36em; color:var(--meio); }
-/* botões: resposta ao toque e seta que aponta o caminho */
-.cta { transition:color .25s var(--e), border-color .25s ease, transform .16s var(--e), box-shadow .25s var(--e); }
-@media (hover:hover) and (pointer:fine) { .cta:hover { box-shadow:var(--camadas-alto), var(--brilho); } }
-@media (hover:hover) and (pointer:fine) { .cta:hover { transition-duration:.3s, .3s, .16s; } }
-.cta:active { transform:scale(.97); }
-.cta svg { transition:transform .2s var(--e); }
-.link { transition:text-decoration-color .16s ease, text-underline-offset .2s var(--e); }
-@media (hover:hover) and (pointer:fine) {
-  .cta:hover svg { transform:translate(2px,-2px); }
-  .link:hover { text-underline-offset:8px; }
-}
-@media (prefers-reduced-motion: reduce) { .cta:active { transform:none; } }
-
-/* .top: posição e camada em Cabecalho.astro */
+.link { transition:text-decoration-color .16s ease; }
 
 /* Transição entre páginas, só CSS (browsers sem suporte ignoram) */
 @view-transition { navigation:auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation:none; } }
 
-/* Caderno: marcador lavanda e nota à mão, reutilizáveis */
-mark, .marca { background:linear-gradient(transparent 64%, var(--lav) 64% 90%, transparent 90%); color:inherit; padding:0 .04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
-.nota-mao { font-family:var(--serif); font-style:italic; color:var(--ot); }
+/* Comanda: o papel do restaurante. Borda de cima picotada (círculos com a cor do fundo), cabeçalho em mono, linhas finas. Usada na ficha do início e na ficha do contacto. */
+.comanda { position:relative; background:var(--folha); border:1px solid var(--line); border-radius:var(--r-p); box-shadow:var(--sombra-papel); }
+.comanda::before { content:''; position:absolute; left:-1px; right:-1px; top:-1px; height:8px; background:radial-gradient(circle at 8px 0, var(--c) 0 4px, transparent 4.5px) 0 0/16px 8px repeat-x; pointer-events:none; }
+.comanda-cab { display:flex; justify-content:space-between; gap:12px; margin:0; padding:8px 0 12px; border-bottom:1px dashed var(--line); font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); }
+/* traço de caneta vermelho: SVG inline, desenha-se com stroke-dashoffset (pathLength=1) */
+.pen { fill:none; stroke:var(--acento); stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:0; }
+/* link dentro de uma frase: sem padding (a regra de toque de 44px isenta links em texto corrido, WCAG 2.5.8) */
+p > .link, li > .link { display:inline; padding-block:0; }
 
-/* Molduras (caderno): cantos de 32px, gradiente com grão, sombras em camadas. .moldura clara, .moldura.escura violeta, .moldura.pessego. */
-.moldura { border-radius:var(--r-xl); border:1px solid rgb(255 255 255/.7); box-shadow:var(--camadas-alto), var(--brilho); padding-inline:clamp(24px,5vw,72px);
-  background:var(--grao), radial-gradient(55% 70% at 12% 85%, rgb(185 176 245/1), transparent 70%), radial-gradient(40% 55% at 88% 12%, rgb(245 170 125/.85), transparent 70%), radial-gradient(50% 60% at 60% 60%, rgb(251 248 241/.9), transparent 75%), linear-gradient(160deg, #F7F1E6, #EDE7F7);
-  background-blend-mode:soft-light, normal, normal, normal, normal; }
-.moldura.escura { color:var(--c); border-color:rgb(255 255 255/.1); box-shadow:var(--camadas-alto), inset 0 1px 0 rgb(255 255 255/.12);
-  background:var(--grao), radial-gradient(50% 60% at 85% 90%, rgb(245 170 125/.45), transparent 70%), radial-gradient(55% 65% at 10% 10%, rgb(140 125 230/.6), transparent 70%), linear-gradient(160deg, #2E2760, #1E1B3A);
-  background-blend-mode:soft-light, normal, normal, normal; }
-.moldura.pessego { background:var(--grao), radial-gradient(60% 70% at 90% 10%, rgb(255 214 190/.9), transparent 70%), radial-gradient(50% 60% at 10% 90%, rgb(201 195 245/.7), transparent 70%), linear-gradient(160deg, #F5B48C, #F0A57A);
-  background-blend-mode:soft-light, normal, normal, normal; }
-@media (max-width:760px) { .moldura { border-radius:24px; padding-inline:20px; } }
-@media (max-width:1272px) { .moldura:not(.wrap) { margin-inline:12px; } }
-
-/* processo como caderno: cada passo ganha um ✓ escrito quando entra no ecrã */
-.processo h3 { font-family:var(--serif); display:flex; align-items:center; gap:12px; }
-.processo h3::after { content:'✓'; font-family:var(--serif); font-style:italic; color:var(--verde); font-size:var(--tx-l); }
+/* ✓ de caneta no fim de cada passo: desenha-se quando entra no ecrã */
+.processo h3 { display:flex; align-items:center; gap:12px; }
+.processo h3::after { content:''; width:24px; height:24px; flex:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C8321E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.8c1.6 1.5 3.2 3.4 4.6 5.4 3.1-5.6 7.3-10.2 12.4-13.6'/%3E%3C/svg%3E") center/contain no-repeat; }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .processo h3::after { animation:visto linear both; animation-timeline:view(); animation-range:entry 60% cover 40%; }
 } }
-@keyframes visto { from { opacity:0; transform:scale(.4) rotate(-20deg); } }
-/* link dentro de uma frase: sem padding (a regra de toque de 44px isenta links em texto corrido, WCAG 2.5.8) */
-p > .link, li > .link { display:inline; padding-block:0; }
+@keyframes visto { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }

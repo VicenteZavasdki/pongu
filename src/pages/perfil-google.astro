@@ -78,7 +78,7 @@ const perguntas: [string, string, string?][] = [
     </div>
   </section>
 
-  <section class="wrap split bloco-laranja moldura pessego" aria-labelledby="nao">
+  <section class="wrap split bloco-laranja" aria-labelledby="nao">
     <h2 id="nao">O que não fazemos</h2>
     <ul class="nao">
       <li>Não prometemos posição no Google.</li>
@@ -104,10 +104,10 @@ const perguntas: [string, string, string?][] = [
 </Interior>
 <style>
   .vista { padding-top:16px; padding-bottom:64px; }
-  .vista h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; line-height:1.02; letter-spacing:-.025em; margin:0 0 32px; }
+  .vista h2 { font-size:clamp(28px,3.4vw,40px); margin:0 0 32px; }
   .vista ol { list-style:none; margin:0 0 24px; padding:0; display:grid; gap:0 48px; }
   .vista li { display:grid; grid-template-columns:auto 1fr; gap:16px; padding:16px 0; border-top:1px solid var(--line); align-items:baseline; }
-  .num { color:var(--ot); font-size:clamp(40px,6vw,72px); font-weight:600; line-height:.9; letter-spacing:-.04em; min-width:1.6em; font-variant-numeric:tabular-nums; }
+  .num { color:var(--muted); font-family:var(--mono); font-size:clamp(32px,4vw,48px); font-weight:400; line-height:1; min-width:1.6em; font-variant-numeric:tabular-nums; }
   .vista h3 { margin:0 0 4px; font-size:var(--tx); font-weight:550; }
   .vista p { margin:0; color:var(--meio); max-width:30em; }
   .vista .nota-g { color:var(--k); max-width:40em; }
@@ -115,7 +115,7 @@ const perguntas: [string, string, string?][] = [
   /* Falhas: cartões a deslizar no telemóvel, grelha no computador. */
   .falhas { grid-template-columns:1fr; }
   .cartoes { display:grid; gap:16px; }
-  .cartoes article { background:var(--folha); border-radius:16px; padding:24px; box-shadow:var(--sombra-cartao); }
+  .cartoes article { background:var(--folha); border:1px solid var(--line); border-radius:var(--r-p); padding:24px; box-shadow:var(--sombra-papel); }
   .cartoes h3 { font-size:var(--tx); font-weight:550; margin:0 0 16px; }
   .cartoes p:not(.etiqueta) { margin:0 0 16px; line-height:1.5; }
   .cartoes p:last-child { margin-bottom:0; }
