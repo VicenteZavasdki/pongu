@@ -3,6 +3,15 @@
 Ramo `prototipos-ausencia`. Nada vai para produção; tudo fica para revermos juntos.
 Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão tua.
 
+## Para rever quando voltares (por ordem)
+1. Decisões D1-D5: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (desbloqueia quase tudo o resto)
+2. Modelo de preço: https://claude.ai/artifact/21PVCWWqjEB3HatzCiGuF2
+3. Preview com FAQ novas + teste no perfil: https://ausencia.pongu.pages.dev/menu-digital/ e /perfil-google/
+4. Frase da marca A: https://ausencia-frase.pongu.pages.dev (B e C escritas abaixo)
+5. Folheto A6: https://claude.ai/artifact/QcKQGrM6iFq4pzo1gMMPEG · Teste avulso: https://claude.ai/artifact/PinTeoDiCpbgz9xYJqShck
+6. Formulário com campanha no link (commit ffaba56): rever o diff da API antes de aceitar.
+Nada foi para produção nem para o main. Ramos locais `prototipos-ausencia` e `ausencia-frase` (o push foi bloqueado; pede-o se quiseres).
+
 ## Lista
 - [x] 1. D1 a D4 (docs/funil/seo.md): rascunho de 2 respostas possíveis para cada decisão, num artefacto para escolheres.
 - [x] 2. Protótipo das FAQ de /menu-digital/ e /perfil-google/ com as respostas dependentes de D2-D4 (variante A), em preview.
