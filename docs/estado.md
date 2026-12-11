@@ -37,6 +37,8 @@ Atualizado a 10 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
 
 ## Próximos passos
-1. Reverificar o nível do Cloudflare Agent Readiness (a instância "Search for agents" foi apagada a 10 dez).
-2. Sem issues abertas; milestone "Novo design" fechado.
-- Adiado pelo Vicente (10 dez): falhas dos 10 restaurantes no Google Maps, visitas aos donos, modelo de preço, conselho, fase 2/3 do plano r5.
+1. PR #70 (funil) em rascunho, preview em proposta.pongu.pages.dev. Antes de pôr no ar: o Vicente testa um envio real no preview (email interno + confirmação).
+2. Vicente, fora do site: aderir à TRIAVE e confirmar que cobre Amarante; acabar o registo no Livro de Reclamações (entidade: ASAE; CAE o das Finanças).
+3. Respostas para as páginas novas (docs/funil/seo.md, D1 a D4): de quem fica o perfil e o menu; onde fica o menu e quem o edita; QR fixo; trabalho fora de Amarante. A frase da marca está provisória.
+4. Depois do merge: apagar as worktrees em .claude/worktrees/ e os ramos funil-form, funil-percurso, funil-seo; submeter o sitemap no Search Console.
+- Plano: docs/plano-funil.md. Adiado: visitas aos donos, modelo de preço (perguntas de preço na 1.ª conversa, secção 8 do plano).

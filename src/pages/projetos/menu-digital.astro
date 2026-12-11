@@ -1,5 +1,7 @@
 ---
 import Interior from '../../layouts/Interior.astro';
+import Fim from '../../components/Fim.astro';
+import Serie from '../../components/Serie.astro';
 const menu = [
   ['Entradas', [['Pão da casa com manteiga', 'Pão de forno a lenha', '2,50'], ['Azeitonas temperadas', 'Alho, orégãos e casca de laranja', '3,00'], ['Caldo verde', 'Couve, batata e rodela de chouriço', '3,50']]],
   ['Pratos', [['Frango no churrasco', 'Meio frango, batata frita e salada', '9,50'], ['Bacalhau à casa', 'Com grão, ovo e azeite', '13,00'], ['Prato vegetariano do dia', 'Pergunte à equipa', '10,00']]],
@@ -7,9 +9,10 @@ const menu = [
   ['Bebidas', [['Água 50 cl', '', '1,50'], ['Vinho da casa (copo)', 'Tinto ou branco', '2,50'], ['Café', '', '0,90']]],
 ] as const;
 ---
-<Interior title="Menu digital" seo="Exemplo de menu digital para restaurante" description="Demonstração de um menu digital para telemóvel, sem PDF, feita para um restaurante fictício. Veja como os clientes leriam o seu menu." intro="Exemplo de como um menu pode ser lido no telemóvel sem abrir um PDF.">
+<Interior title="Demonstração de menu digital" seo="Demonstração de menu digital num telemóvel" description="Exemplo de menu digital num telemóvel, com um restaurante fictício. Veja como um cliente o leria." intro="Exemplo de como um menu pode ser lido no telemóvel sem abrir um PDF.">
   <section class="wrap">
     <p class="aviso" role="note">Demonstração conceptual: restaurante fictício. Nomes, pratos e preços são inventados.</p>
+    <p class="serv">Quer isto no seu restaurante? <a class="link" href="/menu-digital/">Ver como fazemos o menu digital</a>.</p>
     <div class="ecra">
       <header class="topo">
         <p class="nome">Tasca do Exemplo</p>
@@ -30,11 +33,13 @@ const menu = [
       ))}
       <p class="rodape">Preços com IVA incluído. Informe a equipa sobre alergias.</p>
     </div>
-    <p><a class="link" href="/projetos">Voltar a Projetos</a></p>
   </section>
+  <Serie />
+  <Fim negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
   .aviso { border:1px solid var(--line); padding:12px 16px; margin:0 0 32px; font-size:var(--t4); }
+  .serv { margin:-16px 0 32px; }
   .ecra { max-width:420px; border:1px solid var(--line); padding:24px 20px; margin:0 0 32px; }
   .nome { font-size:28px; font-weight:500; letter-spacing:-.02em; margin:0; }
   .info { color:var(--meio); font-size:14px; margin:4px 0 16px; }

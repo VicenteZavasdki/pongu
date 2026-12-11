@@ -3,7 +3,7 @@
 // application/x-www-form-urlencoded / multipart (fallback sem JS; `areas` pode repetir-se).
 // Envio: Resend (RESEND_API_KEY).
 
-import { negocios, areas, RE_EMAIL } from '../../src/data/contacto.ts';
+import { negocios, areas, zonas, prazos, origens, RE_EMAIL } from '../../src/data/contacto.ts';
 
 interface Env {
   RESEND_API_KEY?: string;
@@ -16,6 +16,9 @@ const TEMPO_MINIMO_MS = 3000;
 const NEGOCIOS: Record<string, string> = Object.fromEntries(negocios.map(([v, t, d]) => [v, `${t} (${d})`]));
 const NEGOCIO_CURTO: Record<string, string> = Object.fromEntries(negocios.map(([v, t]) => [v, t]));
 const AREAS: Record<string, string> = Object.fromEntries(areas);
+const ZONAS: Record<string, string> = Object.fromEntries(zonas);
+const PRAZOS: Record<string, string> = Object.fromEntries(prazos);
+const ORIGENS: Record<string, string> = Object.fromEntries(origens);
 const MEIOS: Record<string, string> = { email: 'Email', telefone: 'Telefone' };
 
 const RE_TELEFONE = /^\+?[\d ]+$/;
@@ -43,7 +46,8 @@ const falha = (status: number, erro: Erro, campo?: string) =>
   json(status, campo ? { ok: false, erro, campo } : { ok: false, erro });
 
 interface Bruto {
-  nome: unknown; negocio: unknown; areas: unknown; meio: unknown; contacto: unknown;
+  nome: unknown; negocio: unknown; areas: unknown; zona: unknown; prazo: unknown; nomeNegocio: unknown;
+  meio: unknown; contacto: unknown; origem: unknown;
   mensagem: unknown; website: unknown; t: unknown; semJs: boolean;
 }
 
@@ -53,7 +57,8 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
     let d: Record<string, unknown>;
     try { d = await request.json(); } catch { return null; }
     if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
-    return { nome: d.nome, negocio: d.negocio, areas: d.areas, meio: d.meio, contacto: d.contacto,
+    return { nome: d.nome, negocio: d.negocio, areas: d.areas, zona: d.zona, prazo: d.prazo,
+      nomeNegocio: d.nomeNegocio, meio: d.meio, contacto: d.contacto, origem: d.origem,
       mensagem: d.mensagem, website: d.website, t: d.t, semJs: false };
   }
   if (tipo.includes('application/x-www-form-urlencoded') || tipo.includes('multipart/form-data')) {
@@ -64,18 +69,19 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
     // O formulário tem campos separados `email`/`telefone`; aceita também `contacto`.
     const contacto = s('contacto') || (meio === 'email' ? s('email') : meio === 'telefone' ? s('telefone') : undefined);
     return { nome: s('nome'), negocio: s('negocio'), areas: f.getAll('areas').filter((v) => typeof v === 'string'),
+      zona: s('zona'), prazo: s('prazo'), nomeNegocio: s('nomeNegocio'), origem: s('origem'),
       meio, contacto, mensagem: s('mensagem'), website: s('website'), t: s('t'), semJs: true };
   }
   return null;
 }
 
-interface Pedido { nome: string; negocio: string; areas: string[]; meio: string; contacto: string; mensagem: string }
+interface Pedido {
+  nome: string; negocio: string; areas: string[]; zona: string; prazo: string; nomeNegocio: string;
+  meio: string; contacto: string; origem: string; mensagem: string;
+}
 
 export function validar(b: Bruto): { campo: string } | Pedido {
   const txt = (v: unknown) => (typeof v === 'string' ? v.trim() : undefined);
-
-  const nome = txt(b.nome);
-  if (!nome || nome.length > 80) return { campo: 'nome' };
 
   const negocio = txt(b.negocio);
   if (!negocio || !Object.hasOwn(NEGOCIOS, negocio)) return { campo: 'negocio' };
@@ -85,6 +91,17 @@ export function validar(b: Bruto): { campo: string } | Pedido {
   if (escolhidas.some((a) => !a || !Object.hasOwn(AREAS, a))) return { campo: 'areas' };
   if (new Set(escolhidas).size !== escolhidas.length) return { campo: 'areas' };
   if (escolhidas.includes('nao-sei') && escolhidas.length > 1) return { campo: 'areas' };
+
+  const zona = txt(b.zona);
+  if (!zona || !Object.hasOwn(ZONAS, zona)) return { campo: 'zona' };
+  const prazo = txt(b.prazo);
+  if (!prazo || !Object.hasOwn(PRAZOS, prazo)) return { campo: 'prazo' };
+
+  const nome = txt(b.nome);
+  if (!nome || nome.length > 80) return { campo: 'nome' };
+  const opcional = (v: unknown) => (v === undefined || v === null ? '' : typeof v === 'string' ? v.trim() : undefined);
+  const nomeNegocio = opcional(b.nomeNegocio);
+  if (nomeNegocio === undefined || nomeNegocio.length > 80) return { campo: 'nomeNegocio' };
 
   const meio = txt(b.meio);
   if (!meio || !Object.hasOwn(MEIOS, meio)) return { campo: 'meio' };
@@ -97,23 +114,45 @@ export function validar(b: Bruto): { campo: string } | Pedido {
     if (!RE_TELEFONE.test(contacto) || digitos < 9 || digitos > 15) return { campo: 'contacto' };
   }
 
+  const origem = opcional(b.origem);
+  if (origem === undefined || (origem !== '' && !Object.hasOwn(ORIGENS, origem))) return { campo: 'origem' };
+
   if (b.mensagem !== undefined && b.mensagem !== null && typeof b.mensagem !== 'string') return { campo: 'mensagem' };
   const mensagem = txt(b.mensagem) ?? '';
   if (mensagem.length > 2000) return { campo: 'mensagem' };
 
-  return { nome, negocio, areas: escolhidas as string[], meio, contacto, mensagem };
+  return { nome, negocio, areas: escolhidas as string[], zona, prazo, nomeNegocio, meio, contacto, origem, mensagem };
 }
 
-function compor(p: Pedido) {
-  const linha = (s: string) => s.replace(/[\r\n\t]+/g, ' ');
-  const assunto = `Pedido de contacto — ${linha(p.nome)} (${NEGOCIO_CURTO[p.negocio]})`;
+export type Classe = 'Quente' | 'Morno' | 'Fora';
+// Zona servida: quente se há prazo, morno se só explora. Fora da zona: morno se há prazo, fora se só explora.
+export function classificar(zona: string, prazo: string): Classe {
+  if (zona !== 'outro') return prazo === 'a-explorar' ? 'Morno' : 'Quente';
+  return prazo === 'a-explorar' ? 'Fora' : 'Morno';
+}
+const PRAZO_CURTO: Record<string, string> = { ja: 'Já', 'proximos-meses': 'Próximos meses', 'a-explorar': 'A explorar' };
+const RESPOSTA: Record<Classe, string> = {
+  Quente: 'responder no mesmo dia útil',
+  Morno: 'responder no dia útil seguinte',
+  Fora: 'responder no dia útil seguinte, com o modelo para fora da zona',
+};
+const linha = (s: string) => s.replace(/[\r\n\t]+/g, ' ');
+
+export function compor(p: Pedido) {
+  const classe = classificar(p.zona, p.prazo);
+  const assunto = `[${classe}] ${NEGOCIO_CURTO[p.negocio]} · ${ZONAS[p.zona]} · ${PRAZO_CURTO[p.prazo]} · ${linha(p.nome).slice(0, 40)}`;
   const texto = [
     'Novo pedido de contacto recebido pelo site pongu.pt.',
     '',
-    `Nome: ${p.nome}`,
+    `Prioridade: ${classe} (${RESPOSTA[classe]})`,
+    `Nome: ${linha(p.nome)}`,
+    `Nome do negócio: ${linha(p.nomeNegocio) || '(não indicado)'}`,
     `Tipo de negócio: ${NEGOCIOS[p.negocio]}`,
     'Áreas de interesse:',
     ...p.areas.map((a) => `  - ${AREAS[a]}`),
+    `Onde fica: ${ZONAS[p.zona]}`,
+    `Para quando: ${PRAZOS[p.prazo]}`,
+    `Como nos conheceu: ${p.origem ? ORIGENS[p.origem] : '(não indicado)'}`,
     `Meio de contacto preferido: ${MEIOS[p.meio]}`,
     `${p.meio === 'email' ? 'Email' : 'Telefone'}: ${p.contacto}`,
     '',
@@ -122,6 +161,74 @@ function compor(p: Pedido) {
     '',
   ].join('\n');
   return { assunto, texto };
+}
+
+// Só o primeiro nome, filtrado: o nome vem de um desconhecido e a mensagem sai do domínio da Pongu.
+export function primeiroNome(nome: string): string {
+  const n = nome.trim().split(/\s+/)[0] ?? '';
+  return /^[\p{L}][\p{L}'’-]{0,29}$/u.test(n) ? n : '';
+}
+
+// Texto simples, sem telefone, mensagem nem nome do negócio: só escolhas de listas fechadas.
+export function textoConfirmacao(p: Pedido): string {
+  const n = primeiroNome(p.nome);
+  return [
+    n ? `Olá, ${n}.` : 'Olá.',
+    '',
+    'Recebemos o seu pedido de contacto feito em pongu.pt. Obrigado.',
+    '',
+    'O que acontece a seguir:',
+    '1. Respondemos normalmente no próximo dia útil, por este email.',
+    '2. Marcamos uma primeira conversa, gratuita e sem compromisso.',
+    '3. Se fizer sentido, segue uma proposta escrita.',
+    '',
+    'Guardámos estas respostas:',
+    `Negócio: ${NEGOCIO_CURTO[p.negocio]}`,
+    `A melhorar: ${p.areas.map((a) => AREAS[a]).join(' · ')}`,
+    `Zona: ${ZONAS[p.zona]}`,
+    `Prazo: ${PRAZOS[p.prazo]}`,
+    '',
+    'Quer acrescentar ou corrigir alguma coisa? Responda a este email.',
+    '',
+    'Não fez este pedido? Responda a dizer que não foi você e apagamos o pedido.',
+    '',
+    'Usamos estes dados apenas para responder ao seu pedido e guardamo-los até 2 anos. Responsável: Pongu, Amarante. Política de Privacidade: https://pongu.pt/privacidade/',
+    '',
+    'Vicente, fundador',
+    'Pongu, Amarante',
+    DESTINO,
+    '',
+  ].join('\n');
+}
+
+// Máx. 1 confirmação por endereço por hora (memória do isolate, melhor esforço): evita usar o domínio para spam a terceiros.
+const confirmacoesPorEmail = new Map<string, number>();
+function confirmacaoPermitida(email: string, agora: number): boolean {
+  const k = email.toLowerCase();
+  if (confirmacoesPorEmail.size > 5000) confirmacoesPorEmail.clear();
+  const ult = confirmacoesPorEmail.get(k);
+  if (ult !== undefined && agora - ult < 60 * 60 * 1000) return false;
+  confirmacoesPorEmail.set(k, agora);
+  return true;
+}
+
+// A falha da confirmação nunca falha o pedido: o interno já foi entregue.
+async function confirmar(r: Pedido, key: string, from: string) {
+  if (r.meio !== 'email' || /@pongu\.pt$/i.test(r.contacto) || !confirmacaoPermitida(r.contacto, Date.now())) return;
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        from: `Pongu <${from}>`, to: [r.contacto], reply_to: DESTINO,
+        subject: 'Recebemos o seu pedido', text: textoConfirmacao(r),
+        headers: { 'Auto-Submitted': 'auto-generated' },
+      }),
+    });
+    if (!res.ok) console.error('contacto: falha na confirmação', res.status);
+  } catch {
+    console.error('contacto: falha na confirmação', 'rede');
+  }
 }
 
 // Sem JS o navegador recebe um redirect para a página de contacto, em vez de JSON cru.
@@ -172,6 +279,7 @@ export const tratar: PagesFunction<Env> = async ({ request, env }) => {
         body: JSON.stringify({ from: `Site PONGU <${from}>`, to: [DESTINO], subject: assunto, text: texto, ...(replyTo && { reply_to: replyTo }) }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}`);
+      await confirmar(r, env.RESEND_API_KEY, from);
     } else {
       throw new Error('sem fornecedor de email configurado');
     }

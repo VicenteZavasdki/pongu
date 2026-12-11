@@ -1,7 +1,7 @@
 // Corre no chrome-devtools (evaluate_script com sourcePath) numa página do preview local.
 // Mede scroll horizontal em todas as páginas do sitemap a várias larguras. Devolve só o que falha.
 async () => {
-  const paginas = ['/', '/o-que-fazemos/', '/como-trabalhamos/', '/restauracao/', '/projetos/', '/projetos/menu-digital/', '/sobre/', '/contacto/', '/privacidade/', '/termos/', '/cookies/'];
+  const paginas = ['/', '/o-que-fazemos/', '/como-trabalhamos/', '/restauracao/', '/perfil-google/', '/menu-digital/', '/projetos/', '/projetos/menu-digital/', '/projetos/website-restaurante/', '/projetos/organizacao-pedidos/', '/projetos/processo-atendimento/', '/sobre/', '/contacto/', '/privacidade/', '/termos/', '/cookies/'];
   const falhas = {};
   for (const w of [360, 390, 412, 1280]) for (const p of paginas) {
     const f = document.createElement('iframe');

@@ -1,0 +1,135 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+import { faq } from '../data/conteudo';
+
+const vista: [string, string][] = [
+  ['Horário', 'Os dias e as horas normais, e os horários especiais de feriados e folgas.'],
+  ['Telefone e morada', 'Como ligar e como chegar, sem o cliente ter de procurar noutro sítio.'],
+  ['Menu', 'Os pratos e os preços, quando o restaurante os publica no Google.'],
+  ['Fotografias', 'A sala, os pratos e a fachada: o que o cliente espera encontrar.'],
+  ['Críticas e respostas', 'O que dizem os clientes e o que o restaurante responde.'],
+];
+const falhas: [string, string, string][] = [
+  ['Horário de feriado por atualizar', 'O Google mostra o horário normal num dia em que a casa está fechada.', 'Combinar quem muda o horário especial e quando.'],
+  ['Ficha que ninguém reivindicou', 'O Google ou outra pessoa criou a ficha e o restaurante nunca a tomou como sua.', 'Reivindicar e verificar, ou pedir a propriedade se estiver noutra conta.'],
+  ['Menu ou preços antigos', 'O menu no Google já não é o que se serve.', 'Um menu de referência e uma forma simples de o atualizar.'],
+  ['Críticas sem resposta', 'Quem lê vê uma queixa e nenhuma palavra do restaurante.', 'Propostas de resposta, que o dono aprova antes de saírem.'],
+  ['Nome com palavras a mais', 'Slogan, morada ou horário dentro do nome. O Google não o permite e pode suspender a ficha.', 'Usar o nome real do restaurante, como na porta.'],
+];
+const fontes: [string, string][] = [
+  ['https://support.google.com/business/answer/7091?hl=pt-PT', 'Google: como funciona a classificação local'],
+  ['https://support.google.com/business/answer/2911778?hl=pt-PT', 'Google: adicionar ou reivindicar o Perfil da Empresa'],
+  ['https://support.google.com/business/answer/3038177', 'Google: regras para representar a empresa (nome, categorias, horários)'],
+  ['https://support.google.com/business/answer/2622994', 'Google: conteúdo proibido, incluindo as regras das críticas'],
+  ['https://support.google.com/business/answer/9455840', 'Google: o editor de menu'],
+];
+const perguntas: [string, string, string?][] = [
+  ['O que é o Perfil da Empresa no Google?', 'É a ficha gratuita do Google, antes chamada Google Meu Negócio, que aparece na Pesquisa e no Maps.'],
+  ['O meu restaurante já aparece no Google sem eu ter feito nada. Posso mandar nele?', 'Sim, reivindicando a ficha. Se já estiver verificada por outra pessoa, pede-se a propriedade.'],
+  faq[0] as [string, string],
+  ['Como mudo o horário nos feriados?', 'Com um horário especial no perfil, que é diferente do horário normal. Combinamos consigo quem o altera e quando.'],
+  ['Posso pagar para aparecer em primeiro?', 'Não. O Google diz que não há como solicitar ou pagar por uma classificação local melhor.'],
+  ['Posso responder a uma crítica má?', 'Sim. Críticas negativas e respeitosas são permitidas e o Google não as retira só por serem más.'],
+  ['Posso pedir críticas aos clientes?', 'Sim, críticas genuínas. Não pode oferecer descontos ou brindes, pedir só a quem gostou, pressionar no local nem pedir um número fixo.'],
+  ['O que pode ter o nome do perfil?', 'O nome real do restaurante, como na porta e no site. Sem slogan, localização, horário ou descrição do serviço.'],
+  ['Posso pôr a ementa no Google?', 'Sim, pelo editor de menu ou com uma ligação para o menu online. As alterações podem demorar 24 a 48 horas a aparecer.', '/menu-digital/'],
+  ['Garantem mais clientes?', 'Não garantimos resultados. Avaliamos com honestidade o que mudou e o que ainda pode ser feito.'],
+];
+---
+<Interior title="Perfil da Empresa no Google" seo="Perfil no Google para restaurantes em Amarante" description="Horário, menu, fotografias e críticas no Google e no Maps. Revemos o perfil do seu restaurante em Amarante, Porto e Vila Real. Primeira conversa gratuita." intro="É a ficha que aparece no Google e no Maps quando alguém procura o seu restaurante: horário, telefone, menu, fotografias e críticas. Quando está desatualizada, o cliente decide por ela, antes de falar consigo." oferta="A primeira conversa é gratuita e pode ser no seu restaurante. Vemos o Google, o menu e a forma como chegam os pedidos, e deixamos um orçamento por escrito, feito à medida.">
+  <section class="wrap vista" aria-labelledby="vista">
+    <h2 id="vista">O que o cliente vê</h2>
+    <ol>
+      {vista.map(([t, d], i) => (<li><span class="num">{String(i + 1).padStart(2, '0')}</span><div><h3>{t}</h3><p>{d}</p></div></li>))}
+    </ol>
+    <p class="nota-g">O Google ordena os resultados locais por relevância, distância e destaque, e dados completos e corretos ajudam a aparecer. Ninguém pode pagar para aparecer primeiro (<a class="link" href="https://support.google.com/business/answer/7091?hl=pt-PT" rel="noopener">regra do Google</a>).</p>
+  </section>
+
+  <section class="wrap split falhas" aria-labelledby="falhas">
+    <h2 id="falhas">Onde costuma falhar</h2>
+    <div class="cartoes">
+      {falhas.map(([t, a, m]) => (
+        <article>
+          <h3>{t}</h3>
+          <p class="etiqueta">O que acontece</p><p>{a}</p>
+          <p class="etiqueta">O que se faz</p><p>{m}</p>
+        </article>
+      ))}
+    </div>
+    <p class="fora">Há um caso parecido em <a class="link" href="/restauracao/">restaurantes, cafés e bares</a>: o horário antigo que faz um cliente desistir.</p>
+  </section>
+
+  <section class="wrap split fazemos" aria-labelledby="fazemos">
+    <h2 id="fazemos">O que fazemos</h2>
+    <div>
+      <p class="etiqueta">O que inclui</p>
+      <ul>
+        <li>Reivindicar e verificar a ficha, ou pedir a propriedade se estiver noutra conta</li>
+        <li>Confrontar os dados com a realidade: nome, morada, telefone, horário e categoria</li>
+        <li>Horários normais e especiais</li>
+        <li>Menu, pelo editor do Google ou com ligação para o <a class="link" href="/menu-digital/">menu digital</a></li>
+        <li>Fotografias</li>
+        <li>Propostas de resposta às críticas, que aprova antes de serem publicadas</li>
+        <li>Combinar quem atualiza e quando</li>
+      </ul>
+      <p class="etiqueta">Objetivo</p>
+      <p>O cliente encontra no Google a informação certa. Nada avança sem a sua aprovação: veja <a class="link" href="/como-trabalhamos/">como trabalhamos</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap split bloco-laranja" aria-labelledby="nao">
+    <h2 id="nao">O que não fazemos</h2>
+    <ul class="nao">
+      <li>Não prometemos posição no Google.</li>
+      <li>Não oferecemos nada em troca de críticas, nem as pedimos só a quem ficou satisfeito: o Google proíbe.</li>
+      <li>Nada avança sem a sua aprovação.</li>
+    </ul>
+  </section>
+
+  <section class="wrap split" aria-labelledby="fontes">
+    <h2 id="fontes">De onde vem isto</h2>
+    <div>
+      <p>Cada regra desta página vem da documentação do Google. Ainda não há projetos de clientes publicados: os exemplos são as <a class="link" href="/projetos/">demonstrações da Tasca do Exemplo</a>, um restaurante fictício.</p>
+      <ul class="fontes">{fontes.map(([h, t]) => <li><a class="link" href={h} rel="noopener">{t}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="faq">
+    <h2 id="faq">Perguntas frequentes</h2>
+    <div class="faq">{perguntas.map(([q, a, h]) => (<details><summary>{q}</summary><p>{a}{h && <> <a class="link" href={h}>Ver o menu digital</a>.</>}</p></details>))}</div>
+  </section>
+
+  <Fim negocio="restauracao" area="presenca" proximo={{ href: '/menu-digital/', texto: 'Ver o menu digital' }} />
+</Interior>
+<style>
+  .vista { padding-top:16px; padding-bottom:64px; }
+  .vista h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; font-stretch:105%; line-height:1.02; letter-spacing:-.025em; margin:0 0 32px; }
+  .vista ol { list-style:none; margin:0 0 24px; padding:0; display:grid; gap:0 48px; }
+  .vista li { display:grid; grid-template-columns:auto 1fr; gap:16px; padding:16px 0; border-top:1px solid var(--line); align-items:baseline; }
+  .num { color:var(--ot); font-size:clamp(40px,6vw,72px); font-weight:600; line-height:.9; letter-spacing:-.04em; min-width:1.6em; font-variant-numeric:tabular-nums; }
+  .vista h3 { margin:0 0 4px; font-size:20px; font-weight:550; }
+  .vista p { margin:0; color:var(--meio); max-width:30em; }
+  .vista .nota-g { color:var(--k); max-width:40em; }
+  @media (min-width:900px) { .vista ol { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  /* Falhas: cartões a deslizar no telemóvel, grelha no computador. */
+  .falhas { grid-template-columns:1fr; }
+  .cartoes { display:grid; gap:16px; }
+  .cartoes article { background:var(--folha); border-radius:16px; padding:24px; box-shadow:var(--sombra-cartao); }
+  .cartoes h3 { font-size:20px; font-weight:550; margin:0 0 16px; }
+  .cartoes p:not(.etiqueta) { margin:0 0 16px; line-height:1.5; }
+  .cartoes p:last-child { margin-bottom:0; }
+  .fora { margin:0; }
+  @media (max-width:899px) {
+    .cartoes { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:-24px; padding:0 24px 16px; overscroll-behavior-x:contain; }
+    .cartoes article { flex:0 0 80%; scroll-snap-align:start; }
+  }
+  @media (min-width:900px) { .cartoes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .fazemos ul, .nao { margin:0 0 24px; padding-left:20px; }
+  .fazemos li, .fontes li { margin-bottom:8px; }
+  .fontes { list-style:none; padding:0; margin:16px 0 0; }
+  .nao { font-size:var(--t3); font-weight:500; max-width:34em; margin:0; }
+  .nao li { margin-bottom:12px; }
+  .seguinte { padding-top:32px; padding-bottom:32px; }
+  .seguinte p { margin:0; max-width:40em; }
+</style>

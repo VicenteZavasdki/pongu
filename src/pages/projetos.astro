@@ -1,12 +1,8 @@
 ---
 import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
+import { demos } from '../data/conteudo';
 const estrutura = ['Contexto inicial', 'Problema identificado', 'Objetivo', 'Solução desenvolvida', 'Processo de implementação', 'Resultado observado', 'Limitações ou o que ficou por resolver'];
-const preparacao = [
-  ['Website para um restaurante fictício', 'Uma página com horários, localização, menu e contacto, pensada para quem procura no telemóvel.'],
-  ['Organização de pedidos', 'Um registo único para encomendas que chegam por telefone, mensagem e balcão.'],
-  ['Protótipo de processo de atendimento', 'Os passos de um atendimento, do primeiro contacto ao seguimento, escritos de forma simples.'],
-];
 ---
 <Interior title="Projetos" seo="Projetos: trabalhos e demonstrações" description="Trabalhos feitos para clientes e demonstrações conceptuais da Pongu, separados para saber sempre o que é real e o que é exemplo." intro="Separamos o que foi feito para clientes do que são demonstrações. Não misturamos as duas coisas.">
   <section class="wrap split">
@@ -20,23 +16,18 @@ const preparacao = [
   <section class="wrap split">
     <h2>Demonstrações conceptuais</h2>
     <div class="demos">
-      <p class="nota">Exemplos feitos por nós para mostrar como pensamos. Não são trabalho para clientes reais.</p>
-      <article>
-        <p class="etiqueta">Demonstração conceptual</p>
-        <h3>Menu digital para telemóvel</h3>
-        <p>Um menu simples e legível para um restaurante fictício, com preços em euros.</p>
-        <a class="link" href="/projetos/menu-digital">Ver demonstração</a>
-      </article>
-      {preparacao.map(([t, d]) => (
+      <p class="nota">Um só restaurante fictício, a Tasca do Exemplo, e quatro problemas que costumamos encontrar. Exemplos feitos por nós para mostrar como pensamos; não são trabalho para clientes reais.</p>
+      {demos.map(({ t, d, href: h }) => (
         <article>
-          <p class="etiqueta">Demonstração conceptual · em preparação</p>
+          <p class="etiqueta">Demonstração conceptual</p>
           <h3>{t}</h3>
           <p>{d}</p>
+          <a class="link" href={h}>Ver demonstração</a>
         </article>
       ))}
     </div>
   </section>
-  <Fim />
+  <Fim proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
   .demos article { border-top:1px solid var(--line); padding:24px 0 32px; }

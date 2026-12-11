@@ -1,0 +1,97 @@
+---
+import Interior from '../layouts/Interior.astro';
+import Fim from '../components/Fim.astro';
+import { faq } from '../data/conteudo';
+
+const inclui: [string, string][] = [
+  ['O menu como página no telemóvel', 'Com secções e letra que se lê sem ampliar. Nada de PDF para esticar com os dedos.'],
+  ['O código QR', 'É a porta de entrada: o cliente aponta a câmara e chega ao menu. O que importa é o que está do outro lado.'],
+  ['O menu no Google', ''],
+];
+const perguntas: [string, string, string?][] = [
+  ['O código QR substitui o menu em papel?', 'Não. O guia da DGC e da AHRESP diz que as listas apenas acessíveis por via digital, por exemplo por código QR, não substituem a lista em formato físico. Tem de haver lista de preços na entrada e no interior.'],
+  ['Que informação tem de estar no menu?', 'Todos os pratos, produtos alimentares e bebidas, com os preços, incluindo o couvert, em português. Os alergénios são responsabilidade do restaurante; o menu digital tem lugar para os mostrar.'],
+  ['PDF ou menu como página?', 'É uma opinião de design, não uma regra: o PDF obriga a ampliar e a deslizar, a página lê-se bem no telemóvel. O Google também pode ler os dados de um menu em página, para o perfil do restaurante.'],
+  ['O menu aparece no Google?', 'Sim, pelo editor de menu ou com uma ligação para o menu online. As alterações podem demorar 24 a 48 horas a aparecer.', '/perfil-google/'],
+  faq[0] as [string, string],
+  ['Quanto tempo demora?', 'O prazo estimado vem na proposta, antes de aprovar. Depende do que for combinado.'],
+  ['Posso ter o menu em mais línguas?', 'Pode acrescentar outras línguas, mas a lista de preços tem de estar redigida em português.'],
+  ['Os clientes podem fazer pedidos pelo menu?', 'Esta página é só sobre o menu. Reservas e encomendas estão em restaurantes, cafés e bares.', '/restauracao/'],
+];
+---
+<Interior title="Menu digital e código QR" seo="Menu digital para restaurantes em Amarante" description="Menu digital para telemóvel e código QR para restaurantes em Amarante, Porto e Vila Real. O que a lei pede para a lista de preços. Primeira conversa gratuita." intro="Um menu que o cliente lê no telemóvel, sem abrir um PDF. O código QR é só a porta de entrada: o que importa é o menu estar certo, em todo o lado." oferta="A primeira conversa é gratuita e pode ser no seu restaurante. Vemos o Google, o menu e a forma como chegam os pedidos, e deixamos um orçamento por escrito, feito à medida.">
+  <section class="wrap leitura" aria-labelledby="leitura">
+    <div class="telemovel" aria-hidden="true">
+      <p class="t-nome">Tasca do Exemplo</p>
+      <p class="t-sec"><span>Entradas</span><span>Pratos</span><span>Sobremesas</span></p>
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <div class="texto">
+      <h2 id="leitura">Como o cliente o lê</h2>
+      <p class="rotulo">Demonstração conceptual: restaurante fictício.</p>
+      <p>O cliente abre o menu no telemóvel e toca na secção que procura. Lê os pratos e os preços sem ampliar nem deslizar para os lados. Se quiser ver como fica, há um <a class="link" href="/projetos/menu-digital/">exemplo da Tasca do Exemplo</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap split" aria-labelledby="inclui">
+    <h2 id="inclui">O que inclui</h2>
+    <ol class="inclui">
+      {inclui.map(([t, d], i) => (
+        <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div><h3>{t}</h3><p>{i === 2 ? <>Pelo editor de menu do Google ou com uma ligação para o menu online. Veja o <a class="link" href="/perfil-google/">Perfil da Empresa no Google</a>.</> : d}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap split bloco-laranja" aria-labelledby="qr">
+    <h2 id="qr">O código QR não dispensa a lista de preços</h2>
+    <div>
+      <p class="lead">O guia de boas práticas da DGC e da AHRESP (2023) diz que "a existência de listas apenas acessíveis por via digital através de equipamentos do cliente, por exemplo através de QR Code, não substitui a lista em formato físico".</p>
+      <p class="lead">A lista de preços tem de estar na entrada e no interior, em português, com todos os pratos, produtos e bebidas, incluindo o couvert. O menu digital complementa a lista; não a substitui.</p>
+      <p class="peq">Alergénios: aplica-se o <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32011R1169" rel="noopener">Regulamento (UE) 1169/2011</a> e o <a href="https://ahresp.com/app/uploads/2018/12/Decreto-Lei_n.-26_2016_-junho.pdf" rel="noopener">Decreto-Lei 26/2016</a>. A informação é do restaurante; o menu digital tem lugar para a mostrar.</p>
+      <p class="peq">Isto não é aconselhamento jurídico: em caso de dúvida, confirme na ASAE ou na DGC. Fonte: <a href="https://magazineahresp.com/wp-content/uploads/2023/09/Guia-Regras-e-boas-praticas-na-restauracao_2023.pdf" rel="noopener">Guia de Regras e Boas Práticas na Restauração e Bebidas</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap um-so" aria-labelledby="um-so">
+    <h2 id="um-so">Um só menu, em todo o lado</h2>
+    <dl>
+      <div><dt class="etiqueta">O problema</dt><dd>O menu no site, no código QR ou no Google tem pratos e preços que já não se praticam. Os pedidos não se podem servir e a conversa à mesa começa mal.</dd></div>
+      <div><dt class="etiqueta">O que se faz</dt><dd>Um menu de referência e uma forma simples de o manter igual em todos os sítios. Combinamos consigo quem atualiza e quando.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap split" aria-labelledby="faq">
+    <h2 id="faq">Perguntas frequentes</h2>
+    <div class="faq">{perguntas.map(([q, a, h]) => (<details><summary>{q}</summary><p>{a}{h && <> <a class="link" href={h}>Ver a página</a>.</>}</p></details>))}</div>
+  </section>
+
+  <Fim negocio="restauracao" area="presenca" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
+</Interior>
+<style>
+  .leitura { display:grid; gap:32px; align-items:center; padding-top:16px; padding-bottom:64px; }
+  @media (min-width:900px) { .leitura { grid-template-columns:minmax(0,320px) 1fr; gap:64px; } }
+  .telemovel { max-width:280px; border:2px solid var(--k); border-radius:32px; padding:24px 16px 32px; background:var(--folha); box-shadow:var(--sombra-cartao); }
+  .t-nome { margin:0 0 12px; font-weight:550; font-size:20px; letter-spacing:-.02em; }
+  .t-sec { display:flex; gap:12px; margin:0 0 16px; padding:8px 0; border-block:1px solid var(--line); font-size:13px; color:var(--meio); }
+  .telemovel i { display:block; height:12px; border-radius:6px; background:var(--cinza); margin-bottom:16px; }
+  .telemovel i:nth-of-type(2n) { width:70%; }
+  .texto h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; font-stretch:105%; line-height:1.02; letter-spacing:-.025em; margin:0 0 16px; }
+  .texto p { max-width:34em; }
+  .rotulo { display:inline-block; border:1px solid var(--line); padding:8px 12px; font-size:var(--t4); margin:0 0 16px; }
+  .inclui { list-style:none; margin:0; padding:0; counter-reset:x; }
+  .inclui li { display:grid; grid-template-columns:auto 1fr; gap:24px; padding:16px 0; border-top:1px solid var(--line); }
+  .inclui li:first-child { border-top:0; padding-top:0; }
+  .n { color:var(--ot); font-size:clamp(32px,4vw,48px); font-weight:600; line-height:1; letter-spacing:-.03em; }
+  .inclui h3 { margin:0 0 4px; font-size:20px; font-weight:550; }
+  .inclui p { margin:0; max-width:34em; color:var(--meio); }
+  .bloco-laranja a { text-decoration:underline; text-underline-offset:4px; }
+  .peq { font-size:var(--t4); max-width:48em; margin:16px 0 0; }
+  .um-so { padding-top:48px; padding-bottom:48px; }
+  .um-so h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; font-stretch:105%; line-height:1.02; letter-spacing:-.025em; margin:0 0 24px; }
+  .um-so dl { display:grid; gap:16px; margin:0; }
+  .um-so dl > div { background:var(--folha); border-radius:16px; padding:24px; box-shadow:var(--sombra-cartao); }
+  .um-so dd { margin:0; max-width:30em; line-height:1.5; }
+  @media (min-width:900px) { .um-so dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .seguinte { padding-top:32px; padding-bottom:32px; }
+  .seguinte p { margin:0; max-width:40em; }
+</style>

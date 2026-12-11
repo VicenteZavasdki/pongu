@@ -9,13 +9,14 @@ const perguntas = [
   'Sabe quais são as tarefas que mais tempo retiram à sua equipa?',
 ];
 const areas = [
-  { t: 'Presença e apresentação', d: 'Como o negócio aparece online e o que os clientes encontram quando o procuram.', s: 'apresentacao' },
+  { t: 'Presença e apresentação', d: 'Como o negócio aparece online e o que os clientes encontram quando o procuram.', s: 'presenca' },
   { t: 'Comunicação e relação com clientes', d: 'Como os clientes falam consigo e como recebem resposta.', s: 'comunicacao' },
-  { t: 'Captação de oportunidades', d: 'Como chegam novos clientes, encomendas e reservas.', s: 'captacao' },
+  { t: 'Captação de oportunidades', d: 'Como chegam novos clientes, encomendas e reservas.', s: 'reservas' },
   { t: 'Organização e melhoria de processos', d: 'Tarefas repetidas, informação dispersa e tempo que se pode recuperar.', s: 'organizacao' },
 ];
 ---
-<Base title="Pongu: consultoria para pequenos negócios em Amarante" description="Ajudamos pequenos negócios e restaurantes de Amarante a aparecer no Google, comunicar com clientes e organizar pedidos. Primeira conversa gratuita." inicio>
+{/* frase da marca provisória (10 dez) */}
+<Base title="Pongu: consultoria para pequenos negócios em Amarante" description="Consultoria local para donos de restaurantes e pequenos negócios de Amarante: tratamos do Google, do menu e das mensagens. Primeira conversa gratuita." inicio>
   <main>
     <Topo />
     <section class="capa wrap" aria-labelledby="p1">
@@ -43,14 +44,14 @@ const areas = [
           <p class="lead">Seis passos, do primeiro olhar ao acompanhamento. Nada avança sem a sua aprovação.</p>
           <a class="mais" href="/como-trabalhamos/">Ver o método passo a passo</a>
         </div>
-        <div class="leque" aria-hidden="true">
-          <div class="mini"><b>Google</b><span>Horário certo</span></div>
-          <div class="mini"><b>Menu</b><span>Preços atuais</span></div>
-          <div class="mini"><b>Mensagens</b><span>Um só canal</span></div>
-        </div>
+        <nav class="leque" aria-label="Ver em detalhe">
+          <a class="mini" href="/perfil-google/"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><b>Google</b><span>Horário certo</span></a>
+          <a class="mini" href="/projetos/menu-digital/"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 12h14M5 16h10"/></svg><b>Menu</b><span>Preços atuais</span></a>
+          <a class="mini" href="/projetos/processo-atendimento/"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>Mensagens</b><span>Um só canal</span></a>
+        </nav>
       </div>
     </section>
-    <Fim />
+    <Fim proximo={{ href: '/restauracao/', texto: 'Ver o que muda num restaurante' }} />
   </main>
 </Base>
 <style>
@@ -94,7 +95,12 @@ const areas = [
   .metodo { display:grid; gap:64px; align-items:center; }
   @media (min-width:900px) { .metodo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
   .leque { position:relative; height:240px; }
-  .mini { position:absolute; left:50%; top:24px; width:200px; margin-left:-100px; height:176px; background:var(--folha); color:var(--k); border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:var(--sombra-cartao); }
+  .mini { position:absolute; left:50%; top:24px; width:200px; margin-left:-100px; height:176px; background:var(--folha); color:var(--k); border-radius:16px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; box-shadow:var(--sombra-cartao); }
+  .mini svg { color:var(--o); flex:none; }
+  a.mini { text-decoration:none; transition:translate 200ms var(--e); }
+  a.mini:hover { translate:0 -8px; }
+  a.mini:focus-visible { outline:2px solid var(--o); outline-offset:4px; }
+  @media (prefers-reduced-motion:reduce) { a.mini { transition:none; } }
   .mini b { font-weight:500; font-size:20px; }
   .mini span { color:var(--verde); font-weight:500; font-size:14px; }
   .mini span::before { content:'✓ '; }
@@ -111,6 +117,7 @@ const areas = [
     .leque { height:200px; }
     /* cartas mais estreitas e mais abertas: o texto de cada uma fica à vista */
     .mini { width:108px; margin-left:-54px; height:148px; padding:12px; }
+    .mini svg { width:24px; height:24px; }
     .mini b { font-size:16px; }
     .mini span { font-size:13px; }
     .mini:nth-child(1) { transform:translateX(-112px) rotate(-6deg); }
@@ -121,7 +128,7 @@ const areas = [
     .capa, .frase, .laranja, .escuro { position:sticky; top:0; }
     .capa, .frase { background:var(--c); box-shadow:0 0 0 100vmax var(--c); clip-path:inset(0 -100vmax); }
     .frase { z-index:1; } .laranja { z-index:2; } .escuro { z-index:3; }
-    main > section:last-of-type { position:relative; z-index:4; background:var(--c); }
+    main > :global(section:last-of-type) { position:relative; z-index:4; background:var(--c); box-shadow:0 0 0 100vmax var(--c); clip-path:inset(0 -100vmax); }
   }
 
   /* Movimento ligado ao scroll: sem suporte ou com "reduzir movimento" fica o estado final. */

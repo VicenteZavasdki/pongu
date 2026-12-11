@@ -2,13 +2,14 @@
 const f = document.querySelector<HTMLFormElement>('#contacto');
 const espelho = document.getElementById('espelho');
 if (f && espelho) {
-const rotulos: Record<string, string> = { nome: 'Nome', negocio: 'Negócio', areas: 'Melhorar', meio: 'Contacto por', contacto: 'Contacto', mensagem: 'Mensagem' };
+const rotulos: Record<string, string> = { negocio: 'Tipo de negócio', areas: 'Melhorar', zona: 'Onde fica', prazo: 'Para quando', nome: 'Nome', nomeNegocio: 'Nome do negócio', contacto: 'Contacto', origem: 'Como nos conheceu', mensagem: 'Mensagem' };
 const txt = (sel: string) => [...f.querySelectorAll<HTMLInputElement>(sel)].filter((i) => i.checked).map((i) => i.closest('label')?.querySelector('b')?.textContent?.trim() ?? i.value).join(', ');
 function resposta(p: string): string {
   if (p === 'nome') return (f.elements.namedItem('nome') as HTMLInputElement).value.trim();
   if (p === 'negocio') return txt('input[name=negocio]');
   if (p === 'areas') return txt('input[name=areas]');
-  if (p === 'meio') return txt('input[name=meio]');
+  if (p === 'zona' || p === 'prazo' || p === 'origem') return txt(`input[name=${p}]`);
+  if (p === 'nomeNegocio') return (f.elements.namedItem('nomeNegocio') as HTMLInputElement).value.trim();
   if (p === 'contacto') { const m = (f.querySelector<HTMLInputElement>('input[name=meio]:checked')?.value) ?? 'email'; return (f.elements.namedItem(m === 'telefone' ? 'telefone' : 'email') as HTMLInputElement).value.trim(); }
   if (p === 'mensagem') return (f.elements.namedItem('mensagem') as HTMLTextAreaElement).value.trim();
   return '';

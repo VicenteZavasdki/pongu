@@ -1,4 +1,5 @@
-export const frase = 'A Pongu observa o seu negócio de fora, encontra o que pode funcionar melhor e ajuda a tratar disso consigo.';
+// frase da marca provisória (10 dez)
+export const frase = 'Para donos de restaurantes e pequenos negócios da zona de Amarante que não têm tempo para o digital, somos a consultoria local que vê o negócio de fora e trata do Google, do menu e das mensagens. Ao contrário de uma agência à distância, vamos ao negócio e conhecemos a restauração por dentro.';
 export const perguntas = [
   'Quem procura o seu negócio consegue encontrá-lo?',
   'A informação que apresenta corresponde à realidade?',
@@ -9,9 +10,9 @@ export const fazemos = ['Observamos o negócio', 'Identificamos oportunidades', 
 export const intervir = ['Apresentação e presença', 'Comunicação e clientes', 'Captação e oportunidades', 'Organização e melhoria'];
 export const metodo = ['Conhecer', 'Identificar', 'Propor', 'Implementar', 'Acompanhar'];
 export const areas = [
-  { id: 'apresentacao', t: 'Apresentação e presença', c: ['Informação no Google e noutros canais', 'Websites e páginas informativas', 'Menus digitais', 'Fotografias e apresentação dos produtos', 'Horários, contactos e informação atualizada'], r: 'Ajudar os clientes a encontrar e compreender o negócio.' },
+  { id: 'presenca', t: 'Apresentação e presença', c: ['Informação no Google e noutros canais', 'Websites e páginas informativas', 'Menus digitais', 'Fotografias e apresentação dos produtos', 'Horários, contactos e informação atualizada'], r: 'Ajudar os clientes a encontrar e compreender o negócio.' },
   { id: 'comunicacao', t: 'Comunicação e clientes', c: ['Organização dos canais de comunicação', 'Respostas a perguntas frequentes', 'Informação repetida e processos de atendimento', 'Gestão de avaliações e feedback', 'Organização dos pedidos dos clientes'], r: 'Reduzir tarefas repetitivas e melhorar a experiência do cliente.' },
-  { id: 'captacao', t: 'Captação e oportunidades', c: ['Catering e eventos', 'Encomendas e reservas', 'Campanhas sazonais', 'Páginas específicas para serviços', 'Identificação da origem dos pedidos'], r: 'Aproveitar oportunidades comerciais que podem estar a passar despercebidas.' },
+  { id: 'reservas', t: 'Captação e oportunidades', c: ['Catering e eventos', 'Encomendas e reservas', 'Campanhas sazonais', 'Páginas específicas para serviços', 'Identificação da origem dos pedidos'], r: 'Aproveitar oportunidades comerciais que podem estar a passar despercebidas.' },
   { id: 'organizacao', t: 'Organização e melhoria', c: ['Processos internos', 'Registos e controlo de informação', 'Organização de tarefas', 'Identificação de desperdícios', 'Ferramentas digitais simples'], r: 'Melhorar a organização e dar mais visibilidade ao funcionamento do negócio.' },
 ];
 export const passosDetalhe = [
@@ -41,3 +42,11 @@ export const faq = [
   ['Que informação do negócio recolhem?', 'Só a necessária para o trabalho combinado. Não a partilhamos com terceiros e apagamo-la quando deixar de ser precisa. Há acordo de confidencialidade se o pedir.'],
 ];
 export const publico = 'Pequenos negócios, a começar pela restauração.';
+
+// A Tasca do Exemplo: demonstrações conceptuais, pela ordem da série. area = id em `areas`.
+export const demos = [
+  { href: '/projetos/menu-digital/', t: 'Menu digital para telemóvel', d: 'Um menu simples e legível para um restaurante fictício, com preços em euros.', area: 'presenca' },
+  { href: '/projetos/website-restaurante/', t: 'Website de uma página', d: 'Horários, localização, menu e contacto, pensados para quem procura no telemóvel.', area: 'presenca' },
+  { href: '/projetos/organizacao-pedidos/', t: 'Organização de pedidos', d: 'Um registo único para encomendas que chegam por telefone, mensagem e balcão.', area: 'organizacao' },
+  { href: '/projetos/processo-atendimento/', t: 'Processo de atendimento', d: 'Os passos de uma reserva de grupo, do primeiro contacto ao seguimento, com frases-modelo.', area: 'comunicacao' },
+];
