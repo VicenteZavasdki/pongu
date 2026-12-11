@@ -11,7 +11,7 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 - [x] 5. 3 alternativas para a frase da marca (provisória), respeitando DESIGN.md.
 - [x] 6. Ideias novas (só escritas, não construídas).
 - [x] 7. Teste "O seu perfil Google está completo?": 6 perguntas sim/não, resultado com o que falta e ligação ao contacto. Protótipo em artefacto.
-- [ ] 8. Folheto A6 para deixar nos restaurantes, com QR para /contacto/?origem=folheto. Protótipo HTML para imprimir.
+- [x] 8. Folheto A6 para deixar nos restaurantes, com QR para /contacto/?origem=folheto. Protótipo HTML para imprimir.
 - [ ] 9. Variante da página inicial com a frase A no título, em preview separado (ramo ausencia-frase).
 - [ ] 10. Mensagem modelo para parceiros (secção 6.3 do seo.md), pronta a copiar.
 
@@ -26,3 +26,4 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
   - C (resultado, sem números): "O cliente procura-o no Google e encontra o horário certo, o menu deste mês e uma resposta rápida. Nós tratamos disso, aqui em Amarante."
   - Nenhuma usa "conhecemos o setor por dentro" (depende de D1).
 - 7 (16:57): teste de 6 perguntas sobre o perfil Google, com resultado e link para /contacto/?origem=teste-perfil: https://claude.ai/artifact/PinTeoDiCpbgz9xYJqShck. Decide: se entra no site (ex. /perfil-google/teste/) e se o valor "origem=teste-perfil" precisa de ser aceite pelo formulário.
+- 8 (16:58): folheto A6 frente/verso com QR para /contacto/?origem=folheto: https://claude.ai/artifact/QcKQGrM6iFq4pzo1gMMPEG (para imprimir, abre .prototipos/folheto.html no navegador). QR confirmado a renderizar. Decide: texto, se aceitas "orçamento por escrito" (depende do modelo de preço) e o valor "folheto" no formulário.
