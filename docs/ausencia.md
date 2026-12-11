@@ -50,3 +50,4 @@ Nada foi para produção nem para o main. Ramos locais `prototipos-ausencia` e `
 - 14 (17:14): frases B e C em preview, para comparares as três no telemóvel. Decide: A, B, C ou a atual.
 - 15 (17:25): em /menu-digital/ a moldura de telemóvel já existia, mas com barras cinzentas; agora mostra 3 entradas da Tasca com preços: https://ausencia.pongu.pages.dev/menu-digital/. Não é possível embutir a demonstração inteira, porque o CSP do site bloqueia iframes (frame-ancestors none). Decide: manter ou voltar às barras.
 - Fim (22:52): alarme e bloqueio de suspensão desligados. Apresentação dos protótipos com animação por scroll: https://claude.ai/artifact/ALuVjqS1NWpdB23ViupUpd
+- Decisões (22:58): D1 retirar, D2 Amarante/Porto/Vila Real, D3 do cliente, D4 página alojada pela Pongu, D5 PDF oficial. D1 aplicado em /sobre/, /restauracao/ e na frase da marca (description e llms.txt); D2 na FAQ do perfil; D5 citação confirmada no PDF.

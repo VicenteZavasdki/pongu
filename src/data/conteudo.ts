@@ -1,5 +1,5 @@
 // frase da marca provisória (10 dez)
-export const frase = 'Para donos de restaurantes e pequenos negócios da zona de Amarante que não têm tempo para o digital, somos a consultoria local que vê o negócio de fora e trata do Google, do menu e das mensagens. Ao contrário de uma agência à distância, vamos ao negócio e conhecemos a restauração por dentro.';
+export const frase = 'Para donos de restaurantes e pequenos negócios da zona de Amarante que não têm tempo para o digital, somos a consultoria local que vê o negócio de fora e trata do Google, do menu e das mensagens. Ao contrário de uma agência à distância, vamos ao negócio e vemos como funciona.';
 export const perguntas = [
   'Quem procura o seu negócio consegue encontrá-lo?',
   'A informação que apresenta corresponde à realidade?',
