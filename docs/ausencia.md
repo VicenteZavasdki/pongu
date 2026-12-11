@@ -9,7 +9,11 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 - [x] 3. Modelo de preço: página comparando "orçamento por escrito" vs "mensalidade" (como ficaria o texto do site em cada um).
 - [x] 4. Revisão em telemóvel (`scripts/largura.js`) das páginas novas; registar problemas, corrigir só os óbvios.
 - [x] 5. 3 alternativas para a frase da marca (provisória), respeitando DESIGN.md.
-- [ ] 6. Ideias novas (só escritas, não construídas).
+- [x] 6. Ideias novas (só escritas, não construídas).
+- [ ] 7. Teste "O seu perfil Google está completo?": 6 perguntas sim/não, resultado com o que falta e ligação ao contacto. Protótipo em artefacto.
+- [ ] 8. Folheto A6 para deixar nos restaurantes, com QR para /contacto/?origem=folheto. Protótipo HTML para imprimir.
+- [ ] 9. Variante da página inicial com a frase A no título, em preview separado (ramo ausencia-frase).
+- [ ] 10. Mensagem modelo para parceiros (secção 6.3 do seo.md), pronta a copiar.
 
 ## Registo
 - 1 (16:50): artefacto das decisões D1-D5 com 2 opções cada e rascunho de texto: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (fonte em .prototipos/decisoes.html). Decide: escolher uma opção por decisão e colar o resumo no chat.
