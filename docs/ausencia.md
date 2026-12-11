@@ -14,6 +14,9 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 - [x] 8. Folheto A6 para deixar nos restaurantes, com QR para /contacto/?origem=folheto. Protótipo HTML para imprimir.
 - [x] 9. Variante da página inicial com a frase A no título, em preview separado (ramo ausencia-frase).
 - [x] 10. Mensagem modelo para parceiros (secção 6.3 do seo.md), pronta a copiar.
+- [ ] 11. Lacuna: o formulário só aceita origem = recomendacao/parceiro/google/redes/outro/nao-dizer (src/data/contacto.ts:38). `?origem=folheto`, `teste-perfil` e `parceiro-nome` (seo.md 6.3) são ignorados. Protótipo: aceitar no link um valor escondido `campanha` (sem mudar as opções que o cliente vê), com teste em `npm test`. Só no ramo, sem deploy de produção.
+- [ ] 12. Página /perfil-google/ com o teste do item 7 embutido (preview).
+- [ ] 13. Revisão de texto das 7 respostas novas da FAQ contra as regras do DESIGN.md (secção Texto).
 
 ## Registo
 - 1 (16:50): artefacto das decisões D1-D5 com 2 opções cada e rascunho de texto: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (fonte em .prototipos/decisoes.html). Decide: escolher uma opção por decisão e colar o resumo no chat.
