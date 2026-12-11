@@ -1,0 +1,45 @@
+---
+// Entrada: o símbolo da Pongu sobre tinta; a câmara entra pelo ponto laranja, que é a própria página.
+// Uma vez por sessão, só na página inicial, só CSS depois de decidido. Sem JS ou com "reduzir movimento" não aparece.
+import { createHash } from 'node:crypto';
+const decide = `try{if(!sessionStorage.getItem('pongu-entrada')&&!document.prerendering&&!location.hash&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&CSS.registerProperty){sessionStorage.setItem('pongu-entrada','1');document.documentElement.dataset.entrada=''}}catch(e){}`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(decide).digest('base64')}`);
+---
+<script is:inline set:html={decide} />
+<div class="entrada" aria-hidden="true"><i class="v"></i><i class="v"></i><i class="v"></i><i class="h"></i><i class="h"></i><span>Visto de fora</span><span>Melhorado por dentro</span></div>
+<script>
+  const raiz = document.documentElement;
+  const sai = () => { delete raiz.dataset.entrada; };
+  if ('entrada' in raiz.dataset) {
+    document.querySelector('.entrada')?.addEventListener('animationend', (e) => { if ((e as AnimationEvent).animationName === 'entrada-zoom') sai(); });
+    // quem não quer esperar: qualquer gesto salta
+    for (const g of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(g, sai, { once: true, passive: true });
+    setTimeout(sai, 3500); // nunca fica presa
+  }
+</script>
+<style is:global>
+  @property --u { syntax:'<length>'; inherits:false; initial-value:0px; }
+  .entrada { display:none; }
+  html[data-entrada] { overflow:hidden; }
+  html[data-entrada] .entrada { display:block; position:fixed; inset:0; z-index:100; --u:0px; color:#F4F1EA;
+    /* proporções do símbolo: ponto 9, anel de 16,3 a 31,3. O ponto é transparente: vê-se a página */
+    background:radial-gradient(circle at 50% 50%, transparent calc(var(--u)*9), #14110F calc(var(--u)*9 + .75px) calc(var(--u)*16.3), #F4F1EA calc(var(--u)*16.3 + .75px) calc(var(--u)*31.3), #14110F calc(var(--u)*31.3 + .75px));
+    animation:entrada-abre .6s cubic-bezier(.2,.8,.2,1) .5s forwards, entrada-zoom .95s cubic-bezier(.75,0,.2,1) 1.45s forwards; }
+  /* o ponto começa liso; as linhas da página só aparecem quando a câmara avança */
+  .entrada::before { content:''; position:absolute; inset:calc(50% - 28px) auto auto calc(50% - 28px); width:56px; height:56px; border-radius:50%; background:#FF5A1F; z-index:-1; animation:entrada-some .3s linear 1.6s forwards; }
+  .entrada i { position:absolute; background:rgb(244 241 234/.22); }
+  .entrada .v { top:0; bottom:0; width:1px; transform-origin:top; animation:entrada-v .7s cubic-bezier(.2,.7,.2,1) both, entrada-some .25s linear 1.45s forwards; }
+  .entrada .v:nth-child(1) { left:25%; } .entrada .v:nth-child(2) { left:50%; animation-delay:.08s, 1.45s; } .entrada .v:nth-child(3) { left:75%; animation-delay:.16s, 1.45s; }
+  .entrada .h { left:0; right:0; height:1px; transform-origin:left; animation:entrada-h .7s cubic-bezier(.2,.7,.2,1) .12s both, entrada-some .25s linear 1.45s forwards; }
+  .entrada .h:nth-child(4) { top:25%; } .entrada .h:nth-child(5) { top:75%; }
+  /* a linha do meio não atravessa o símbolo */
+  .entrada .v:nth-child(2) { background:linear-gradient(rgb(244 241 234/.22) 0 25%, transparent 25% 75%, rgb(244 241 234/.22) 75%); }
+  .entrada span { position:absolute; bottom:32px; left:clamp(20px,2.8vw,40px); font:500 clamp(16px,1.6vw,23px)/1.2 var(--tit); letter-spacing:-.01em; animation:entrada-txt .4s cubic-bezier(.2,.7,.2,1) .6s both, entrada-some .25s linear 1.45s forwards; }
+  .entrada span:last-child { left:auto; right:clamp(20px,2.8vw,40px); animation-delay:.85s, 1.45s; }
+  @keyframes entrada-abre { to { --u:2.6px; } }
+  @keyframes entrada-zoom { from { --u:2.6px; } to { --u:14vmax; } }
+  @keyframes entrada-v { from { transform:scaleY(0); } }
+  @keyframes entrada-h { from { transform:scaleX(0); } }
+  @keyframes entrada-txt { from { opacity:0; transform:translateY(8px); } }
+  @keyframes entrada-some { to { opacity:0; } }
+</style>

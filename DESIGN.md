@@ -19,11 +19,12 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Cada secção tem forma própria (capas numeradas, blocos de cor, cartões a deslizar); nunca três secções seguidas com a mesma estrutura. O telemóvel tem composição própria, não a do computador empilhada.**
   Porquê: no telemóvel tudo ficava na mesma coluna e parecia a mesma coisa.
   <!-- 2026-12-10: "tá tudo parece que é a mesma coisa... no mobile tá tudo encaixado na mesma coluna" -->
-- **Estilo "Comanda e caneta" (dez 2026): o papel do restaurante. Fundo `#F6F3EC`, papel elevado `#FFFDF8`, tinta `#1B1A17`, secundário `#5A564D`, muted `#8A857A` (só texto grande e linhas). Um só acento: vermelho caneta `#C8321E` (4,8:1 sobre o fundo, serve para texto). Verde `#2F6B3A` só para "corrigido". O laranja `#FF5A1F` fica só no ponto da lente do logótipo.**
-  Porquê: o site parecia um template (manchas, grão, vidro). Agora tem um mundo: bloco de comandas, talão, ementa impressa e a caneta vermelha que corrige.
-- **A assinatura (círculo, risco, visto a caneta vermelha, em SVG inline, desenhado com stroke-dashoffset) só aparece onde a Pongu corrige algo.** Nunca como enfeite.
-- **Letra: IBM Plex Sans em texto e títulos (peso 500), IBM Plex Mono em rótulos, números, metadados e talões, Caveat só nas notas à mão dentro das correções. Sem itálico decorativo. Sem sombras em camadas, sem gradientes, sem vidro: uma sombra pequena e neutra só nos objetos de papel.**
-- **Secções sem caixas: separadas por espaço e linhas finas. Cartões e papel com raio 4px, controlos 8px, nada em pílula. A comanda (ficha do início e do contacto) não tem rotação: o Vicente pediu que não ficasse torta.**
+- **Estilo "A lente" (dez 2026): três cores, as do símbolo. Papel `#F4F1EA`, tinta `#14110F` e o laranja do ponto `#FF5A1F`, em faixas a toda a largura. Sobre laranja o texto é sempre tinta (6:1), nunca branco. `.laranja` e `.preto` redefinem os tokens da zona; não escrever cores à mão.**
+  Porquê: o laranja e a lente são a única coisa que só a Pongu tem. Gradientes, vidro, grão e papel com serifas há em todo o lado.
+- **Entrada (`Entrada.astro`): a câmara entra pelo ponto do símbolo e o ponto é a página. Só na página inicial, uma vez por sessão, 2,4 s, qualquer gesto salta, não aparece com "reduzir movimento" nem sem JS.**
+- **O traço desenhado (risco, círculo, visto) só aparece onde a Pongu corrige algo.** Nunca como enfeite.
+- **Letra: Familjen Grotesk nos títulos (grandes e apertados), IBM Plex Sans no texto, IBM Plex Mono em rótulos e números.**
+- **Cantos retos, sem sombras. A página inicial mostra a grelha de 4 colunas, a mesma que a entrada desenha. A ficha não tem rotação: o Vicente pediu que não ficasse torta.**
 - **Medidas (letra, espaço, raios, sombras, logótipo): seguir `design/medidas.md`, sempre pelos tokens de `:root`.**
   Porquê: o Vicente pediu "coerência no site todo, como regrinha".
   <!-- 2026-12-11: "faça uma teoria de como tudo se mede" -->

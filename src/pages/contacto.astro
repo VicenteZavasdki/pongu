@@ -48,7 +48,7 @@ import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto
 
     <aside class="ficha-p" aria-label="O seu pedido, como chega à Pongu">
       <p class="fp-cab">Assim chega à Pongu <span id="faltam" hidden></span></p>
-      <div class="fp comanda">
+      <div class="fp preto">
         <p class="fp-quem" data-f="quem" data-vazio>O seu negócio</p>
         <p class="fp-meta" data-f="meta" data-vazio>tipo · zona · prazo</p>
         <dl>
@@ -68,12 +68,12 @@ import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto
 </Interior>
 <script>import '../scripts/contacto';</script>
 <style>
-  .contacto { display:grid; grid-template-columns:minmax(0,1fr); gap:48px; padding-bottom:128px; }
+  .contacto { padding-top:clamp(40px,5vw,80px); display:grid; grid-template-columns:minmax(0,1fr); gap:48px; padding-bottom:128px; }
   @media (min-width:960px) { .contacto { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:64px; align-items:start; } .ficha-p { position:sticky; top:96px; } }
 
   /* a frase: letra grande; os campos são espaços sublinhados dentro do texto */
   .frase-f { display:grid; gap:24px; }
-  .linha { margin:0; font-size:clamp(26px,3.4vw,36px); line-height:1.5; letter-spacing:-.015em; }
+  .linha { margin:0; font-family:var(--tit); font-size:clamp(26px,3.4vw,44px); line-height:1.4; letter-spacing:-.03em; }
   .linha.pequena { font-size:var(--tx-l); margin-top:16px; }
   .frase-f input:not([type=checkbox]), .frase-f select { font:inherit; color:var(--k); background:transparent; border:0; border-bottom:1.5px solid var(--muted); border-radius:0; padding:0 4px; min-height:var(--toque); max-width:100%; field-sizing:content; min-width:4ch; transition:border-color .16s ease; }
   .frase-f select { -webkit-appearance:none; appearance:none; cursor:pointer; padding-right:24px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1A17' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 2px center/16px no-repeat; }
@@ -83,7 +83,7 @@ import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto
   .frase-f :is(input, select):user-invalid { border-color:var(--acento); }
   /* preenchido: o sublinhado fica a tinta */
   .frase-f input:not([type=checkbox]):not(:placeholder-shown), .frase-f select:valid { border-bottom-color:var(--k); }
-  #f-origem:has(X; }
+  #f-origem:has(option[value='']:checked) { color:var(--meio); }
   .opc { font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); letter-spacing:0; }
 
   /* áreas: fichas de escolher, várias */
@@ -127,6 +127,6 @@ import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto
   @media (prefers-reduced-motion: no-preference) { .fp .acabou { animation:escreve .6s var(--e) both; } }
   @keyframes escreve { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
   .depois { margin:24px 0 0; padding-left:1.25em; display:grid; gap:8px; font-size:var(--tx-s); color:var(--meio); }
-  .ficha-p.pronta .fp { box-shadow:var(--sombra-papel), 0 0 0 2px var(--verde); }
+  .ficha-p.pronta .fp { box-shadow:0 0 0 6px var(--marca); }
   @media (max-width:959px) { .linha { font-size:clamp(24px,6.4vw,32px); } }
 </style>

@@ -3,6 +3,8 @@ import { frase, intervir } from '../data/conteudo';
 import { email } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import Entrada from '../components/Entrada.astro';
+import familjen from '../assets/fonts/familjen.woff2?url';
 import '../styles/global.css';
 const { title, migalha = title.replace(/ — Pongu$/, ''), description, noindex = false, inicio = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -50,7 +52,8 @@ Astro.csp?.insertScriptHash(`sha256-${hashCsp('sha256').update(especulacao).dige
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
-  <meta name="theme-color" content="#F6F3EC" />
+  <meta name="theme-color" content="#FF5A1F" />
+  <link rel="preload" href={familjen} as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
   <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
@@ -71,6 +74,7 @@ Astro.csp?.insertScriptHash(`sha256-${hashCsp('sha256').update(especulacao).dige
   <script>import "../scripts/webmcp";</script>
 </head>
 <body>
+  {inicio && <Entrada />}
   <Cabecalho />
   <slot />
   <Rodape />

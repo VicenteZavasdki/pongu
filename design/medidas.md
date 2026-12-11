@@ -11,11 +11,11 @@ Regras curtas para o site parecer feito por uma mão só. Os valores vivem em `:
 | `--tx` | 19px | texto corrido (tamanho do `body`) |
 | `--tx-l` | 23px | lead, frase de destaque, notas à mão |
 | `--tx-xl` | 28px | título de cartão, h3 |
-| `--tx-h2` | 32 a 44px | títulos de secção |
-| `--tx-h1` | 44 a 72px | o título da página (um por página) |
+| `--tx-h2` | 36 a 72px | títulos de secção |
+| `--tx-h1` | 48 a 128px (168 no topo do início) | o título da página (um por página) |
 
 Regra: cada degrau é cerca de 1,2 vezes o anterior. Se um tamanho não está na tabela, está errado.
-Texto e títulos em IBM Plex Sans (títulos peso 500, tracking ligeiramente negativo só nos grandes). IBM Plex Mono para rótulos, números, metadados e talões. Caveat (manuscrita) só nas notas das correções.
+Títulos em Familjen Grotesk (peso 500, tracking negativo só nos grandes), texto em IBM Plex Sans, rótulos e números em IBM Plex Mono.
 
 ## 2. Espaço: múltiplos de 4
 
@@ -25,16 +25,11 @@ Texto e títulos em IBM Plex Sans (títulos peso 500, tracking ligeiramente nega
 
 ## 3. Raios
 
-| Token | Valor | Para quê |
-|---|---|---|
-| `--r-c` | 8px | controlos: botões, campos, chips, quadrado ↻ |
-| `--r-p` | 4px | papel: cartões, comanda, faixas |
+Cantos retos: `--r-c` e `--r-p` são 0.
 
-Nada em pílula. O papel não é redondo.
+## 4. Sombras
 
-## 4. Sombras: uma só
-
-`--sombra-papel`: `0 1px 2px rgb(0 0 0/.06), 0 8px 24px -12px rgb(0 0 0/.18)`. Só nos objetos de papel (comanda, cartões, faixas). Controlos e barra não têm sombra.
+Nenhuma. A profundidade vem das três cores.
 
 ## 5. Marca, ícones, toque
 
@@ -45,4 +40,4 @@ Nada em pílula. O papel não é redondo.
 
 ## 6. Cor (resumo; detalhe em DESIGN.md)
 
-Fundo `#F6F3EC`, papel elevado `#FFFDF8`, tinta `#1B1A17`, secundário `#5A564D` (6,6:1), muted `#8A857A` (3,3:1: só texto grande e linhas), linhas `rgb(27 26 23/.10)`. Acento vermelho caneta `#C8321E` (4,82:1 sobre o fundo, 5,26:1 sobre o papel elevado). Verde `#2F6B3A` só para "corrigido". Botão `.cta`: fundo tinta, hover `#33312C`. Ponto da lente laranja `#FF5A1F` só no logótipo.
+Papel `#F4F1EA`, tinta `#14110F`, marca `#FF5A1F` (tinta sobre laranja e laranja sobre tinta: 6,03:1). Secundário no papel `#57514B` (6,9:1), no laranja `#3B1608` (5,2:1), no preto `#B5ADA3` (8,5:1). Laranja como texto no papel não chega: usar `--acento` `#B93A0B` (5,1:1).
