@@ -27,7 +27,7 @@ Nada foi para produção nem para o main. Ramos locais `prototipos-ausencia` e `
 - [x] 12. Página /perfil-google/ com o teste do item 7 embutido (preview).
 - [x] 13. Revisão de texto das 7 respostas novas da FAQ contra as regras do DESIGN.md (secção Texto).
 - [x] 14. Previews das frases B e C (ramos ausencia-frase-b e -c).
-- [ ] 15. Ideia: página /menu-digital/ com a demonstração da Tasca embutida em moldura de telemóvel no primeiro ecrã (em vez de só link). Depende de D4.
+- [x] 15. Moldura de telemóvel em /menu-digital/ com pratos reais da Tasca.
 
 ## Registo
 - 1 (16:50): artefacto das decisões D1-D5 com 2 opções cada e rascunho de texto: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (fonte em .prototipos/decisoes.html). Decide: escolher uma opção por decisão e colar o resumo no chat.
@@ -48,3 +48,4 @@ Nada foi para produção nem para o main. Ramos locais `prototipos-ausencia` e `
 - 11 (17:08): commit ffaba56. Um link com `?origem=folheto` ou `?campanha=folheto` passa a chegar ao email interno como "Campanha: folheto", sem mudar as opções que o cliente vê. Só aceita a-z, 0-9 e hífen, até 40 caracteres; os testes cobrem os valores inválidos. `npm test` e o build passam. Limite: sem JavaScript, a campanha perde-se. Não está em nenhum preview com envio real. Decide: se avança (mexe na API do formulário; merece revisão tua).
 - 12 (17:10): teste de 6 pontos embutido em /perfil-google/ só com CSS (contador de caixas marcadas, sem script): https://ausencia.pongu.pages.dev/perfil-google/#teste. Confirmado no navegador ("2 de 6 pontos certos"). Ressalva: fica ao lado de "O que fazemos", com a mesma forma (título à esquerda, lista à direita). O DESIGN.md pede formas diferentes; se entrar, mudo-lhe a forma.
 - 14 (17:14): frases B e C em preview, para comparares as três no telemóvel. Decide: A, B, C ou a atual.
+- 15 (17:25): em /menu-digital/ a moldura de telemóvel já existia, mas com barras cinzentas; agora mostra 3 entradas da Tasca com preços: https://ausencia.pongu.pages.dev/menu-digital/. Não é possível embutir a demonstração inteira, porque o CSP do site bloqueia iframes (frame-ancestors none). Decide: manter ou voltar às barras.
