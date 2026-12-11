@@ -10,7 +10,7 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 - [x] 4. Revisão em telemóvel (`scripts/largura.js`) das páginas novas; registar problemas, corrigir só os óbvios.
 - [x] 5. 3 alternativas para a frase da marca (provisória), respeitando DESIGN.md.
 - [x] 6. Ideias novas (só escritas, não construídas).
-- [ ] 7. Teste "O seu perfil Google está completo?": 6 perguntas sim/não, resultado com o que falta e ligação ao contacto. Protótipo em artefacto.
+- [x] 7. Teste "O seu perfil Google está completo?": 6 perguntas sim/não, resultado com o que falta e ligação ao contacto. Protótipo em artefacto.
 - [ ] 8. Folheto A6 para deixar nos restaurantes, com QR para /contacto/?origem=folheto. Protótipo HTML para imprimir.
 - [ ] 9. Variante da página inicial com a frase A no título, em preview separado (ramo ausencia-frase).
 - [ ] 10. Mensagem modelo para parceiros (secção 6.3 do seo.md), pronta a copiar.
@@ -25,3 +25,4 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
   - B (proximidade): "Para restaurantes e pequenos negócios de Amarante: vamos ao seu negócio, vemos o que os clientes veem e pomos o Google, o menu e as mensagens em ordem."
   - C (resultado, sem números): "O cliente procura-o no Google e encontra o horário certo, o menu deste mês e uma resposta rápida. Nós tratamos disso, aqui em Amarante."
   - Nenhuma usa "conhecemos o setor por dentro" (depende de D1).
+- 7 (16:57): teste de 6 perguntas sobre o perfil Google, com resultado e link para /contacto/?origem=teste-perfil: https://claude.ai/artifact/PinTeoDiCpbgz9xYJqShck. Decide: se entra no site (ex. /perfil-google/teste/) e se o valor "origem=teste-perfil" precisa de ser aceite pelo formulário.
