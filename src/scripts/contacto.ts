@@ -25,6 +25,7 @@ if (f) {
   const inicio = Date.now();
   let i = 0;
   let aEnviar = false;
+  let campanha = ''; // vem do link, nunca é mostrada
   let voltarAoResumo = false;
   // Passos que não se perguntam porque o link já trouxe a resposta (?negocio=). O envio valida-os na mesma.
   let saltados: Passo[] = [];
@@ -262,6 +263,7 @@ if (f) {
       meio: meio(),
       contacto: meio() === 'email' ? inEmail.value.trim() : inTel.value.trim(),
       origem: val('origem'),
+      campanha,
       mensagem: inMsg.value.trim(),
       website: $<HTMLInputElement>('input[name=website]').value,
       t: Date.now() - inicio,
@@ -337,6 +339,7 @@ if (f) {
     if (lk.negocio) { marca('negocio', lk.negocio); saltados = ['negocio']; }
     if (lk.area) marca('areas', [lk.area]);
     if (lk.origem) marca('origem', lk.origem);
+    campanha = lk.campanha ?? '';
     alvo = Math.max(0, Math.min(PASSOS.length - 1, alvo));
     alvo = Math.max(alvo, PASSOS.indexOf(visiveis()[0]));
     // Nunca abrir o resumo com respostas em falta: vai ao primeiro passo inválido.

@@ -3,7 +3,7 @@
 // application/x-www-form-urlencoded / multipart (fallback sem JS; `areas` pode repetir-se).
 // Envio: Resend (RESEND_API_KEY).
 
-import { negocios, areas, zonas, prazos, origens, RE_EMAIL } from '../../src/data/contacto.ts';
+import { negocios, areas, zonas, prazos, origens, RE_EMAIL, RE_CAMPANHA } from '../../src/data/contacto.ts';
 
 interface Env {
   RESEND_API_KEY?: string;
@@ -47,7 +47,7 @@ const falha = (status: number, erro: Erro, campo?: string) =>
 
 interface Bruto {
   nome: unknown; negocio: unknown; areas: unknown; zona: unknown; prazo: unknown; nomeNegocio: unknown;
-  meio: unknown; contacto: unknown; origem: unknown;
+  meio: unknown; contacto: unknown; origem: unknown; campanha?: unknown;
   mensagem: unknown; website: unknown; t: unknown; semJs: boolean;
 }
 
@@ -58,7 +58,7 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
     try { d = await request.json(); } catch { return null; }
     if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
     return { nome: d.nome, negocio: d.negocio, areas: d.areas, zona: d.zona, prazo: d.prazo,
-      nomeNegocio: d.nomeNegocio, meio: d.meio, contacto: d.contacto, origem: d.origem,
+      nomeNegocio: d.nomeNegocio, meio: d.meio, contacto: d.contacto, origem: d.origem, campanha: d.campanha,
       mensagem: d.mensagem, website: d.website, t: d.t, semJs: false };
   }
   if (tipo.includes('application/x-www-form-urlencoded') || tipo.includes('multipart/form-data')) {
@@ -69,7 +69,7 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
     // O formulário tem campos separados `email`/`telefone`; aceita também `contacto`.
     const contacto = s('contacto') || (meio === 'email' ? s('email') : meio === 'telefone' ? s('telefone') : undefined);
     return { nome: s('nome'), negocio: s('negocio'), areas: f.getAll('areas').filter((v) => typeof v === 'string'),
-      zona: s('zona'), prazo: s('prazo'), nomeNegocio: s('nomeNegocio'), origem: s('origem'),
+      zona: s('zona'), prazo: s('prazo'), nomeNegocio: s('nomeNegocio'), origem: s('origem'), campanha: s('campanha'),
       meio, contacto, mensagem: s('mensagem'), website: s('website'), t: s('t'), semJs: true };
   }
   return null;
@@ -77,7 +77,7 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
 
 interface Pedido {
   nome: string; negocio: string; areas: string[]; zona: string; prazo: string; nomeNegocio: string;
-  meio: string; contacto: string; origem: string; mensagem: string;
+  meio: string; contacto: string; origem: string; campanha: string; mensagem: string;
 }
 
 export function validar(b: Bruto): { campo: string } | Pedido {
@@ -117,11 +117,14 @@ export function validar(b: Bruto): { campo: string } | Pedido {
   const origem = opcional(b.origem);
   if (origem === undefined || (origem !== '' && !Object.hasOwn(ORIGENS, origem))) return { campo: 'origem' };
 
+  const campanha = opcional(b.campanha);
+  if (campanha === undefined || (campanha !== '' && !RE_CAMPANHA.test(campanha))) return { campo: 'campanha' };
+
   if (b.mensagem !== undefined && b.mensagem !== null && typeof b.mensagem !== 'string') return { campo: 'mensagem' };
   const mensagem = txt(b.mensagem) ?? '';
   if (mensagem.length > 2000) return { campo: 'mensagem' };
 
-  return { nome, negocio, areas: escolhidas as string[], zona, prazo, nomeNegocio, meio, contacto, origem, mensagem };
+  return { nome, negocio, areas: escolhidas as string[], zona, prazo, nomeNegocio, meio, contacto, origem, campanha, mensagem };
 }
 
 export type Classe = 'Quente' | 'Morno' | 'Fora';
@@ -153,6 +156,7 @@ export function compor(p: Pedido) {
     `Onde fica: ${ZONAS[p.zona]}`,
     `Para quando: ${PRAZOS[p.prazo]}`,
     `Como nos conheceu: ${p.origem ? ORIGENS[p.origem] : '(não indicado)'}`,
+    ...(p.campanha ? [`Campanha: ${p.campanha}`] : []),
     `Meio de contacto preferido: ${MEIOS[p.meio]}`,
     `${p.meio === 'email' ? 'Email' : 'Telefone'}: ${p.contacto}`,
     '',

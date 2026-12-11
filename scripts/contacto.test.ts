@@ -27,6 +27,8 @@ for (const o of ['tv', 5, 'constructor']) assert.equal(campo({ origem: o }), 'or
 for (const o of ['', undefined, null, 'redes', 'nao-dizer']) assert.equal(campo({ origem: o }), 'ok');
 const guardado = validar({ ...base, nomeNegocio: '  Tasca  ', origem: undefined });
 assert.ok(!('campo' in guardado) && guardado.nomeNegocio === 'Tasca' && guardado.origem === '');
+for (const c of ['<script>', 'Folheto', 'a'.repeat(41), 5, 'a b']) assert.equal(campo({ campanha: c }), 'campanha');
+for (const c of ['', undefined, null, 'folheto', 'a'.repeat(40)]) assert.equal(campo({ campanha: c }), 'ok');
 console.log('✓ validar');
 
 // F9: classificação e assunto.
@@ -43,6 +45,8 @@ assert.ok(!/[—–\r\n]/.test(assunto));
 const interno = compor(ped({ zona: 'outro', prazo: 'a-explorar', origem: 'redes', nomeNegocio: 'Tasca' })).texto;
 for (const s of ['Prioridade: Fora', 'Onde fica: Outro', 'Para quando: Só a explorar', 'Nome do negócio: Tasca', 'Como nos conheceu: Redes sociais']) assert.ok(interno.includes(s), s);
 assert.ok(compor(ped({})).texto.includes('Como nos conheceu: (não indicado)'));
+assert.ok(!compor(ped({})).texto.includes('Campanha:'));
+assert.ok(compor(ped({ campanha: 'folheto' })).texto.includes('Campanha: folheto'));
 console.log('✓ classificação e email interno');
 
 // Texto da confirmação.
@@ -62,6 +66,11 @@ for (const q of ['?negocio=XYZ', '?negocio=Restauracao', '?negocio=', '?negocio=
   assert.deepEqual(lerLink(q), {}, q);
 assert.deepEqual(lerLink('?negocio=comercio&negocio=outro'), { negocio: 'comercio' });
 assert.deepEqual(lerLink('?area=nao-sei'), { area: 'nao-sei' });
+assert.deepEqual(lerLink('?origem=folheto'), { campanha: 'folheto' });
+assert.deepEqual(lerLink('?campanha=folheto'), { campanha: 'folheto' });
+assert.deepEqual(lerLink('?origem=google'), { origem: 'google' });
+assert.deepEqual(lerLink('?campanha=<script>'), {});
+assert.deepEqual(lerLink('?origem=Folheto%20A6'), {});
 console.log('✓ lerLink');
 
 // Contador.
