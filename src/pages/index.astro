@@ -44,10 +44,13 @@ const areas = [
           <p class="lead">Seis passos, do primeiro olhar ao acompanhamento. Nada avança sem a sua aprovação.</p>
           <a class="mais" href="/como-trabalhamos/">Ver o método passo a passo</a>
         </div>
-        <nav class="leque" aria-label="Ver em detalhe">
-          <a class="mini" href="/perfil-google/"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><b>Google</b><span>Horário certo</span></a>
-          <a class="mini" href="/projetos/menu-digital/"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 12h14M5 16h10"/></svg><b>Menu</b><span>Preços atuais</span></a>
-          <a class="mini" href="/projetos/processo-atendimento/"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>Mensagens</b><span>Um só canal</span></a>
+        <nav class="cartoes" aria-label="Ver em detalhe">
+          <a class="cc g" href="/perfil-google/"><b>Google</b><span>Horário certo</span>
+            <div class="mock" aria-hidden="true"><p class="m-nome">Tasca do Exemplo</p><p class="m-l"><i></i>Domingo</p><p class="m-ok">12:00 às 15:00</p></div></a>
+          <a class="cc m" href="/projetos/menu-digital/"><b>Menu</b><span>Preços atuais</span>
+            <div class="mock" aria-hidden="true"><p class="m-nome">Hoje</p><p class="m-prato">Arroz de pato<i></i></p><p class="m-prato">Bacalhau à Brás<i></i></p><p class="m-prato">Pudim caseiro<i></i></p></div></a>
+          <a class="cc s" href="/projetos/processo-atendimento/"><b>Mensagens</b><span>Um só canal</span>
+            <div class="mock" aria-hidden="true"><p class="bal ele">Têm mesa às 13h?</p><p class="bal nos">Temos. Até já!</p></div></a>
         </nav>
       </div>
     </section>
@@ -87,26 +90,38 @@ const areas = [
   .mais { display:inline-flex; align-items:center; min-height:44px; font-weight:600; color:inherit; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
   .laranja .mais { text-decoration-color:var(--k); }
 
-  /* 04: faixa escura com as fichas em leque */
+  /* 04: faixa escura com cartões de cor */
   .escuro { background:var(--k); color:var(--c); padding:96px 0; overflow:clip; }
   .escuro .num { color:var(--o); }
   .escuro .lead { color:var(--claro); }
   .escuro .mais { text-decoration-color:var(--o); margin-top:24px; }
   .metodo { display:grid; gap:64px; align-items:center; }
   @media (min-width:900px) { .metodo { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
-  .leque { position:relative; height:240px; }
-  .mini { background-image:var(--pauta); position:absolute; left:50%; top:24px; width:200px; margin-left:-100px; height:176px; background:var(--folha); color:var(--k); border-radius:16px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; box-shadow:var(--sombra-cartao); }
-  .mini svg { color:var(--ot); flex:none; }
-  a.mini { text-decoration:none; transition:translate 200ms var(--e); }
-  a.mini:hover { translate:0 -8px; }
-  a.mini:focus-visible { outline:2px solid var(--o); outline-offset:4px; }
-  @media (prefers-reduced-motion:reduce) { a.mini { transition:none; } }
-  .mini b { font-weight:500; font-size:20px; }
-  .mini span { color:var(--verde); font-weight:500; font-size:14px; }
-  .mini span::before { content:'✓ '; }
-  .mini:nth-child(1) { transform:translateX(-168px) rotate(-8deg); }
-  .mini:nth-child(2) { transform:translateY(-8px); z-index:1; }
-  .mini:nth-child(3) { transform:translateX(168px) rotate(8deg); z-index:2; }
+  /* cartões de cor: cada um mostra, em miniatura, o que muda */
+  .cartoes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .cc { position:relative; display:flex; flex-direction:column; gap:4px; min-height:320px; padding:20px; border-radius:20px; color:var(--k); text-decoration:none; overflow:hidden; box-shadow:0 24px 48px -24px rgb(0 0 0/.5); transition:translate 260ms var(--e), box-shadow 260ms var(--e); }
+  .cc.g { background:var(--lav); } .cc.m { background:var(--o); } .cc.s { background:#CFE0CF; }
+  .cc b { font-family:var(--serif); font-weight:500; font-size:26px; line-height:1.1; }
+  .cc > span { font-size:15px; color:rgb(30 27 46/.75); }
+  .cc:focus-visible { outline:3px solid var(--o); outline-offset:4px; }
+  .mock { margin-top:auto; background:var(--folha); border-radius:12px; padding:12px; font-size:13px; line-height:1.3; box-shadow:0 8px 20px -8px rgb(30 27 46/.35); transition:translate 320ms var(--e), rotate 320ms var(--e); rotate:-2deg; translate:0 8px; }
+  .cc:nth-child(2) .mock { rotate:2deg; }
+  .mock p { margin:0; }
+  .m-nome { font-weight:600; margin-bottom:8px !important; }
+  .m-l { color:var(--meio); display:flex; align-items:center; gap:6px; }
+  .m-l i { width:8px; height:8px; border-radius:50%; background:var(--verde); }
+  .m-ok { font-family:var(--serif); font-style:italic; font-size:15px; color:var(--verde); }
+  .m-ok::before { content:'✓ '; font-style:normal; }
+  .m-prato { display:flex; align-items:baseline; gap:6px; padding:4px 0; border-top:1px solid var(--line); }
+  .m-prato i { flex:1; border-bottom:1.5px dotted var(--borda); }
+  .bal { padding:8px 12px; border-radius:14px; max-width:85%; margin-top:6px !important; }
+  .ele { background:var(--cinza); border-bottom-left-radius:4px; }
+  .nos { background:var(--k); color:var(--c); margin-left:auto !important; border-bottom-right-radius:4px; }
+  @media (hover:hover) and (pointer:fine) {
+    .cc:hover { translate:0 -8px; box-shadow:0 32px 56px -24px rgb(0 0 0/.6); }
+    .cc:hover .mock { rotate:0deg; translate:0 0; }
+  }
+  @media (prefers-reduced-motion:reduce) { .cc, .mock { transition:none; } }
   @media (max-width:760px) {
     .capa { padding-top:64px; padding-bottom:64px; }
     .frase { padding-top:48px; padding-bottom:80px; }
@@ -114,14 +129,9 @@ const areas = [
     .areas { margin:32px 0 24px; }
     .escuro { padding:64px 0; }
     .metodo { gap:32px; }
-    .leque { height:200px; }
-    /* cartas mais estreitas e mais abertas: o texto de cada uma fica à vista */
-    .mini { width:108px; margin-left:-54px; height:148px; padding:12px; }
-    .mini svg { width:24px; height:24px; }
-    .mini b { font-size:16px; }
-    .mini span { font-size:13px; }
-    .mini:nth-child(1) { transform:translateX(-112px) rotate(-6deg); }
-    .mini:nth-child(3) { transform:translateX(112px) rotate(6deg); }
+    /* telemóvel: os cartões deslizam para o lado */
+    .cartoes { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:64%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin-inline:-24px; padding:8px 24px 24px; }
+    .cc { scroll-snap-align:center; min-height:280px; }
   }
   /* Capas: no computador cada secção numerada fica presa e a seguinte passa por cima (todas cabem no ecrã). */
   @media (min-width:900px) and (min-height:760px) {
@@ -144,10 +154,11 @@ const areas = [
       .p6 { animation-range:cover 25% cover 37%; }
       .p7 { animation-range:cover 28% cover 40%; }
       .p8 { animation-range:cover 31% cover 43%; }
-      .mini { animation-name:abrir; animation-fill-mode:both; animation-timing-function:linear; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+        .cc { animation-name:entra; animation-fill-mode:both; animation-timing-function:linear; animation-timeline:view(); }
+      .cc:nth-child(1) { animation-range:entry 0% cover 30%; } .cc:nth-child(2) { animation-range:entry 10% cover 36%; } .cc:nth-child(3) { animation-range:entry 20% cover 42%; }
     }
   }
   @keyframes capa { from { opacity:0; transform:translateY(32px); } }
   @keyframes acende { from { opacity:.5; } } /* .5: contraste >= 3:1 (texto grande) mesmo antes de acender */
-  @keyframes abrir { from { transform:translateY(16px) rotate(0); } }
+  @keyframes entra { from { opacity:0; transform:translateY(48px) rotate(-3deg); } }
 </style>
