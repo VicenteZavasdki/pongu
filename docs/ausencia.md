@@ -12,8 +12,8 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 - [x] 6. Ideias novas (só escritas, não construídas).
 - [x] 7. Teste "O seu perfil Google está completo?": 6 perguntas sim/não, resultado com o que falta e ligação ao contacto. Protótipo em artefacto.
 - [x] 8. Folheto A6 para deixar nos restaurantes, com QR para /contacto/?origem=folheto. Protótipo HTML para imprimir.
-- [ ] 9. Variante da página inicial com a frase A no título, em preview separado (ramo ausencia-frase).
-- [ ] 10. Mensagem modelo para parceiros (secção 6.3 do seo.md), pronta a copiar.
+- [x] 9. Variante da página inicial com a frase A no título, em preview separado (ramo ausencia-frase).
+- [x] 10. Mensagem modelo para parceiros (secção 6.3 do seo.md), pronta a copiar.
 
 ## Registo
 - 1 (16:50): artefacto das decisões D1-D5 com 2 opções cada e rascunho de texto: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (fonte em .prototipos/decisoes.html). Decide: escolher uma opção por decisão e colar o resumo no chat.
@@ -27,3 +27,6 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
   - Nenhuma usa "conhecemos o setor por dentro" (depende de D1).
 - 7 (16:57): teste de 6 perguntas sobre o perfil Google, com resultado e link para /contacto/?origem=teste-perfil: https://claude.ai/artifact/PinTeoDiCpbgz9xYJqShck. Decide: se entra no site (ex. /perfil-google/teste/) e se o valor "origem=teste-perfil" precisa de ser aceite pelo formulário.
 - 8 (16:58): folheto A6 frente/verso com QR para /contacto/?origem=folheto: https://claude.ai/artifact/QcKQGrM6iFq4pzo1gMMPEG (para imprimir, abre .prototipos/folheto.html no navegador). QR confirmado a renderizar. Decide: texto, se aceitas "orçamento por escrito" (depende do modelo de preço) e o valor "folheto" no formulário.
+- 9 (17:00): página inicial com a frase A no subtítulo (o H1 grande fica igual): https://ausencia-frase.pongu.pages.dev (ramo `ausencia-frase`, 1 commit). Decide: A, B, C ou a atual.
+- 10 (17:01): mensagem modelo para parceiros (3 frases, seo.md 6.3). Troca [página] e [texto] pela linha da tabela do tipo de parceiro:
+  > Olá, [nome]. Sou o Vicente, da Pongu: tratamos do Google, do menu e das mensagens de restaurantes e pequenos negócios de Amarante. Se fizer sentido para quem o segue, agradecia uma ligação para pongu.pt[página]?origem=[parceiro], com o texto "[texto]". E se algum cliente seu precisar, conte connosco.
