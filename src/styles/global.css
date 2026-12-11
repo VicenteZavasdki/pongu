@@ -52,16 +52,15 @@ a { color:inherit; }
 /* partilhado entre secções */
 section[id], section[aria-labelledby] { scroll-margin-top:96px; }
 .split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
-.faixa + .split { border-top:0; }
+.faixa + .split, .cab + .split { border-top:0; }
 .split h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; line-height:1.02; letter-spacing:-.025em; }
 /* Blocos de cor a toda a largura: no máximo um laranja por página (DESIGN.md). */
-.bloco-laranja, .bloco-escuro { grid-template-columns:1fr; gap:24px; border-top:0; padding-top:80px; padding-bottom:80px; clip-path:inset(0 -100vmax); }
-.bloco-laranja { background:var(--o); box-shadow:0 0 0 100vmax var(--o); color:var(--k); }
-.bloco-escuro { background:var(--k); box-shadow:0 0 0 100vmax var(--k); color:var(--c); }
+.bloco-laranja, .bloco-escuro { grid-template-columns:1fr; gap:24px; border-top:0; padding-top:80px; padding-bottom:80px; margin-block:48px; }
+/* os blocos usam as molduras: .bloco-laranja = pêssego, .bloco-escuro = violeta (ver .moldura) */
 .bloco-laranja h2, .bloco-escuro h2 { font-size:clamp(40px,6vw,88px); font-weight:600; line-height:.98; }
 .bloco-laranja .lead, .bloco-escuro .lead { color:inherit; }
 .bloco-laranja + *, .bloco-escuro + * { border-top:0; }
-@media (max-width:900px) { .bloco-laranja, .bloco-escuro { padding-top:64px; padding-bottom:64px; } }
+@media (max-width:900px) { .bloco-laranja, .bloco-escuro { padding-top:64px; padding-bottom:64px; margin-inline:12px; } }
 h3 { font-size:var(--t3); line-height:1.4; }
 .lead { margin:0; font-size:var(--t3); max-width:34em; }
 /* botão que enche de tinta */
@@ -130,3 +129,25 @@ h3 { font-size:var(--t3); line-height:1.4; }
 /* Caderno: marcador lavanda e nota à mão, reutilizáveis */
 mark, .marca { background:linear-gradient(transparent 64%, var(--lav) 64% 90%, transparent 90%); color:inherit; padding:0 .04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 .nota-mao { font-family:var(--serif); font-style:italic; color:var(--ot); }
+
+/* Molduras (caderno): cantos de 32px, gradiente com grão, sombras em camadas. .moldura clara, .moldura.escura violeta, .moldura.pessego. */
+.moldura { border-radius:var(--r-xl); border:1px solid rgb(255 255 255/.7); box-shadow:var(--camadas-alto), var(--brilho); padding-inline:clamp(24px,5vw,72px);
+  background:var(--grao), radial-gradient(55% 70% at 12% 85%, rgb(185 176 245/1), transparent 70%), radial-gradient(40% 55% at 88% 12%, rgb(245 170 125/.85), transparent 70%), radial-gradient(50% 60% at 60% 60%, rgb(251 248 241/.9), transparent 75%), linear-gradient(160deg, #F7F1E6, #EDE7F7);
+  background-blend-mode:soft-light, normal, normal, normal, normal; }
+.moldura.escura { color:var(--c); border-color:rgb(255 255 255/.1); box-shadow:var(--camadas-alto), inset 0 1px 0 rgb(255 255 255/.12);
+  background:var(--grao), radial-gradient(50% 60% at 85% 90%, rgb(245 170 125/.45), transparent 70%), radial-gradient(55% 65% at 10% 10%, rgb(140 125 230/.6), transparent 70%), linear-gradient(160deg, #2E2760, #1E1B3A);
+  background-blend-mode:soft-light, normal, normal, normal; }
+.moldura.pessego { background:var(--grao), radial-gradient(60% 70% at 90% 10%, rgb(255 214 190/.9), transparent 70%), radial-gradient(50% 60% at 10% 90%, rgb(201 195 245/.7), transparent 70%), linear-gradient(160deg, #F5B48C, #F0A57A);
+  background-blend-mode:soft-light, normal, normal, normal; }
+@media (max-width:760px) { .moldura { border-radius:24px; padding-inline:20px; } }
+@media (max-width:1272px) { .moldura:not(.wrap) { margin-inline:12px; } }
+
+/* processo como caderno: cada passo ganha um ✓ escrito quando entra no ecrã */
+.processo h3 { font-family:var(--serif); display:flex; align-items:center; gap:12px; }
+.processo h3::after { content:'✓'; font-family:var(--serif); font-style:italic; color:var(--verde); font-size:var(--tx-l); }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .processo h3::after { animation:visto linear both; animation-timeline:view(); animation-range:entry 60% cover 40%; }
+} }
+@keyframes visto { from { opacity:0; transform:scale(.4) rotate(-20deg); } }
+/* link dentro de uma frase: sem padding (a regra de toque de 44px isenta links em texto corrido, WCAG 2.5.8) */
+p > .link, li > .link { display:inline; padding-block:0; }

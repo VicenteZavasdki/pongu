@@ -4,7 +4,7 @@ const { title, seo, description, intro, oferta } = Astro.props;
 ---
 <Base title={`${seo ?? title} — Pongu`} migalha={title} description={description}>
   <main>
-    <header class="wrap cab">
+    <header class="wrap cab moldura">
       <nav class="migalhas" aria-label="Está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{title}</li></ol></nav>
       <h1>{title}</h1>
       {intro && <p class="lead">{intro}</p>}
@@ -15,8 +15,8 @@ const { title, seo, description, intro, oferta } = Astro.props;
 </Base>
 <style>
   .oferta { font-weight:600; max-width:60ch; margin:16px 0 0; padding-left:12px; border-left:3px solid var(--o); }
-  .cab { padding-top:24px; padding-bottom:64px; }
-  h1 { font-size:clamp(44px,8vw,96px); font-weight:620; letter-spacing:-.035em; line-height:.98; margin:0 0 32px; }
+  .cab { margin-top:16px; padding-top:24px; padding-bottom:64px; }
+  h1 { font-size:var(--tx-h1); font-weight:500; letter-spacing:-.035em; line-height:.98; margin:0 0 32px; }
   .cab .lead { max-width:32em; }
   .migalhas ol { display:flex; align-items:center; flex-wrap:wrap; list-style:none; margin:0 0 32px; padding:0; font-size:var(--t4); color:var(--meio); }
   .migalhas li + li::before { content:'/'; margin:0 12px; }

@@ -1,7 +1,7 @@
 ---
 import Botao from './Botao.astro';
 ---
-<header class="wrap topo">
+<header class="wrap topo moldura">
   <div class="esq">
     <p class="quem">Restaurantes e pequenos negócios · Amarante</p>
     <h1><span class="l1">O seu negócio <mark>visto de fora</mark>.</span> <span class="l2">Melhorado por dentro.</span></h1>
@@ -24,10 +24,7 @@ import Botao from './Botao.astro';
   </figure>
 </header>
 <style>
-  /* moldura do topo: gradiente claro de lavanda e pêssego sobre creme, com grão; sombras em camadas */
-  .topo { margin-top:16px; border-radius:32px; border:1px solid rgb(255 255 255/.7); box-shadow:var(--camadas-alto), var(--brilho);
-    background:var(--grao), radial-gradient(55% 70% at 12% 85%, rgb(185 176 245/1), transparent 70%), radial-gradient(40% 55% at 88% 12%, rgb(245 170 125/.85), transparent 70%), radial-gradient(50% 60% at 60% 60%, rgb(251 248 241/.9), transparent 75%), linear-gradient(160deg, #F7F1E6, #EDE7F7);
-    background-blend-mode:soft-light, normal, normal, normal, normal;
+  .topo { margin-top:16px;
     padding:48px clamp(24px,5vw,72px) 96px; display:grid; grid-template-columns:minmax(0,1fr); gap:40px; align-items:center; }
   .esq { display:grid; gap:24px; justify-items:start; }
   .quem { margin:0; font-size:var(--tx-s); color:var(--meio); }

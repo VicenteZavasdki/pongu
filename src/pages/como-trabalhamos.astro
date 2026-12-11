@@ -56,7 +56,7 @@ const perguntas = [
       <p>Não precisa de saber onde está o problema. Procuramo-lo consigo.</p>
     </div>
   </section>
-  <section class="wrap split bloco-escuro">
+  <section class="wrap split bloco-escuro moldura escura">
     <h2>Antes de começar</h2>
     <p class="lead destaque">Antes de qualquer intervenção, sabe o que será feito, quanto custa, quanto tempo demora e onde termina o trabalho.</p>
   </section>
@@ -85,9 +85,10 @@ const perguntas = [
   .seguinte { padding-top:32px; padding-bottom:32px; }
   .seguinte p { margin:0; max-width:44em; }
   .processo .etiqueta { margin:8px 0 4px; }
-  .recebe { list-style:none; margin:0 0 8px; padding:0; }
-  .recebe li { padding:8px 0 8px 20px; position:relative; color:var(--k); }
-  .recebe li::before { content:''; position:absolute; left:0; top:15px; width:6px; height:6px; border-radius:50%; background:var(--o); }
+  /* o que recebe: folha pautada com caixas, como uma lista de caderno */
+  .recebe { list-style:none; margin:0 0 8px; padding:0 20px; background:var(--folha) var(--pauta); border:1px solid var(--line); border-radius:var(--r-m); box-shadow:var(--camadas); max-width:32em; }
+  .recebe li { min-height:32px; line-height:32px; padding-left:28px; position:relative; color:var(--k); font-size:var(--tx-s); }
+  .recebe li::before { content:''; position:absolute; left:0; top:8px; width:16px; height:16px; border:1.5px solid var(--k); border-radius:4px; }
   .processo .nota { color:var(--k); font-weight:500; margin-top:8px; }
   .destaque { color:var(--k); font-weight:500; }
   .bloco-escuro .destaque { color:var(--c); }

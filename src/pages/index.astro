@@ -6,7 +6,7 @@ import Fim from '../components/Fim.astro';
 <Base title="Pongu: consultoria para pequenos negócios em Amarante" description="Consultoria local para donos de restaurantes e pequenos negócios de Amarante: tratamos do Google, do menu e das mensagens. Primeira conversa gratuita." inicio>
   <main>
     <Topo />
-    <section class="escuro" aria-labelledby="p2">
+    <section class="escuro moldura escura" aria-labelledby="p2">
       <div class="wrap meio">
         <h2 id="p2"><span class="pal p1">Não</span> <span class="pal p2">precisa</span> <span class="pal p3">de</span> <span class="pal p4">saber</span> <span class="pal p5">onde</span> <span class="pal p6">está</span> <span class="pal p7">o</span> <span class="pal p8">problema.</span></h2>
         <p class="lead">Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva. O diagnóstico é trabalho nosso, não seu.</p>
@@ -26,10 +26,7 @@ import Fim from '../components/Fim.astro';
 </Base>
 <style>
   /* bloco do meio: a frase acende palavra a palavra; depois, os cartões do que muda */
-  /* moldura violeta com o mesmo grão e brilhos do topo */
-  .escuro { color:var(--c); padding:128px 0; overflow:clip; max-width:1248px; margin:24px auto 0; border-radius:32px; box-shadow:var(--camadas-alto), inset 0 1px 0 rgb(255 255 255/.12);
-    background:var(--grao), radial-gradient(50% 60% at 85% 90%, rgb(245 170 125/.45), transparent 70%), radial-gradient(55% 65% at 10% 10%, rgb(140 125 230/.6), transparent 70%), linear-gradient(160deg, #2E2760, #1E1B3A);
-    background-blend-mode:soft-light, normal, normal, normal; }
+  .escuro { padding:128px 0; overflow:clip; max-width:var(--largura); margin:24px auto 0; padding-inline:0; }
   .escuro .meio { padding-inline:clamp(20px,5vw,72px); }
   @media (max-width:1272px) { .escuro { margin-inline:12px; } }
   .meio { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; }
