@@ -7,11 +7,17 @@ Cada item: o que foi feito, link de preview/artefacto, o que precisa de decisão
 - [x] 1. D1 a D4 (docs/funil/seo.md): rascunho de 2 respostas possíveis para cada decisão, num artefacto para escolheres.
 - [x] 2. Protótipo das FAQ de /menu-digital/ e /perfil-google/ com as respostas dependentes de D2-D4 (variante A), em preview.
 - [x] 3. Modelo de preço: página comparando "orçamento por escrito" vs "mensalidade" (como ficaria o texto do site em cada um).
-- [ ] 4. Revisão em telemóvel (`scripts/largura.js`) das páginas novas; registar problemas, corrigir só os óbvios.
-- [ ] 5. 3 alternativas para a frase da marca (provisória), respeitando DESIGN.md.
+- [x] 4. Revisão em telemóvel (`scripts/largura.js`) das páginas novas; registar problemas, corrigir só os óbvios.
+- [x] 5. 3 alternativas para a frase da marca (provisória), respeitando DESIGN.md.
 - [ ] 6. Ideias novas (só escritas, não construídas).
 
 ## Registo
 - 1 (16:50): artefacto das decisões D1-D5 com 2 opções cada e rascunho de texto: https://claude.ai/artifact/G6n5b3uzfcnzGLwjBftqoc (fonte em .prototipos/decisoes.html). Decide: escolher uma opção por decisão e colar o resumo no chat.
 - 2 (16:51): FAQ com respostas variante A de D2-D4 (7 perguntas novas) em https://ausencia.pongu.pages.dev/menu-digital/ e /perfil-google/. Decide: confirmar D2-D4 no artefacto; se escolheres a variante B, ajusto o texto.
 - 3 (16:52): comparação orçamento / mensalidade / misto, com o texto de cada frase do site: https://claude.ai/artifact/21PVCWWqjEB3HatzCiGuF2 (recomendo o misto). Decide: o modelo.
+- 4 (16:54): scripts/largura.js em 360/390/412/1280 px, 16 páginas: nenhuma passa da largura. Nada a corrigir.
+- 5 (16:55): 3 alternativas à frase da marca (plano-funil.md, secção 5). Decide: escolher uma ou misturar.
+  - A (curta, para o título de /): "Tratamos do Google, do menu e das mensagens do seu restaurante, para não ter de pensar nisso. Em Amarante, com conversa à mesa."
+  - B (proximidade): "Para restaurantes e pequenos negócios de Amarante: vamos ao seu negócio, vemos o que os clientes veem e pomos o Google, o menu e as mensagens em ordem."
+  - C (resultado, sem números): "O cliente procura-o no Google e encontra o horário certo, o menu deste mês e uma resposta rápida. Nós tratamos disso, aqui em Amarante."
+  - Nenhuma usa "conhecemos o setor por dentro" (depende de D1).
