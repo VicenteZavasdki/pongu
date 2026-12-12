@@ -25,7 +25,9 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 3. Rascunhos por modelo na ficha (novo, fora da zona, seguimento de proposta, pedido de avaliação), com botão copiar
 - [ ] 4. Caça aos bugs: `wrangler pages dev` com D1 local e sem chave do Resend; percorrer todos os ecrãs, botões, erros de rede, sessão expirada, textos longos e duplo clique; cada bug corrigido deixa um teste
 - [ ] 5. Aguentar mil: 1000 leads fictícios na D1 local; abertos sempre carregados (hoje a API corta nos 500 mais recentes e esconde os antigos); fechados por páginas com pesquisa no servidor; listas por blocos
-- [ ] 6. Uma pessoa só: Hoje mostra no máximo 5 para atacar, o resto em "Quando houver tempo"; pedidos repetidos do mesmo contacto juntos num lead, sem apagar nada; ações em grupo (adiar, mudar estado)
+- [ ] 6. Uma pessoa só: Hoje mostra no máximo 3 leads novos para responder, além das conversas e visitas marcadas; o resto em "Quando houver tempo"; pedidos repetidos do mesmo contacto juntos num lead, sem apagar nada; ações em grupo (adiar, mudar estado)
+- [ ] 6b. Agenda com limite: o próximo passo pode ser "conversa" ou "visita", com data e hora; máximo por dia 3 conversas e 2 visitas, num único sítio do código; dia cheio avisa e sugere o dia livre seguinte; dias de folga ou turno marcados como indisponíveis; primeiro conversa à distância, visita só depois de confirmado o interesse
+- [ ] 6c. Trabalho em curso: clientes com trabalho por entregar contam para a carga e aparecem no Hoje antes de leads novos; aviso quando a carga passa o limite
 - [ ] 7. "Fora" sem trabalho manual: fila própria, rascunho pronto, fecho sugerido ao fim de 14 dias sem resposta, com confirmação do Vicente
 - [ ] 8. Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
 - [ ] 9. Lista de tarefas ao passar a cliente e revisão mensal
@@ -65,3 +67,4 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 | 12 dez | Duas abas a editar o mesmo lead gravam por cima uma da outra | Aceite: só há um utilizador |
 | 12 dez | Simulação com 1000 leads por responder: 949 atrasados numa só lista e a API só devolve 500 | Aberta: itens 5 e 6 |
 | 12 dez | Resend gratuito: 100 emails por dia, 2 por pedido com email. Acima de 50 pedidos num dia o envio falha; o lead fica gravado, mas a pessoa vê um erro e repete | Aberta: item 4 |
+| 12 dez | Capacidade indicada pelo Vicente: 2 a 3 conversas e cerca de 2 visitas por dia, sozinho. É um máximo, não uma meta: falta contar a entrega aos clientes e os turnos | Aberta: itens 6b e 6c |
