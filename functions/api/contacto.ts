@@ -3,11 +3,14 @@
 // application/x-www-form-urlencoded / multipart (fallback sem JS; `areas` pode repetir-se).
 // Envio: Resend (RESEND_API_KEY).
 
-import { negocios, areas, zonas, prazos, origens, RE_EMAIL } from '../../src/data/contacto.ts';
+import { primeiroNome } from '../../src/lib/rascunho.ts';
+import { negocios, areas, zonas, prazos, origens, RE_EMAIL, RE_CAMPANHA } from '../../src/data/contacto.ts';
 
 interface Env {
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string; // remetente num domínio verificado; por omissão site@pongu.pt
+  LEADS?: D1Database; // binding D1 (ops/d1/0001_leads.sql); sem ele, não se guarda nada
+  NTFY_TOPIC?: string; // tópico ntfy.sh para avisar de leads quentes
 }
 
 const DESTINO = 'ola@pongu.pt';
@@ -41,13 +44,14 @@ const json = (status: number, corpo: Record<string, unknown>) =>
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   });
-const ok = () => json(200, { ok: true });
+// `confirmacao`: se seguiu o email de confirmação, para o ecrã final não o prometer em vão.
+const ok = (confirmacao?: boolean) => json(200, { ok: true, confirmacao });
 const falha = (status: number, erro: Erro, campo?: string) =>
   json(status, campo ? { ok: false, erro, campo } : { ok: false, erro });
 
 interface Bruto {
   nome: unknown; negocio: unknown; areas: unknown; zona: unknown; prazo: unknown; nomeNegocio: unknown;
-  meio: unknown; contacto: unknown; origem: unknown;
+  meio: unknown; contacto: unknown; origem: unknown; campanha?: unknown;
   mensagem: unknown; website: unknown; t: unknown; semJs: boolean;
 }
 
@@ -58,7 +62,7 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
     try { d = await request.json(); } catch { return null; }
     if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
     return { nome: d.nome, negocio: d.negocio, areas: d.areas, zona: d.zona, prazo: d.prazo,
-      nomeNegocio: d.nomeNegocio, meio: d.meio, contacto: d.contacto, origem: d.origem,
+      nomeNegocio: d.nomeNegocio, meio: d.meio, contacto: d.contacto, origem: d.origem, campanha: d.campanha,
       mensagem: d.mensagem, website: d.website, t: d.t, semJs: false };
   }
   if (tipo.includes('application/x-www-form-urlencoded') || tipo.includes('multipart/form-data')) {
@@ -69,7 +73,7 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
     // O formulário tem campos separados `email`/`telefone`; aceita também `contacto`.
     const contacto = s('contacto') || (meio === 'email' ? s('email') : meio === 'telefone' ? s('telefone') : undefined);
     return { nome: s('nome'), negocio: s('negocio'), areas: f.getAll('areas').filter((v) => typeof v === 'string'),
-      zona: s('zona'), prazo: s('prazo'), nomeNegocio: s('nomeNegocio'), origem: s('origem'),
+      zona: s('zona'), prazo: s('prazo'), nomeNegocio: s('nomeNegocio'), origem: s('origem'), campanha: s('campanha'),
       meio, contacto, mensagem: s('mensagem'), website: s('website'), t: s('t'), semJs: true };
   }
   return null;
@@ -77,7 +81,7 @@ async function lerPedido(request: Request): Promise<Bruto | null> {
 
 interface Pedido {
   nome: string; negocio: string; areas: string[]; zona: string; prazo: string; nomeNegocio: string;
-  meio: string; contacto: string; origem: string; mensagem: string;
+  meio: string; contacto: string; origem: string; campanha: string; mensagem: string;
 }
 
 export function validar(b: Bruto): { campo: string } | Pedido {
@@ -117,11 +121,14 @@ export function validar(b: Bruto): { campo: string } | Pedido {
   const origem = opcional(b.origem);
   if (origem === undefined || (origem !== '' && !Object.hasOwn(ORIGENS, origem))) return { campo: 'origem' };
 
+  const campanha = opcional(b.campanha);
+  if (campanha === undefined || (campanha !== '' && !RE_CAMPANHA.test(campanha))) return { campo: 'campanha' };
+
   if (b.mensagem !== undefined && b.mensagem !== null && typeof b.mensagem !== 'string') return { campo: 'mensagem' };
   const mensagem = txt(b.mensagem) ?? '';
   if (mensagem.length > 2000) return { campo: 'mensagem' };
 
-  return { nome, negocio, areas: escolhidas as string[], zona, prazo, nomeNegocio, meio, contacto, origem, mensagem };
+  return { nome, negocio, areas: escolhidas as string[], zona, prazo, nomeNegocio, meio, contacto, origem, campanha, mensagem };
 }
 
 export type Classe = 'Quente' | 'Morno' | 'Fora';
@@ -153,6 +160,7 @@ export function compor(p: Pedido) {
     `Onde fica: ${ZONAS[p.zona]}`,
     `Para quando: ${PRAZOS[p.prazo]}`,
     `Como nos conheceu: ${p.origem ? ORIGENS[p.origem] : '(não indicado)'}`,
+    ...(p.campanha ? [`Campanha: ${p.campanha}`] : []),
     `Meio de contacto preferido: ${MEIOS[p.meio]}`,
     `${p.meio === 'email' ? 'Email' : 'Telefone'}: ${p.contacto}`,
     '',
@@ -164,10 +172,7 @@ export function compor(p: Pedido) {
 }
 
 // Só o primeiro nome, filtrado: o nome vem de um desconhecido e a mensagem sai do domínio da Pongu.
-export function primeiroNome(nome: string): string {
-  const n = nome.trim().split(/\s+/)[0] ?? '';
-  return /^[\p{L}][\p{L}'’-]{0,29}$/u.test(n) ? n : '';
-}
+export { primeiroNome };
 
 // Texto simples, sem telefone, mensagem nem nome do negócio: só escolhas de listas fechadas.
 export function textoConfirmacao(p: Pedido): string {
@@ -213,8 +218,8 @@ function confirmacaoPermitida(email: string, agora: number): boolean {
 }
 
 // A falha da confirmação nunca falha o pedido: o interno já foi entregue.
-async function confirmar(r: Pedido, key: string, from: string) {
-  if (r.meio !== 'email' || /@pongu\.pt$/i.test(r.contacto) || !confirmacaoPermitida(r.contacto, Date.now())) return;
+async function confirmar(r: Pedido, key: string, from: string): Promise<boolean> {
+  if (r.meio !== 'email' || /@pongu\.pt$/i.test(r.contacto) || !confirmacaoPermitida(r.contacto, Date.now())) return false;
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -226,8 +231,56 @@ async function confirmar(r: Pedido, key: string, from: string) {
       }),
     });
     if (!res.ok) console.error('contacto: falha na confirmação', res.status);
+    return res.ok;
   } catch {
     console.error('contacto: falha na confirmação', 'rede');
+    return false;
+  }
+}
+
+// O Resend grátis envia 100 emails por dia: acima disto num dia, as confirmações param para o aviso interno continuar a chegar.
+const MAX_CONFIRMACOES_DIA = 30;
+async function diaCheio(db: D1Database): Promise<boolean> {
+  try {
+    const desde = new Date(Date.now() - 86_400_000).toISOString();
+    const r = await db.prepare('SELECT COUNT(*) AS n FROM leads WHERE criado > ?').bind(desde).first<{ n: number }>();
+    return (r?.n ?? 0) > MAX_CONFIRMACOES_DIA;
+  } catch { return false; }
+}
+
+// Guarda o lead na D1 e diz se ficou gravado. Falha só é logada (mensagem técnica, nunca dados).
+async function guardarLead(db: D1Database, p: Pedido, classe: Classe): Promise<boolean> {
+  const agora = new Date().toISOString();
+  const colunas = 'criado, negocio, tipo, areas, zona, prazo, origem, prioridade, nome, meio, contacto, mensagem, estado, atualizado';
+  const valores = [agora, p.nomeNegocio || p.nome, NEGOCIO_CURTO[p.negocio], p.areas.map((a) => AREAS[a]).join(' · '), ZONAS[p.zona],
+      PRAZOS[p.prazo], p.origem ? ORIGENS[p.origem] : '', classe, p.nome, MEIOS[p.meio], p.contacto, p.mensagem, 'novo', agora];
+  const inserir = (c: string, v: unknown[]) => db.prepare(`INSERT INTO leads (${c}) VALUES (${v.map(() => '?').join(',')})`).bind(...v).run();
+  try {
+    try { await inserir(`${colunas}, campanha`, [...valores, p.campanha]); }
+    catch (e) {
+      // Só sem a migração 0004 se repete: noutra falha a linha pode já ter entrado.
+      if (!/campanha/.test((e as Error).message)) throw e;
+      await inserir(colunas, valores);
+    }
+    return true;
+  } catch (e) {
+    console.error('contacto: falha ao guardar lead', (e as Error).message);
+    return false;
+  }
+}
+
+// Aviso no telemóvel: uma linha, sem nome da pessoa ou do negócio, email nem telefone (o ntfy é um serviço externo). Melhor esforço.
+async function avisar(topic: string, p: Pedido, titulo: string, fazer: string) {
+  try {
+    const curtas = p.areas.map((a) => AREAS[a].split(/ e |\./)[0]).join(', ');
+    const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+      method: 'POST',
+      headers: { Title: titulo, Priority: 'high' },
+      body: `${NEGOCIO_CURTO[p.negocio]}, ${ZONAS[p.zona]}, quer ${curtas}, ${fazer}`,
+    });
+    if (!res.ok) console.error('contacto: falha no aviso', res.status);
+  } catch {
+    console.error('contacto: falha no aviso', 'rede');
   }
 }
 
@@ -239,7 +292,8 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   return new Response(null, { status: 303, headers: { location: `/contacto/#${ok ? 'enviado' : 'erro'}`, 'cache-control': 'no-store' } });
 };
 
-export const tratar: PagesFunction<Env> = async ({ request, env }) => {
+export const tratar: PagesFunction<Env> = async (ctx) => {
+  const { request, env } = ctx;
   if (request.method !== 'POST') return falha(405, 'metodo');
 
   const origem = request.headers.get('origin');
@@ -267,8 +321,20 @@ export const tratar: PagesFunction<Env> = async ({ request, env }) => {
   const ip = request.headers.get('cf-connecting-ip');
   if (ip && excedeLimite(ip, Date.now())) return falha(429, 'limite');
 
+  // Antes do email: um lead nunca se perde por falha do Resend.
+  const classe = classificar(r.zona, r.prazo);
+  const gravado = env.LEADS ? await guardarLead(env.LEADS, r, classe) : false;
+  // Em produção o aviso corre depois da resposta; sem waitUntil (testes) espera-se.
+  const aviso = async (titulo: string, fazer: string) => {
+    if (!env.NTFY_TOPIC) return;
+    const a = avisar(env.NTFY_TOPIC, r, titulo, fazer);
+    if (ctx.waitUntil) ctx.waitUntil(a); else await a;
+  };
+  if (classe === 'Quente') await aviso('Lead quente', 'responder hoje');
+
   const { assunto, texto } = compor(r);
   const from = env.EMAIL_FROM || 'site@pongu.pt';
+  let confirmacao = false;
   const replyTo = r.meio === 'email' ? r.contacto : undefined;
 
   try {
@@ -279,14 +345,16 @@ export const tratar: PagesFunction<Env> = async ({ request, env }) => {
         body: JSON.stringify({ from: `Site PONGU <${from}>`, to: [DESTINO], subject: assunto, text: texto, ...(replyTo && { reply_to: replyTo }) }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}`);
-      await confirmar(r, env.RESEND_API_KEY, from);
+      if (!(env.LEADS && (await diaCheio(env.LEADS)))) confirmacao = await confirmar(r, env.RESEND_API_KEY, from);
     } else {
       throw new Error('sem fornecedor de email configurado');
     }
   } catch (e) {
     // Só o estado/erro técnico; nunca dados do pedido.
     console.error('contacto: falha no envio', (e as Error).message);
-    return falha(502, 'envio');
+    // O lead está no CRM: mostrar um erro só faria a pessoa repetir o pedido.
+    if (!gravado) return falha(502, 'envio');
+    await aviso('Email falhou, lead no CRM', 'ver no CRM');
   }
-  return ok();
+  return ok(confirmacao);
 };

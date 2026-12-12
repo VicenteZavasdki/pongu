@@ -1,0 +1,73 @@
+# Plano do CRM: interface e automações
+
+Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o funil (`docs/plano-funil.md`, secções 7 e 9) e trabalho contínuo com auditoria. Este ficheiro é a fila do ciclo automático. O repositório é público: aqui não entram leads, contactos, preços, segredos nem IDs.
+
+## Princípios
+
+- Cada lead aberto tem um próximo passo com data. O ecrã Hoje e os alertas saem daí.
+- Regras fixas em código, sem modelo. Nada é enviado em nome do Vicente: só rascunhos para copiar.
+- O que tem de correr sempre fica na Cloudflare, não no PC nem no telemóvel antigo.
+
+## Funil e automações
+
+| Etapa | Automação |
+|---|---|
+| Novo | Alerta ntfy se for quente (feito). Próximo passo "Responder" com data: quente no próprio dia, os outros no dia seguinte. Rascunho de resposta pronto a copiar |
+| Conversa | Próximo passo "Marcar conversa" e data escolhida pelo Vicente |
+| Proposta | Próximo passo "Saber da proposta" a 5 dias. Rascunho de seguimento |
+| Cliente | Lista de tarefas: pedir avaliação no Google, pedir autorização para o antes/depois. Revisão mensal do Google, do horário e do menu |
+| Perdido | Motivo opcional, para aprender com ele |
+
+## Fila
+
+- [x] 1. Coerência: "o lead" no masculino, Pipeline por estado no telemóvel, seletor discreto, barra inferior, dados de demonstração fora do pacote de produção
+- [x] 2. Próximo passo e data (`ops/d1/0003_passos.sql`, API, ficha, Hoje ordenado por data)
+- [x] 3. Rascunhos por modelo na ficha (novo, fora da zona, seguimento de proposta, pedido de avaliação), com botão copiar
+- [ ] 4. Caça aos bugs: `wrangler pages dev` com D1 local e sem chave do Resend; percorrer todos os ecrãs, botões, erros de rede, sessão expirada, textos longos e duplo clique; cada bug corrigido deixa um teste
+- [ ] 5. Aguentar mil no ecrã: a API já devolve todos os leads abertos (testado com 1600 na D1 local); falta mostrar as listas por blocos
+- [ ] 6. Uma pessoa só: Hoje mostra no máximo 3 leads novos para responder, além das conversas e visitas marcadas; o resto em "Quando houver tempo"; pedidos repetidos do mesmo contacto juntos num lead, sem apagar nada; ações em grupo (adiar, mudar estado)
+- [ ] 6b. Agenda por horas: 6 horas por dia para a Pongu. Conversa = 30 min, visita = 2 h (com deslocação), respostas = 30 min reservados por dia. Máximos: 3 conversas e 2 visitas. Valores num único sítio do código. Dia cheio avisa e sugere o dia livre seguinte; dias indisponíveis marcados à mão; conversa à distância antes da visita
+- [ ] 6c. Entrega protegida: 2 h 30 por dia reservadas para clientes enquanto houver trabalho por entregar, o que deixa 2 conversas e 1 visita; sem trabalho por entregar, a agenda abre até aos máximos. Trabalho de clientes aparece no Hoje antes de leads novos
+- [ ] 7. "Fora" sem trabalho manual: fila própria, rascunho pronto, fecho sugerido ao fim de 14 dias sem resposta, com confirmação do Vicente
+- [ ] 8. Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
+- [ ] 9. Lista de tarefas ao passar a cliente e revisão mensal
+- [ ] 10. Números do funil: origem, passagem entre estados, tempo até à primeira resposta
+- [ ] 11. Comando "inbox" no Claude Code: mostra o mesmo resumo do Hoje
+- [ ] 12. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
+- [ ] 13. Prazo de 2 anos da Política de Privacidade: avisar no CRM quando um lead o passa; o Vicente decide o que apagar
+
+## Só com o ok do Vicente
+
+Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/crm` no Access, base e email do preview separados, preview publicado.
+
+- Migração `0004` nas duas bases, antes de publicar; migrações seguintes
+- Rever o texto novo da Política de Privacidade
+- Novos previews, juntar o PR #74 ao `main`, publicar em produção e publicar o Worker
+- Apagar a linha de teste
+
+## Regras do ciclo
+
+1. Uma volta por hora, um item da fila por volta.
+2. Construir, correr `npm test` e `npm run build`, ver os ecrãs alterados e rever o diff.
+3. Escrever pelo menos uma objeção honesta abaixo, e corrigi-la ou deixá-la em aberto.
+4. Commit no ramo `ops-leads`. Nunca: `main`, deploy, D1 remota, Access, segredos, envio de emails, apagar dados.
+5. Se só restarem itens que precisam de ok, avisar o Vicente e parar o ciclo.
+
+## Objeções e auditoria
+
+| Data | Objeção | Estado |
+|---|---|---|
+| 12 dez | O preview usa a base e o email de produção: testar lá suja dados reais | Corrigida: base própria e sem chave do Resend |
+| 12 dez | `/api/crm` não está no Access: a página real abriria sem dados | Corrigida |
+| 12 dez | Mandar leads ao Claude para escrever rascunhos é um novo destino de dados pessoais e pode obrigar a mudar a Política de Privacidade | Evitada: modelos fixos primeiro |
+| 12 dez | Há poucos leads: demasiada automação pode custar mais do que poupa | Em vigor: só entra o que tira uma tarefa ao Vicente |
+| 12 dez | Um lead "Fora" atrasado aparecia à frente dos quentes no Hoje | Corrigida: nos atrasados manda a prioridade |
+| 12 dez | Era possível copiar o rascunho com o espaço por preencher | Corrigida: copiar e abrir no email ficam bloqueados |
+| 12 dez | Sem nome de negócio, o rascunho dizia "em nome de" seguido da própria pessoa | Corrigida |
+| 12 dez | O passo inicial é calculado na leitura, não gravado na entrada | Aceite: nenhum lead se perde se faltar a migração |
+| 12 dez | Os atalhos de data gravam também o texto do passo que estiver a meio | Aberta |
+| 12 dez | Duas abas a editar o mesmo lead gravam por cima uma da outra | Aceite: só há um utilizador |
+| 12 dez | Simulação com 1000 leads por responder: 949 atrasados numa só lista e a API só devolve 500 | Aberta: itens 5 e 6 |
+| 12 dez | Resend gratuito: 100 emails por dia, 2 por pedido com email. Acima de 50 pedidos num dia o envio falha; o lead fica gravado, mas a pessoa vê um erro e repete | Corrigida: com o lead gravado a pessoa vê sucesso; acima de 30 leads em 24 h param as confirmações |
+| 12 dez | Capacidade indicada pelo Vicente: 2 a 3 conversas e cerca de 2 visitas por dia, sozinho. É um máximo, não uma meta: falta contar a entrega aos clientes. Tempo indicado: 6 horas por dia | Aberta: itens 6b e 6c |
+| 12 dez | Auditoria ao repositório: 15 pontos | Corrigidos no ramo, por publicar |

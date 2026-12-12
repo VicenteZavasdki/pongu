@@ -25,6 +25,7 @@ if (f) {
   const inicio = Date.now();
   let i = 0;
   let aEnviar = false;
+  let campanha = ''; // vem do link, nunca é mostrada
   let voltarAoResumo = false;
   // Passos que não se perguntam porque o link já trouxe a resposta (?negocio=). O envio valida-os na mesma.
   let saltados: Passo[] = [];
@@ -262,6 +263,7 @@ if (f) {
       meio: meio(),
       contacto: meio() === 'email' ? inEmail.value.trim() : inTel.value.trim(),
       origem: val('origem'),
+      campanha,
       mensagem: inMsg.value.trim(),
       website: $<HTMLInputElement>('input[name=website]').value,
       t: Date.now() - inicio,
@@ -279,7 +281,7 @@ if (f) {
       }
       limpar();
       limpaErros();
-      mostraFeito({ nome: corpo.nome, meio: corpo.meio, email: corpo.contacto, prazo: corpo.prazo, negocio: corpo.negocio });
+      mostraFeito({ nome: corpo.nome, meio: corpo.meio, email: corpo.contacto, prazo: corpo.prazo, negocio: corpo.negocio, confirmacao: j.confirmacao === true });
     } catch (err) {
       const em = f.dataset.email ?? 'ola@pongu.pt';
       estado.className = 'estado erro-envio';
@@ -304,14 +306,14 @@ if (f) {
   });
 
   // Ecrã final (F10): um só passo seguinte. Sem dados (regresso de #enviado) fica o texto genérico do HTML.
-  function mostraFeito(r?: { nome: string; meio: string; email: string; prazo: string; negocio: string }) {
+  function mostraFeito(r?: { nome: string; meio: string; email: string; prazo: string; negocio: string; confirmacao: boolean }) {
     f!.querySelectorAll<HTMLElement>('section[data-passo]').forEach((s) => s.removeAttribute('data-ativo'));
     const feito = sec('feito');
     if (r) {
       const primeiro = r.nome.split(/\s+/)[0];
       feito.querySelector('[data-feito-texto]')!.textContent = `Obrigado${primeiro ? `, ${primeiro}` : ''}. Respondemos normalmente no próximo dia útil, ${r.meio === 'email' ? 'pelo meio que escolheu' : 'por telefone'}.`;
       const conf = feito.querySelector<HTMLElement>('[data-feito-conf]')!;
-      conf.hidden = r.meio !== 'email';
+      conf.hidden = !r.confirmacao;
       conf.textContent = `Enviámos uma confirmação para ${r.email}. Se não a encontrar, veja a pasta de spam.`;
       const a = feito.querySelector<HTMLAnchorElement>('[data-feito-link]')!;
       if (r.prazo === 'ja') { a.href = f!.dataset.wa ?? '/contacto/'; a.rel = 'noopener'; a.textContent = `Se é urgente, escreva-nos por WhatsApp: ${f!.dataset.waTexto ?? ''}`; }
@@ -337,6 +339,7 @@ if (f) {
     if (lk.negocio) { marca('negocio', lk.negocio); saltados = ['negocio']; }
     if (lk.area) marca('areas', [lk.area]);
     if (lk.origem) marca('origem', lk.origem);
+    campanha = lk.campanha ?? '';
     alvo = Math.max(0, Math.min(PASSOS.length - 1, alvo));
     alvo = Math.max(alvo, PASSOS.indexOf(visiveis()[0]));
     // Nunca abrir o resumo com respostas em falta: vai ao primeiro passo inválido.

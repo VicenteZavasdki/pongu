@@ -33,6 +33,8 @@ const perguntas: [string, string, string?][] = [
   ['Posso responder a uma crítica má?', 'Sim. Críticas negativas e respeitosas são permitidas e o Google não as retira só por serem más.'],
   ['Posso pedir críticas aos clientes?', 'Sim, críticas genuínas. Não pode oferecer descontos ou brindes, pedir só a quem gostou, pressionar no local nem pedir um número fixo.'],
   ['O que pode ter o nome do perfil?', 'O nome real do restaurante, como na porta e no site. Sem slogan, localização, horário ou descrição do serviço.'],
+  ['O perfil fica meu?', 'Sim. O perfil é seu; nós ficamos como gestores enquanto trabalharmos juntos e, se sair, fica tudo consigo.'],
+  ['Trabalham fora de Amarante?', 'Trabalhamos em Amarante, no Porto e em Vila Real. Noutras zonas, fale connosco.'],
   ['Posso pôr a ementa no Google?', 'Sim, pelo editor de menu ou com uma ligação para o menu online. As alterações podem demorar 24 a 48 horas a aparecer.', '/menu-digital/'],
   ['Garantem mais clientes?', 'Não garantimos resultados. Avaliamos com honestidade o que mudou e o que ainda pode ser feito.'],
 ];
@@ -60,6 +62,15 @@ const perguntas: [string, string, string?][] = [
     <p class="fora">Há um caso parecido em <a class="link" href="/restauracao/">restaurantes, cafés e bares</a>: o horário antigo que faz um cliente desistir.</p>
   </section>
 
+  <section class="wrap split teste" aria-labelledby="teste">
+    <h2 id="teste">Verifique o seu num minuto</h2>
+    <div class="lista-t">
+      <p>Abra o seu restaurante no Google Maps e marque o que já está certo.</p>
+      {['O nome é igual ao da porta, sem slogan nem localização.', 'O horário está certo, incluindo feriados.', 'A ficha está reivindicada e verificada por si.', 'O menu está no Google, com preços atuais.', 'Há fotografias recentes da sala, dos pratos e da fachada.', 'Responde às críticas, boas e más.'].map((t) => <label><input type="checkbox" /> {t}</label>)}
+      <p class="conta" aria-hidden="true"></p>
+      <p class="fora">O que ficou por marcar é por onde começar. Pode tratar disso sozinho, ou <a class="link" href="/contacto/?origem=teste-perfil">falar connosco</a>.</p>
+    </div>
+  </section>
   <section class="wrap split fazemos" aria-labelledby="fazemos">
     <h2 id="fazemos">O que fazemos</h2>
     <div>
@@ -125,6 +136,13 @@ const perguntas: [string, string, string?][] = [
     .cartoes article { flex:0 0 80%; scroll-snap-align:start; }
   }
   @media (min-width:900px) { .cartoes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  /* Teste: contador só com CSS, sem script. */
+  .lista-t { counter-reset:ok; }
+  .lista-t label { display:flex; gap:12px; align-items:center; min-height:48px; padding:8px 0; border-top:1px solid var(--line); cursor:pointer; }
+  .lista-t input { width:24px; height:24px; accent-color:var(--ot); flex:none; }
+  .lista-t input:checked { counter-increment:ok; }
+  .conta { font-size:var(--t3); font-weight:600; margin:16px 0; }
+  .conta::after { content:counter(ok) " de 6 pontos certos"; }
   .fazemos ul, .nao { margin:0 0 24px; padding-left:20px; }
   .fazemos li, .fontes li { margin-bottom:8px; }
   .fontes { list-style:none; padding:0; margin:16px 0 0; }

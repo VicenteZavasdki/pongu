@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict';
 import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoConfirmacao } from '../functions/api/contacto.ts';
 import { lerLink, contador } from '../src/data/contacto.ts';
+import { hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido } from '../src/lib/passos.ts';
+import { rascunho, LACUNA } from '../src/lib/rascunho.ts';
+import { haDias, resumoHoje, type Lead } from '../src/lib/crm.ts';
 
 const base = { nome: 'Ana', negocio: 'restauracao', areas: ['presenca'], zona: 'amarante', prazo: 'ja', nomeNegocio: '', meio: 'email', contacto: 'ana@exemplo.pt', origem: '', mensagem: '', website: '', t: '5000', semJs: false };
 const campo = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); return 'campo' in r ? r.campo : 'ok'; };
@@ -27,6 +30,8 @@ for (const o of ['tv', 5, 'constructor']) assert.equal(campo({ origem: o }), 'or
 for (const o of ['', undefined, null, 'redes', 'nao-dizer']) assert.equal(campo({ origem: o }), 'ok');
 const guardado = validar({ ...base, nomeNegocio: '  Tasca  ', origem: undefined });
 assert.ok(!('campo' in guardado) && guardado.nomeNegocio === 'Tasca' && guardado.origem === '');
+for (const c of ['<script>', 'Folheto', 'a'.repeat(41), 5, 'a b']) assert.equal(campo({ campanha: c }), 'campanha');
+for (const c of ['', undefined, null, 'folheto', 'a'.repeat(40)]) assert.equal(campo({ campanha: c }), 'ok');
 console.log('✓ validar');
 
 // F9: classificação e assunto.
@@ -43,6 +48,8 @@ assert.ok(!/[—–\r\n]/.test(assunto));
 const interno = compor(ped({ zona: 'outro', prazo: 'a-explorar', origem: 'redes', nomeNegocio: 'Tasca' })).texto;
 for (const s of ['Prioridade: Fora', 'Onde fica: Outro', 'Para quando: Só a explorar', 'Nome do negócio: Tasca', 'Como nos conheceu: Redes sociais']) assert.ok(interno.includes(s), s);
 assert.ok(compor(ped({})).texto.includes('Como nos conheceu: (não indicado)'));
+assert.ok(!compor(ped({})).texto.includes('Campanha:'));
+assert.ok(compor(ped({ campanha: 'folheto' })).texto.includes('Campanha: folheto'));
 console.log('✓ classificação e email interno');
 
 // Texto da confirmação.
@@ -62,6 +69,11 @@ for (const q of ['?negocio=XYZ', '?negocio=Restauracao', '?negocio=', '?negocio=
   assert.deepEqual(lerLink(q), {}, q);
 assert.deepEqual(lerLink('?negocio=comercio&negocio=outro'), { negocio: 'comercio' });
 assert.deepEqual(lerLink('?area=nao-sei'), { area: 'nao-sei' });
+assert.deepEqual(lerLink('?origem=folheto'), { campanha: 'folheto' });
+assert.deepEqual(lerLink('?campanha=folheto'), { campanha: 'folheto' });
+assert.deepEqual(lerLink('?origem=google'), { origem: 'google' });
+assert.deepEqual(lerLink('?campanha=<script>'), {});
+assert.deepEqual(lerLink('?origem=Folheto%20A6'), {});
 console.log('✓ lerLink');
 
 // Contador.
@@ -84,7 +96,7 @@ const pedir = (m: Record<string, unknown>) => (tratar as any)({ env: { RESEND_AP
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...base, ...m }) }) }).then((r: Response) => r.json());
 assert.deepEqual(await pedir({ website: 'spam' }), { ok: true }); assert.equal(chamadas.length, 0);
 assert.deepEqual(await pedir({ t: 100 }), { ok: true }); assert.equal(chamadas.length, 0);
-assert.deepEqual(await pedir({}), { ok: true }); assert.equal(chamadas.length, 2);
+assert.deepEqual(await pedir({}), { ok: true, confirmacao: true }); assert.equal(chamadas.length, 2);
 const [interna, confirm] = chamadas;
 assert.deepEqual(interna.to, ['ola@pongu.pt']);
 assert.deepEqual(confirm.to, ['ana@exemplo.pt']);
@@ -101,7 +113,7 @@ await pedir({ meio: 'telefone', contacto: '912 345 678' }); assert.equal(chamada
 await pedir({ contacto: 'x@pongu.pt' }); assert.equal(chamadas.length, 5);
 // Falha da confirmação não falha o pedido.
 falhaNa = chamadas.length + 2;
-assert.deepEqual(await pedir({ contacto: 'rui@exemplo.pt' }), { ok: true });
+assert.deepEqual(await pedir({ contacto: 'rui@exemplo.pt' }), { ok: true, confirmacao: false });
 // Falha do envio interno: sem confirmação.
 const antes = chamadas.length;
 falhaNa = antes + 1;
@@ -134,3 +146,172 @@ const rSem = await enviarForm({ zona: '' });
 assert.equal(rSem.headers.get('location'), '/contacto/#erro');
 assert.equal(chamadas.length, n1 + 1);
 console.log('✓ sem JavaScript');
+
+// Leads: D1 falsa e ntfy. Dados fictícios.
+const linhasD1: any[][] = [];
+const LEADS = { prepare: (sql: string) => ({ bind: (...v: any[]) => ({ run: async () => { assert.ok(sql.startsWith('INSERT')); linhasD1.push(v); } }) }) };
+const ntfy: { url: string; init: any }[] = [];
+globalThis.fetch = (async (u: string, init: any) => {
+  if (String(u).startsWith('https://ntfy.sh/')) ntfy.push({ url: String(u), init });
+  return new Response('{}', { status: 200 });
+}) as typeof fetch;
+const pedirL = (m: Record<string, unknown>, env: Record<string, unknown> = {}) => (tratar as any)({ env: { RESEND_API_KEY: 'x', LEADS, NTFY_TOPIC: 'topico-teste', ...env }, request: new Request('https://pongu.pt/api/contacto', {
+  method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...base, contacto: 'lead@exemplo.pt', ...m }) }) }).then((r: Response) => r.json());
+assert.deepEqual(await pedirL({}), { ok: true, confirmacao: true });
+assert.equal(linhasD1.length, 1);
+assert.equal(linhasD1[0][7], 'Quente'); assert.equal(linhasD1[0][12], 'novo');
+assert.equal(ntfy.length, 1);
+assert.equal(ntfy[0].url, 'https://ntfy.sh/topico-teste');
+assert.equal(ntfy[0].init.headers.Title, 'Lead quente'); assert.equal(ntfy[0].init.headers.Priority, 'high');
+assert.ok(!ntfy[0].init.body.includes('lead@exemplo.pt') && !ntfy[0].init.body.includes('Ana'), ntfy[0].init.body);
+assert.deepEqual(await pedirL({ prazo: 'a-explorar', contacto: 'lead2@exemplo.pt' }), { ok: true, confirmacao: true });
+assert.equal(linhasD1.length, 2); assert.equal(linhasD1[1][7], 'Morno'); assert.equal(ntfy.length, 1);
+// Falha da D1 não falha o pedido; sem LEADS não grava.
+const rotoD1 = { prepare: () => { throw new Error('d1 em baixo'); } };
+assert.deepEqual(await pedirL({ contacto: 'lead3@exemplo.pt' }, { LEADS: rotoD1 }), { ok: true, confirmacao: true });
+assert.deepEqual(await pedirL({ contacto: 'lead4@exemplo.pt' }, { LEADS: undefined }), { ok: true, confirmacao: true });
+assert.equal(linhasD1.length, 2);
+// O alerta nunca leva o nome do negócio.
+await pedirL({ nomeNegocio: 'ReservadoLda', contacto: 'lead5@exemplo.pt' });
+assert.ok(!ntfy.at(-1)!.init.body.includes('ReservadoLda'));
+// Campanha gravada; sem a migração 0004 o lead grava-se na mesma, e só uma vez.
+await pedirL({ campanha: 'folheto', contacto: 'lead6@exemplo.pt' });
+assert.equal(linhasD1.at(-1)!.at(-1), 'folheto');
+const antigas: any[][] = [];
+const semCampanha = { prepare: (sql: string) => ({ bind: (...v: any[]) => ({ run: async () => { if (sql.includes('campanha')) throw new Error('table leads has no column named campanha'); antigas.push(v); } }) }) };
+assert.equal((await pedirL({ campanha: 'folheto', contacto: 'lead7@exemplo.pt' }, { LEADS: semCampanha })).ok, true);
+assert.equal(antigas.length, 1);
+// Dia cheio: o aviso interno segue, a confirmação não.
+const cheia = { prepare: (sql: string) => ({ bind: () => ({ run: async () => {}, first: async () => ({ n: 31 }) }) }) };
+assert.deepEqual(await pedirL({ contacto: 'lead8@exemplo.pt' }, { LEADS: cheia }), { ok: true, confirmacao: false });
+// Resend em baixo: com o lead gravado a pessoa vê sucesso e o Vicente é avisado; sem base, vê o erro.
+const fetchOk = globalThis.fetch;
+globalThis.fetch = (async (u: string, init: any) => (String(u).includes('resend') ? new Response('', { status: 429 }) : fetchOk(u, init))) as typeof fetch;
+const nAvisos = ntfy.length;
+assert.deepEqual(await pedirL({ prazo: 'a-explorar', contacto: 'lead9@exemplo.pt' }), { ok: true, confirmacao: false });
+assert.equal(ntfy.length, nAvisos + 1); assert.ok(ntfy.at(-1)!.init.headers.Title.startsWith('Email falhou'));
+assert.deepEqual(await pedirL({ contacto: 'lead10@exemplo.pt' }, { LEADS: rotoD1 }), { ok: false, erro: 'envio' });
+globalThis.fetch = fetchOk;
+// WebMCP: os campos obrigatórios da ferramenta chegam para um pedido válido.
+let ferramenta: any;
+Object.defineProperty(globalThis, 'navigator', { value: { modelContext: { registerTool: (t: any) => { ferramenta = t; } } }, configurable: true });
+await import('../src/scripts/webmcp.ts');
+assert.ok(!('campo' in validar(Object.fromEntries(ferramenta.inputSchema.required.map((k: string) => [k, (base as any)[k]])) as any)));
+console.log('✓ leads D1 e ntfy');
+
+// /api/crm: sem JWT (ou sem configuração) → 403 em todas as rotas e métodos.
+const env403 = { LEADS, ACCESS_TEAM: 'equipa', ACCESS_AUD: 'aud' };
+const rotas: [string, string, string][] = [
+  ['leads', 'onRequestGet', 'GET'], ['leads/[id]', 'onRequestPatch', 'PATCH'],
+  ['leads/[id]/notas', 'onRequestGet', 'GET'], ['leads/[id]/notas', 'onRequestPost', 'POST'], ['leads/[id]/historico', 'onRequestGet', 'GET'],
+];
+const modulos: Record<string, any> = {};
+for (const [r, fn, metodo] of rotas) {
+  modulos[r] ??= await import(`../functions/api/crm/${r}.ts`);
+  const req = (h: Record<string, string> = {}) => new Request('https://pongu.pt/api/crm/x', { method: metodo, headers: h });
+  assert.equal((await modulos[r][fn]({ env: env403, params: { id: '1' }, request: req() })).status, 403, `${r} ${metodo}`);
+  assert.equal((await modulos[r][fn]({ env: { LEADS }, params: { id: '1' }, request: req({ 'cf-access-jwt-assertion': 'a.b.c' }) })).status, 403);
+}
+console.log('✓ crm: 403 sem JWT');
+
+// Com JWT válido (chave RSA de teste, certs simulados): PATCH grava o histórico; Origin errada → 403.
+const par = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+const jwk = { ...(await crypto.subtle.exportKey('jwk', par.publicKey)), kid: 'k1' };
+const b64 = (b: ArrayBuffer | Uint8Array) => Buffer.from(b as Uint8Array).toString('base64url');
+const enc = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const corpoJwt = `${enc({ alg: 'RS256', kid: 'k1' })}.${enc({ aud: ['aud'], exp: Math.floor(Date.now() / 1000) + 600, iss: 'https://equipa.cloudflareaccess.com' })}`;
+const jwt = `${corpoJwt}.${b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', par.privateKey, new TextEncoder().encode(corpoJwt)))}`;
+const fetchAnterior = globalThis.fetch;
+globalThis.fetch = (async (u: string) => String(u).includes('/cdn-cgi/access/certs') ? Response.json({ keys: [jwk] }) : fetchAnterior(u)) as typeof fetch;
+const lotes: { sql: string; v: any[] }[][] = [];
+const D1 = { prepare: (sql: string) => ({ bind: (...v: any[]) => ({ sql, v, first: async () => (v[0] === 1 ? { estado: 'novo', prioridade: 'Quente' } : null), run: async () => { semBatch.push({ sql, v }); } }) }), batch: async (l: any[]) => { if (semColuna && l.some((x) => x.sql.includes('passo'))) throw new Error('no such column: passo'); lotes.push(l); } };
+const semBatch: { sql: string; v: any[] }[] = []; let semColuna = false;
+const patch = (id: string, estado: string | undefined, origin = 'https://pongu.pt', extra: Record<string, unknown> = {}) => modulos['leads/[id]'].onRequestPatch({
+  env: { ...env403, LEADS: D1 }, params: { id },
+  request: new Request(`https://pongu.pt/api/crm/leads/${id}`, { method: 'PATCH', headers: { 'cf-access-jwt-assertion': jwt, origin, 'content-type': 'application/json' }, body: JSON.stringify({ estado, ...extra }) }) });
+const ok = await patch('1', 'conversa');
+assert.equal(ok.status, 200); assert.equal(ok.headers.get('cache-control'), 'no-store');
+assert.equal(lotes.length, 1);
+assert.ok(lotes[0][0].sql.startsWith('UPDATE leads') && lotes[0][0].v[0] === 'conversa');
+assert.ok(lotes[0][1].sql.startsWith('INSERT INTO historico'));
+assert.deepEqual([lotes[0][1].v[0], lotes[0][1].v[2], lotes[0][1].v[3]], [1, 'novo', 'conversa']);
+assert.equal((await patch('1', 'novo', 'https://outro.pt')).status, 403);
+assert.equal((await patch('1', 'inexistente')).status, 400);
+assert.equal((await patch('2', 'cliente')).status, 404);
+assert.equal(lotes.length, 1);
+// Passo: mudar o estado grava o sugerido (Quente passa a "Marcar conversa" amanhã); com passo no pedido, vale o do pedido.
+assert.deepEqual(lotes[0][0].v.slice(2, 4), [passoSugerido('conversa', 'Quente').passo, passoSugerido('conversa', 'Quente').passo_em]);
+assert.equal(lotes[0][0].v[2], 'Marcar conversa');
+assert.deepEqual(await (await patch('1', 'proposta', undefined, { passo: '  Ligar  ', passo_em: '2027-01-15' })).json(), { ok: true, estado: 'proposta', passo: 'Ligar', passo_em: '2027-01-15' });
+assert.deepEqual(lotes[1][0].v.slice(2, 4), ['Ligar', '2027-01-15']);
+// Só passo: sem histórico nem batch, não mexe em `atualizado`.
+const so = await patch('1', undefined, undefined, { passo: 'Ligar', passo_em: null });
+assert.equal(so.status, 200); assert.equal(lotes.length, 2);
+assert.ok(semBatch[0].sql === 'UPDATE leads SET passo = ?, passo_em = ? WHERE id = ?' && semBatch[0].v[0] === 'Ligar' && semBatch[0].v[1] === null);
+// Validação.
+for (const extra of [{ passo: 'x'.repeat(201), passo_em: null }, { passo: 'a', passo_em: '2026-02-30' }, { passo: 'a', passo_em: '15/01/2027' }, { passo: 5, passo_em: null }, { passo: 'a' }])
+  assert.equal((await patch('1', undefined, undefined, extra)).status, 400, JSON.stringify(extra));
+assert.equal((await patch('1', undefined)).status, 400);
+assert.equal((await patch('2', undefined, undefined, { passo: 'a', passo_em: null })).status, 404);
+assert.equal((await patch('1', 'x'.repeat(3), undefined, { passo: 'a', passo_em: null })).status, 400);
+// Sem a migração 0003 (coluna em falta) o estado muda na mesma, sem passo.
+semColuna = true;
+assert.equal((await patch('1', 'cliente')).status, 200);
+assert.ok(!lotes[2][0].sql.includes('passo') && lotes[2][1].sql.startsWith('INSERT INTO historico'));
+assert.equal(lotes.length, 3);
+globalThis.fetch = fetchAnterior;
+console.log('✓ crm: PATCH grava histórico');
+
+// Passos: regras e datas no fuso de Lisboa (a mudança de hora não conta, só o calendário).
+assert.equal(hojeLisboa(new Date('2026-07-01T23:30:00Z')), '2026-07-02'); // verão: já é dia 2 em Lisboa
+assert.equal(hojeLisboa(new Date('2026-12-01T23:30:00Z')), '2026-12-01');
+assert.equal(somarDias('2026-03-28', 1), '2026-03-29'); assert.equal(somarDias('2026-03-28', 2), '2026-03-30'); // hora de verão a 29 mar
+assert.equal(somarDias('2026-10-24', 1), '2026-10-25'); assert.equal(somarDias('2026-10-25', 1), '2026-10-26'); // hora de inverno a 25 out
+assert.equal(somarDias('2026-12-30', 5), '2027-01-04'); assert.equal(somarDias('2028-02-28', 1), '2028-02-29');
+assert.deepEqual(passoSugerido('novo', 'Quente', new Date('2026-10-24T23:30:00Z')), { passo: 'Responder', passo_em: '2026-10-25' });
+assert.deepEqual(passoSugerido('novo', 'Morno', new Date('2026-10-24T23:30:00Z')), { passo: 'Responder', passo_em: '2026-10-26' });
+assert.deepEqual(passoSugerido('conversa', 'Quente', new Date('2026-03-28T12:00:00Z')), { passo: 'Marcar conversa', passo_em: '2026-03-29' });
+assert.deepEqual(passoSugerido('proposta', 'Morno', new Date('2026-03-27T12:00:00Z')), { passo: 'Saber da proposta', passo_em: '2026-04-01' });
+assert.deepEqual(passoSugerido('cliente', 'Quente', new Date('2026-03-01T12:00:00Z')), { passo: 'Rever Google, horário e menu', passo_em: '2026-03-31' });
+assert.deepEqual(passoSugerido('perdido', 'Fora'), { passo: '', passo_em: null });
+assert.ok(dataValida('2028-02-29') && !dataValida('2027-02-29') && !dataValida('2026-13-01') && !dataValida(20260101));
+assert.equal(erroPasso('x'.repeat(200), null), null); assert.ok(erroPasso('x'.repeat(201), null));
+// Lead gravado na entrada mesmo sem as colunas novas: o INSERT não toca em `passo`.
+assert.ok(!linhasD1.some((l) => l.includes('passo')));
+assert.equal(haDias('2026-12-11T23:00:00Z', Date.parse('2026-12-12T08:00:00Z')), 'ontem'); // dias de calendário, não blocos de 24 h
+
+// Hoje: atrasados, hoje, próximos 7 dias; filtro devolve tantas linhas como o número do cartão.
+const agora = Date.parse('2026-06-10T10:00:00Z');
+const mk = (id: number, estado: string, prioridade: string, passo_em: string | null, extra: Record<string, unknown> = {}) =>
+  ({ id, criado: '2026-06-09T10:00:00Z', atualizado: '2026-06-09T10:00:00Z', negocio: `N${id}`, areas: 'Presença online e website', zona: 'Amarante', nome: 'Ana Exemplo', meio: 'Email', contacto: 'a@exemplo.pt',
+    estado, prioridade, passo: passo_em ? 'Responder' : '', passo_em, ...extra }) as unknown as Lead;
+const ls = [mk(1, 'novo', 'Morno', '2026-06-10'), mk(2, 'novo', 'Quente', '2026-06-10'), mk(3, 'novo', 'Quente', '2026-06-08'), mk(4, 'proposta', 'Morno', '2026-06-17'),
+  mk(5, 'cliente', 'Quente', '2026-07-09'), mk(6, 'perdido', 'Fora', null), mk(7, 'novo', 'Morno', '2026-06-18')];
+const h = resumoHoje(ls, agora);
+assert.deepEqual(h.grupos.map((g) => [g.titulo, g.itens.map((l) => l.id)]), [['Atrasados', [3]], ['Hoje', [2, 1]], ['Próximos 7 dias', [4]]]);
+const q = resumoHoje(ls, agora, 'quentes');
+{ // Um "Fora" mais atrasado não passa à frente de um quente atrasado.
+  const at = (id: number, prioridade: Lead['prioridade'], passo_em: string) => ({ ...ls[0], id, prioridade, passo_em });
+  const g = resumoHoje([at(901, 'Fora', '2020-01-01'), at(902, 'Quente', '2020-01-05')], agora).grupos[0];
+  assert.deepEqual(g.itens.map((l) => l.id), [902, 901]);
+}
+assert.equal(q.contagens.quentes, 2); assert.equal(q.total, 2); assert.deepEqual(q.grupos.flatMap((g) => g.itens.map((l) => l.id)), [3, 2]);
+assert.equal(resumoHoje(ls, agora, 'novos').total, resumoHoje(ls, agora).contagens.novos);
+
+// Rascunhos: sem preço, sem travessão, com assinatura, com espaço por preencher e pergunta final antes da assinatura.
+const lead = (m: Record<string, unknown>) => ({ estado: 'novo', prioridade: 'Quente', nome: 'Ana Exemplo', negocio: 'Tasca Teste', areas: 'Presença online e website · Ainda não sei. Preciso de ajuda a identificar.', zona: 'Amarante', ...m });
+for (const m of [{}, { prioridade: 'Fora', zona: 'Outro' }, { estado: 'proposta' }, { estado: 'cliente' }, { nome: '<b>' }, { areas: '' }]) {
+  const d = rascunho(lead(m))!;
+  assert.ok(d.corpo.endsWith('\nVicente, fundador'), JSON.stringify(m));
+  assert.ok(!/[–—]|€|\d+ ?euros|\bpreço|desconto|urgente|últimas vagas/i.test(d.corpo + d.assunto), d.corpo);
+  assert.match(d.corpo.split('\n').filter(Boolean).at(-2)!, /\?$/);
+  assert.ok(!d.corpo.includes('Ainda não sei'));
+}
+const dn = rascunho(lead({}))!;
+assert.ok(dn.lacuna && dn.corpo.includes(LACUNA) && dn.corpo.startsWith('Olá Ana,') && dn.corpo.includes('Tasca Teste') && dn.corpo.includes('presença online e website'));
+assert.match(dn.corpo, /primeira conversa é gratuita/); assert.match(dn.corpo, /orçamento por escrito/);
+assert.ok(!rascunho(lead({ estado: 'proposta' }))!.lacuna && rascunho(lead({ nome: '<b>' }))!.corpo.startsWith('Olá,'));
+assert.match(rascunho(lead({ estado: 'cliente' }))!.corpo, /avaliação no Google/);
+assert.match(rascunho(lead({ prioridade: 'Fora', zona: 'Outro' }))!.corpo, /fica fora/);
+assert.equal(rascunho(lead({ estado: 'conversa' })), null); assert.equal(rascunho(lead({ estado: 'perdido' })), null);
+console.log('✓ passos, Hoje e rascunhos');
