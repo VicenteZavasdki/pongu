@@ -1,5 +1,6 @@
 // Corre com: npm test. Fica fora de functions/ para o Pages não o tornar numa rota.
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoConfirmacao } from '../functions/api/contacto.ts';
 import { lerLink, contador } from '../src/data/contacto.ts';
 import { hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido } from '../src/lib/passos.ts';
@@ -212,6 +213,8 @@ for (const [r, fn, metodo] of rotas) {
   assert.equal((await modulos[r][fn]({ env: env403, params: { id: '1' }, request: req() })).status, 403, `${r} ${metodo}`);
   assert.equal((await modulos[r][fn]({ env: { LEADS }, params: { id: '1' }, request: req({ 'cf-access-jwt-assertion': 'a.b.c' }) })).status, 403);
 }
+// A CSP bloqueia style="" no HTML: nos componentes do CRM só classes.
+for (const f of readdirSync('src/components/crm')) assert.ok(!/\sstyle="/.test(readFileSync(`src/components/crm/${f}`, 'utf8')), f);
 console.log('✓ crm: 403 sem JWT');
 
 // Com JWT válido (chave RSA de teste, certs simulados): PATCH grava o histórico; Origin errada → 403.

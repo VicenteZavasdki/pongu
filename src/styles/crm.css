@@ -156,3 +156,10 @@ dialog.ficha::backdrop { background:rgb(17 17 17/.32); }
 
 .cx, .cx select { min-width:0; } .coluna { overflow:hidden; }
 @media (max-width: 800px) { .so-largo { display:none; } .tabela th, .tabela td { padding:12px 4px; } .tabela tr > :first-child { padding-left:12px; } .tabela caption { padding:12px; } }
+.topo-aviso { margin-bottom:16px; }
+.ficha .aviso.erro { position:sticky; top:0; z-index:1; }
+.notas .msg { margin-top:12px; }
+/* Nomes e mensagens sem espaços não podem alargar o ecrã */
+.ficha, .cx, .tabela tbody th { overflow-wrap:anywhere; }
+.tabela tbody th { min-width:96px; }
+.ficha header > div { min-width:0; } .ficha .fechar { flex:none; }

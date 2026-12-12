@@ -43,9 +43,10 @@
     } catch (e) { aviso = (e as Error).message; }
   }
 
-  async function mover(id: number, estado: Estado) {
+  // Devolve o erro em texto (ou ''), para a ficha o mostrar: o aviso da página fica tapado pelo diálogo.
+  async function mover(id: number, estado: Estado): Promise<string> {
     const l = leads.find((x) => x.id === id);
-    if (!l || l.estado === estado) return;
+    if (!l || l.estado === estado) return '';
     const de = l.estado, antes = l.atualizado;
     l.estado = estado; l.atualizado = new Date().toISOString(); aviso = '';
     const { passo, passo_em } = l;
@@ -54,6 +55,7 @@
     try { Object.assign(l, await mudarEstado(id, estado, de)); }
     catch (e) { Object.assign(l, { estado: de, atualizado: antes, passo, passo_em }); aviso = `Não foi possível mover ${l.negocio}: ${(e as Error).message}`; }
     finally { emCurso--; }
+    return aviso;
   }
 </script>
 
@@ -81,7 +83,7 @@
         <p class="acoes"><button class="btn" onclick={() => location.reload()}>Recarregar</button></p>
       </div>
     {:else}
-      {#if aviso}<p class="aviso erro" role="alert" style="margin-bottom:16px">{aviso}</p>{/if}
+      {#if aviso}<p class="aviso erro topo-aviso" role="alert">{aviso}</p>{/if}
       {#if vista === 'hoje'}<Hoje {leads} abrir={(id) => (aberta = id)} />
       {:else if vista === 'pipeline'}<Pipeline {leads} abrir={(id) => (aberta = id)} {mover} />
       {:else if vista === 'leads'}<Tabela titulo="Leads" {leads} abrir={(id) => (aberta = id)} />

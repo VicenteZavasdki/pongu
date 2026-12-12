@@ -4,11 +4,11 @@
   import { hojeLisboa, somarDias, PASSO_MAX } from '../../lib/passos.ts';
   import { rascunho, LACUNA } from '../../lib/rascunho.ts';
   import Chip from './Chip.svelte';
-  const { lead, fechar, mover }: { lead: Lead; fechar: () => void; mover: (id: number, e: Estado) => Promise<void> } = $props();
+  const { lead, fechar, mover }: { lead: Lead; fechar: () => void; mover: (id: number, e: Estado) => Promise<string> } = $props();
   let notas = $state<Nota[]>([]), historico = $state<Mudanca[]>([]);
   let falha = $state(''), texto = $state(''), copiado = $state(false), a_guardar = $state(false);
   let dlg: HTMLDialogElement;
-  let passo = $state(''), data = $state(''), msgPasso = $state(''), copiadoR = $state(false), texto_r = $state('');
+  let passo = $state(''), data = $state(''), msgPasso = $state(''), a_gravar = $state(false), copiadoR = $state(false), texto_r = $state('');
   const r = $derived(rascunho(lead));
   $effect(() => { passo = lead.passo; data = lead.passo_em ?? ''; });
   $effect(() => { texto_r = r?.corpo ?? ''; });
@@ -29,7 +29,7 @@
   });
   $effect(() => { carregar(lead.id); });
   // O histórico só se lê depois de a mudança estar gravada.
-  async function mudar(e: Estado) { await mover(lead.id, e); await carregar(lead.id); }
+  async function mudar(e: Estado) { const erro = await mover(lead.id, e); if (erro) falha = erro; else await carregar(lead.id); }
 
   async function adicionar(ev: SubmitEvent) {
     ev.preventDefault();
@@ -44,11 +44,17 @@
     catch { falha = 'Não foi possível copiar. Selecione o contacto e copie à mão.'; }
   }
   async function gravarPasso(p: string, d: string) {
-    msgPasso = '';
+    if (a_gravar) return;
+    a_gravar = true; msgPasso = '';
     try { Object.assign(lead, await guardarPasso(lead.id, { passo: p.trim(), passo_em: d || null })); msgPasso = 'Passo guardado.'; }
     catch (e) { msgPasso = `Não foi possível guardar o passo. ${(e as Error).message}`; }
+    a_gravar = false;
   }
-  const atalho = (n: number) => { data = somarDias(hojeLisboa(), n); if (passo.trim() || lead.estado === 'perdido') gravarPasso(passo, data); };
+  // O atalho muda só a data: texto do passo a meio fica no campo, por guardar.
+  const atalho = (n: number) => { if (a_gravar) return; data = somarDias(hojeLisboa(), n); if (lead.passo || passo.trim() || lead.estado === 'perdido') gravarPasso(lead.passo || passo, data); };
+  // Nota ou passo a meio: perguntar antes de fechar.
+  const porGuardar = () => !!texto.trim() || passo.trim() !== lead.passo || data !== (lead.passo_em ?? '');
+  const tentarFechar = () => { if (!porGuardar() || confirm('Há alterações por guardar. Fechar mesmo assim?')) dlg.close(); };
   async function copiarRascunho() {
     try { await navigator.clipboard.writeText(texto_r); copiadoR = true; setTimeout(() => (copiadoR = false), 2000); }
     catch { falha = 'Não foi possível copiar. Selecione o texto e copie à mão.'; }
@@ -60,11 +66,11 @@
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-<dialog class="ficha" bind:this={dlg} aria-labelledby="ficha-titulo" onclose={fechar} onclick={(e) => e.target === dlg && dlg.close()}>
+<dialog class="ficha" bind:this={dlg} aria-labelledby="ficha-titulo" onclose={fechar} oncancel={(e) => { e.preventDefault(); tentarFechar(); }} onclick={(e) => e.target === dlg && tentarFechar()}>
 <div class="corpo">
   <header>
     <div><h2 id="ficha-titulo">{lead.negocio}</h2><Chip p={lead.prioridade} /></div>
-    <button class="fechar" onclick={() => dlg.close()}>Fechar</button>
+    <button class="fechar" onclick={tentarFechar}>Fechar</button>
   </header>
 
   <label class="campo"><span>Estado</span>
@@ -73,6 +79,7 @@
     </select>
   </label>
 
+  {#if falha}<p class="aviso erro" role="alert">{falha}</p>{/if}
   <section aria-labelledby="f-passo">
     <h3 id="f-passo">Próximo passo</h3>
     <form class="passo-form" onsubmit={(e) => { e.preventDefault(); gravarPasso(passo, data); }}>
@@ -95,7 +102,6 @@
   </section>
 
   <dl>{#each campos as [k, v]}<dt>{k}</dt><dd>{v}</dd>{/each}</dl>
-  {#if falha}<p class="aviso erro" role="alert">{falha}</p>{/if}
 
   {#if r}
     <section class="rascunho" aria-labelledby="f-rascunho">
@@ -116,7 +122,7 @@
       <label class="campo"><span>Nova nota</span><textarea bind:value={texto} maxlength="2000"></textarea></label>
       <p class="acoes"><button class="btn" disabled={!texto.trim() || a_guardar}>Guardar nota</button></p>
     </form>
-    {#if notas.length === 0}<p class="msg" style="margin-top:12px">Ainda sem notas.</p>
+    {#if notas.length === 0}<p class="msg">Ainda sem notas.</p>
     {:else}<ul>{#each notas as n (n.id)}<li><small>{dataCurta(n.criado)}</small>{n.texto}</li>{/each}</ul>{/if}
   </section>
 
