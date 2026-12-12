@@ -23,12 +23,15 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 1. Coerência: "o lead" no masculino, Pipeline por estado no telemóvel, seletor discreto, barra inferior, dados de demonstração fora do pacote de produção
 - [x] 2. Próximo passo e data (`ops/d1/0003_passos.sql`, API, ficha, Hoje ordenado por data)
 - [x] 3. Rascunhos por modelo na ficha (novo, fora da zona, seguimento de proposta, pedido de avaliação), com botão copiar
-- [ ] 4. Teste local completo: `wrangler pages dev` com D1 local e sem chave do Resend
-- [ ] 5. Lista de tarefas ao passar a cliente e revisão mensal
-- [ ] 6. Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
-- [ ] 7. Números do funil: origem, passagem entre estados, tempo até à primeira resposta
-- [ ] 8. Comando "inbox" no Claude Code: mostra o mesmo resumo do Hoje
-- [ ] 9. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
+- [ ] 4. Caça aos bugs: `wrangler pages dev` com D1 local e sem chave do Resend; percorrer todos os ecrãs, botões, erros de rede, sessão expirada, textos longos e duplo clique; cada bug corrigido deixa um teste
+- [ ] 5. Aguentar mil: 1000 leads fictícios na D1 local; abertos sempre carregados (hoje a API corta nos 500 mais recentes e esconde os antigos); fechados por páginas com pesquisa no servidor; listas por blocos
+- [ ] 6. Uma pessoa só: Hoje mostra no máximo 5 para atacar, o resto em "Quando houver tempo"; pedidos repetidos do mesmo contacto juntos num lead, sem apagar nada; ações em grupo (adiar, mudar estado)
+- [ ] 7. "Fora" sem trabalho manual: fila própria, rascunho pronto, fecho sugerido ao fim de 14 dias sem resposta, com confirmação do Vicente
+- [ ] 8. Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
+- [ ] 9. Lista de tarefas ao passar a cliente e revisão mensal
+- [ ] 10. Números do funil: origem, passagem entre estados, tempo até à primeira resposta
+- [ ] 11. Comando "inbox" no Claude Code: mostra o mesmo resumo do Hoje
+- [ ] 12. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
 
 ## Só com o ok do Vicente
 
@@ -60,3 +63,5 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 | 12 dez | O passo inicial é calculado na leitura, não gravado na entrada | Aceite: nenhum lead se perde se faltar a migração |
 | 12 dez | Os atalhos de data gravam também o texto do passo que estiver a meio | Aberta |
 | 12 dez | Duas abas a editar o mesmo lead gravam por cima uma da outra | Aceite: só há um utilizador |
+| 12 dez | Simulação com 1000 leads por responder: 949 atrasados numa só lista e a API só devolve 500 | Aberta: itens 5 e 6 |
+| 12 dez | Resend gratuito: 100 emails por dia, 2 por pedido com email. Acima de 50 pedidos num dia o envio falha; o lead fica gravado, mas a pessoa vê um erro e repete | Aberta: item 4 |
