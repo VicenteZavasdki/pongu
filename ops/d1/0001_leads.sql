@@ -1,4 +1,4 @@
--- Leads do formulário de contacto (functions/api/contacto.ts) e CRM (functions/crm/index.ts).
+-- Leads do formulário de contacto (functions/api/contacto.ts) e CRM (functions/api/crm/).
 CREATE TABLE IF NOT EXISTS leads (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   criado TEXT NOT NULL,       -- ISO 8601

@@ -1,0 +1,75 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { lerLeads, mudarEstado, type Lead, type Estado } from '../../lib/crm.ts';
+  import Hoje from './Hoje.svelte';
+  import Pipeline from './Pipeline.svelte';
+  import Tabela from './Tabela.svelte';
+  import Ficha from './Ficha.svelte';
+
+  const VISTAS = [['hoje', 'Hoje'], ['pipeline', 'Pipeline'], ['leads', 'Leads'], ['clientes', 'Clientes']] as const;
+  type Vista = (typeof VISTAS)[number][0];
+  let vista = $state<Vista>('hoje');
+  let leads = $state<Lead[]>([]);
+  let carga = $state<'a-carregar' | 'ok' | 'erro'>('a-carregar');
+  let erro = $state('');
+  let aviso = $state('');
+  let aberta = $state<number | null>(null);
+  const lead = $derived(leads.find((l) => l.id === aberta));
+  const clientes = $derived(leads.filter((l) => l.estado === 'cliente'));
+  const novos = $derived(leads.filter((l) => l.estado === 'novo').length);
+
+  async function carregar() {
+    carga = 'a-carregar';
+    try { leads = await lerLeads(); carga = 'ok'; }
+    catch (e) { erro = (e as Error).message; carga = 'erro'; }
+  }
+  onMount(() => {
+    const v = new URLSearchParams(location.search).get('vista');
+    if (VISTAS.some(([k]) => k === v)) vista = v as Vista;
+    carregar();
+  });
+
+  async function mover(id: number, estado: Estado) {
+    const l = leads.find((x) => x.id === id);
+    if (!l || l.estado === estado) return;
+    const de = l.estado, antes = l.atualizado;
+    l.estado = estado; l.atualizado = new Date().toISOString(); aviso = '';
+    try { await mudarEstado(id, estado, de); }
+    catch (e) { l.estado = de; l.atualizado = antes; aviso = `Não foi possível mover ${l.negocio}: ${(e as Error).message}`; }
+  }
+</script>
+
+<div class="app">
+  <nav class="lado" aria-label="CRM">
+    <img class="marca" src="/brand/pongu-logo-claro.svg" alt="Pongu" />
+    <ul class="menu">
+      {#each VISTAS as [k, nome]}
+        <li><button aria-current={vista === k ? 'page' : undefined} onclick={() => (vista = k)}>
+          {nome}{#if k === 'hoje' && novos}<span class="n" aria-label="{novos} novos">{novos}</span>{/if}
+        </button></li>
+      {/each}
+    </ul>
+    <p class="nota-lado">Área interna. Só com Cloudflare Access.</p>
+  </nav>
+
+  <main class="conteudo">
+    {#if carga === 'a-carregar'}
+      <h1 class="sr">CRM</h1>
+      <p class="aviso" role="status">A carregar leads…</p>
+    {:else if carga === 'erro'}
+      <h1 class="sr">CRM</h1>
+      <div class="aviso erro" role="alert">
+        <p>Não foi possível carregar as leads. {erro}</p>
+        <p class="acoes"><button class="btn" onclick={carregar}>Tentar outra vez</button></p>
+      </div>
+    {:else}
+      {#if aviso}<p class="aviso erro" role="alert" style="margin-bottom:16px">{aviso}</p>{/if}
+      {#if vista === 'hoje'}<Hoje {leads} abrir={(id) => (aberta = id)} />
+      {:else if vista === 'pipeline'}<Pipeline {leads} abrir={(id) => (aberta = id)} {mover} />
+      {:else if vista === 'leads'}<Tabela titulo="Leads" {leads} abrir={(id) => (aberta = id)} />
+      {:else}<Tabela titulo="Clientes" leads={clientes} fixo abrir={(id) => (aberta = id)} />{/if}
+    {/if}
+  </main>
+
+  {#if lead}<Ficha {lead} fechar={() => (aberta = null)} {mover} />{/if}
+</div>

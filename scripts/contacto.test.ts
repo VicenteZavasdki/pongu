@@ -170,10 +170,44 @@ assert.deepEqual(await pedirL({ contacto: 'lead4@exemplo.pt' }, { LEADS: undefin
 assert.equal(linhasD1.length, 2);
 console.log('✓ leads D1 e ntfy');
 
-// /crm: sem JWT (ou sem configuração) → 403, em GET e POST.
-const crm = await import('../functions/crm/index.ts');
+// /api/crm: sem JWT (ou sem configuração) → 403 em todas as rotas e métodos.
 const env403 = { LEADS, ACCESS_TEAM: 'equipa', ACCESS_AUD: 'aud' };
-assert.equal((await (crm.onRequestGet as any)({ env: env403, request: new Request('https://pongu.pt/crm/') })).status, 403);
-assert.equal((await (crm.onRequestGet as any)({ env: { LEADS }, request: new Request('https://pongu.pt/crm/', { headers: { 'cf-access-jwt-assertion': 'a.b.c' } }) })).status, 403);
-assert.equal((await (crm.onRequestPost as any)({ env: env403, request: new Request('https://pongu.pt/crm/', { method: 'POST' }) })).status, 403);
+const rotas: [string, string, string][] = [
+  ['leads', 'onRequestGet', 'GET'], ['leads/[id]', 'onRequestPatch', 'PATCH'],
+  ['leads/[id]/notas', 'onRequestGet', 'GET'], ['leads/[id]/notas', 'onRequestPost', 'POST'], ['leads/[id]/historico', 'onRequestGet', 'GET'],
+];
+const modulos: Record<string, any> = {};
+for (const [r, fn, metodo] of rotas) {
+  modulos[r] ??= await import(`../functions/api/crm/${r}.ts`);
+  const req = (h: Record<string, string> = {}) => new Request('https://pongu.pt/api/crm/x', { method: metodo, headers: h });
+  assert.equal((await modulos[r][fn]({ env: env403, params: { id: '1' }, request: req() })).status, 403, `${r} ${metodo}`);
+  assert.equal((await modulos[r][fn]({ env: { LEADS }, params: { id: '1' }, request: req({ 'cf-access-jwt-assertion': 'a.b.c' }) })).status, 403);
+}
 console.log('✓ crm: 403 sem JWT');
+
+// Com JWT válido (chave RSA de teste, certs simulados): PATCH grava o histórico; Origin errada → 403.
+const par = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);
+const jwk = { ...(await crypto.subtle.exportKey('jwk', par.publicKey)), kid: 'k1' };
+const b64 = (b: ArrayBuffer | Uint8Array) => Buffer.from(b as Uint8Array).toString('base64url');
+const enc = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const corpoJwt = `${enc({ alg: 'RS256', kid: 'k1' })}.${enc({ aud: ['aud'], exp: Math.floor(Date.now() / 1000) + 600, iss: 'https://equipa.cloudflareaccess.com' })}`;
+const jwt = `${corpoJwt}.${b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', par.privateKey, new TextEncoder().encode(corpoJwt)))}`;
+const fetchAnterior = globalThis.fetch;
+globalThis.fetch = (async (u: string) => String(u).includes('/cdn-cgi/access/certs') ? Response.json({ keys: [jwk] }) : fetchAnterior(u)) as typeof fetch;
+const lotes: { sql: string; v: any[] }[][] = [];
+const D1 = { prepare: (sql: string) => ({ bind: (...v: any[]) => ({ sql, v, first: async () => (v[0] === 1 ? { estado: 'novo' } : null) }) }), batch: async (l: any[]) => { lotes.push(l); } };
+const patch = (id: string, estado: string, origin = 'https://pongu.pt') => modulos['leads/[id]'].onRequestPatch({
+  env: { ...env403, LEADS: D1 }, params: { id },
+  request: new Request(`https://pongu.pt/api/crm/leads/${id}`, { method: 'PATCH', headers: { 'cf-access-jwt-assertion': jwt, origin, 'content-type': 'application/json' }, body: JSON.stringify({ estado }) }) });
+const ok = await patch('1', 'conversa');
+assert.equal(ok.status, 200); assert.equal(ok.headers.get('cache-control'), 'no-store');
+assert.equal(lotes.length, 1);
+assert.ok(lotes[0][0].sql.startsWith('UPDATE leads') && lotes[0][0].v[0] === 'conversa');
+assert.ok(lotes[0][1].sql.startsWith('INSERT INTO historico'));
+assert.deepEqual([lotes[0][1].v[0], lotes[0][1].v[2], lotes[0][1].v[3]], [1, 'novo', 'conversa']);
+assert.equal((await patch('1', 'novo', 'https://outro.pt')).status, 403);
+assert.equal((await patch('1', 'inexistente')).status, 400);
+assert.equal((await patch('2', 'cliente')).status, 404);
+assert.equal(lotes.length, 1);
+globalThis.fetch = fetchAnterior;
+console.log('✓ crm: PATCH grava histórico');
