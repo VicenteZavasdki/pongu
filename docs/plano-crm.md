@@ -37,10 +37,10 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 
 ## Só com o ok do Vicente
 
-- Aplicar migrações na D1 remota (`0002`, `0003` e seguintes)
-- Juntar `/api/crm` à aplicação Access, em produção e no preview
-- Separar a base de dados do preview da de produção e tirar a chave do Resend do preview (hoje um teste no preview grava na base real e envia email)
-- Publicar previews, juntar o PR #74 ao `main`, publicar em produção e publicar o Worker
+Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/crm` no Access, base e email do preview separados, preview publicado.
+
+- Migrações seguintes na D1 de produção
+- Novos previews, juntar o PR #74 ao `main`, publicar em produção e publicar o Worker
 - Apagar a linha de teste
 
 ## Regras do ciclo
@@ -55,8 +55,8 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 
 | Data | Objeção | Estado |
 |---|---|---|
-| 12 dez | O preview usa a base e o email de produção: testar lá suja dados reais | Aberta, precisa de ok |
-| 12 dez | `/api/crm` não está no Access: a página real abriria sem dados | Aberta, precisa de ok |
+| 12 dez | O preview usa a base e o email de produção: testar lá suja dados reais | Corrigida: base própria e sem chave do Resend |
+| 12 dez | `/api/crm` não está no Access: a página real abriria sem dados | Corrigida |
 | 12 dez | Mandar leads ao Claude para escrever rascunhos é um novo destino de dados pessoais e pode obrigar a mudar a Política de Privacidade | Evitada: modelos fixos primeiro |
 | 12 dez | Há poucos leads: demasiada automação pode custar mais do que poupa | Em vigor: só entra o que tira uma tarefa ao Vicente |
 | 12 dez | Um lead "Fora" atrasado aparecia à frente dos quentes no Hoje | Corrigida: nos atrasados manda a prioridade |

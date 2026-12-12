@@ -16,7 +16,7 @@ O formulário (`functions/api/contacto.ts`) grava cada pedido válido na D1 e av
    npx wrangler pages secret put ACCESS_TEAM --project-name pongu   # só o nome: <nome>.cloudflareaccess.com
    npx wrangler pages secret put ACCESS_AUD --project-name pongu    # AUD tag da aplicação Access
    ```
-4. Zero Trust > Access > Applications > Self-hosted, com os destinos `pongu.pt/crm*` e `proposta.pongu.pages.dev/crm*`. Política Allow só para o email do Vicente. Copiar a AUD tag para `ACCESS_AUD`.
+4. Zero Trust > Access > Applications > Self-hosted, com os destinos `pongu.pt/crm*` e `proposta.pongu.pages.dev/crm*`, e também `/api/crm` nos dois domínios (sem isto a página abre sem dados). Política Allow só para o email do Vicente. Copiar a AUD tag para `ACCESS_AUD`.
 5. Instalar a app ntfy no telemóvel e subscrever o mesmo tópico.
 
 Sem `ACCESS_TEAM`/`ACCESS_AUD` o `/crm/` responde sempre 403. Sem `LEADS` o formulário continua a funcionar, só não guarda.
@@ -32,3 +32,7 @@ Abrir https://proposta.pongu.pages.dev/contacto/ e enviar um pedido fictício (n
 ```sh
 npx wrangler d1 execute pongu-leads --remote --command "DELETE FROM leads WHERE contacto='teste@exemplo.pt'"
 ```
+
+## Preview separado da produção
+
+O preview usa a base `pongu-leads-preview` e não tem `RESEND_API_KEY`: um envio de teste grava o lead na base de teste e responde com erro de envio (502), o que é esperado. Aplicar cada migração de `ops/d1/` primeiro nessa base e só depois na de produção, com cópia antes (`npx wrangler d1 export pongu-leads --remote --output <fora do repositório>`).
