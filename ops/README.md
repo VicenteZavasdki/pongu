@@ -1,6 +1,6 @@
 # Operação: leads e CRM
 
-O formulário (`functions/api/contacto.ts`) grava cada pedido válido na D1 e avisa por ntfy se for "Quente". O CRM é `/crm/` (`functions/crm/index.ts`), atrás do Cloudflare Access.
+O formulário (`functions/api/contacto.ts`) grava cada pedido válido na D1 e avisa por ntfy se for "Quente". O CRM é `/crm/` (`src/pages/crm/`, API em `functions/api/crm/`), atrás do Cloudflare Access.
 
 ## Montar (uma vez)
 
@@ -35,4 +35,4 @@ npx wrangler d1 execute pongu-leads --remote --command "DELETE FROM leads WHERE 
 
 ## Preview separado da produção
 
-O preview usa a base `pongu-leads-preview` e não tem `RESEND_API_KEY`: um envio de teste grava o lead na base de teste e responde com erro de envio (502), o que é esperado. Aplicar cada migração de `ops/d1/` primeiro nessa base e só depois na de produção, com cópia antes (`npx wrangler d1 export pongu-leads --remote --output <fora do repositório>`).
+O preview usa a base `pongu-leads-preview` e não tem `RESEND_API_KEY`: um envio de teste grava o lead na base de teste, responde bem e manda ao telemóvel o aviso "Email falhou", o que é esperado. Aplicar cada migração de `ops/d1/` primeiro nessa base e só depois na de produção, com cópia antes (`npx wrangler d1 export pongu-leads --remote --output <fora do repositório>`).

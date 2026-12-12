@@ -16,7 +16,9 @@ npm run dev      # http://localhost:4321
 npm run build    # gera dist/
 ```
 
-Ainda não há testes nem lint automáticos.
+`npm test` verifica o formulário, o CRM e os rascunhos; corre também no GitHub em cada PR. Não há lint.
+
+`npm run deploy` só publica a partir do `main` atualizado, sem alterações por guardar e com os testes a passar. O CRM (`/crm/`), a base de dados e os alertas estão em [`ops/README.md`](ops/README.md).
 
 ## Estrutura
 

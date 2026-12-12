@@ -7,8 +7,6 @@ export interface Env {
   ACCESS_AUD?: string;
 }
 
-export const ESTADOS = ['novo', 'conversa', 'proposta', 'cliente', 'perdido'];
-
 export const cabecalhos = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
 export const proibido = () => new Response('Proibido', { status: 403, headers: cabecalhos });
 export const resposta = (corpo: unknown, status = 200) => Response.json(corpo, { status, headers: cabecalhos });

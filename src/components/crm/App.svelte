@@ -28,7 +28,20 @@
     const v = new URLSearchParams(location.search).get('vista');
     if (VISTAS.some(([k]) => k === v)) vista = v as Vista;
     carregar();
+    document.addEventListener('visibilitychange', atualizar);
+    return () => document.removeEventListener('visibilitychange', atualizar);
   });
+
+  // Ao voltar ao separador traz os leads novos. Com a ficha aberta ou uma mudança a meio não mexe, para não apagar o que está a ser feito.
+  let mudancas = 0, emCurso = 0;
+  async function atualizar() {
+    if (document.hidden || carga !== 'ok' || aberta !== null || emCurso) return;
+    const antes = mudancas;
+    try {
+      const novos = await lerLeads();
+      if (aberta === null && !emCurso && mudancas === antes) leads = novos;
+    } catch (e) { aviso = (e as Error).message; }
+  }
 
   async function mover(id: number, estado: Estado) {
     const l = leads.find((x) => x.id === id);
@@ -36,9 +49,11 @@
     const de = l.estado, antes = l.atualizado;
     l.estado = estado; l.atualizado = new Date().toISOString(); aviso = '';
     const { passo, passo_em } = l;
+    mudancas++; emCurso++;
     Object.assign(l, passoSugerido(estado, l.prioridade));
     try { Object.assign(l, await mudarEstado(id, estado, de)); }
     catch (e) { Object.assign(l, { estado: de, atualizado: antes, passo, passo_em }); aviso = `Não foi possível mover ${l.negocio}: ${(e as Error).message}`; }
+    finally { emCurso--; }
   }
 </script>
 
@@ -63,7 +78,7 @@
       <h1 class="sr">CRM</h1>
       <div class="aviso erro" role="alert">
         <p>Não foi possível carregar os leads. {erro}</p>
-        <p class="acoes"><button class="btn" onclick={carregar}>Tentar outra vez</button></p>
+        <p class="acoes"><button class="btn" onclick={() => location.reload()}>Recarregar</button></p>
       </div>
     {:else}
       {#if aviso}<p class="aviso erro" role="alert" style="margin-bottom:16px">{aviso}</p>{/if}

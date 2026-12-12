@@ -4,7 +4,7 @@
   import { hojeLisboa, somarDias, PASSO_MAX } from '../../lib/passos.ts';
   import { rascunho, LACUNA } from '../../lib/rascunho.ts';
   import Chip from './Chip.svelte';
-  const { lead, fechar, mover }: { lead: Lead; fechar: () => void; mover: (id: number, e: Estado) => void } = $props();
+  const { lead, fechar, mover }: { lead: Lead; fechar: () => void; mover: (id: number, e: Estado) => Promise<void> } = $props();
   let notas = $state<Nota[]>([]), historico = $state<Mudanca[]>([]);
   let falha = $state(''), texto = $state(''), copiado = $state(false), a_guardar = $state(false);
   let dlg: HTMLDialogElement;
@@ -27,7 +27,9 @@
     dlg.showModal();
     return () => (origem?.isConnected ? origem : document.querySelector<HTMLElement>('.conteudo button'))?.focus();
   });
-  $effect(() => { carregar(lead.id); void lead.estado; });
+  $effect(() => { carregar(lead.id); });
+  // O histórico só se lê depois de a mudança estar gravada.
+  async function mudar(e: Estado) { await mover(lead.id, e); await carregar(lead.id); }
 
   async function adicionar(ev: SubmitEvent) {
     ev.preventDefault();
@@ -52,7 +54,7 @@
     catch { falha = 'Não foi possível copiar. Selecione o texto e copie à mão.'; }
   }
   const campos = $derived<[string, string][]>([
-    ['Pessoa', lead.nome], ['Tipo', lead.tipo], ['Áreas', lead.areas], ['Zona', lead.zona], ['Prazo', lead.prazo], ['Origem', lead.origem || 'Não indicada'],
+    ['Pessoa', lead.nome], ['Tipo', lead.tipo], ['Áreas', lead.areas], ['Zona', lead.zona], ['Prazo', lead.prazo], ['Origem', lead.origem || 'Não indicada'], ...(lead.campanha ? [['Campanha', lead.campanha] as [string, string]] : []),
     ['Entrou', dataCurta(lead.criado)], ['Mensagem', lead.mensagem || 'Sem mensagem'],
   ]);
 </script>
@@ -66,7 +68,7 @@
   </header>
 
   <label class="campo"><span>Estado</span>
-    <select value={lead.estado} onchange={(e) => mover(lead.id, e.currentTarget.value as Estado)}>
+    <select value={lead.estado} onchange={(e) => mudar(e.currentTarget.value as Estado)}>
       {#each ESTADOS as e}<option value={e}>{ROTULO[e]}</option>{/each}
     </select>
   </label>

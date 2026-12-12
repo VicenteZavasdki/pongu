@@ -1,6 +1,8 @@
 // Regras do próximo passo, partilhadas pelo CRM (cliente) e pela API. Sem dependências nem globais do browser.
 // Datas AAAA-MM-DD no fuso Europe/Lisbon; somas por calendário (Date.UTC), por isso a mudança de hora não conta.
 
+export const ESTADOS = ['novo', 'conversa', 'proposta', 'cliente', 'perdido'] as const;
+export type Estado = (typeof ESTADOS)[number];
 export const PASSO_MAX = 200;
 const FUSO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' });
 

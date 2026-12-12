@@ -4,7 +4,7 @@ import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoCon
 import { lerLink, contador } from '../src/data/contacto.ts';
 import { hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido } from '../src/lib/passos.ts';
 import { rascunho, LACUNA } from '../src/lib/rascunho.ts';
-import { resumoHoje, type Lead } from '../src/lib/crm.ts';
+import { haDias, resumoHoje, type Lead } from '../src/lib/crm.ts';
 
 const base = { nome: 'Ana', negocio: 'restauracao', areas: ['presenca'], zona: 'amarante', prazo: 'ja', nomeNegocio: '', meio: 'email', contacto: 'ana@exemplo.pt', origem: '', mensagem: '', website: '', t: '5000', semJs: false };
 const campo = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); return 'campo' in r ? r.campo : 'ok'; };
@@ -96,7 +96,7 @@ const pedir = (m: Record<string, unknown>) => (tratar as any)({ env: { RESEND_AP
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...base, ...m }) }) }).then((r: Response) => r.json());
 assert.deepEqual(await pedir({ website: 'spam' }), { ok: true }); assert.equal(chamadas.length, 0);
 assert.deepEqual(await pedir({ t: 100 }), { ok: true }); assert.equal(chamadas.length, 0);
-assert.deepEqual(await pedir({}), { ok: true }); assert.equal(chamadas.length, 2);
+assert.deepEqual(await pedir({}), { ok: true, confirmacao: true }); assert.equal(chamadas.length, 2);
 const [interna, confirm] = chamadas;
 assert.deepEqual(interna.to, ['ola@pongu.pt']);
 assert.deepEqual(confirm.to, ['ana@exemplo.pt']);
@@ -113,7 +113,7 @@ await pedir({ meio: 'telefone', contacto: '912 345 678' }); assert.equal(chamada
 await pedir({ contacto: 'x@pongu.pt' }); assert.equal(chamadas.length, 5);
 // Falha da confirmação não falha o pedido.
 falhaNa = chamadas.length + 2;
-assert.deepEqual(await pedir({ contacto: 'rui@exemplo.pt' }), { ok: true });
+assert.deepEqual(await pedir({ contacto: 'rui@exemplo.pt' }), { ok: true, confirmacao: false });
 // Falha do envio interno: sem confirmação.
 const antes = chamadas.length;
 falhaNa = antes + 1;
@@ -157,20 +157,46 @@ globalThis.fetch = (async (u: string, init: any) => {
 }) as typeof fetch;
 const pedirL = (m: Record<string, unknown>, env: Record<string, unknown> = {}) => (tratar as any)({ env: { RESEND_API_KEY: 'x', LEADS, NTFY_TOPIC: 'topico-teste', ...env }, request: new Request('https://pongu.pt/api/contacto', {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...base, contacto: 'lead@exemplo.pt', ...m }) }) }).then((r: Response) => r.json());
-assert.deepEqual(await pedirL({}), { ok: true });
+assert.deepEqual(await pedirL({}), { ok: true, confirmacao: true });
 assert.equal(linhasD1.length, 1);
 assert.equal(linhasD1[0][7], 'Quente'); assert.equal(linhasD1[0][12], 'novo');
 assert.equal(ntfy.length, 1);
 assert.equal(ntfy[0].url, 'https://ntfy.sh/topico-teste');
 assert.equal(ntfy[0].init.headers.Title, 'Lead quente'); assert.equal(ntfy[0].init.headers.Priority, 'high');
 assert.ok(!ntfy[0].init.body.includes('lead@exemplo.pt') && !ntfy[0].init.body.includes('Ana'), ntfy[0].init.body);
-assert.deepEqual(await pedirL({ prazo: 'a-explorar', contacto: 'lead2@exemplo.pt' }), { ok: true });
+assert.deepEqual(await pedirL({ prazo: 'a-explorar', contacto: 'lead2@exemplo.pt' }), { ok: true, confirmacao: true });
 assert.equal(linhasD1.length, 2); assert.equal(linhasD1[1][7], 'Morno'); assert.equal(ntfy.length, 1);
 // Falha da D1 não falha o pedido; sem LEADS não grava.
 const rotoD1 = { prepare: () => { throw new Error('d1 em baixo'); } };
-assert.deepEqual(await pedirL({ contacto: 'lead3@exemplo.pt' }, { LEADS: rotoD1 }), { ok: true });
-assert.deepEqual(await pedirL({ contacto: 'lead4@exemplo.pt' }, { LEADS: undefined }), { ok: true });
+assert.deepEqual(await pedirL({ contacto: 'lead3@exemplo.pt' }, { LEADS: rotoD1 }), { ok: true, confirmacao: true });
+assert.deepEqual(await pedirL({ contacto: 'lead4@exemplo.pt' }, { LEADS: undefined }), { ok: true, confirmacao: true });
 assert.equal(linhasD1.length, 2);
+// O alerta nunca leva o nome do negócio.
+await pedirL({ nomeNegocio: 'ReservadoLda', contacto: 'lead5@exemplo.pt' });
+assert.ok(!ntfy.at(-1)!.init.body.includes('ReservadoLda'));
+// Campanha gravada; sem a migração 0004 o lead grava-se na mesma, e só uma vez.
+await pedirL({ campanha: 'folheto', contacto: 'lead6@exemplo.pt' });
+assert.equal(linhasD1.at(-1)!.at(-1), 'folheto');
+const antigas: any[][] = [];
+const semCampanha = { prepare: (sql: string) => ({ bind: (...v: any[]) => ({ run: async () => { if (sql.includes('campanha')) throw new Error('table leads has no column named campanha'); antigas.push(v); } }) }) };
+assert.equal((await pedirL({ campanha: 'folheto', contacto: 'lead7@exemplo.pt' }, { LEADS: semCampanha })).ok, true);
+assert.equal(antigas.length, 1);
+// Dia cheio: o aviso interno segue, a confirmação não.
+const cheia = { prepare: (sql: string) => ({ bind: () => ({ run: async () => {}, first: async () => ({ n: 31 }) }) }) };
+assert.deepEqual(await pedirL({ contacto: 'lead8@exemplo.pt' }, { LEADS: cheia }), { ok: true, confirmacao: false });
+// Resend em baixo: com o lead gravado a pessoa vê sucesso e o Vicente é avisado; sem base, vê o erro.
+const fetchOk = globalThis.fetch;
+globalThis.fetch = (async (u: string, init: any) => (String(u).includes('resend') ? new Response('', { status: 429 }) : fetchOk(u, init))) as typeof fetch;
+const nAvisos = ntfy.length;
+assert.deepEqual(await pedirL({ prazo: 'a-explorar', contacto: 'lead9@exemplo.pt' }), { ok: true, confirmacao: false });
+assert.equal(ntfy.length, nAvisos + 1); assert.ok(ntfy.at(-1)!.init.headers.Title.startsWith('Email falhou'));
+assert.deepEqual(await pedirL({ contacto: 'lead10@exemplo.pt' }, { LEADS: rotoD1 }), { ok: false, erro: 'envio' });
+globalThis.fetch = fetchOk;
+// WebMCP: os campos obrigatórios da ferramenta chegam para um pedido válido.
+let ferramenta: any;
+Object.defineProperty(globalThis, 'navigator', { value: { modelContext: { registerTool: (t: any) => { ferramenta = t; } } }, configurable: true });
+await import('../src/scripts/webmcp.ts');
+assert.ok(!('campo' in validar(Object.fromEntries(ferramenta.inputSchema.required.map((k: string) => [k, (base as any)[k]])) as any)));
 console.log('✓ leads D1 e ntfy');
 
 // /api/crm: sem JWT (ou sem configuração) → 403 em todas as rotas e métodos.
@@ -252,6 +278,7 @@ assert.ok(dataValida('2028-02-29') && !dataValida('2027-02-29') && !dataValida('
 assert.equal(erroPasso('x'.repeat(200), null), null); assert.ok(erroPasso('x'.repeat(201), null));
 // Lead gravado na entrada mesmo sem as colunas novas: o INSERT não toca em `passo`.
 assert.ok(!linhasD1.some((l) => l.includes('passo')));
+assert.equal(haDias('2026-12-11T23:00:00Z', Date.parse('2026-12-12T08:00:00Z')), 'ontem'); // dias de calendário, não blocos de 24 h
 
 // Hoje: atrasados, hoje, próximos 7 dias; filtro devolve tantas linhas como o número do cartão.
 const agora = Date.parse('2026-06-10T10:00:00Z');

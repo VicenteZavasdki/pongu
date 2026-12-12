@@ -281,7 +281,7 @@ if (f) {
       }
       limpar();
       limpaErros();
-      mostraFeito({ nome: corpo.nome, meio: corpo.meio, email: corpo.contacto, prazo: corpo.prazo, negocio: corpo.negocio });
+      mostraFeito({ nome: corpo.nome, meio: corpo.meio, email: corpo.contacto, prazo: corpo.prazo, negocio: corpo.negocio, confirmacao: j.confirmacao === true });
     } catch (err) {
       const em = f.dataset.email ?? 'ola@pongu.pt';
       estado.className = 'estado erro-envio';
@@ -306,14 +306,14 @@ if (f) {
   });
 
   // Ecrã final (F10): um só passo seguinte. Sem dados (regresso de #enviado) fica o texto genérico do HTML.
-  function mostraFeito(r?: { nome: string; meio: string; email: string; prazo: string; negocio: string }) {
+  function mostraFeito(r?: { nome: string; meio: string; email: string; prazo: string; negocio: string; confirmacao: boolean }) {
     f!.querySelectorAll<HTMLElement>('section[data-passo]').forEach((s) => s.removeAttribute('data-ativo'));
     const feito = sec('feito');
     if (r) {
       const primeiro = r.nome.split(/\s+/)[0];
       feito.querySelector('[data-feito-texto]')!.textContent = `Obrigado${primeiro ? `, ${primeiro}` : ''}. Respondemos normalmente no próximo dia útil, ${r.meio === 'email' ? 'pelo meio que escolheu' : 'por telefone'}.`;
       const conf = feito.querySelector<HTMLElement>('[data-feito-conf]')!;
-      conf.hidden = r.meio !== 'email';
+      conf.hidden = !r.confirmacao;
       conf.textContent = `Enviámos uma confirmação para ${r.email}. Se não a encontrar, veja a pasta de spam.`;
       const a = feito.querySelector<HTMLAnchorElement>('[data-feito-link]')!;
       if (r.prazo === 'ja') { a.href = f!.dataset.wa ?? '/contacto/'; a.rel = 'noopener'; a.textContent = `Se é urgente, escreva-nos por WhatsApp: ${f!.dataset.waTexto ?? ''}`; }

@@ -44,7 +44,8 @@ const json = (status: number, corpo: Record<string, unknown>) =>
     status,
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   });
-const ok = () => json(200, { ok: true });
+// `confirmacao`: se seguiu o email de confirmação, para o ecrã final não o prometer em vão.
+const ok = (confirmacao?: boolean) => json(200, { ok: true, confirmacao });
 const falha = (status: number, erro: Erro, campo?: string) =>
   json(status, campo ? { ok: false, erro, campo } : { ok: false, erro });
 
@@ -217,8 +218,8 @@ function confirmacaoPermitida(email: string, agora: number): boolean {
 }
 
 // A falha da confirmação nunca falha o pedido: o interno já foi entregue.
-async function confirmar(r: Pedido, key: string, from: string) {
-  if (r.meio !== 'email' || /@pongu\.pt$/i.test(r.contacto) || !confirmacaoPermitida(r.contacto, Date.now())) return;
+async function confirmar(r: Pedido, key: string, from: string): Promise<boolean> {
+  if (r.meio !== 'email' || /@pongu\.pt$/i.test(r.contacto) || !confirmacaoPermitida(r.contacto, Date.now())) return false;
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -230,32 +231,52 @@ async function confirmar(r: Pedido, key: string, from: string) {
       }),
     });
     if (!res.ok) console.error('contacto: falha na confirmação', res.status);
+    return res.ok;
   } catch {
     console.error('contacto: falha na confirmação', 'rede');
+    return false;
   }
 }
 
-// Guarda o lead na D1. Falha só é logada (mensagem técnica, nunca dados) e nunca falha o pedido.
-async function guardarLead(db: D1Database, p: Pedido, classe: Classe) {
+// O Resend grátis envia 100 emails por dia: acima disto num dia, as confirmações param para o aviso interno continuar a chegar.
+const MAX_CONFIRMACOES_DIA = 30;
+async function diaCheio(db: D1Database): Promise<boolean> {
   try {
-    const agora = new Date().toISOString();
-    await db.prepare(
-      'INSERT INTO leads (criado, negocio, tipo, areas, zona, prazo, origem, prioridade, nome, meio, contacto, mensagem, estado, atualizado) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-    ).bind(agora, p.nomeNegocio || p.nome, NEGOCIO_CURTO[p.negocio], p.areas.map((a) => AREAS[a]).join(' · '), ZONAS[p.zona],
-      PRAZOS[p.prazo], p.origem ? ORIGENS[p.origem] : '', classe, p.nome, MEIOS[p.meio], p.contacto, p.mensagem, 'novo', agora).run();
+    const desde = new Date(Date.now() - 86_400_000).toISOString();
+    const r = await db.prepare('SELECT COUNT(*) AS n FROM leads WHERE criado > ?').bind(desde).first<{ n: number }>();
+    return (r?.n ?? 0) > MAX_CONFIRMACOES_DIA;
+  } catch { return false; }
+}
+
+// Guarda o lead na D1 e diz se ficou gravado. Falha só é logada (mensagem técnica, nunca dados).
+async function guardarLead(db: D1Database, p: Pedido, classe: Classe): Promise<boolean> {
+  const agora = new Date().toISOString();
+  const colunas = 'criado, negocio, tipo, areas, zona, prazo, origem, prioridade, nome, meio, contacto, mensagem, estado, atualizado';
+  const valores = [agora, p.nomeNegocio || p.nome, NEGOCIO_CURTO[p.negocio], p.areas.map((a) => AREAS[a]).join(' · '), ZONAS[p.zona],
+      PRAZOS[p.prazo], p.origem ? ORIGENS[p.origem] : '', classe, p.nome, MEIOS[p.meio], p.contacto, p.mensagem, 'novo', agora];
+  const inserir = (c: string, v: unknown[]) => db.prepare(`INSERT INTO leads (${c}) VALUES (${v.map(() => '?').join(',')})`).bind(...v).run();
+  try {
+    try { await inserir(`${colunas}, campanha`, [...valores, p.campanha]); }
+    catch (e) {
+      // Só sem a migração 0004 se repete: noutra falha a linha pode já ter entrado.
+      if (!/campanha/.test((e as Error).message)) throw e;
+      await inserir(colunas, valores);
+    }
+    return true;
   } catch (e) {
     console.error('contacto: falha ao guardar lead', (e as Error).message);
+    return false;
   }
 }
 
-// Aviso de lead quente: uma linha, sem nome, email nem telefone. Melhor esforço.
-async function avisarQuente(topic: string, p: Pedido) {
+// Aviso no telemóvel: uma linha, sem nome da pessoa ou do negócio, email nem telefone (o ntfy é um serviço externo). Melhor esforço.
+async function avisar(topic: string, p: Pedido, titulo: string, fazer: string) {
   try {
     const curtas = p.areas.map((a) => AREAS[a].split(/ e |\./)[0]).join(', ');
     const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
       method: 'POST',
-      headers: { Title: 'Lead quente', Priority: 'high' },
-      body: linha(`${p.nomeNegocio || NEGOCIO_CURTO[p.negocio]}, ${ZONAS[p.zona]}, quer ${curtas}, responder hoje`),
+      headers: { Title: titulo, Priority: 'high' },
+      body: `${NEGOCIO_CURTO[p.negocio]}, ${ZONAS[p.zona]}, quer ${curtas}, ${fazer}`,
     });
     if (!res.ok) console.error('contacto: falha no aviso', res.status);
   } catch {
@@ -302,14 +323,18 @@ export const tratar: PagesFunction<Env> = async (ctx) => {
 
   // Antes do email: um lead nunca se perde por falha do Resend.
   const classe = classificar(r.zona, r.prazo);
-  const extra: Promise<void>[] = [];
-  if (env.LEADS) extra.push(guardarLead(env.LEADS, r, classe));
-  if (classe === 'Quente' && env.NTFY_TOPIC) extra.push(avisarQuente(env.NTFY_TOPIC, r));
-  // shortcut: sem waitUntil (testes) espera-se; em produção corre depois da resposta.
-  if (ctx.waitUntil) extra.forEach((p) => ctx.waitUntil(p)); else await Promise.all(extra);
+  const gravado = env.LEADS ? await guardarLead(env.LEADS, r, classe) : false;
+  // Em produção o aviso corre depois da resposta; sem waitUntil (testes) espera-se.
+  const aviso = async (titulo: string, fazer: string) => {
+    if (!env.NTFY_TOPIC) return;
+    const a = avisar(env.NTFY_TOPIC, r, titulo, fazer);
+    if (ctx.waitUntil) ctx.waitUntil(a); else await a;
+  };
+  if (classe === 'Quente') await aviso('Lead quente', 'responder hoje');
 
   const { assunto, texto } = compor(r);
   const from = env.EMAIL_FROM || 'site@pongu.pt';
+  let confirmacao = false;
   const replyTo = r.meio === 'email' ? r.contacto : undefined;
 
   try {
@@ -320,14 +345,16 @@ export const tratar: PagesFunction<Env> = async (ctx) => {
         body: JSON.stringify({ from: `Site PONGU <${from}>`, to: [DESTINO], subject: assunto, text: texto, ...(replyTo && { reply_to: replyTo }) }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}`);
-      await confirmar(r, env.RESEND_API_KEY, from);
+      if (!(env.LEADS && (await diaCheio(env.LEADS)))) confirmacao = await confirmar(r, env.RESEND_API_KEY, from);
     } else {
       throw new Error('sem fornecedor de email configurado');
     }
   } catch (e) {
     // Só o estado/erro técnico; nunca dados do pedido.
     console.error('contacto: falha no envio', (e as Error).message);
-    return falha(502, 'envio');
+    // O lead está no CRM: mostrar um erro só faria a pessoa repetir o pedido.
+    if (!gravado) return falha(502, 'envio');
+    await aviso('Email falhou, lead no CRM', 'ver no CRM');
   }
-  return ok();
+  return ok(confirmacao);
 };

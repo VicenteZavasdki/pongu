@@ -1,6 +1,6 @@
 // PATCH /api/crm/leads/:id  {estado} e/ou {passo, passo_em}: muda o estado (com histórico e passo sugerido) e/ou edita o próximo passo.
-import { ESTADOS, proteger, resposta, type Env } from '../../../../src/lib/access.ts';
-import { erroPasso, passoSugerido, type Passo } from '../../../../src/lib/passos.ts';
+import { proteger, resposta, type Env } from '../../../../src/lib/access.ts';
+import { ESTADOS, erroPasso, passoSugerido, type Passo } from '../../../../src/lib/passos.ts';
 
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params }) => {
   const recusa = await proteger(request, env);
@@ -10,7 +10,7 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
   const estado = corpo?.estado;
   const comEstado = estado !== undefined, comPasso = corpo?.passo !== undefined || corpo?.passo_em !== undefined;
   if (!Number.isInteger(id) || (!comEstado && !comPasso)) return resposta({ erro: 'Pedido inválido' }, 400);
-  if (comEstado && (typeof estado !== 'string' || !ESTADOS.includes(estado))) return resposta({ erro: 'Pedido inválido' }, 400);
+  if (comEstado && (typeof estado !== 'string' || !(ESTADOS as readonly string[]).includes(estado))) return resposta({ erro: 'Pedido inválido' }, 400);
   const erro = comPasso && erroPasso(corpo!.passo, corpo!.passo_em);
   if (erro) return resposta({ erro }, 400);
   const atual = await env.LEADS!.prepare('SELECT estado, prioridade FROM leads WHERE id = ?').bind(id).first<{ estado: string; prioridade: string }>();

@@ -1,12 +1,11 @@
 // Tipos, regras de "Hoje" e acesso à API do CRM. Com ?demo=1 usa dados fictícios em memória (sem rede).
-import { diasEntre, hojeLisboa, somarDias, passoSugerido, type Passo } from './passos.ts';
+import { diasEntre, hojeLisboa, somarDias, passoSugerido, type Estado, type Passo } from './passos.ts';
 
-export type Estado = 'novo' | 'conversa' | 'proposta' | 'cliente' | 'perdido';
-export const ESTADOS: Estado[] = ['novo', 'conversa', 'proposta', 'cliente', 'perdido'];
+export { ESTADOS, type Estado } from './passos.ts';
 export const ROTULO: Record<Estado, string> = { novo: 'Novo', conversa: 'Conversa', proposta: 'Proposta', cliente: 'Cliente', perdido: 'Perdido' };
 export interface Lead {
   id: number; criado: string; negocio: string; tipo: string; areas: string; zona: string; prazo: string; origem: string;
-  prioridade: 'Quente' | 'Morno' | 'Fora'; nome: string; meio: string; contacto: string; mensagem: string; estado: Estado; atualizado: string;
+  prioridade: 'Quente' | 'Morno' | 'Fora'; nome: string; meio: string; contacto: string; mensagem: string; campanha?: string; estado: Estado; atualizado: string;
   passo: string; passo_em: string | null;
 }
 export interface Nota { id: number; criado: string; texto: string }
@@ -14,7 +13,7 @@ export interface Mudanca { id: number; criado: string; de: string; para: string 
 
 const DIA = 86_400_000;
 export const dias = (iso: string, agora = Date.now()) => Math.max(0, Math.floor((agora - Date.parse(iso)) / DIA));
-export const haDias = (iso: string, agora = Date.now()) => { const n = dias(iso, agora); return n === 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`; };
+export const haDias = (iso: string, agora = Date.now()) => { const n = diasEntre(hojeLisboa(Date.parse(iso)), hojeLisboa(agora)); return n === 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`; };
 export const dataCurta = (iso: string) => new Date(iso).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export type Filtro = 'novos' | 'quentes' | 'semResposta' | 'paradas';
@@ -56,8 +55,10 @@ export function resumoHoje(leads: Lead[], agora = Date.now(), filtro: Filtro | n
 const emDemo = () => new URLSearchParams(location.search).get('demo') === '1';
 const base = '/api/crm/leads';
 async function pedir<T>(url: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(url, { ...init, headers: { 'content-type': 'application/json' } });
-  if (!r.ok) throw new Error(r.status === 403 ? 'Sem acesso. Entre outra vez pelo Cloudflare Access.' : `Erro ${r.status}`);
+  // Com a sessão expirada o Access redireciona para o login noutro domínio: 'manual' deixa ver isso em vez de um erro de rede.
+  const r = await fetch(url, { ...init, redirect: 'manual', headers: { 'content-type': 'application/json' } });
+  if (r.type === 'opaqueredirect' || r.status === 401 || r.status === 403) throw new Error('A sessão expirou. Recarregue a página para entrar outra vez.');
+  if (!r.ok) throw new Error(`Erro ${r.status}`);
   return r.json();
 }
 const demo = { leads: null as Lead[] | null, notas: new Map<number, Nota[]>(), hist: new Map<number, Mudanca[]>() };

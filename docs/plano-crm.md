@@ -24,7 +24,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 2. Próximo passo e data (`ops/d1/0003_passos.sql`, API, ficha, Hoje ordenado por data)
 - [x] 3. Rascunhos por modelo na ficha (novo, fora da zona, seguimento de proposta, pedido de avaliação), com botão copiar
 - [ ] 4. Caça aos bugs: `wrangler pages dev` com D1 local e sem chave do Resend; percorrer todos os ecrãs, botões, erros de rede, sessão expirada, textos longos e duplo clique; cada bug corrigido deixa um teste
-- [ ] 5. Aguentar mil: 1000 leads fictícios na D1 local; abertos sempre carregados (hoje a API corta nos 500 mais recentes e esconde os antigos); fechados por páginas com pesquisa no servidor; listas por blocos
+- [ ] 5. Aguentar mil no ecrã: a API já devolve todos os leads abertos (testado com 1600 na D1 local); falta mostrar as listas por blocos
 - [ ] 6. Uma pessoa só: Hoje mostra no máximo 3 leads novos para responder, além das conversas e visitas marcadas; o resto em "Quando houver tempo"; pedidos repetidos do mesmo contacto juntos num lead, sem apagar nada; ações em grupo (adiar, mudar estado)
 - [ ] 6b. Agenda por horas: 6 horas por dia para a Pongu. Conversa = 30 min, visita = 2 h (com deslocação), respostas = 30 min reservados por dia. Máximos: 3 conversas e 2 visitas. Valores num único sítio do código. Dia cheio avisa e sugere o dia livre seguinte; dias indisponíveis marcados à mão; conversa à distância antes da visita
 - [ ] 6c. Entrega protegida: 2 h 30 por dia reservadas para clientes enquanto houver trabalho por entregar, o que deixa 2 conversas e 1 visita; sem trabalho por entregar, a agenda abre até aos máximos. Trabalho de clientes aparece no Hoje antes de leads novos
@@ -34,12 +34,14 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [ ] 10. Números do funil: origem, passagem entre estados, tempo até à primeira resposta
 - [ ] 11. Comando "inbox" no Claude Code: mostra o mesmo resumo do Hoje
 - [ ] 12. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
+- [ ] 13. Prazo de 2 anos da Política de Privacidade: avisar no CRM quando um lead o passa; o Vicente decide o que apagar
 
 ## Só com o ok do Vicente
 
 Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/crm` no Access, base e email do preview separados, preview publicado.
 
-- Migrações seguintes na D1 de produção
+- Migração `0004` nas duas bases, antes de publicar; migrações seguintes
+- Rever o texto novo da Política de Privacidade
 - Novos previews, juntar o PR #74 ao `main`, publicar em produção e publicar o Worker
 - Apagar a linha de teste
 
@@ -66,5 +68,6 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 12 dez | Os atalhos de data gravam também o texto do passo que estiver a meio | Aberta |
 | 12 dez | Duas abas a editar o mesmo lead gravam por cima uma da outra | Aceite: só há um utilizador |
 | 12 dez | Simulação com 1000 leads por responder: 949 atrasados numa só lista e a API só devolve 500 | Aberta: itens 5 e 6 |
-| 12 dez | Resend gratuito: 100 emails por dia, 2 por pedido com email. Acima de 50 pedidos num dia o envio falha; o lead fica gravado, mas a pessoa vê um erro e repete | Aberta: item 4 |
+| 12 dez | Resend gratuito: 100 emails por dia, 2 por pedido com email. Acima de 50 pedidos num dia o envio falha; o lead fica gravado, mas a pessoa vê um erro e repete | Corrigida: com o lead gravado a pessoa vê sucesso; acima de 30 leads em 24 h param as confirmações |
 | 12 dez | Capacidade indicada pelo Vicente: 2 a 3 conversas e cerca de 2 visitas por dia, sozinho. É um máximo, não uma meta: falta contar a entrega aos clientes. Tempo indicado: 6 horas por dia | Aberta: itens 6b e 6c |
+| 12 dez | Auditoria ao repositório: 15 pontos | Corrigidos no ramo, por publicar |
