@@ -1,6 +1,6 @@
 # Estado do projeto Pongu
 
-Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
+Atualizado a 12 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
 - pongu.pt = `main` (funil, PR #70, publicado a 11 dez: formulário de 8 passos com zona/prazo/origem, email de confirmação, assunto classificado; /perfil-google/, /menu-digital/; 4 demonstrações da Tasca do Exemplo em série; ícones do navegador completos; Termos com TRIAVE). Antes: novo design (PR #68). Pages por upload direto: `npm run deploy`; preview `npm run deploy:preview` → https://proposta.pongu.pages.dev
@@ -20,7 +20,11 @@ Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Sem preço no site por agora: "temos muitas variáveis". O preço sai da meta de rendimento (contas fora do repositório, que é público). Poucos clientes, muita qualidade, modelo mensal.
 - Mantém o emprego até a Pongu garantir 70 % da meta mensal.
 - Tarefas do site em GitHub Issues (skill `/tarefas`, etiquetas site/conteudo/bloqueado-vicente). Nada de preços ou clientes nas issues.
-- Experiência no setor é verdadeira: o texto do Sobre fica (#6).
+- Retirar do site as frases de experiência no setor (11 dez; substitui a #6). O ramo `repor-sobre` não se junta.
+- Perfil e menu são do cliente; menu alojado pela Pongu, QR fixo; citar o PDF oficial DGC/AHRESP (11 dez).
+- Preço misto: orçamento por escrito no arranque e manutenção mensal opcional, sem valores no site (12 dez).
+- A empresa funciona primeiro só com o Vicente (pior caso). Vendedor e ferramentas para ele só quando houver caixa (12 dez).
+- Grafo, plano por tarefas e sessões automáticas: experimentados e apagados a pedido ("muita informação ao mesmo tempo"). Uma coisa de cada vez (12 dez).
 - Porto e Vila Real ficam no site (#7).
 - Texto da oferta aprovado tal como está (#5).
 - Polimento do site feito já, sem esperar pelo 1.º cliente pago ("faz agora"). Protótipos novos do topo rejeitados ("não gostei, deixa estar").
@@ -37,14 +41,17 @@ Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - Sessão 10-11 dez: sem /conselho nem conselhos não pedidos (skill apagada). Funil: todas as perguntas novas, confirmação por email, páginas de serviço novas, frase da marca provisória, TRIAVE como entidade RAL. Livro de Reclamações registado.
 
 ## Decisões pendentes
-- Respostas para as páginas novas (docs/funil/seo.md, D1 a D4).
-- Modelo de preço: o site/DESIGN.md dizem "orçamento por escrito" caso a caso, o plano diz mensalidade. Decidir antes das visitas.
-- Preço mensal por cliente: confirmar contas com um contabilista. Calculadora: https://claude.ai/artifact/MudpPLkcYmPJ8wYKE8jBgo
+- Publicar os textos legais (ramo `legal-site`): falta o "põe no ar".
+- Que tecnologias o Vicente quer usar e ainda não usamos: perguntado, sem resposta.
+- Em que serviço se lê o email da Pongu (para a Privacidade) e que morada usar no site.
+- Frase da marca: A, B, C ou a atual (ramos `ausencia-frase*`).
 
 ## Próximos passos
-- Parado (11 dez, decisão do Vicente): vídeo "A rua" e Sr. José (~/pongu-videos). Mais tarde: Remotion/HyperFrames + Higgsfield para tutoriais e posts do blog. Não propor até ele pedir.
-0. PRs abertos: #72 (link "Avalie-nos no Google" no rodapé, preview em proposta.pongu.pages.dev, publicar com "põe no ar") e #73 (.gitignore de experimentos/.agents).
-1. Funil, páginas /perfil-google/ e /menu-digital/, 4 demonstrações da Tasca e ícones novos no ar desde 11 dez (PR #70). Falta o Vicente testar um envio real do formulário em pongu.pt/contacto/ (email interno + confirmação).
-2. Vicente: enviar a adesão assinada ao TRIAVE; depois, mudar nos Termos "entidade competente" para "aderiu ao TRIAVE". Submeter https://pongu.pt/sitemap.xml no Search Console.
-3. Respostas para as páginas novas (docs/funil/seo.md, D1 a D4): de quem fica o perfil e o menu; onde fica o menu e quem o edita; QR fixo; trabalho fora de Amarante. A frase da marca está provisória.
-- Plano: docs/plano-funil.md. Adiado: visitas aos donos, modelo de preço (secção 8 do plano).
+Uma coisa de cada vez, por esta ordem:
+1. **Textos legais**: ramo local `legal-site` (pasta ~/pongu-legal, 1 commit, testado, preview https://legal.pongu.pages.dev). Publicar antes do CRM; `privacidade.astro` dá conflito com o PR #74: manter os dois textos.
+2. **Redesign do CRM** (PR #74, `docs/plano-crm.md`): um ecrã com o que há para fazer hoje, dentro do limite de uma pessoa. Há outra sessão a trabalhar em `ops-leads`: confirmar com `claude agents` antes de mexer. Issue #76 para publicar.
+3. **Redesign do site**: ramo local `lente` (~/pongu-caderno). Só depois do CRM: chocam nos ficheiros do formulário. Textos do preço misto no ramo local `prototipos-ausencia`.
+4. Vicente: enviar a adesão ao TRIAVE, testar um envio real em pongu.pt/contacto/, submeter o sitemap no Search Console, falar com o contabilista (`founder/perguntas-contabilista.md`).
+- À espera de vez: contrato (rascunho em `founder/legal/`, rever com advogado), calculadora, faturas, entrada de cliente, PRs #72 e #73.
+- Parado até o Vicente pedir: vídeos e Sr. José (~/pongu-videos).
+- Ferramenta: skill `/lei` (lei portuguesa e da UE na fonte).
