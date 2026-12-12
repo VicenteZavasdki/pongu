@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ESTADOS, ROTULO, haDias, type Lead } from '../../lib/crm.ts';
   import Chip from './Chip.svelte';
+  import Blocos from './Blocos.svelte';
   const { titulo, leads, abrir, fixo = false }: { titulo: string; leads: Lead[]; abrir: (id: number) => void; fixo?: boolean } = $props();
   let q = $state(''), estado = $state(''), prioridade = $state(''), zona = $state('');
   const zonas = $derived([...new Set(leads.map((l) => l.zona))].sort());
@@ -23,12 +24,13 @@
 {:else if vistas.length === 0}
   <p class="vazio">Nenhum lead corresponde aos filtros.</p>
 {:else}
-  <div class="tabela">
+  {#key [q, estado, prioridade, zona].join("|")}
+  <Blocos itens={vistas}>{#snippet children(visiveis)}<div class="tabela">
     <table>
       <caption>{vistas.length} {vistas.length === 1 ? 'lead' : 'leads'}, mais recentes primeiro</caption>
       <thead><tr><th scope="col">Negócio</th><th scope="col">Prioridade</th><th scope="col">Estado</th><th scope="col" class="esconde">Zona</th><th scope="col" class="esconde">Contacto</th><th scope="col">Entrada</th></tr></thead>
       <tbody>
-        {#each vistas as l (l.id)}
+        {#each visiveis as l (l.id)}
           <tr>
             <th scope="row"><button onclick={() => abrir(l.id)}>{l.negocio}</button></th>
             <td><Chip p={l.prioridade} /></td>
@@ -40,5 +42,6 @@
         {/each}
       </tbody>
     </table>
-  </div>
+  </div>{/snippet}</Blocos>
+  {/key}
 {/if}

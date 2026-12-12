@@ -37,6 +37,7 @@ button { cursor:pointer; }
 .btn:hover { background:#2a2723; }
 .btn.sec { background:var(--folha); color:var(--k); }
 .btn.sec:hover { background:var(--cinza); }
+.mais { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px; color:var(--meio); font-size:13px; }
 .btn[disabled] { opacity:.5; cursor:default; }
 .campo { display:block; }
 .campo > span { display:block; margin-bottom:4px; font-size:13px; font-weight:600; color:var(--meio); }

@@ -24,7 +24,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 2. Próximo passo e data (`ops/d1/0003_passos.sql`, API, ficha, Hoje ordenado por data)
 - [x] 3. Rascunhos por modelo na ficha (novo, fora da zona, seguimento de proposta, pedido de avaliação), com botão copiar
 - [x] 4. Caça aos bugs: API e SQL reais num servidor local com login simulado (`founder/crm-banco-ensaio.ts`, fora do git); percorrer todos os ecrãs, botões, erros de rede, sessão expirada, textos longos e duplo clique; cada bug corrigido deixa um teste
-- [ ] 5. Aguentar mil no ecrã: a API já devolve todos os leads abertos (testado com 1600 na D1 local); falta mostrar as listas por blocos
+- [x] 5. Aguentar mil no ecrã: a API devolve todos os leads abertos e as listas mostram 50 de cada vez, com "Mostrar mais" (testado com 1600)
 - [ ] 6. Uma pessoa só: Hoje mostra no máximo 3 leads novos para responder, além das conversas e visitas marcadas; o resto em "Quando houver tempo"; pedidos repetidos do mesmo contacto juntos num lead, sem apagar nada; ações em grupo (adiar, mudar estado)
 - [ ] 6b. Agenda por horas: 6 horas por dia para a Pongu. Conversa = 30 min, visita = 2 h (com deslocação), respostas = 30 min reservados por dia. Máximos: 3 conversas e 2 visitas. Valores num único sítio do código. Dia cheio avisa e sugere o dia livre seguinte; dias indisponíveis marcados à mão; conversa à distância antes da visita
 - [ ] 6c. Entrega protegida: 2 h 30 por dia reservadas para clientes enquanto houver trabalho por entregar, o que deixa 2 conversas e 1 visita; sem trabalho por entregar, a agenda abre até aos máximos. Trabalho de clientes aparece no Hoje antes de leads novos
@@ -67,7 +67,7 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 12 dez | O passo inicial é calculado na leitura, não gravado na entrada | Aceite: nenhum lead se perde se faltar a migração |
 | 12 dez | Os atalhos de data gravam também o texto do passo que estiver a meio | Corrigida: o atalho muda só a data |
 | 12 dez | Duas abas a editar o mesmo lead gravam por cima uma da outra | Aceite: só há um utilizador |
-| 12 dez | Simulação com 1000 leads por responder: 949 atrasados numa só lista e a API só devolve 500 | Aberta: itens 5 e 6 |
+| 12 dez | Simulação com 1000 leads por responder: 949 atrasados numa só lista e a API só devolve 500 | Em parte: API e ecrã aguentam; escolher por onde começar é o item 6 |
 | 12 dez | Resend gratuito: 100 emails por dia, 2 por pedido com email. Acima de 50 pedidos num dia o envio falha; o lead fica gravado, mas a pessoa vê um erro e repete | Corrigida: com o lead gravado a pessoa vê sucesso; acima de 30 leads em 24 h param as confirmações |
 | 12 dez | Capacidade indicada pelo Vicente: 2 a 3 conversas e cerca de 2 visitas por dia, sozinho. É um máximo, não uma meta: falta contar a entrega aos clientes. Tempo indicado: 6 horas por dia | Aberta: itens 6b e 6c |
 | 12 dez | Auditoria ao repositório: 15 pontos | Corrigidos no ramo, por publicar |
@@ -76,3 +76,6 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 12 dez | Nomes compridos sem espaços alargavam a tabela e a ficha no telemóvel | Corrigida |
 | 12 dez | A política de segurança bloqueava dois estilos do CRM | Corrigida, com teste automático |
 | 12 dez | Os bugs de ecrã foram vistos no browser, mas só o da política de segurança ficou com teste automático | Aberta: testes de browser pedem uma dependência nova |
+| 12 dez | Mostrar 50 de cada vez resolve a lentidão, não o trabalho: 939 atrasados continuam a ser 939, e o grupo "Hoje" fica abaixo de 50 atrasados | Aberta: item 6 |
+| 12 dez | A API só devolve os 500 perdidos mais recentes: a pesquisa não encontra os mais antigos e o ecrã não avisa | Aberta |
+| 12 dez | As listas por blocos foram testadas no browser, sem teste automático | Aberta: mesma razão dos testes de browser |

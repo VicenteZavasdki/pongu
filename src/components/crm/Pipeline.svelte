@@ -2,6 +2,7 @@
   import { ESTADOS, ROTULO, quando, type Lead, type Estado } from '../../lib/crm.ts';
   import { hojeLisboa } from '../../lib/passos.ts';
   import Chip from './Chip.svelte';
+  import Blocos from './Blocos.svelte';
   const { leads, abrir, mover }: { leads: Lead[]; abrir: (id: number) => void; mover: (id: number, e: Estado) => void } = $props();
   let a_arrastar = $state<number | null>(null);
   let alvo = $state<Estado | null>(null);
@@ -25,8 +26,8 @@
       {#if col.length === 0}
         <p class="vazio">Nada aqui.</p>
       {:else}
-        <ul>
-          {#each col as l (l.id)}
+        <Blocos itens={col}>{#snippet children(visiveis)}<ul>
+          {#each visiveis as l (l.id)}
             <li class="cx" class:a-arrastar={a_arrastar === l.id} draggable="true"
               ondragstart={(ev) => { a_arrastar = l.id; ev.dataTransfer?.setData('text/plain', String(l.id)); }} ondragend={() => (a_arrastar = alvo = null)}>
               <button class="abrir" onclick={() => abrir(l.id)}>{l.negocio}</button>
@@ -40,7 +41,7 @@
               </label>
             </li>
           {/each}
-        </ul>
+        </ul>{/snippet}</Blocos>
       {/if}
     </section>
   {/each}
