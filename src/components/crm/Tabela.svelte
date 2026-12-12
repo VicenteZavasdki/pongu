@@ -19,9 +19,9 @@
   <label class="campo"><span>Zona</span><select bind:value={zona}><option value="">Todas</option>{#each zonas as z}<option>{z}</option>{/each}</select></label>
 </form>
 {#if leads.length === 0}
-  <p class="vazio">{fixo ? 'Ainda não há clientes. Quando uma lead passar a cliente, aparece aqui.' : 'Ainda não há leads. Aparecem aqui quando alguém preencher o formulário de contacto.'}</p>
+  <p class="vazio">{fixo ? 'Ainda não há clientes. Quando um lead passar a cliente, aparece aqui.' : 'Ainda não há leads. Aparecem aqui quando alguém preencher o formulário de contacto.'}</p>
 {:else if vistas.length === 0}
-  <p class="vazio">Nenhuma lead corresponde aos filtros.</p>
+  <p class="vazio">Nenhum lead corresponde aos filtros.</p>
 {:else}
   <div class="tabela">
     <table>
@@ -32,7 +32,7 @@
           <tr>
             <th scope="row"><button onclick={() => abrir(l.id)}>{l.negocio}</button></th>
             <td><Chip p={l.prioridade} /></td>
-            <td>{ROTULO[l.estado]}</td>
+            <td><span class="chip estado">{ROTULO[l.estado]}</span></td>
             <td class="esconde">{l.zona}</td>
             <td class="esconde">{l.contacto}</td>
             <td class="num">{haDias(l.criado)}</td>

@@ -3,6 +3,7 @@ import svelte from '@astrojs/svelte';
 export default defineConfig({
   // Único sítio onde o domínio é definido.
   integrations: [svelte()],
+  devToolbar: { enabled: false },
   site: 'https://pongu.pt',
   trailingSlash: 'always', // o Cloudflare Pages redireciona /x para /x/
   compressHTML: true, // mantém os espaços entre links (o Astro 7 removia-os)

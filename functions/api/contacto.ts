@@ -3,6 +3,7 @@
 // application/x-www-form-urlencoded / multipart (fallback sem JS; `areas` pode repetir-se).
 // Envio: Resend (RESEND_API_KEY).
 
+import { primeiroNome } from '../../src/lib/rascunho.ts';
 import { negocios, areas, zonas, prazos, origens, RE_EMAIL, RE_CAMPANHA } from '../../src/data/contacto.ts';
 
 interface Env {
@@ -170,10 +171,7 @@ export function compor(p: Pedido) {
 }
 
 // Só o primeiro nome, filtrado: o nome vem de um desconhecido e a mensagem sai do domínio da Pongu.
-export function primeiroNome(nome: string): string {
-  const n = nome.trim().split(/\s+/)[0] ?? '';
-  return /^[\p{L}][\p{L}'’-]{0,29}$/u.test(n) ? n : '';
-}
+export { primeiroNome };
 
 // Texto simples, sem telefone, mensagem nem nome do negócio: só escolhas de listas fechadas.
 export function textoConfirmacao(p: Pedido): string {

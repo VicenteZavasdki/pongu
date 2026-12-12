@@ -1,4 +1,4 @@
-// GET /api/crm/leads/:id/historico: mudanças de estado de uma lead.
+// GET /api/crm/leads/:id/historico: mudanças de estado de um lead.
 import { proteger, resposta, type Env } from '../../../../../src/lib/access.ts';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env, params }) => {

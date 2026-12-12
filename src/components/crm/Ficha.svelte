@@ -1,18 +1,32 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ESTADOS, ROTULO, dataCurta, lerHistorico, lerNotas, guardarNota, type Lead, type Estado, type Nota, type Mudanca } from '../../lib/crm.ts';
+  import { ESTADOS, ROTULO, dataCurta, lerHistorico, lerNotas, guardarNota, guardarPasso, type Lead, type Estado, type Nota, type Mudanca } from '../../lib/crm.ts';
+  import { hojeLisboa, somarDias, PASSO_MAX } from '../../lib/passos.ts';
+  import { rascunho, LACUNA } from '../../lib/rascunho.ts';
   import Chip from './Chip.svelte';
   const { lead, fechar, mover }: { lead: Lead; fechar: () => void; mover: (id: number, e: Estado) => void } = $props();
   let notas = $state<Nota[]>([]), historico = $state<Mudanca[]>([]);
   let falha = $state(''), texto = $state(''), copiado = $state(false), a_guardar = $state(false);
-  let botao: HTMLButtonElement;
+  let dlg: HTMLDialogElement;
+  let passo = $state(''), data = $state(''), msgPasso = $state(''), copiadoR = $state(false), texto_r = $state('');
+  const r = $derived(rascunho(lead));
+  $effect(() => { passo = lead.passo; data = lead.passo_em ?? ''; });
+  $effect(() => { texto_r = r?.corpo ?? ''; });
+  const porPreencher = $derived(texto_r.includes(LACUNA));
+  const mailto = $derived(r && !porPreencher && lead.meio === 'Email'
+    ? `mailto:${encodeURIComponent(lead.contacto)}?subject=${encodeURIComponent(r.assunto)}&body=${encodeURIComponent(texto_r)}` : '');
 
   async function carregar(id: number) {
     falha = '';
     try { [notas, historico] = await Promise.all([lerNotas(id), lerHistorico(id)]); }
     catch (e) { falha = `Não foi possível carregar notas e histórico. ${(e as Error).message}`; }
   }
-  onMount(() => botao.focus());
+  // <dialog> nativo: foco preso e Esc de graça; ao sair o foco volta ao elemento que abriu a ficha.
+  onMount(() => {
+    const origem = document.activeElement as HTMLElement | null;
+    dlg.showModal();
+    return () => (origem?.isConnected ? origem : document.querySelector<HTMLElement>('.conteudo button'))?.focus();
+  });
   $effect(() => { carregar(lead.id); void lead.estado; });
 
   async function adicionar(ev: SubmitEvent) {
@@ -27,18 +41,28 @@
     try { await navigator.clipboard.writeText(lead.contacto); copiado = true; setTimeout(() => (copiado = false), 2000); }
     catch { falha = 'Não foi possível copiar. Selecione o contacto e copie à mão.'; }
   }
+  async function gravarPasso(p: string, d: string) {
+    msgPasso = '';
+    try { Object.assign(lead, await guardarPasso(lead.id, { passo: p.trim(), passo_em: d || null })); msgPasso = 'Passo guardado.'; }
+    catch (e) { msgPasso = `Não foi possível guardar o passo. ${(e as Error).message}`; }
+  }
+  const atalho = (n: number) => { data = somarDias(hojeLisboa(), n); if (passo.trim() || lead.estado === 'perdido') gravarPasso(passo, data); };
+  async function copiarRascunho() {
+    try { await navigator.clipboard.writeText(texto_r); copiadoR = true; setTimeout(() => (copiadoR = false), 2000); }
+    catch { falha = 'Não foi possível copiar. Selecione o texto e copie à mão.'; }
+  }
   const campos = $derived<[string, string][]>([
     ['Pessoa', lead.nome], ['Tipo', lead.tipo], ['Áreas', lead.areas], ['Zona', lead.zona], ['Prazo', lead.prazo], ['Origem', lead.origem || 'Não indicada'],
     ['Entrou', dataCurta(lead.criado)], ['Mensagem', lead.mensagem || 'Sem mensagem'],
   ]);
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && fechar()} />
-<div class="fundo" onclick={fechar} aria-hidden="true"></div>
-<aside class="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo">
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+<dialog class="ficha" bind:this={dlg} aria-labelledby="ficha-titulo" onclose={fechar} onclick={(e) => e.target === dlg && dlg.close()}>
+<div class="corpo">
   <header>
     <div><h2 id="ficha-titulo">{lead.negocio}</h2><Chip p={lead.prioridade} /></div>
-    <button class="fechar" bind:this={botao} onclick={fechar}>Fechar</button>
+    <button class="fechar" onclick={() => dlg.close()}>Fechar</button>
   </header>
 
   <label class="campo"><span>Estado</span>
@@ -46,6 +70,21 @@
       {#each ESTADOS as e}<option value={e}>{ROTULO[e]}</option>{/each}
     </select>
   </label>
+
+  <section aria-labelledby="f-passo">
+    <h3 id="f-passo">Próximo passo</h3>
+    <form class="passo-form" onsubmit={(e) => { e.preventDefault(); gravarPasso(passo, data); }}>
+      <label class="campo"><span>O que fazer</span><input type="text" bind:value={passo} maxlength={PASSO_MAX} /></label>
+      <label class="campo"><span>Data</span><input type="date" bind:value={data} /></label>
+      <p class="acoes">
+        <button type="button" class="btn sec" onclick={() => atalho(1)}>Amanhã</button>
+        <button type="button" class="btn sec" onclick={() => atalho(3)}>+3 dias</button>
+        <button type="button" class="btn sec" onclick={() => atalho(7)}>+1 semana</button>
+        <button class="btn" disabled={!passo.trim() && lead.estado !== 'perdido'}>Guardar passo</button>
+      </p>
+      <p class="msg" role="status">{msgPasso}</p>
+    </form>
+  </section>
 
   <section aria-labelledby="f-contacto">
     <h3 id="f-contacto">Contacto</h3>
@@ -55,6 +94,19 @@
 
   <dl>{#each campos as [k, v]}<dt>{k}</dt><dd>{v}</dd>{/each}</dl>
   {#if falha}<p class="aviso erro" role="alert">{falha}</p>{/if}
+
+  {#if r}
+    <section class="rascunho" aria-labelledby="f-rascunho">
+      <h3 id="f-rascunho">Rascunho</h3>
+      <label class="campo"><span>Mensagem (editável, nada é enviado)</span><textarea bind:value={texto_r} rows="12"></textarea></label>
+      {#if porPreencher}<p class="aviso" role="status">Troque {LACUNA} pelo que viu, ou apague a frase. Só depois pode copiar.</p>{/if}
+      <p class="acoes">
+        <button class="btn sec" disabled={porPreencher} onclick={copiarRascunho}>Copiar rascunho</button>
+        {#if mailto}<a class="btn sec" href={mailto}>Abrir no email</a>{/if}
+        <span class="msg" role="status">{copiadoR ? 'Copiado.' : ''}</span>
+      </p>
+    </section>
+  {/if}
 
   <section class="notas" aria-labelledby="f-notas">
     <h3 id="f-notas">Notas</h3>
@@ -71,4 +123,5 @@
     {#if historico.length === 0}<p class="msg">Ainda sem mudanças de estado.</p>
     {:else}<ul>{#each historico as h (h.id)}<li><small>{dataCurta(h.criado)}</small>{ROTULO[h.de as Estado] ?? h.de} para {ROTULO[h.para as Estado] ?? h.para}</li>{/each}</ul>{/if}
   </section>
-</aside>
+</div>
+</dialog>

@@ -1,4 +1,4 @@
-// Leads FICTÍCIAS para ?demo=1 (screenshots e desenvolvimento sem D1). Nomes e contactos inventados.
+// Só carregado por import() com ?demo=1. Leads FICTÍCIAS para ?demo=1 (screenshots e desenvolvimento sem D1). Nomes e contactos inventados.
 const h = (dias: number) => new Date(Date.now() - dias * 86_400_000).toISOString();
 type L = [string, string, string, string, string, string, string, string, string, number, number];
 const base: L[] = [
@@ -18,5 +18,5 @@ const base: L[] = [
 ];
 export const demoLeads = () => base.map(([negocio, tipo, areas, zona, prazo, prioridade, estado, nome, contacto, c, a], i) => ({
   id: i + 1, criado: h(c), negocio, tipo, areas, zona, prazo, origem: i % 3 === 0 ? 'Folheto' : '', prioridade, nome, meio: contacto.includes('@') ? 'Email' : 'Telefone',
-  contacto, mensagem: i % 2 === 0 ? 'Gostava de perceber o que podem fazer pelo meu negócio.' : '', estado, atualizado: h(a),
-}) as import('./crm.ts').Lead);
+  contacto, mensagem: i % 2 === 0 ? 'Gostava de perceber o que podem fazer pelo meu negócio.' : '', estado, atualizado: h(a), passo: '', passo_em: null,
+}) as import("./crm.ts").Lead);

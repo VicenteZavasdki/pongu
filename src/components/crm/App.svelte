@@ -4,6 +4,7 @@
   import Hoje from './Hoje.svelte';
   import Pipeline from './Pipeline.svelte';
   import Tabela from './Tabela.svelte';
+  import { passoSugerido } from '../../lib/passos.ts';
   import Ficha from './Ficha.svelte';
 
   const VISTAS = [['hoje', 'Hoje'], ['pipeline', 'Pipeline'], ['leads', 'Leads'], ['clientes', 'Clientes']] as const;
@@ -34,8 +35,10 @@
     if (!l || l.estado === estado) return;
     const de = l.estado, antes = l.atualizado;
     l.estado = estado; l.atualizado = new Date().toISOString(); aviso = '';
-    try { await mudarEstado(id, estado, de); }
-    catch (e) { l.estado = de; l.atualizado = antes; aviso = `Não foi possível mover ${l.negocio}: ${(e as Error).message}`; }
+    const { passo, passo_em } = l;
+    Object.assign(l, passoSugerido(estado, l.prioridade));
+    try { Object.assign(l, await mudarEstado(id, estado, de)); }
+    catch (e) { Object.assign(l, { estado: de, atualizado: antes, passo, passo_em }); aviso = `Não foi possível mover ${l.negocio}: ${(e as Error).message}`; }
   }
 </script>
 
@@ -59,7 +62,7 @@
     {:else if carga === 'erro'}
       <h1 class="sr">CRM</h1>
       <div class="aviso erro" role="alert">
-        <p>Não foi possível carregar as leads. {erro}</p>
+        <p>Não foi possível carregar os leads. {erro}</p>
         <p class="acoes"><button class="btn" onclick={carregar}>Tentar outra vez</button></p>
       </div>
     {:else}

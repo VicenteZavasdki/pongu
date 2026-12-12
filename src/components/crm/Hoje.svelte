@@ -1,27 +1,33 @@
 <script lang="ts">
-  import { resumoHoje, type Lead } from '../../lib/crm.ts';
+  import { FILTROS, quando, resumoHoje, type Filtro, type Lead } from '../../lib/crm.ts';
   import Chip from './Chip.svelte';
   const { leads, abrir }: { leads: Lead[]; abrir: (id: number) => void } = $props();
-  const r = $derived(resumoHoje(leads));
+  let filtro = $state<Filtro | null>(null);
+  const r = $derived(resumoHoje(leads, Date.now(), filtro));
 </script>
 
-<header class="topo"><h1>Hoje</h1><p>O que precisa de resposta primeiro.</p></header>
+<header class="topo"><h1>Hoje</h1><p>Os próximos passos, por data.</p></header>
 <ul class="cartoes" aria-label="Resumo">
-  <li class="cartao"><b>{r.novos}</b><span>Novos</span></li>
-  <li class="cartao" class:destaque={r.quentes > 0}><b>{r.quentes}</b><span>Quentes por responder</span></li>
-  <li class="cartao"><b>{r.semResposta}</b><span>Sem resposta há mais de 2 dias</span></li>
-  <li class="cartao"><b>{r.paradas}</b><span>Propostas paradas há mais de 5 dias</span></li>
+  {#each Object.entries(FILTROS) as [k, [rotulo]] (k)}
+    <li><button class="cartao" class:destaque={k === 'quentes' && r.contagens.quentes > 0} aria-pressed={filtro === k}
+      onclick={() => (filtro = filtro === k ? null : (k as Filtro))}><b>{r.contagens[k as Filtro]}</b><span>{rotulo}</span></button></li>
+  {/each}
 </ul>
-<h2 class="sec">O que atacar</h2>
-{#if r.atacar.length === 0}
-  <p class="vazio">Tudo em dia. Não há leads à espera de resposta.</p>
-{:else}
+{#if filtro}
+  <p class="filtro">A mostrar: {FILTROS[filtro][0]} ({r.total}). <button class="btn sec" onclick={() => (filtro = null)}>Mostrar todos</button></p>
+{/if}
+{#if r.grupos.length === 0}
+  <p class="vazio">{filtro ? 'Nenhum lead nesta lista.' : 'Tudo em dia. Não há passos para os próximos 7 dias.'}</p>
+{/if}
+{#each r.grupos as g (g.titulo)}
+  <h2 class="sec">{g.titulo} <span>{g.itens.length}</span></h2>
   <ol class="lista">
-    {#each r.atacar as { lead, motivo } (lead.id)}
+    {#each g.itens as lead (lead.id)}
       <li><button class="linha" onclick={() => abrir(lead.id)}>
         <Chip p={lead.prioridade} />
-        <span class="quem"><strong>{lead.negocio}</strong><small>{motivo} · {lead.zona}</small></span>
+        <span class="quem"><strong>{lead.negocio}</strong>
+          <small><span class:atraso={!!lead.passo_em && lead.passo_em < r.hoje}>{quando(lead.passo_em, r.hoje)}</span> · {lead.passo || 'Sem passo'} · {lead.zona}</small></span>
       </button></li>
     {/each}
   </ol>
-{/if}
+{/each}
