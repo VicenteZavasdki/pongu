@@ -33,7 +33,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 9. Tarefas ao passar a cliente, uma de cada vez: entregar, pedir avaliação, pedir autorização para o antes/depois e revisão mensal. "Marcar como feito" na ficha avança e deixa uma nota
 - [x] 10. Números do funil (vista "Números"): origem, até onde chegou cada lead, tempo até à primeira resposta
 - [x] 11. Comando `npm run inbox`: as contagens do Hoje no terminal ou no Claude Code, sem nomes nem contactos
-- [ ] 12. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
+- [x] 12. Avaliações novas no Google de clientes: investigado, nada a construir. O aviso por email do próprio Perfil da Empresa é gratuito: ligá-lo em cada cliente (Notificações, atividade dos clientes). A [API do Perfil da Empresa](https://developers.google.com/my-business/content/faq) pede aprovação da Google por projeto, e a [Places API](https://developers.google.com/maps/billing-and-pricing/pricing) é paga acima de um limite mensal
 - [x] 13. Prazo de 2 anos da Política de Privacidade: cartão no Hoje e aviso na ficha quando um lead o passa; apagar é à mão (`ops/README.md`)
 
 ## Só com o ok do Vicente
@@ -101,3 +101,4 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | O `inbox` mostra contagens, não a lista: no Claude Code, nomes e contactos iriam para o modelo | Aceite: para ver quem é, abrir o Hoje |
 | 13 dez | O aviso dos 2 anos conta entrada, estado e notas: uma chamada sem nota não conta como contacto | Aceite |
 | 13 dez | Quem foi cliente e passou a "Perdido" também aparece no aviso, mas tem outro prazo na Política | Aberta: confirmar no histórico da ficha antes de apagar |
+| 13 dez | Item 12: não foi confirmado na ajuda oficial se um gestor, e não só o proprietário, recebe o email de avaliações novas | Aberta: ver no primeiro cliente |
