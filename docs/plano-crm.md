@@ -31,7 +31,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 7. "Fora" sem trabalho manual: fila própria, rascunho pronto, fecho sugerido ao fim de 14 dias sem resposta, com confirmação do Vicente
 - [x] 8. (construído, por publicar) Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
 - [x] 9. Tarefas ao passar a cliente, uma de cada vez: entregar, pedir avaliação, pedir autorização para o antes/depois e revisão mensal. "Marcar como feito" na ficha avança e deixa uma nota
-- [ ] 10. Números do funil: origem, passagem entre estados, tempo até à primeira resposta
+- [x] 10. Números do funil (vista "Números"): origem, até onde chegou cada lead, tempo até à primeira resposta
 - [ ] 11. Comando "inbox" no Claude Code: mostra o mesmo resumo do Hoje
 - [ ] 12. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
 - [ ] 13. Prazo de 2 anos da Política de Privacidade: avisar no CRM quando um lead o passa; o Vicente decide o que apagar
@@ -93,3 +93,7 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | Com o passo seguinte igual ao atual, "Marcar como feito" dizia "Feito" mesmo quando a gravação falhava | Corrigida. Vista no browser, sem teste automático |
 | 13 dez | Os prazos (14 dias para entregar, 3 para cada pedido, 30 para rever) são palpites: ainda não houve nenhum cliente | Aberta: rever com o primeiro cliente |
 | 13 dez | Só há um passo de cada vez: um passo escrito à mão a meio da sequência segue para a revisão mensal e salta os pedidos que faltavam | Aceite: a alternativa pede uma tabela nova |
+| 13 dez | O tempo até à primeira resposta mede quando o Vicente muda o estado, não quando envia a mensagem | Aceite: o CRM não lê os emails enviados |
+| 13 dez | Um lead movido por engano para uma etapa à frente fica a contar nela, mesmo que volte atrás | Aberta: rever se acontecer |
+| 13 dez | A origem é opcional no formulário: sem ela o lead conta como "Não indicada", e a campanha do link ainda não entra nos números | Aberta: depende da migração 0004 |
+| 13 dez | Sem leads reais, esta vista ainda não ajuda a decidir nada | Aberta |

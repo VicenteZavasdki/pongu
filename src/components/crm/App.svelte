@@ -5,9 +5,10 @@
   import Pipeline from './Pipeline.svelte';
   import Tabela from './Tabela.svelte';
   import { passoSugerido, hojeLisboa, somarDias } from '../../lib/passos.ts';
+  import Numeros from './Numeros.svelte';
   import Ficha from './Ficha.svelte';
 
-  const VISTAS = [['hoje', 'Hoje'], ['pipeline', 'Pipeline'], ['leads', 'Leads'], ['clientes', 'Clientes']] as const;
+  const VISTAS = [['hoje', 'Hoje'], ['pipeline', 'Pipeline'], ['leads', 'Leads'], ['clientes', 'Clientes'], ['numeros', 'Números']] as const;
   type Vista = (typeof VISTAS)[number][0];
   let vista = $state<Vista>('hoje');
   let leads = $state<Lead[]>([]);
@@ -97,6 +98,7 @@
       {#if vista === 'hoje'}<Hoje {leads} abrir={(id) => (aberta = id)} {mover} {adiar} />
       {:else if vista === 'pipeline'}<Pipeline {leads} abrir={(id) => (aberta = id)} {mover} />
       {:else if vista === 'leads'}<Tabela titulo="Leads" {leads} abrir={(id) => (aberta = id)} />
+      {:else if vista === 'numeros'}<Numeros />
       {:else}<Tabela titulo="Clientes" leads={clientes} fixo abrir={(id) => (aberta = id)} />{/if}
     {/if}
   </main>

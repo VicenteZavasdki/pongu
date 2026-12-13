@@ -171,3 +171,5 @@ dialog.ficha::backdrop { background:rgb(17 17 17/.32); }
 .ficha, .cx, .tabela tbody th { overflow-wrap:anywhere; }
 .tabela tbody th { min-width:96px; }
 .ficha header > div { min-width:0; } .ficha .fechar { flex:none; }
+.resposta { margin-bottom:24px; }
+@media (max-width: 800px) { .numeros td { white-space:normal; } .numeros th { hyphens:auto; font-size:12px; } }

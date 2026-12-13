@@ -1,6 +1,9 @@
 // Corre com: npm test. Fica fora de functions/ para o Pages não o tornar numa rota.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { SQL_FUNIL } from '../functions/api/crm/funil.ts';
+import { funil, parte, duracao, type LinhaFunil } from '../src/lib/funil.ts';
 import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoConfirmacao } from '../functions/api/contacto.ts';
 import { lerLink, contador } from '../src/data/contacto.ts';
 import { hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido, passoSeguinte, AVALIACAO, AUTORIZACAO } from '../src/lib/passos.ts';
@@ -204,7 +207,7 @@ console.log('✓ leads D1 e ntfy');
 const env403 = { LEADS, ACCESS_TEAM: 'equipa', ACCESS_AUD: 'aud' };
 const rotas: [string, string, string][] = [
   ['leads', 'onRequestGet', 'GET'], ['leads/[id]', 'onRequestPatch', 'PATCH'],
-  ['leads/[id]/notas', 'onRequestGet', 'GET'], ['leads/[id]/notas', 'onRequestPost', 'POST'], ['leads/[id]/historico', 'onRequestGet', 'GET'],
+  ['leads/[id]/notas', 'onRequestGet', 'GET'], ['leads/[id]/notas', 'onRequestPost', 'POST'], ['leads/[id]/historico', 'onRequestGet', 'GET'], ['funil', 'onRequestGet', 'GET'],
 ];
 const modulos: Record<string, any> = {};
 for (const [r, fn, metodo] of rotas) {
@@ -365,3 +368,26 @@ assert.equal(rascunho(lead({ estado: 'cliente', passo: 'Entregar o trabalho' }))
 assert.match(rascunho(lead({ prioridade: 'Fora', zona: 'Outro' }))!.corpo, /fica fora/);
 assert.equal(rascunho(lead({ estado: 'conversa' })), null); assert.equal(rascunho(lead({ estado: 'perdido' })), null);
 console.log('✓ passos, Hoje e rascunhos');
+
+// Números do funil, com o SQL verdadeiro.
+{
+  const db = new DatabaseSync(':memory:');
+  for (const m of readdirSync('ops/d1').sort()) db.exec(readFileSync(`ops/d1/${m}`, 'utf8'));
+  const l = (id: number, origem: string, estado: string, hist: [string, string, string][]) => {
+    db.prepare("INSERT INTO leads (id, criado, negocio, tipo, areas, zona, prazo, origem, prioridade, nome, meio, contacto, estado, atualizado) VALUES (?, '2026-06-01T10:00:00Z', 'X', '', '', '', '', ?, 'Morno', 'X', 'Email', 'x@exemplo.pt', ?, '')").run(id, origem, estado);
+    for (const [em, de, para] of hist) db.prepare('INSERT INTO historico (lead_id, criado, de, para) VALUES (?, ?, ?, ?)').run(id, em, de, para);
+  };
+  l(1, 'Folheto', 'novo', []);
+  l(2, 'Folheto', 'cliente', [['2026-06-01T12:00:00Z', 'novo', 'cliente']]); // saltou etapas
+  l(3, '', 'perdido', [['2026-06-01T14:00:00Z', 'novo', 'conversa'], ['2026-06-03T10:00:00Z', 'conversa', 'proposta'], ['2026-06-09T10:00:00Z', 'proposta', 'perdido']]);
+  l(4, '', 'perdido', [['2026-06-01T10:05:00Z', 'novo', 'perdido']]); // fechado sem resposta
+  const linhas = db.prepare(SQL_FUNIL).all() as unknown as LinhaFunil[];
+  assert.ok(!/exemplo|nome|contacto/.test(JSON.stringify(linhas)));
+  const f = funil(linhas);
+  assert.deepEqual(f.total, { origem: 'Todas', entraram: 4, responderam: 2, proposta: 2, clientes: 1 });
+  assert.deepEqual(f.origens, [{ origem: 'Folheto', entraram: 2, responderam: 1, proposta: 1, clientes: 1 }, { origem: 'Não indicada', entraram: 2, responderam: 1, proposta: 1, clientes: 0 }]);
+  assert.deepEqual([f.resposta, f.comResposta], [3, 2]); // 2 h e 4 h
+  assert.equal(funil([]).resposta, null);
+  assert.deepEqual([parte(1, 9), parte(1, 10), duracao(0.2), duracao(1), duracao(47), duracao(72)], ['1', '1 (10%)', 'menos de 1 hora', '1 hora', '47 horas', '3 dias']);
+}
+console.log('✓ números do funil');

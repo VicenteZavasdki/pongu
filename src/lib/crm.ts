@@ -1,5 +1,6 @@
 // Tipos, regras de "Hoje" e acesso à API do CRM. Com ?demo=1 usa dados fictícios em memória (sem rede).
 import { diasEntre, hojeLisboa, somarDias, passoSugerido, type Estado, type Passo } from './passos.ts';
+import type { LinhaFunil } from './funil.ts';
 
 export { ESTADOS, type Estado } from './passos.ts';
 export const ROTULO: Record<Estado, string> = { novo: 'Novo', conversa: 'Conversa', proposta: 'Proposta', cliente: 'Cliente', perdido: 'Perdido' };
@@ -128,4 +129,12 @@ export async function guardarNota(id: number, texto: string): Promise<Nota> {
 }
 export async function lerHistorico(id: number): Promise<Mudanca[]> {
   return emDemo() ? demo.hist.get(id) ?? [] : pedir<Mudanca[]>(`${base}/${id}/historico`);
+}
+export async function lerFunil(): Promise<LinhaFunil[]> {
+  if (!emDemo()) return pedir<LinhaFunil[]>('/api/crm/funil');
+  return (await lerLeads()).map((l) => {
+    const h = demo.hist.get(l.id) ?? [];
+    return { criado: l.criado, origem: l.origem, estado: l.estado, passou: h.map((x) => x.para).join(','),
+      respondido: h.filter((x) => x.de === 'novo' && x.para !== 'perdido').map((x) => x.criado).sort()[0] ?? null };
+  });
 }
