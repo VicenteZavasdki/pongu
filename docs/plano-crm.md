@@ -26,9 +26,9 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 4. Caça aos bugs: API e SQL reais num servidor local com login simulado (`founder/crm-banco-ensaio.ts`, fora do git); percorrer todos os ecrãs, botões, erros de rede, sessão expirada, textos longos e duplo clique; cada bug corrigido deixa um teste
 - [x] 5. Aguentar mil no ecrã: a API devolve todos os leads abertos e as listas mostram 50 de cada vez, com "Mostrar mais" (testado com 1600)
 - [x] 6. Uma pessoa só: Hoje mostra no máximo 3 leads novos para responder, além das conversas e visitas marcadas; o resto em "Quando houver tempo"; pedidos repetidos do mesmo contacto juntos num lead, sem apagar nada; ações em grupo (adiar, mudar estado)
-- [ ] 6b. Agenda por horas: 6 horas por dia para a Pongu. Conversa = 30 min, visita = 2 h (com deslocação), respostas = 30 min reservados por dia. Máximos: 3 conversas e 2 visitas. Valores num único sítio do código. Dia cheio avisa e sugere o dia livre seguinte; dias indisponíveis marcados à mão; conversa à distância antes da visita
-- [ ] 6c. Entrega protegida: 2 h 30 por dia reservadas para clientes enquanto houver trabalho por entregar, o que deixa 2 conversas e 1 visita; sem trabalho por entregar, a agenda abre até aos máximos. Trabalho de clientes aparece no Hoje antes de leads novos
-- [ ] 7. "Fora" sem trabalho manual: fila própria, rascunho pronto, fecho sugerido ao fim de 14 dias sem resposta, com confirmação do Vicente
+- [ ] 6b. (espera pelas folgas do Vicente) Agenda por horas: 6 horas por dia para a Pongu. Conversa = 30 min, visita = 2 h (com deslocação), respostas = 30 min reservados por dia. Máximos: 3 conversas e 2 visitas. Valores num único sítio do código. Dia cheio avisa e sugere o dia livre seguinte; dias indisponíveis marcados à mão; conversa à distância antes da visita
+- [ ] 6c. (espera pelo 6b) Entrega protegida: 2 h 30 por dia reservadas para clientes enquanto houver trabalho por entregar, o que deixa 2 conversas e 1 visita; sem trabalho por entregar, a agenda abre até aos máximos. Trabalho de clientes aparece no Hoje antes de leads novos
+- [x] 7. "Fora" sem trabalho manual: fila própria, rascunho pronto, fecho sugerido ao fim de 14 dias sem resposta, com confirmação do Vicente
 - [ ] 8. Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
 - [ ] 9. Lista de tarefas ao passar a cliente e revisão mensal
 - [ ] 10. Números do funil: origem, passagem entre estados, tempo até à primeira resposta
@@ -84,3 +84,6 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | Os pedidos repetidos juntam-se só no Hoje e na ficha; Pipeline, Leads e os cartões de contagem continuam a contar todos | Aceite: nenhum registo é alterado nem apagado |
 | 13 dez | As ações em grupo não têm "desfazer"; mudar o estado pede confirmação e fica no histórico, adiar não | Aberta |
 | 13 dez | O item 6b conta com 6 horas por dia para a Pongu, mas com o horário atual do Vicente são bem menos | Aberta: confirmar as folgas antes de construir 6b e 6c |
+| 13 dez | Um "Fora" só começa a contar os 14 dias quando o Vicente o passa a "Conversa" depois de responder; se se esquecer, fica na fila "Fora" | Aceite: o CRM não lê os emails enviados |
+| 13 dez | Os "Fora" que já estavam em conversa antes desta mudança mantêm o passo antigo | Aceite |
+| 13 dez | A fila foi pensada para pedidos do formulário, mas os primeiros clientes devem vir de visitas, e não há forma de acrescentar um negócio à mão | Aberta: propor ao Vicente antes do item 8 |

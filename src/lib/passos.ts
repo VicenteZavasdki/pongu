@@ -24,7 +24,8 @@ export function passoSugerido(estado: string, prioridade: string, desde: number 
   const hoje = hojeLisboa(desde);
   switch (estado) {
     case 'novo': return { passo: 'Responder', passo_em: prioridade === 'Quente' ? hoje : somarDias(hoje, 1) };
-    case 'conversa': return { passo: 'Marcar conversa', passo_em: somarDias(hoje, 1) };
+    // "Fora" não leva a uma conversa: depois da resposta espera 14 dias e o Vicente decide se fecha.
+    case 'conversa': return prioridade === 'Fora' ? { passo: 'Fechar se não respondeu', passo_em: somarDias(hoje, 14) } : { passo: 'Marcar conversa', passo_em: somarDias(hoje, 1) };
     case 'proposta': return { passo: 'Saber da proposta', passo_em: somarDias(hoje, 5) };
     case 'cliente': return { passo: 'Rever Google, horário e menu', passo_em: somarDias(hoje, 30) };
     default: return { passo: '', passo_em: null };

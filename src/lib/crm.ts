@@ -67,13 +67,16 @@ export function resumoHoje(leads: Lead[], agora = Date.now(), filtro: Filtro | n
   const { escondidos, repetidos } = filtro ? { escondidos: new Set<number>(), repetidos: new Map<number, number>() } : juntarRepetidos(leads);
   const base = (filtro ? leads.filter((l) => FILTROS[filtro][1](l, agora)) : leads.filter((l) => !escondidos.has(l.id) && l.passo_em && l.passo_em <= limite)).sort(ordem);
   // Um passo escrito à mão num lead novo é um compromisso: não conta para o limite.
-  const aEspera = filtro ? [] : base.filter((l) => l.estado === 'novo' && l.passo === 'Responder' && l.passo_em! <= hoje).slice(NOVOS_A_VISTA);
-  const depois = new Set(aEspera.map((l) => l.id)), agenda = base.filter((l) => !depois.has(l.id));
+  const porResponder = filtro ? [] : base.filter((l) => l.estado === 'novo' && l.passo === 'Responder' && l.passo_em! <= hoje);
+  // Os "Fora" têm fila própria, para não ocuparem um dos 3 lugares.
+  const fora = porResponder.filter((l) => l.prioridade === 'Fora'), aEspera = porResponder.filter((l) => l.prioridade !== 'Fora').slice(NOVOS_A_VISTA);
+  const depois = new Set([...fora, ...aEspera].map((l) => l.id)), agenda = base.filter((l) => !depois.has(l.id));
   const grupos: Grupo[] = [
     { titulo: 'Atrasados', itens: agenda.filter((l) => l.passo_em && l.passo_em < hoje) },
     { titulo: 'Hoje', itens: agenda.filter((l) => l.passo_em === hoje) },
     { titulo: 'Próximos 7 dias', itens: agenda.filter((l) => l.passo_em && l.passo_em > hoje && l.passo_em <= limite) },
     { titulo: 'Quando houver tempo', itens: aEspera },
+    { titulo: 'Fora: responder e fechar', itens: fora },
     { titulo: 'Mais tarde', itens: agenda.filter((l) => l.passo_em && l.passo_em > limite) },
     { titulo: 'Sem data', itens: agenda.filter((l) => !l.passo_em) },
   ].filter((g) => g.itens.length > 0);

@@ -276,6 +276,7 @@ assert.deepEqual(passoSugerido('novo', 'Morno', new Date('2026-10-24T23:30:00Z')
 assert.deepEqual(passoSugerido('conversa', 'Quente', new Date('2026-03-28T12:00:00Z')), { passo: 'Marcar conversa', passo_em: '2026-03-29' });
 assert.deepEqual(passoSugerido('proposta', 'Morno', new Date('2026-03-27T12:00:00Z')), { passo: 'Saber da proposta', passo_em: '2026-04-01' });
 assert.deepEqual(passoSugerido('cliente', 'Quente', new Date('2026-03-01T12:00:00Z')), { passo: 'Rever Google, horário e menu', passo_em: '2026-03-31' });
+assert.deepEqual(passoSugerido('conversa', 'Fora', new Date('2026-03-20T12:00:00Z')), { passo: 'Fechar se não respondeu', passo_em: '2026-04-03' });
 assert.deepEqual(passoSugerido('perdido', 'Fora'), { passo: '', passo_em: null });
 assert.ok(dataValida('2028-02-29') && !dataValida('2027-02-29') && !dataValida('2026-13-01') && !dataValida(20260101));
 assert.equal(erroPasso('x'.repeat(200), null), null); assert.ok(erroPasso('x'.repeat(201), null));
@@ -293,10 +294,10 @@ const ls = [mk(1, 'novo', 'Morno', '2026-06-10'), mk(2, 'novo', 'Quente', '2026-
 const h = resumoHoje(ls, agora);
 assert.deepEqual(h.grupos.map((g) => [g.titulo, g.itens.map((l) => l.id)]), [['Atrasados', [3]], ['Hoje', [2, 1]], ['Próximos 7 dias', [4]]]);
 const q = resumoHoje(ls, agora, 'quentes');
-{ // Um "Fora" mais atrasado não passa à frente de um quente atrasado.
+{ // Um "Fora" mais atrasado não passa à frente de um quente: vai para a fila própria.
   const at = (id: number, prioridade: Lead['prioridade'], passo_em: string) => ({ ...ls[0], id, prioridade, passo_em, contacto: `a${id}@exemplo.pt` });
-  const g = resumoHoje([at(901, 'Fora', '2020-01-01'), at(902, 'Quente', '2020-01-05')], agora).grupos[0];
-  assert.deepEqual(g.itens.map((l) => l.id), [902, 901]);
+  const g = resumoHoje([at(901, 'Fora', '2020-01-01'), at(902, 'Quente', '2020-01-05')], agora).grupos;
+  assert.deepEqual(g.map((x) => [x.titulo, x.itens.map((l) => l.id)]), [['Atrasados', [902]], ['Fora: responder e fechar', [901]]]);
 }
 assert.equal(q.contagens.quentes, 2); assert.equal(q.total, 2); assert.deepEqual(q.grupos.flatMap((g) => g.itens.map((l) => l.id)), [3, 2]);
 { // Só 3 novos por responder; o resto espera. Conversas e passos escritos à mão não contam para o limite.
