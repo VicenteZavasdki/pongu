@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { lerLeads, mudarEstado, type Lead, type Estado } from '../../lib/crm.ts';
+  import { lerLeads, mudarEstado, guardarPasso, mesmoContacto, type Lead, type Estado } from '../../lib/crm.ts';
   import Hoje from './Hoje.svelte';
   import Pipeline from './Pipeline.svelte';
   import Tabela from './Tabela.svelte';
-  import { passoSugerido } from '../../lib/passos.ts';
+  import { passoSugerido, hojeLisboa, somarDias } from '../../lib/passos.ts';
   import Ficha from './Ficha.svelte';
 
   const VISTAS = [['hoje', 'Hoje'], ['pipeline', 'Pipeline'], ['leads', 'Leads'], ['clientes', 'Clientes']] as const;
@@ -57,6 +57,16 @@
     finally { emCurso--; }
     return aviso;
   }
+
+  // Adiar muda só a data. Só mexe no ecrã depois de gravado.
+  async function adiar(id: number, n: number): Promise<string> {
+    const l = leads.find((x) => x.id === id);
+    if (!l) return '';
+    mudancas++; emCurso++;
+    try { Object.assign(l, await guardarPasso(id, { passo: l.passo, passo_em: somarDias(hojeLisboa(), n) })); return ''; }
+    catch (e) { return (e as Error).message; }
+    finally { emCurso--; }
+  }
 </script>
 
 <div class="app">
@@ -84,12 +94,12 @@
       </div>
     {:else}
       {#if aviso}<p class="aviso erro topo-aviso" role="alert">{aviso}</p>{/if}
-      {#if vista === 'hoje'}<Hoje {leads} abrir={(id) => (aberta = id)} />
+      {#if vista === 'hoje'}<Hoje {leads} abrir={(id) => (aberta = id)} {mover} {adiar} />
       {:else if vista === 'pipeline'}<Pipeline {leads} abrir={(id) => (aberta = id)} {mover} />
       {:else if vista === 'leads'}<Tabela titulo="Leads" {leads} abrir={(id) => (aberta = id)} />
       {:else}<Tabela titulo="Clientes" leads={clientes} fixo abrir={(id) => (aberta = id)} />{/if}
     {/if}
   </main>
 
-  {#if lead}<Ficha {lead} fechar={() => (aberta = null)} {mover} />{/if}
+  {#if lead}{#key lead.id}<Ficha {lead} outros={mesmoContacto(leads, lead)} abrir={(id) => (aberta = id)} fechar={() => (aberta = null)} {mover} />{/key}{/if}
 </div>

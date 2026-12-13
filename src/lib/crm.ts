@@ -30,25 +30,54 @@ export const quando = (data: string | null, hoje: string): string => {
   return n < 0 ? `Atrasado há ${-n} ${n === -1 ? 'dia' : 'dias'}` : n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : `Em ${n} dias`;
 };
 
+// A mesma pessoa, escrita de outra forma: email sem maiúsculas, telefone só com algarismos e sem indicativo português.
+export const chaveContacto = (c: string): string => c.includes('@') ? c.trim().toLowerCase() : c.replace(/\D/g, '').replace(/^(00)?351(?=\d{9}$)/, '');
+export const mesmoContacto = (leads: Lead[], l: Lead): Lead[] => { const k = chaveContacto(l.contacto); return k ? leads.filter((x) => x.id !== l.id && chaveContacto(x.contacto) === k) : []; };
+
+export const PESO = { Quente: 0, Morno: 1, Fora: 2 };
+// Pedidos novos repetidos: fica à vista o mais prioritário (depois o mais recente), com a contagem dos outros.
+// Um novo também se junta a um lead já tratado do mesmo contacto, mas só se entrou antes dessa mudança: um pedido posterior tem de se ver.
+export function juntarRepetidos(leads: Lead[]) {
+  const porContacto = new Map<string, Lead[]>();
+  for (const l of leads) { const k = chaveContacto(l.contacto); if (k) porContacto.set(k, [...(porContacto.get(k) ?? []), l]); }
+  const escondidos = new Set<number>(), repetidos = new Map<number, number>();
+  for (const g of porContacto.values()) {
+    if (g.length < 2) continue;
+    const tratado = g.filter((l) => l.estado !== 'novo').sort((a, b) => Date.parse(b.atualizado) - Date.parse(a.atualizado))[0];
+    const porVer = g.filter((l) => l.estado === 'novo').sort((a, b) => PESO[a.prioridade] - PESO[b.prioridade] || Date.parse(b.criado) - Date.parse(a.criado) || b.id - a.id);
+    const antigos = tratado ? porVer.filter((l) => Date.parse(l.criado) <= Date.parse(tratado.atualizado)) : [];
+    const [visivel, ...resto] = porVer.filter((l) => !antigos.includes(l));
+    for (const l of [...antigos, ...resto]) escondidos.add(l.id);
+    if (tratado && antigos.length) repetidos.set(tratado.id, antigos.length);
+    if (visivel && resto.length) repetidos.set(visivel.id, resto.length);
+  }
+  return { escondidos, repetidos };
+}
+
+export const NOVOS_A_VISTA = 3;
 export interface Grupo { titulo: string; itens: Lead[] }
-// Lista do Hoje por data: atrasados, hoje, próximos 7 dias. Com filtro mostra todos os que o cumprem (o número do cartão é igual às linhas).
+// Lista do Hoje por data: atrasados, hoje, próximos 7 dias. Só 3 leads novos por responder de cada vez; os outros ficam em "Quando houver tempo". Com filtro mostra todos os que o cumprem (o número do cartão é igual às linhas).
 export function resumoHoje(leads: Lead[], agora = Date.now(), filtro: Filtro | null = null) {
   const hoje = hojeLisboa(agora), limite = somarDias(hoje, 7);
   const contagens = Object.fromEntries((Object.keys(FILTROS) as Filtro[]).map((k) => [k, leads.filter((l) => FILTROS[k][1](l, agora)).length])) as Record<Filtro, number>;
-  const PESO = { Quente: 0, Morno: 1, Fora: 2 };
   // Nos atrasados manda a prioridade (um "Fora" antigo não passa à frente de um quente); nos outros manda a data.
   const dia = (l: Lead) => (l.passo_em && l.passo_em < hoje ? '' : l.passo_em ?? '9999');
   const ordem = (a: Lead, b: Lead) => dia(a).localeCompare(dia(b))
     || PESO[a.prioridade] - PESO[b.prioridade] || (a.passo_em ?? '').localeCompare(b.passo_em ?? '') || Date.parse(a.criado) - Date.parse(b.criado);
-  const base = (filtro ? leads.filter((l) => FILTROS[filtro][1](l, agora)) : leads.filter((l) => l.passo_em && l.passo_em <= limite)).sort(ordem);
+  const { escondidos, repetidos } = filtro ? { escondidos: new Set<number>(), repetidos: new Map<number, number>() } : juntarRepetidos(leads);
+  const base = (filtro ? leads.filter((l) => FILTROS[filtro][1](l, agora)) : leads.filter((l) => !escondidos.has(l.id) && l.passo_em && l.passo_em <= limite)).sort(ordem);
+  // Um passo escrito à mão num lead novo é um compromisso: não conta para o limite.
+  const aEspera = filtro ? [] : base.filter((l) => l.estado === 'novo' && l.passo === 'Responder' && l.passo_em! <= hoje).slice(NOVOS_A_VISTA);
+  const depois = new Set(aEspera.map((l) => l.id)), agenda = base.filter((l) => !depois.has(l.id));
   const grupos: Grupo[] = [
-    { titulo: 'Atrasados', itens: base.filter((l) => l.passo_em && l.passo_em < hoje) },
-    { titulo: 'Hoje', itens: base.filter((l) => l.passo_em === hoje) },
-    { titulo: 'Próximos 7 dias', itens: base.filter((l) => l.passo_em && l.passo_em > hoje && l.passo_em <= limite) },
-    { titulo: 'Mais tarde', itens: base.filter((l) => l.passo_em && l.passo_em > limite) },
-    { titulo: 'Sem data', itens: base.filter((l) => !l.passo_em) },
+    { titulo: 'Atrasados', itens: agenda.filter((l) => l.passo_em && l.passo_em < hoje) },
+    { titulo: 'Hoje', itens: agenda.filter((l) => l.passo_em === hoje) },
+    { titulo: 'Próximos 7 dias', itens: agenda.filter((l) => l.passo_em && l.passo_em > hoje && l.passo_em <= limite) },
+    { titulo: 'Quando houver tempo', itens: aEspera },
+    { titulo: 'Mais tarde', itens: agenda.filter((l) => l.passo_em && l.passo_em > limite) },
+    { titulo: 'Sem data', itens: agenda.filter((l) => !l.passo_em) },
   ].filter((g) => g.itens.length > 0);
-  return { contagens, grupos, hoje, total: base.length };
+  return { contagens, grupos, hoje, repetidos, total: base.length };
 }
 
 // --- API (ou demonstração) ---

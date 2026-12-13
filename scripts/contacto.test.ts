@@ -5,7 +5,7 @@ import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoCon
 import { lerLink, contador } from '../src/data/contacto.ts';
 import { hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido } from '../src/lib/passos.ts';
 import { rascunho, LACUNA } from '../src/lib/rascunho.ts';
-import { haDias, resumoHoje, type Lead } from '../src/lib/crm.ts';
+import { chaveContacto, haDias, juntarRepetidos, resumoHoje, type Lead } from '../src/lib/crm.ts';
 
 const base = { nome: 'Ana', negocio: 'restauracao', areas: ['presenca'], zona: 'amarante', prazo: 'ja', nomeNegocio: '', meio: 'email', contacto: 'ana@exemplo.pt', origem: '', mensagem: '', website: '', t: '5000', semJs: false };
 const campo = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); return 'campo' in r ? r.campo : 'ok'; };
@@ -286,7 +286,7 @@ assert.equal(haDias('2026-12-11T23:00:00Z', Date.parse('2026-12-12T08:00:00Z')),
 // Hoje: atrasados, hoje, próximos 7 dias; filtro devolve tantas linhas como o número do cartão.
 const agora = Date.parse('2026-06-10T10:00:00Z');
 const mk = (id: number, estado: string, prioridade: string, passo_em: string | null, extra: Record<string, unknown> = {}) =>
-  ({ id, criado: '2026-06-09T10:00:00Z', atualizado: '2026-06-09T10:00:00Z', negocio: `N${id}`, areas: 'Presença online e website', zona: 'Amarante', nome: 'Ana Exemplo', meio: 'Email', contacto: 'a@exemplo.pt',
+  ({ id, criado: '2026-06-09T10:00:00Z', atualizado: '2026-06-09T10:00:00Z', negocio: `N${id}`, areas: 'Presença online e website', zona: 'Amarante', nome: 'Ana Exemplo', meio: 'Email', contacto: `a${id}@exemplo.pt`,
     estado, prioridade, passo: passo_em ? 'Responder' : '', passo_em, ...extra }) as unknown as Lead;
 const ls = [mk(1, 'novo', 'Morno', '2026-06-10'), mk(2, 'novo', 'Quente', '2026-06-10'), mk(3, 'novo', 'Quente', '2026-06-08'), mk(4, 'proposta', 'Morno', '2026-06-17'),
   mk(5, 'cliente', 'Quente', '2026-07-09'), mk(6, 'perdido', 'Fora', null), mk(7, 'novo', 'Morno', '2026-06-18')];
@@ -294,11 +294,30 @@ const h = resumoHoje(ls, agora);
 assert.deepEqual(h.grupos.map((g) => [g.titulo, g.itens.map((l) => l.id)]), [['Atrasados', [3]], ['Hoje', [2, 1]], ['Próximos 7 dias', [4]]]);
 const q = resumoHoje(ls, agora, 'quentes');
 { // Um "Fora" mais atrasado não passa à frente de um quente atrasado.
-  const at = (id: number, prioridade: Lead['prioridade'], passo_em: string) => ({ ...ls[0], id, prioridade, passo_em });
+  const at = (id: number, prioridade: Lead['prioridade'], passo_em: string) => ({ ...ls[0], id, prioridade, passo_em, contacto: `a${id}@exemplo.pt` });
   const g = resumoHoje([at(901, 'Fora', '2020-01-01'), at(902, 'Quente', '2020-01-05')], agora).grupos[0];
   assert.deepEqual(g.itens.map((l) => l.id), [902, 901]);
 }
 assert.equal(q.contagens.quentes, 2); assert.equal(q.total, 2); assert.deepEqual(q.grupos.flatMap((g) => g.itens.map((l) => l.id)), [3, 2]);
+{ // Só 3 novos por responder; o resto espera. Conversas e passos escritos à mão não contam para o limite.
+  const muitos = [11, 12, 13, 14, 15].map((i) => mk(i, 'novo', i === 15 ? 'Quente' : 'Morno', '2026-06-10'));
+  const r = resumoHoje([...muitos, mk(16, 'conversa', 'Fora', '2026-06-10'), mk(17, 'novo', 'Fora', '2026-06-10', { passo: 'Visita às 15h' })], agora);
+  assert.deepEqual(r.grupos.map((g) => [g.titulo, g.itens.map((l) => l.id)]), [['Hoje', [15, 11, 12, 16, 17]], ['Quando houver tempo', [13, 14]]]);
+  assert.equal(resumoHoje(muitos, agora, 'novos').grupos[0].itens.length, 5);
+}
+{ // Repetidos: juntam-se sem desaparecer; um pedido posterior ao lead já tratado continua à vista.
+  assert.equal(chaveContacto('+351 912 000 001'), chaveContacto('912000001')); assert.equal(chaveContacto(' Ana@Exemplo.pt '), 'ana@exemplo.pt');
+  const c = { contacto: '912 000 001' };
+  const a = mk(21, 'novo', 'Morno', '2026-06-10', c), b = mk(22, 'novo', 'Quente', '2026-06-20', { contacto: '+351912000001' });
+  let j = juntarRepetidos([a, b]);
+  assert.deepEqual([[...j.escondidos], [...j.repetidos]], [[21], [[22, 1]]]);
+  const tratado = mk(23, 'conversa', 'Morno', '2026-06-11', { ...c, atualizado: '2026-06-09T12:00:00Z' });
+  j = juntarRepetidos([a, b, tratado]);
+  assert.deepEqual([[...j.escondidos].sort(), [...j.repetidos]], [[21, 22], [[23, 2]]]);
+  j = juntarRepetidos([tratado, { ...a, criado: '2026-06-10T09:00:00Z' }]);
+  assert.equal(j.escondidos.size, 0);
+  assert.equal(juntarRepetidos([mk(24, 'novo', 'Morno', null, { contacto: '' }), mk(25, 'novo', 'Morno', null, { contacto: '' })]).escondidos.size, 0);
+}
 assert.equal(resumoHoje(ls, agora, 'novos').total, resumoHoje(ls, agora).contagens.novos);
 
 // Rascunhos: sem preço, sem travessão, com assinatura, com espaço por preencher e pergunta final antes da assinatura.

@@ -4,7 +4,7 @@
   import { hojeLisboa, somarDias, PASSO_MAX } from '../../lib/passos.ts';
   import { rascunho, LACUNA } from '../../lib/rascunho.ts';
   import Chip from './Chip.svelte';
-  const { lead, fechar, mover }: { lead: Lead; fechar: () => void; mover: (id: number, e: Estado) => Promise<string> } = $props();
+  const { lead, outros, abrir, fechar, mover }: { lead: Lead; outros: Lead[]; abrir: (id: number) => void; fechar: () => void; mover: (id: number, e: Estado) => Promise<string> } = $props();
   let notas = $state<Nota[]>([]), historico = $state<Mudanca[]>([]);
   let falha = $state(''), texto = $state(''), copiado = $state(false), a_guardar = $state(false);
   let dlg: HTMLDialogElement;
@@ -54,7 +54,8 @@
   const atalho = (n: number) => { if (a_gravar) return; data = somarDias(hojeLisboa(), n); if (lead.passo || passo.trim() || lead.estado === 'perdido') gravarPasso(lead.passo || passo, data); };
   // Nota ou passo a meio: perguntar antes de fechar.
   const porGuardar = () => !!texto.trim() || passo.trim() !== lead.passo || data !== (lead.passo_em ?? '');
-  const tentarFechar = () => { if (!porGuardar() || confirm('Há alterações por guardar. Fechar mesmo assim?')) dlg.close(); };
+  const podeSair = () => !porGuardar() || confirm('Há alterações por guardar. Fechar mesmo assim?');
+  const tentarFechar = () => { if (podeSair()) dlg.close(); };
   async function copiarRascunho() {
     try { await navigator.clipboard.writeText(texto_r); copiadoR = true; setTimeout(() => (copiadoR = false), 2000); }
     catch { falha = 'Não foi possível copiar. Selecione o texto e copie à mão.'; }
@@ -99,6 +100,10 @@
     <h3 id="f-contacto">Contacto</h3>
     <p class="copiar"><span>{lead.meio}: <strong>{lead.contacto}</strong></span>
       <button class="btn sec" onclick={copiar}>Copiar contacto</button><span class="msg" role="status">{copiado ? 'Copiado.' : ''}</span></p>
+    {#if outros.length}
+      <p class="msg">Outros pedidos deste contacto:</p>
+      <ul class="outros">{#each outros as o (o.id)}<li><button class="btn sec" onclick={() => { if (podeSair()) abrir(o.id); }}>{o.negocio} · {ROTULO[o.estado]} · {dataCurta(o.criado)}</button></li>{/each}</ul>
+    {/if}
   </section>
 
   <dl>{#each campos as [k, v]}<dt>{k}</dt><dd>{v}</dd>{/each}</dl>

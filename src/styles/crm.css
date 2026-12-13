@@ -72,6 +72,13 @@ h2.sec span { color:var(--meio); font-size:14px; font-variant-numeric:tabular-nu
 .linha .chip { flex:none; width:64px; text-align:center; padding:0; }
 .linha strong, .linha small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .linha small { color:var(--meio); font-size:13px; }
+.linha.escolha { cursor:pointer; }
+.linha.escolha input { flex:none; width:20px; height:20px; margin:0; accent-color:var(--k); }
+.linha.escolha:has(:focus-visible) { outline:2px solid var(--k); outline-offset:-2px; }
+.sel-grupo { margin-bottom:12px; }
+.em-grupo { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:16px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--folha); }
+.outros { display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin-top:8px; }
+.outros .btn { text-align:left; }
 
 /* Pipeline */
 .abas { display:none; }

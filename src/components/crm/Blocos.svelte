@@ -11,7 +11,7 @@
     const antes = limite;
     limite += BLOCO;
     await tick();
-    caixa.querySelectorAll('li, tbody tr')[antes]?.querySelector('button')?.focus();
+    caixa.querySelectorAll('li, tbody tr')[antes]?.querySelector<HTMLElement>('button, input')?.focus();
   }
 </script>
 
