@@ -19,6 +19,16 @@ export function dataValida(s: unknown): s is string {
 
 export interface Passo { passo: string; passo_em: string | null }
 
+// Depois do sim: cada passo e os dias de espera antes dele. O último repete-se todos os meses.
+export const AVALIACAO = 'Pedir avaliação no Google', AUTORIZACAO = 'Pedir autorização para o antes/depois';
+const CLIENTE: [passo: string, espera: number][] = [['Entregar o trabalho', 14], [AVALIACAO, 3], [AUTORIZACAO, 3], ['Rever Google, horário e menu', 30]];
+
+// O passo seguinte de um cliente. Um passo escrito à mão não está na lista: segue para a revisão mensal.
+export function passoSeguinte(passo: string, desde: number | Date = Date.now()): Passo {
+  const i = CLIENTE.findIndex(([p]) => p === passo), [seguinte, espera] = CLIENTE[i + 1] && i >= 0 ? CLIENTE[i + 1] : CLIENTE.at(-1)!;
+  return { passo: seguinte, passo_em: somarDias(hojeLisboa(desde), espera) };
+}
+
 // Passo sugerido ao entrar num estado. `desde` = instante de referência (entrada ou mudança de estado).
 export function passoSugerido(estado: string, prioridade: string, desde: number | Date = Date.now()): Passo {
   const hoje = hojeLisboa(desde);
@@ -27,7 +37,7 @@ export function passoSugerido(estado: string, prioridade: string, desde: number 
     // "Fora" não leva a uma conversa: depois da resposta espera 14 dias e o Vicente decide se fecha.
     case 'conversa': return prioridade === 'Fora' ? { passo: 'Fechar se não respondeu', passo_em: somarDias(hoje, 14) } : { passo: 'Marcar conversa', passo_em: somarDias(hoje, 1) };
     case 'proposta': return { passo: 'Saber da proposta', passo_em: somarDias(hoje, 5) };
-    case 'cliente': return { passo: 'Rever Google, horário e menu', passo_em: somarDias(hoje, 30) };
+    case 'cliente': return { passo: CLIENTE[0][0], passo_em: somarDias(hoje, CLIENTE[0][1]) };
     default: return { passo: '', passo_em: null };
   }
 }

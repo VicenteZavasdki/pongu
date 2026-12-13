@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoConfirmacao } from '../functions/api/contacto.ts';
 import { lerLink, contador } from '../src/data/contacto.ts';
-import { hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido } from '../src/lib/passos.ts';
+import { hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido, passoSeguinte, AVALIACAO, AUTORIZACAO } from '../src/lib/passos.ts';
 import { rascunho, LACUNA } from '../src/lib/rascunho.ts';
 import { chaveContacto, haDias, juntarRepetidos, resumoHoje, type Lead } from '../src/lib/crm.ts';
 
@@ -275,7 +275,15 @@ assert.deepEqual(passoSugerido('novo', 'Quente', new Date('2026-10-24T23:30:00Z'
 assert.deepEqual(passoSugerido('novo', 'Morno', new Date('2026-10-24T23:30:00Z')), { passo: 'Responder', passo_em: '2026-10-26' });
 assert.deepEqual(passoSugerido('conversa', 'Quente', new Date('2026-03-28T12:00:00Z')), { passo: 'Marcar conversa', passo_em: '2026-03-29' });
 assert.deepEqual(passoSugerido('proposta', 'Morno', new Date('2026-03-27T12:00:00Z')), { passo: 'Saber da proposta', passo_em: '2026-04-01' });
-assert.deepEqual(passoSugerido('cliente', 'Quente', new Date('2026-03-01T12:00:00Z')), { passo: 'Rever Google, horário e menu', passo_em: '2026-03-31' });
+assert.deepEqual(passoSugerido('cliente', 'Quente', new Date('2026-03-01T12:00:00Z')), { passo: 'Entregar o trabalho', passo_em: '2026-03-15' });
+// Cliente: entrega, avaliação, autorização e depois a revisão, que se repete todos os meses.
+{
+  const d = new Date('2026-03-01T12:00:00Z'), vistos: string[] = [];
+  let p = passoSugerido('cliente', 'Quente', d).passo;
+  for (let i = 0; i < 4; i++) { const s = passoSeguinte(p, d); vistos.push(`${s.passo} ${s.passo_em}`); p = s.passo; }
+  assert.deepEqual(vistos, ['Pedir avaliação no Google 2026-03-04', 'Pedir autorização para o antes/depois 2026-03-04', 'Rever Google, horário e menu 2026-03-31', 'Rever Google, horário e menu 2026-03-31']);
+  assert.equal(passoSeguinte('Escrito à mão', d).passo, 'Rever Google, horário e menu');
+}
 assert.deepEqual(passoSugerido('conversa', 'Fora', new Date('2026-03-20T12:00:00Z')), { passo: 'Fechar se não respondeu', passo_em: '2026-04-03' });
 assert.deepEqual(passoSugerido('perdido', 'Fora'), { passo: '', passo_em: null });
 assert.ok(dataValida('2028-02-29') && !dataValida('2027-02-29') && !dataValida('2026-13-01') && !dataValida(20260101));
@@ -339,8 +347,8 @@ assert.equal(resumoHoje(ls, agora, 'novos').total, resumoHoje(ls, agora).contage
 }
 
 // Rascunhos: sem preço, sem travessão, com assinatura, com espaço por preencher e pergunta final antes da assinatura.
-const lead = (m: Record<string, unknown>) => ({ estado: 'novo', prioridade: 'Quente', nome: 'Ana Exemplo', negocio: 'Tasca Teste', areas: 'Presença online e website · Ainda não sei. Preciso de ajuda a identificar.', zona: 'Amarante', ...m });
-for (const m of [{}, { prioridade: 'Fora', zona: 'Outro' }, { estado: 'proposta' }, { estado: 'cliente' }, { nome: '<b>' }, { areas: '' }]) {
+const lead = (m: Record<string, unknown>) => ({ estado: 'novo', prioridade: 'Quente', nome: 'Ana Exemplo', negocio: 'Tasca Teste', areas: 'Presença online e website · Ainda não sei. Preciso de ajuda a identificar.', zona: 'Amarante', passo: '', ...m });
+for (const m of [{}, { prioridade: 'Fora', zona: 'Outro' }, { estado: 'proposta' }, { estado: 'cliente', passo: AVALIACAO }, { estado: 'cliente', passo: AUTORIZACAO }, { nome: '<b>' }, { areas: '' }]) {
   const d = rascunho(lead(m))!;
   assert.ok(d.corpo.endsWith('\nVicente, fundador'), JSON.stringify(m));
   assert.ok(!/[–—]|€|\d+ ?euros|\bpreço|desconto|urgente|últimas vagas/i.test(d.corpo + d.assunto), d.corpo);
@@ -351,7 +359,9 @@ const dn = rascunho(lead({}))!;
 assert.ok(dn.lacuna && dn.corpo.includes(LACUNA) && dn.corpo.startsWith('Olá Ana,') && dn.corpo.includes('Tasca Teste') && dn.corpo.includes('presença online e website'));
 assert.match(dn.corpo, /primeira conversa é gratuita/); assert.match(dn.corpo, /orçamento por escrito/);
 assert.ok(!rascunho(lead({ estado: 'proposta' }))!.lacuna && rascunho(lead({ nome: '<b>' }))!.corpo.startsWith('Olá,'));
-assert.match(rascunho(lead({ estado: 'cliente' }))!.corpo, /avaliação no Google/);
+assert.match(rascunho(lead({ estado: 'cliente', passo: AVALIACAO }))!.corpo, /avaliação no Google/);
+assert.match(rascunho(lead({ estado: 'cliente', passo: AUTORIZACAO }))!.corpo, /autorização/);
+assert.equal(rascunho(lead({ estado: 'cliente', passo: 'Entregar o trabalho' })), null); // não pedir avaliação antes de entregar
 assert.match(rascunho(lead({ prioridade: 'Fora', zona: 'Outro' }))!.corpo, /fica fora/);
 assert.equal(rascunho(lead({ estado: 'conversa' })), null); assert.equal(rascunho(lead({ estado: 'perdido' })), null);
 console.log('✓ passos, Hoje e rascunhos');

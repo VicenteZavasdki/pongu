@@ -15,7 +15,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 | Novo | Alerta ntfy se for quente (feito). Próximo passo "Responder" com data: quente no próprio dia, os outros no dia seguinte. Rascunho de resposta pronto a copiar |
 | Conversa | Próximo passo "Marcar conversa" e data escolhida pelo Vicente |
 | Proposta | Próximo passo "Saber da proposta" a 5 dias. Rascunho de seguimento |
-| Cliente | Lista de tarefas: pedir avaliação no Google, pedir autorização para o antes/depois. Revisão mensal do Google, do horário e do menu |
+| Cliente | Tarefas em sequência: entregar o trabalho, pedir avaliação no Google, pedir autorização para o antes/depois. Revisão mensal do Google, do horário e do menu |
 | Perdido | Motivo opcional, para aprender com ele |
 
 ## Fila
@@ -30,7 +30,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [ ] 6c. (espera pelo 6b) Entrega protegida: 2 h 30 por dia reservadas para clientes enquanto houver trabalho por entregar, o que deixa 2 conversas e 1 visita; sem trabalho por entregar, a agenda abre até aos máximos. Trabalho de clientes aparece no Hoje antes de leads novos
 - [x] 7. "Fora" sem trabalho manual: fila própria, rascunho pronto, fecho sugerido ao fim de 14 dias sem resposta, com confirmação do Vicente
 - [x] 8. (construído, por publicar) Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
-- [ ] 9. Lista de tarefas ao passar a cliente e revisão mensal
+- [x] 9. Tarefas ao passar a cliente, uma de cada vez: entregar, pedir avaliação, pedir autorização para o antes/depois e revisão mensal. "Marcar como feito" na ficha avança e deixa uma nota
 - [ ] 10. Números do funil: origem, passagem entre estados, tempo até à primeira resposta
 - [ ] 11. Comando "inbox" no Claude Code: mostra o mesmo resumo do Hoje
 - [ ] 12. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
@@ -90,3 +90,6 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | O plano grátis dá 10 ms de processador por execução. Medido neste PC: 11 a 17 ms com 1500 leads abertos | Aceite: com poucas centenas sobra folga; rever antes de chegar a mil |
 | 13 dez | Num dia sem nada para fazer não chega aviso, e isso parece igual a uma avaria | Aceite: um aviso diário vazio deixa de ser lido; as falhas ficam no registo do Worker |
 | 13 dez | O resumo conta leads do formulário, e ainda não há leads reais | Aberta: não publicar antes de haver uso diário do CRM |
+| 13 dez | Com o passo seguinte igual ao atual, "Marcar como feito" dizia "Feito" mesmo quando a gravação falhava | Corrigida. Vista no browser, sem teste automático |
+| 13 dez | Os prazos (14 dias para entregar, 3 para cada pedido, 30 para rever) são palpites: ainda não houve nenhum cliente | Aberta: rever com o primeiro cliente |
+| 13 dez | Só há um passo de cada vez: um passo escrito à mão a meio da sequência segue para a revisão mensal e salta os pedidos que faltavam | Aceite: a alternativa pede uma tabela nova |

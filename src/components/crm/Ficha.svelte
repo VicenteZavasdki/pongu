@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ESTADOS, ROTULO, dataCurta, lerHistorico, lerNotas, guardarNota, guardarPasso, type Lead, type Estado, type Nota, type Mudanca } from '../../lib/crm.ts';
-  import { hojeLisboa, somarDias, PASSO_MAX } from '../../lib/passos.ts';
+  import { ESTADOS, ROTULO, dataCurta, quando, lerHistorico, lerNotas, guardarNota, guardarPasso, type Lead, type Estado, type Nota, type Mudanca } from '../../lib/crm.ts';
+  import { hojeLisboa, somarDias, passoSeguinte, PASSO_MAX } from '../../lib/passos.ts';
   import { rascunho, LACUNA } from '../../lib/rascunho.ts';
   import Chip from './Chip.svelte';
   const { lead, outros, abrir, fechar, mover }: { lead: Lead; outros: Lead[]; abrir: (id: number) => void; fechar: () => void; mover: (id: number, e: Estado) => Promise<string> } = $props();
@@ -43,18 +43,29 @@
     try { await navigator.clipboard.writeText(lead.contacto); copiado = true; setTimeout(() => (copiado = false), 2000); }
     catch { falha = 'Não foi possível copiar. Selecione o contacto e copie à mão.'; }
   }
-  async function gravarPasso(p: string, d: string) {
-    if (a_gravar) return;
+  async function gravarPasso(p: string, d: string): Promise<boolean> {
+    if (a_gravar) return false;
+    let ok = false;
     a_gravar = true; msgPasso = '';
-    try { Object.assign(lead, await guardarPasso(lead.id, { passo: p.trim(), passo_em: d || null })); msgPasso = 'Passo guardado.'; }
+    try { Object.assign(lead, await guardarPasso(lead.id, { passo: p.trim(), passo_em: d || null })); msgPasso = 'Passo guardado.'; ok = true; }
     catch (e) { msgPasso = `Não foi possível guardar o passo. ${(e as Error).message}`; }
     a_gravar = false;
+    return ok;
+  }
+  // Cliente: dar o passo por feito grava o seguinte e deixa uma nota com o que ficou feito.
+  async function feito() {
+    if (a_gravar || (passoAMeio() && !confirm('O passo tem alterações por guardar, que se perdem. Dar o atual por feito mesmo assim?'))) return;
+    const antes = lead.passo, s = passoSeguinte(antes);
+    if (!(await gravarPasso(s.passo, s.passo_em!))) return;
+    msgPasso = `Feito. A seguir: ${s.passo}, ${quando(s.passo_em, hojeLisboa()).toLowerCase()}.`;
+    try { notas = [await guardarNota(lead.id, `Feito: ${antes}`), ...notas]; }
+    catch (e) { falha = `O passo avançou, mas a nota não ficou guardada. ${(e as Error).message}`; }
   }
   // O atalho muda só a data: texto do passo a meio fica no campo, por guardar.
   const atalho = (n: number) => { if (a_gravar) return; data = somarDias(hojeLisboa(), n); if (lead.passo || passo.trim() || lead.estado === 'perdido') gravarPasso(lead.passo || passo, data); };
   // Nota ou passo a meio: perguntar antes de fechar.
-  const porGuardar = () => !!texto.trim() || passo.trim() !== lead.passo || data !== (lead.passo_em ?? '');
-  const podeSair = () => !porGuardar() || confirm('Há alterações por guardar. Fechar mesmo assim?');
+  const passoAMeio = () => passo.trim() !== lead.passo || data !== (lead.passo_em ?? '');
+  const podeSair = () => !(texto.trim() || passoAMeio()) || confirm('Há alterações por guardar. Fechar mesmo assim?');
   const tentarFechar = () => { if (podeSair()) dlg.close(); };
   async function copiarRascunho() {
     try { await navigator.clipboard.writeText(texto_r); copiadoR = true; setTimeout(() => (copiadoR = false), 2000); }
@@ -86,6 +97,7 @@
     <form class="passo-form" onsubmit={(e) => { e.preventDefault(); gravarPasso(passo, data); }}>
       <label class="campo"><span>O que fazer</span><input type="text" bind:value={passo} maxlength={PASSO_MAX} /></label>
       <label class="campo"><span>Data</span><input type="date" bind:value={data} /></label>
+      {#if lead.estado === 'cliente'}<p class="acoes"><button type="button" class="btn sec" disabled={a_gravar} onclick={feito}>Marcar como feito</button></p>{/if}
       <p class="acoes">
         <button type="button" class="btn sec" onclick={() => atalho(1)}>Amanhã</button>
         <button type="button" class="btn sec" onclick={() => atalho(3)}>+3 dias</button>
