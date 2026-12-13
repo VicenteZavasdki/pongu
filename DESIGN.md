@@ -22,6 +22,8 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Estilo "A lente" (dez 2026): três cores, as do símbolo. Papel `#F4F1EA`, tinta `#14110F` e o laranja do ponto `#FF5A1F`, em faixas a toda a largura. Sobre laranja o texto é sempre tinta (6:1), nunca branco. `.laranja` e `.preto` redefinem os tokens da zona; não escrever cores à mão.**
   Porquê: o laranja e a lente são a única coisa que só a Pongu tem. Gradientes, vidro, grão e papel com serifas há em todo o lado.
 - **Entrada (`Entrada.astro`): a câmara entra pelo ponto do símbolo e o ponto é a página. Só na página inicial, uma vez por sessão, 2,4 s, qualquer gesto salta, não aparece com "reduzir movimento" nem sem JS.**
+- **Gancho da página inicial: uma situação que o dono reconhece, nunca uma frase sobre a Pongu. "No Google, aberto. À porta, fechado."; a lente mostra a última palavra e segue o rato ou o dedo. Parada, a frase inteira tem de se ler.**
+  <!-- 2026-12-13: "queria melhorar o nosso design e o hook" -->
 - **O traço desenhado (risco, círculo, visto) só aparece onde a Pongu corrige algo.** Nunca como enfeite.
 - **Letra: Familjen Grotesk nos títulos (grandes e apertados), IBM Plex Sans no texto, IBM Plex Mono em rótulos e números.**
 - **Cantos retos, sem sombras. A página inicial mostra a grelha de 4 colunas, a mesma que a entrada desenha. A ficha não tem rotação: o Vicente pediu que não ficasse torta.**
