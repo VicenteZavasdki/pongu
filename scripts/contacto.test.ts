@@ -321,6 +321,23 @@ assert.equal(q.contagens.quentes, 2); assert.equal(q.total, 2); assert.deepEqual
 }
 assert.equal(resumoHoje(ls, agora, 'novos').total, resumoHoje(ls, agora).contagens.novos);
 
+{ // Resumo diário: contagens iguais ao Hoje, sem dados de pessoas; falha da D1 avisa, dia vazio cala-se.
+  const { default: resumo, linha } = await import('../ops/resumo/index.ts');
+  const dia = [...[31, 32, 33, 34].map((i) => mk(i, 'novo', 'Morno', '2026-06-10')), mk(35, 'proposta', 'Morno', '2026-06-08'), mk(36, 'novo', 'Fora', '2026-06-10')];
+  assert.equal(linha(dia, agora), '3 por responder, 1 passo com leads em curso, 2 quando houver tempo (1 em atraso).');
+  assert.equal(linha([mk(37, 'cliente', 'Morno', '2026-07-30')], agora), null);
+  const real = globalThis.fetch, enviados: string[] = [];
+  globalThis.fetch = (async (_u: unknown, o: RequestInit) => { enviados.push(JSON.stringify(o)); return new Response(null, { status: enviados.length === 3 ? 500 : 200 }); }) as typeof fetch;
+  const bd = (all: () => Promise<unknown>) => ({ LEADS: { prepare: () => ({ all }) }, NTFY_TOPIC: 'topico-teste' }) as any;
+  try {
+    await resumo.scheduled(null, bd(async () => ({ results: dia })));
+    assert.ok(enviados.length === 1 && !/N3\d|exemplo|Amarante|Ana/.test(enviados[0]), enviados[0]);
+    await resumo.scheduled(null, bd(async () => ({ results: [] }))); assert.equal(enviados.length, 1);
+    await resumo.scheduled(null, bd(async () => { throw new Error('d1 em baixo'); })); assert.match(enviados[1], /Não consegui ler/);
+    await assert.rejects(resumo.scheduled(null, bd(async () => ({ results: dia }))), /ntfy 500/);
+  } finally { globalThis.fetch = real; }
+}
+
 // Rascunhos: sem preço, sem travessão, com assinatura, com espaço por preencher e pergunta final antes da assinatura.
 const lead = (m: Record<string, unknown>) => ({ estado: 'novo', prioridade: 'Quente', nome: 'Ana Exemplo', negocio: 'Tasca Teste', areas: 'Presença online e website · Ainda não sei. Preciso de ajuda a identificar.', zona: 'Amarante', ...m });
 for (const m of [{}, { prioridade: 'Fora', zona: 'Outro' }, { estado: 'proposta' }, { estado: 'cliente' }, { nome: '<b>' }, { areas: '' }]) {

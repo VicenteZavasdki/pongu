@@ -96,7 +96,7 @@ async function pedir<T>(url: string, init?: RequestInit): Promise<T> {
 const demo = { leads: null as Lead[] | null, notas: new Map<number, Nota[]>(), hist: new Map<number, Mudanca[]>() };
 
 // Linhas anteriores à migração 0003 (ou sem passo) recebem o passo sugerido a partir da entrada (novo) ou da última mudança.
-const preencher = (l: Lead): Lead => l.passo ? l : { ...l, ...passoSugerido(l.estado, l.prioridade, Date.parse(l.estado === 'novo' ? l.criado : l.atualizado)) };
+export const preencher = (l: Lead): Lead => l.passo ? l : { ...l, ...passoSugerido(l.estado, l.prioridade, Date.parse(l.estado === 'novo' ? l.criado : l.atualizado)) };
 
 const soPasso = ({ passo, passo_em }: Passo): Passo => ({ passo, passo_em });
 

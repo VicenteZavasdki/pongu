@@ -29,7 +29,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [ ] 6b. (espera pelas folgas do Vicente) Agenda por horas: 6 horas por dia para a Pongu. Conversa = 30 min, visita = 2 h (com deslocação), respostas = 30 min reservados por dia. Máximos: 3 conversas e 2 visitas. Valores num único sítio do código. Dia cheio avisa e sugere o dia livre seguinte; dias indisponíveis marcados à mão; conversa à distância antes da visita
 - [ ] 6c. (espera pelo 6b) Entrega protegida: 2 h 30 por dia reservadas para clientes enquanto houver trabalho por entregar, o que deixa 2 conversas e 1 visita; sem trabalho por entregar, a agenda abre até aos máximos. Trabalho de clientes aparece no Hoje antes de leads novos
 - [x] 7. "Fora" sem trabalho manual: fila própria, rascunho pronto, fecho sugerido ao fim de 14 dias sem resposta, com confirmação do Vicente
-- [ ] 8. Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
+- [x] 8. (construído, por publicar) Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
 - [ ] 9. Lista de tarefas ao passar a cliente e revisão mensal
 - [ ] 10. Números do funil: origem, passagem entre estados, tempo até à primeira resposta
 - [ ] 11. Comando "inbox" no Claude Code: mostra o mesmo resumo do Hoje
@@ -42,7 +42,7 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 
 - Migração `0004` nas duas bases, antes de publicar; migrações seguintes
 - Rever o texto novo da Política de Privacidade
-- Novos previews, juntar o PR #74 ao `main`, publicar em produção e publicar o Worker
+- Novos previews, juntar o PR #74 ao `main`, publicar em produção e publicar o Worker do resumo (`ops/README.md`)
 - Apagar a linha de teste
 
 ## Regras do ciclo
@@ -87,3 +87,6 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | Um "Fora" só começa a contar os 14 dias quando o Vicente o passa a "Conversa" depois de responder; se se esquecer, fica na fila "Fora" | Aceite: o CRM não lê os emails enviados |
 | 13 dez | Os "Fora" que já estavam em conversa antes desta mudança mantêm o passo antigo | Aceite |
 | 13 dez | A fila foi pensada para pedidos do formulário, mas os primeiros clientes devem vir de visitas, e não há forma de acrescentar um negócio à mão | Aberta: propor ao Vicente antes do item 8 |
+| 13 dez | O plano grátis dá 10 ms de processador por execução. Medido neste PC: 11 a 17 ms com 1500 leads abertos | Aceite: com poucas centenas sobra folga; rever antes de chegar a mil |
+| 13 dez | Num dia sem nada para fazer não chega aviso, e isso parece igual a uma avaria | Aceite: um aviso diário vazio deixa de ser lido; as falhas ficam no registo do Worker |
+| 13 dez | O resumo conta leads do formulário, e ainda não há leads reais | Aberta: não publicar antes de haver uso diário do CRM |
