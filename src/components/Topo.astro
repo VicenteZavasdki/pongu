@@ -117,6 +117,11 @@ import Botao from './Botao.astro';
   .p2 { background:var(--foto-2); }
   .p3 { background:var(--foto-3); }
   figcaption { margin-top:16px; font-size:var(--tx-xs); color:var(--meio); }
+  /* telemóveis baixos: o botão cabe no primeiro ecrã */
+  @media (max-width:760px) and (max-height:780px) {
+    h1 { font-size:clamp(48px,min(18.5vw,7.3svh),72px); }
+    .conta { font-size:18px; }
+  }
   /* portáteis: a coluna da ficha é estreita e o risco só funciona numa linha */
   @media (min-width:1240px) and (max-width:1439px) { .cartao { padding-inline:12px; } .passos { gap:8px; justify-content:space-between; } }
   /* ecrãs baixos: a ficha é mais alta do que o ecrã; a frase e o botão sobem para se verem sem scroll */

@@ -11,11 +11,11 @@ import Fim from '../components/Fim.astro';
         <h2 id="p2"><span class="pal p1">Não</span> <span class="pal p2">precisa</span> <span class="pal p3">de</span> <span class="pal p4">saber</span> <span class="pal p5">onde</span> <span class="pal p6">está</span> <span class="pal p7">o</span> <span class="pal p8">problema.</span></h2>
         <p class="lead">Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva. O diagnóstico é trabalho nosso, não seu.</p>
         <nav class="cartoes" aria-label="Ver em detalhe">
-          <a class="cc laranja" href="/perfil-google/"><b>Google</b><span>Horário certo</span>
+          <a class="cc laranja" href="/perfil-google/"><span>Google</span><b>Foi lá e estava fechado.</b>
             <div class="mock" aria-hidden="true"><p class="m-nome">Tasca do Exemplo</p><p class="m-l"><i></i>Domingo</p><p class="m-ok">12:00 às 15:00</p></div></a>
-          <a class="cc m preto" href="/projetos/menu-digital/"><b>Menu</b><span>Preços atuais</span>
+          <a class="cc m preto" href="/projetos/menu-digital/"><span>Menu</span><b>O preço já era outro.</b>
             <div class="mock" aria-hidden="true"><p class="m-nome">Hoje</p><p class="m-prato">Arroz de pato<i></i><span>11,50</span></p><p class="m-prato">Bacalhau à Brás<i></i><span>13,00</span></p><p class="m-prato">Pudim caseiro<i></i><span>3,50</span></p></div></a>
-          <a class="cc s preto" href="/projetos/processo-atendimento/"><b>Mensagens</b><span>Um só canal</span>
+          <a class="cc s preto" href="/projetos/processo-atendimento/"><span>Mensagens</span><b>Perguntou e ninguém respondeu.</b>
             <div class="mock" aria-hidden="true"><p class="bal ele">Têm mesa às 13h?</p><p class="bal nos">Temos. Até já!</p></div></a>
         </nav>
         <a class="mais" href="/como-trabalhamos/">Ver o método passo a passo</a>
@@ -25,7 +25,7 @@ import Fim from '../components/Fim.astro';
   </main>
 </Base>
 <style>
-  /* bloco do meio: a frase acende palavra a palavra; depois, três objetos de papel do que muda */
+  /* bloco do meio: a frase acende palavra a palavra; depois, três painéis: o que aconteceu ao cliente em grande, a correção por baixo */
   .meio-bloco { padding:clamp(80px,11vw,176px) 0; overflow-x:clip; }
   .meio { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; }
   .meio h2 { font-size:var(--tx-h1); max-width:9.5em; }
@@ -36,7 +36,8 @@ import Fim from '../components/Fim.astro';
   .cc { position:relative; display:flex; flex-direction:column; gap:8px; min-height:clamp(320px,28vw,420px); padding:24px; color:var(--k); text-decoration:none; transition:background-color 240ms var(--e); }
   .cc.m { font-family:var(--mono); }
   .cc + .cc { border-left:1px solid var(--line); }
-  .cc b { font-family:var(--tit); font-weight:500; font-size:clamp(32px,3.2vw,48px); letter-spacing:-.035em; line-height:1; }
+  .cc b { font-family:var(--tit); font-weight:500; font-size:clamp(28px,2.6vw,40px); letter-spacing:-.035em; line-height:1.05; margin-bottom:24px; text-wrap:balance; }
+  .cc.laranja b { font-size:clamp(28px,5vw,72px); max-width:7em; }
   .cc > span { font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); }
   .cc:focus-visible { outline:3px solid var(--acento); outline-offset:4px; }
   .mock { margin-top:auto; padding-top:16px; border-top:1px solid var(--line); font-size:var(--tx-xs); line-height:1.4; }
