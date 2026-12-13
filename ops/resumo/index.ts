@@ -3,6 +3,8 @@ import { preencher, resumoHoje, type Lead } from '../../src/lib/crm.ts';
 
 interface Env { LEADS: D1Database; NTFY_TOPIC: string }
 
+export const SQL_ABERTOS = "SELECT id, criado, atualizado, estado, prioridade, contacto, passo, passo_em FROM leads WHERE estado <> 'perdido'";
+
 // Os mesmos números do ecrã Hoje. null = nada para hoje, não incomoda.
 export function linha(leads: Lead[], agora = Date.now()): string | null {
   const { grupos } = resumoHoje(leads.map(preencher), agora);
@@ -20,7 +22,7 @@ export default {
   async scheduled(_evento: unknown, env: Env) {
     let corpo: string | null;
     try {
-      const { results } = await env.LEADS.prepare("SELECT id, criado, atualizado, estado, prioridade, contacto, passo, passo_em FROM leads WHERE estado <> 'perdido'").all<Lead>();
+      const { results } = await env.LEADS.prepare(SQL_ABERTOS).all<Lead>();
       corpo = linha(results);
     } catch (e) {
       console.error('resumo: falha na D1', (e as Error).message);

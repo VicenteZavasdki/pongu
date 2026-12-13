@@ -337,6 +337,10 @@ assert.equal(resumoHoje(ls, agora, 'novos').total, resumoHoje(ls, agora).contage
   const dia = [...[31, 32, 33, 34].map((i) => mk(i, 'novo', 'Morno', '2026-06-10')), mk(35, 'proposta', 'Morno', '2026-06-08'), mk(36, 'novo', 'Fora', '2026-06-10')];
   assert.equal(linha(dia, agora), '3 por responder, 1 passo com leads em curso, 2 quando houver tempo (1 em atraso).');
   assert.equal(linha([mk(37, 'cliente', 'Morno', '2026-07-30')], agora), null);
+  const { inbox } = await import('./inbox.ts');
+  assert.equal(inbox(JSON.stringify([{ success: true, results: dia }]), agora), linha(dia, agora));
+  assert.equal(inbox('[{"success":true,"results":[]}]', agora), 'Nada para hoje.');
+  assert.throws(() => inbox('[{"success":false}]'));
   const real = globalThis.fetch, enviados: string[] = [];
   globalThis.fetch = (async (_u: unknown, o: RequestInit) => { enviados.push(JSON.stringify(o)); return new Response(null, { status: enviados.length === 3 ? 500 : 200 }); }) as typeof fetch;
   const bd = (all: () => Promise<unknown>) => ({ LEADS: { prepare: () => ({ all }) }, NTFY_TOPIC: 'topico-teste' }) as any;

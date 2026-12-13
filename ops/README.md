@@ -37,6 +37,10 @@ npx wrangler d1 execute pongu-leads --remote --command "DELETE FROM leads WHERE 
 
 O preview usa a base `pongu-leads-preview` e não tem `RESEND_API_KEY`: um envio de teste grava o lead na base de teste, responde bem e manda ao telemóvel o aviso "Email falhou", o que é esperado. Aplicar cada migração de `ops/d1/` primeiro nessa base e só depois na de produção, com cópia antes (`npx wrangler d1 export pongu-leads --remote --output <fora do repositório>`).
 
+## Resumo no terminal
+
+`npm run inbox` lê a base de produção (só leitura, com a sessão do wrangler) e mostra a mesma linha do resumo diário: contagens, sem nomes nem contactos.
+
 ## Resumo diário (Worker `pongu-resumo`)
 
 Uma linha por dia no ntfy, só com contagens, às 8h no inverno e às 9h no verão (o cron da Cloudflare só usa UTC). Dia sem nada para fazer não envia. Código em `ops/resumo/`. Publicar só com o ok do Vicente:

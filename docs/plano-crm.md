@@ -32,7 +32,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 8. (construído, por publicar) Worker com Cron Trigger: uma linha diária no ntfy só com contagens, sem nomes
 - [x] 9. Tarefas ao passar a cliente, uma de cada vez: entregar, pedir avaliação, pedir autorização para o antes/depois e revisão mensal. "Marcar como feito" na ficha avança e deixa uma nota
 - [x] 10. Números do funil (vista "Números"): origem, até onde chegou cada lead, tempo até à primeira resposta
-- [ ] 11. Comando "inbox" no Claude Code: mostra o mesmo resumo do Hoje
+- [x] 11. Comando `npm run inbox`: as contagens do Hoje no terminal ou no Claude Code, sem nomes nem contactos
 - [ ] 12. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
 - [ ] 13. Prazo de 2 anos da Política de Privacidade: avisar no CRM quando um lead o passa; o Vicente decide o que apagar
 
@@ -97,3 +97,5 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | Um lead movido por engano para uma etapa à frente fica a contar nela, mesmo que volte atrás | Aberta: rever se acontecer |
 | 13 dez | A origem é opcional no formulário: sem ela o lead conta como "Não indicada", e a campanha do link ainda não entra nos números | Aberta: depende da migração 0004 |
 | 13 dez | Sem leads reais, esta vista ainda não ajuda a decidir nada | Aberta |
+| 13 dez | O `npm run inbox` só foi corrido numa base local: o ciclo não pode ler a de produção | Aberta: o Vicente corre-o uma vez |
+| 13 dez | O `inbox` mostra contagens, não a lista: no Claude Code, nomes e contactos iriam para o modelo | Aceite: para ver quem é, abrir o Hoje |
