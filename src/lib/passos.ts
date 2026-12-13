@@ -17,6 +17,13 @@ export function dataValida(s: unknown): s is string {
   return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Date.parse(`${s}T00:00:00Z`) >= 0 && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
 }
 
+// Política de Privacidade: pedidos sem seguimento guardam-se até 2 anos após o último contacto. O que for anterior a isto passou o prazo.
+export function limiteRetencao(agora: number | Date = Date.now()): string {
+  const d = new Date(agora);
+  d.setUTCFullYear(d.getUTCFullYear() - 2);
+  return d.toISOString();
+}
+
 export interface Passo { passo: string; passo_em: string | null }
 
 // Depois do sim: cada passo e os dias de espera antes dele. O último repete-se todos os meses.

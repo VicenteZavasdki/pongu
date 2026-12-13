@@ -6,9 +6,9 @@ import { SQL_FUNIL } from '../functions/api/crm/funil.ts';
 import { funil, parte, duracao, type LinhaFunil } from '../src/lib/funil.ts';
 import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoConfirmacao } from '../functions/api/contacto.ts';
 import { lerLink, contador } from '../src/data/contacto.ts';
-import { hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido, passoSeguinte, AVALIACAO, AUTORIZACAO } from '../src/lib/passos.ts';
+import { limiteRetencao, hojeLisboa, somarDias, dataValida, erroPasso, passoSugerido, passoSeguinte, AVALIACAO, AUTORIZACAO } from '../src/lib/passos.ts';
 import { rascunho, LACUNA } from '../src/lib/rascunho.ts';
-import { chaveContacto, haDias, juntarRepetidos, resumoHoje, type Lead } from '../src/lib/crm.ts';
+import { chaveContacto, foraDoPrazo, haDias, juntarRepetidos, resumoHoje, type Lead } from '../src/lib/crm.ts';
 
 const base = { nome: 'Ana', negocio: 'restauracao', areas: ['presenca'], zona: 'amarante', prazo: 'ja', nomeNegocio: '', meio: 'email', contacto: 'ana@exemplo.pt', origem: '', mensagem: '', website: '', t: '5000', semJs: false };
 const campo = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); return 'campo' in r ? r.campo : 'ok'; };
@@ -351,6 +351,22 @@ assert.equal(resumoHoje(ls, agora, 'novos').total, resumoHoje(ls, agora).contage
     await resumo.scheduled(null, bd(async () => { throw new Error('d1 em baixo'); })); assert.match(enviados[1], /Não consegui ler/);
     await assert.rejects(resumo.scheduled(null, bd(async () => ({ results: dia }))), /ntfy 500/);
   } finally { globalThis.fetch = real; }
+}
+
+{ // Retenção: 2 anos após o último contacto (entrada, estado ou nota). Clientes ficam de fora.
+  const velho = { criado: '2024-01-01T10:00:00.000Z', atualizado: '2024-06-10T10:00:00.000Z' };
+  const p = (m: Record<string, unknown>, estado = 'perdido') => foraDoPrazo(mk(41, estado, 'Morno', null, { ...velho, ...m }), agora);
+  assert.deepEqual([p({}), p({ atualizado: '2024-06-10T10:00:01.000Z' }), p({ ultima_nota: '2025-01-01T10:00:00.000Z' }), p({}, 'cliente'), p({}, 'novo')], [true, false, false, false, true]);
+  const { SQL_LEADS } = await import('../functions/api/crm/leads.ts');
+  const db = new DatabaseSync(':memory:');
+  for (const m of readdirSync('ops/d1').sort()) db.exec(readFileSync(`ops/d1/${m}`, 'utf8'));
+  const ins = db.prepare("INSERT INTO leads (criado, negocio, tipo, areas, zona, prazo, prioridade, nome, meio, contacto, estado, atualizado) VALUES (?, 'X', '', '', '', '', 'Morno', 'X', 'Email', 'x@exemplo.pt', 'perdido', ?)");
+  ins.run(velho.criado, velho.atualizado); ins.run(velho.criado, '2025-01-01T10:00:00.000Z');
+  for (let i = 0; i < 500; i++) ins.run('2026-01-01T10:00:00.000Z', '2026-01-01T10:00:00.000Z');
+  db.exec("INSERT INTO notas (lead_id, criado, texto) VALUES (1, '2024-05-01T10:00:00.000Z', 'a'), (1, '2024-06-01T10:00:00.000Z', 'b')");
+  const r = db.prepare(SQL_LEADS).all(limiteRetencao(agora)) as any[];
+  assert.equal(r.length, 501); // o fora do prazo vem sempre, mesmo além dos 500 perdidos
+  assert.equal(r.find((l) => l.id === 1).ultima_nota, '2024-06-01T10:00:00.000Z'); assert.ok(!r.some((l) => l.id === 2));
 }
 
 // Rascunhos: sem preço, sem travessão, com assinatura, com espaço por preencher e pergunta final antes da assinatura.

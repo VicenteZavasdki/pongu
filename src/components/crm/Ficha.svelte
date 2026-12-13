@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ESTADOS, ROTULO, dataCurta, quando, lerHistorico, lerNotas, guardarNota, guardarPasso, type Lead, type Estado, type Nota, type Mudanca } from '../../lib/crm.ts';
+  import { ESTADOS, ROTULO, dataCurta, foraDoPrazo, quando, lerHistorico, lerNotas, guardarNota, guardarPasso, type Lead, type Estado, type Nota, type Mudanca } from '../../lib/crm.ts';
   import { hojeLisboa, somarDias, passoSeguinte, PASSO_MAX } from '../../lib/passos.ts';
   import { rascunho, LACUNA } from '../../lib/rascunho.ts';
   import Chip from './Chip.svelte';
@@ -35,7 +35,7 @@
     ev.preventDefault();
     if (!texto.trim() || a_guardar) return;
     a_guardar = true; falha = '';
-    try { notas = [await guardarNota(lead.id, texto.trim()), ...notas]; texto = ''; }
+    try { const n = await guardarNota(lead.id, texto.trim()); notas = [n, ...notas]; lead.ultima_nota = n.criado; texto = ''; }
     catch (e) { falha = `Não foi possível guardar a nota. ${(e as Error).message}`; }
     a_guardar = false;
   }
@@ -91,6 +91,7 @@
     </select>
   </label>
 
+  {#if foraDoPrazo(lead)}<p class="aviso">Há 2 anos sem contacto, o limite da Política de Privacidade. Para apagar o lead n.º {lead.id}, siga o ops/README.md. O CRM não apaga nada.</p>{/if}
   {#if falha}<p class="aviso erro" role="alert">{falha}</p>{/if}
   <section aria-labelledby="f-passo">
     <h3 id="f-passo">Próximo passo</h3>

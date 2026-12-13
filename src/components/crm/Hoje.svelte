@@ -37,8 +37,8 @@
 </header>
 <ul class="cartoes" aria-label="Resumo">
   {#each Object.entries(FILTROS) as [k, [rotulo]] (k)}
-    <li><button class="cartao" class:destaque={k === 'quentes' && r.contagens.quentes > 0} aria-pressed={filtro === k}
-      onclick={() => filtrar(filtro === k ? null : (k as Filtro))}><b>{r.contagens[k as Filtro]}</b><span>{rotulo}</span></button></li>
+    {#if k !== 'prazo' || r.contagens.prazo || filtro === 'prazo'}<li><button class="cartao" class:destaque={k === 'quentes' && r.contagens.quentes > 0} aria-pressed={filtro === k}
+      onclick={() => filtrar(filtro === k ? null : (k as Filtro))}><b>{r.contagens[k as Filtro]}</b><span>{rotulo}</span></button></li>{/if}
   {/each}
 </ul>
 {#if filtro}

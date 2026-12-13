@@ -34,7 +34,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 10. Números do funil (vista "Números"): origem, até onde chegou cada lead, tempo até à primeira resposta
 - [x] 11. Comando `npm run inbox`: as contagens do Hoje no terminal ou no Claude Code, sem nomes nem contactos
 - [ ] 12. Avaliações novas no Google de clientes: investigar se há forma fiável e gratuita
-- [ ] 13. Prazo de 2 anos da Política de Privacidade: avisar no CRM quando um lead o passa; o Vicente decide o que apagar
+- [x] 13. Prazo de 2 anos da Política de Privacidade: cartão no Hoje e aviso na ficha quando um lead o passa; apagar é à mão (`ops/README.md`)
 
 ## Só com o ok do Vicente
 
@@ -99,3 +99,5 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | Sem leads reais, esta vista ainda não ajuda a decidir nada | Aberta |
 | 13 dez | O `npm run inbox` só foi corrido numa base local: o ciclo não pode ler a de produção | Aberta: o Vicente corre-o uma vez |
 | 13 dez | O `inbox` mostra contagens, não a lista: no Claude Code, nomes e contactos iriam para o modelo | Aceite: para ver quem é, abrir o Hoje |
+| 13 dez | O aviso dos 2 anos conta entrada, estado e notas: uma chamada sem nota não conta como contacto | Aceite |
+| 13 dez | Quem foi cliente e passou a "Perdido" também aparece no aviso, mas tem outro prazo na Política | Aberta: confirmar no histórico da ficha antes de apagar |

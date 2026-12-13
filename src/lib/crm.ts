@@ -1,5 +1,5 @@
 // Tipos, regras de "Hoje" e acesso à API do CRM. Com ?demo=1 usa dados fictícios em memória (sem rede).
-import { diasEntre, hojeLisboa, somarDias, passoSugerido, type Estado, type Passo } from './passos.ts';
+import { diasEntre, hojeLisboa, limiteRetencao, somarDias, passoSugerido, type Estado, type Passo } from './passos.ts';
 import type { LinhaFunil } from './funil.ts';
 
 export { ESTADOS, type Estado } from './passos.ts';
@@ -7,7 +7,7 @@ export const ROTULO: Record<Estado, string> = { novo: 'Novo', conversa: 'Convers
 export interface Lead {
   id: number; criado: string; negocio: string; tipo: string; areas: string; zona: string; prazo: string; origem: string;
   prioridade: 'Quente' | 'Morno' | 'Fora'; nome: string; meio: string; contacto: string; mensagem: string; campanha?: string; estado: Estado; atualizado: string;
-  passo: string; passo_em: string | null;
+  passo: string; passo_em: string | null; ultima_nota?: string | null;
 }
 export interface Nota { id: number; criado: string; texto: string }
 export interface Mudanca { id: number; criado: string; de: string; para: string }
@@ -17,12 +17,16 @@ export const dias = (iso: string, agora = Date.now()) => Math.max(0, Math.floor(
 export const haDias = (iso: string, agora = Date.now()) => { const n = diasEntre(hojeLisboa(Date.parse(iso)), hojeLisboa(agora)); return n === 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`; };
 export const dataCurta = (iso: string) => new Date(iso).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-export type Filtro = 'novos' | 'quentes' | 'semResposta' | 'paradas';
+// Último contacto = entrada, mudança de estado ou nota mais recente. Os clientes têm outro prazo.
+export const foraDoPrazo = (l: Lead, agora = Date.now()) => l.estado !== 'cliente' && [l.criado, l.atualizado, l.ultima_nota ?? ''].every((d) => d <= limiteRetencao(agora));
+
+export type Filtro = 'novos' | 'quentes' | 'semResposta' | 'paradas' | 'prazo';
 export const FILTROS: Record<Filtro, [rotulo: string, test: (l: Lead, agora: number) => boolean]> = {
   novos: ['Novos', (l) => l.estado === 'novo'],
   quentes: ['Quentes por responder', (l) => l.estado === 'novo' && l.prioridade === 'Quente'],
   semResposta: ['Sem resposta há mais de 2 dias', (l, agora) => l.estado === 'novo' && dias(l.criado, agora) > 2],
   paradas: ['Propostas paradas há mais de 5 dias', (l, agora) => l.estado === 'proposta' && dias(l.atualizado, agora) > 5],
+  prazo: ['Há 2 anos sem contacto: decidir se apaga', foraDoPrazo],
 };
 
 export const quando = (data: string | null, hoje: string): string => {

@@ -37,6 +37,14 @@ npx wrangler d1 execute pongu-leads --remote --command "DELETE FROM leads WHERE 
 
 O preview usa a base `pongu-leads-preview` e não tem `RESEND_API_KEY`: um envio de teste grava o lead na base de teste, responde bem e manda ao telemóvel o aviso "Email falhou", o que é esperado. Aplicar cada migração de `ops/d1/` primeiro nessa base e só depois na de produção, com cópia antes (`npx wrangler d1 export pongu-leads --remote --output <fora do repositório>`).
 
+## Apagar um lead fora do prazo
+
+O Hoje mostra um cartão quando há leads sem contacto há 2 anos (clientes não contam). O CRM não apaga nada: decide o Vicente, lead a lead, com o número que aparece na ficha. Não tem volta, e o email original na caixa de correio apaga-se à parte.
+
+```sh
+npx wrangler d1 execute pongu-leads --remote --command "DELETE FROM notas WHERE lead_id=N; DELETE FROM historico WHERE lead_id=N; DELETE FROM leads WHERE id=N"
+```
+
 ## Resumo no terminal
 
 `npm run inbox` lê a base de produção (só leitura, com a sessão do wrangler) e mostra a mesma linha do resumo diário: contagens, sem nomes nem contactos.
