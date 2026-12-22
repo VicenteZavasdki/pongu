@@ -8,14 +8,18 @@ import { faq } from '../data/conteudo';
 
 // Para aqui aponta "O preço já era outro." na página inicial: primeiro a falha, a lei e as fontes nas perguntas.
 const falhas: [string, string, string?, string?][] = [
-  ['Os preços online já não são os da casa.', 'Fica um menu de referência, igual em todos os sítios. Combinamos quem o atualiza, e quando.'],
+  ['Os preços online já não são os da casa.', 'Fica um menu de referência, igual em todos os sítios. Quando um preço muda, pede-nos e fazemos.'],
   ['O menu é um PDF.', 'Passa a ser uma página com secções e letra que se lê sem ampliar.', '/projetos/menu-digital/', 'Experimentar o menu da Tasca do Exemplo'],
-  ['O código QR abre um menu antigo.', 'O código é só a porta de entrada. Passa a abrir o menu certo.'],
+  ['O código QR abre um menu antigo.', 'O código aponta sempre para o mesmo endereço. Muda-se um preço sem voltar a imprimir.'],
   ['No Google está outro menu.', 'Acertamos pelo editor de menu do Google ou com uma ligação para o menu online.', '/perfil-google/', 'Perfil no Google'],
 ];
 const perguntas: [string, string, string?][] = [
+  // respostas decididas pelo Vicente a 11 dez 2026 (docs/funil/seo.md, D3 e D4)
+  ['Quem fica com o menu?', 'O menu é seu. Se deixarmos de trabalhar juntos, leva tudo.'],
+  ['Como se muda um preço?', 'Pede-nos a alteração e fazemos. O código QR aponta sempre para o mesmo endereço, por isso não é preciso imprimir de novo.'],
+  ['Preciso de mudar de sistema (caixa, reservas)?', 'Não. Trabalhamos com o que já usa.'],
+  ['O cliente precisa de uma aplicação?', 'Não. O menu é uma página que abre no navegador do telemóvel.'],
   ['Que informação tem de estar no menu?', 'Todos os pratos, produtos alimentares e bebidas, com os preços, incluindo o couvert, em português. Os alergénios são responsabilidade do restaurante; o menu digital tem lugar para os mostrar.'],
-  ['PDF ou menu como página?', 'É uma opinião de design, não uma regra: o PDF obriga a ampliar e a deslizar, a página lê-se bem no telemóvel. O Google também pode ler os dados de um menu em página, para o perfil do restaurante.'],
   ['O menu aparece no Google?', 'Sim, pelo editor de menu ou com uma ligação para o menu online. As alterações podem demorar 24 a 48 horas a aparecer.', '/perfil-google/'],
   faq[0] as [string, string],
   ['Quanto tempo demora?', 'O prazo estimado vem na proposta, antes de aprovar. Depende do que for combinado.'],
@@ -33,7 +37,7 @@ const perguntas: [string, string, string?][] = [
         <li>O menu como página, feito para o telemóvel</li>
         <li>O código QR que o abre</li>
         <li>O mesmo menu no Google</li>
-        <li>Combinar quem atualiza, e quando</li>
+        <li>As alterações, quando um preço ou um prato muda</li>
       </ul>
     </div>
     <div>
