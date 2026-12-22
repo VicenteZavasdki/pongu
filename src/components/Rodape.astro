@@ -1,15 +1,19 @@
 ---
 import { readFileSync } from 'node:fs';
 import { email, mensagem, whatsappTexto } from '../data/contacto';
+import { getImage } from 'astro:assets';
+import Arte from './Arte.astro';
 import vila from '../assets/cenas/noite.webp';
 import muro from '../assets/cenas/muro.webp';
 import { paginas } from '../data/paginas';
+// o SVG não escolhe tamanhos nem espera pelo scroll: leva uma cópia pequena
+const pedra = await getImage({ src: muro, width: 800, format: 'webp', quality: 60 });
 const palavra = readFileSync('public/brand/pongu-logo-escuro.svg', 'utf8').replace(/ role="img" aria-label="Pongu"/, ' aria-hidden="true"').replace(/viewBox="[^"]+"/, 'viewBox="168.4 46.8 341.6 85.2"') // sem a margem do ficheiro, para alinhar com o texto
   // as letras são da mesma pedra das casas
-  .replace(/#F4F1EA/g, 'url(#pedra)').replace(/(<svg[^>]*>)/, `$1<defs><pattern id="pedra" patternUnits="userSpaceOnUse" x="168.4" y="46.8" width="170.8" height="113.9"><image href="${muro.src}" width="170.8" height="113.9" preserveAspectRatio="none"/></pattern></defs>`);
+  .replace(/#F4F1EA/g, 'url(#pedra)').replace(/(<svg[^>]*>)/, `$1<defs><pattern id="pedra" patternUnits="userSpaceOnUse" x="168.4" y="46.8" width="170.8" height="113.9"><image href="${pedra.src}" width="170.8" height="113.9" preserveAspectRatio="none"/></pattern></defs>`);
 ---
 <footer class="foot">
-  <img class="vila" src={vila.src} width={vila.width} height={vila.height} loading="lazy" decoding="async" alt="Ilustração: a mesma vila do início da página. Agora a tasca está aberta, há gente à mesa e o cliente entra." />
+  <Arte class="vila" src={vila} sizes="(max-width: 760px) 220vw, 100vw" alt="Ilustração: a mesma vila do início da página. Agora a tasca está aberta, há gente à mesa e o cliente entra." />
   <div class="chao preto">
   <nav class="nomes" aria-label="Páginas">{paginas.map((p) => <a href={p.href}>{p.nome}</a>)}</nav>
   <a class="palavra" href="/" aria-label="Pongu, início" set:html={palavra} />

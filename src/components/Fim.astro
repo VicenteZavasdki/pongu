@@ -1,5 +1,6 @@
 ---
 import Botao from './Botao.astro';
+import Arte from './Arte.astro';
 import conversa from '../assets/cenas/conversa.webp';
 import type { negocios, areas } from '../data/contacto';
 // Cada página fecha com a sua frase: a mesma pergunta em todas fazia o site parecer uma página só.
@@ -18,7 +19,7 @@ const contacto = '/contacto/' + (qs ? `?${qs}` : '');
       <h2 id="fim">{titulo}</h2>
       <div class="accoes"><Botao href={contacto}>Falar com a Pongu</Botao><p>A primeira conversa é gratuita.</p></div>
     </div>
-    <img src={conversa.src} width={conversa.width} height={conversa.height} loading="lazy" decoding="async" alt="" />
+    <Arte src={conversa} sizes="(max-width: 960px) 100vw, 52vw" />
   </div>
   {proximo && <a class="link proximo" href={proximo.href}>{proximo.texto}</a>}
 </div></section>

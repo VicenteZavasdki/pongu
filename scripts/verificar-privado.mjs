@@ -41,7 +41,7 @@ for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
   const noindex = /<meta name="robots" content="noindex"/.test(html);
   if (!noindex && !/rel="canonical"/.test(html)) falta('sem canonical');
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) falta('não tem exatamente um <h1>');
-  if (/<img(?![^>]*\balt=)[^>]*>/.test(html)) falta('<img> sem alt');
+  if (/<img(?![^>]*\salt[\s=>])[^>]*>/.test(html)) falta('<img> sem alt');
   for (const [, p] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     if (![p, join(p, 'index.html'), p.replace(/\/$/, '') + '.html'].some((c) => { try { return statSync(join('dist', c)).isFile(); } catch { return false; } })) falta(`link interno partido: ${p}`);
   }

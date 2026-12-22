@@ -1,10 +1,11 @@
 ---
+import Arte from './Arte.astro';
 import antes from '../assets/cenas/tasca-fechada.webp';
 import depois from '../assets/cenas/tasca-aberta.webp';
 ---
 <div class="cena">
-  <img src={antes.src} width={antes.width} height={antes.height} loading="lazy" decoding="async" alt="Ilustração: um cliente parado à porta fechada de uma tasca, a olhar para o telemóvel. Dentro da lente da Pongu, a mesma porta está aberta e o cozinheiro acena." />
-  <div class="leva" aria-hidden="true"><div class="lente"><img src={depois.src} width={depois.width} height={depois.height} loading="lazy" decoding="async" alt="" /></div></div>
+  <Arte src={antes} sizes="(max-width: 960px) 100vw, 50vw" alt="Ilustração: um cliente parado à porta fechada de uma tasca, a olhar para o telemóvel. Dentro da lente da Pongu, a mesma porta está aberta e o cozinheiro acena." />
+  <div class="leva" aria-hidden="true"><div class="lente"><Arte src={depois} sizes="(max-width: 960px) 100vw, 50vw" /></div></div>
 </div>
 <style>
   /* a lente do logótipo passa pela tasca fechada e, por onde passa, vê-se a tasca a trabalhar. Só transform e opacity.

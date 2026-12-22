@@ -1,4 +1,5 @@
 ---
+import Arte from '../components/Arte.astro';
 import Base from './Base.astro';
 const { title, seo, description, intro, oferta, tom = 'laranja', cena, h1 } = Astro.props;
 ---
@@ -10,7 +11,7 @@ const { title, seo, description, intro, oferta, tom = 'laranja', cena, h1 } = As
       {intro && <p class="lead">{intro}</p>}
       {oferta && <p class="oferta">{oferta}</p>}
       <slot name="cab" />
-      </div>{cena && <img src={cena.src} width={cena.width} height={cena.height} fetchpriority="high" alt="" />}
+      </div>{cena && <Arte src={cena} sizes="(max-width: 960px) 100vw, 50vw" loading="eager" fetchpriority="high" />}
     </div></header>
     <slot />
   </main>

@@ -1,5 +1,6 @@
 ---
 import Botao from './Botao.astro';
+import Arte from './Arte.astro';
 import vila from '../assets/cenas/vila.webp';
 ---
 <header class="topo laranja">
@@ -7,7 +8,7 @@ import vila from '../assets/cenas/vila.webp';
     <h1><span>No Google, aberto.</span> <span>À porta, fechado.</span></h1>
     <div class="diz"><p>A Pongu encontra estas falhas no seu negócio e corrige-as consigo.</p><Botao href="/contacto/">Falar com a Pongu</Botao></div>
   </div>
-  <img src={vila.src} width={vila.width} height={vila.height} fetchpriority="high" alt="Ilustração: uma vila à beira da rua. Um cliente está parado à porta fechada de uma tasca, a olhar para o telemóvel." />
+  <Arte src={vila} sizes="(max-width: 960px) 310vw, 100vw" loading="eager" fetchpriority="high" alt="Ilustração: uma vila à beira da rua. Um cliente está parado à porta fechada de uma tasca, a olhar para o telemóvel." />
 </header>
 <style>
   /* uma frase, uma linha, um botão, uma cena. A vila sobe da esquerda para a direita: o céu vazio é do texto */
@@ -17,7 +18,7 @@ import vila from '../assets/cenas/vila.webp';
   h1 span { display:block; }
   .diz { display:flex; flex-wrap:wrap; align-items:center; gap:24px 40px; margin-top:clamp(24px,3.5svh,40px); }
   .diz p { margin:0; max-width:21em; font-size:var(--tx-l); line-height:1.4; }
-  .topo > img { display:block; width:100%; height:auto; }
-  @media (min-width:961px) { .topo { position:relative; } .topo > img { position:absolute; inset:auto 0 0; max-height:62svh; object-fit:cover; object-position:100% 100%; } }
-  @media (max-width:960px) { h1 { font-size:clamp(48px,14.6vw,120px); } .topo > img { height:min(46svh,90vw); object-fit:cover; object-position:78% 100%; } }
+  .topo img { display:block; width:100%; height:auto; }
+  @media (min-width:961px) { .topo { position:relative; } .topo img { position:absolute; inset:auto 0 0; max-height:62svh; object-fit:cover; object-position:100% 100%; } }
+  @media (max-width:960px) { h1 { font-size:clamp(48px,14.6vw,120px); } .topo img { height:min(46svh,90vw); object-fit:cover; object-position:78% 100%; } }
 </style>

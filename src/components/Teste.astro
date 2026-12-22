@@ -1,5 +1,6 @@
 ---
 import Botao from './Botao.astro';
+import Arte from './Arte.astro';
 import Cena from './Cena.astro';
 import porta from '../assets/cenas/p-porta.webp';
 import menu from '../assets/cenas/p-menu.webp';
@@ -23,7 +24,7 @@ const opcoes = [['sim', 'Sim'], ['nao', 'Não'], ['ns', 'Não sei']];
     <p id={`q${i}`}>{p.pergunta}</p>
     <div class="ops">{opcoes.map(([v, t]) => <label class={v}><input type="radio" name={`t${i}`} value={v} /><span>{t}</span></label>)}</div>
     <a class="ver" href={p.href}>{p.ver}</a>
-    <img src={p.cena.src} width={p.cena.width} height={p.cena.height} loading="lazy" decoding="async" alt="" />
+    <Arte src={p.cena} sizes={`(max-width: 960px) 100vw, ${p.zona === 'laranja' ? 50 : 25}vw`} />
   </div>)}
 </form>
 <div class="saldo" hidden><p role="status"></p><Botao href="/contacto/">Falar com a Pongu</Botao></div>
