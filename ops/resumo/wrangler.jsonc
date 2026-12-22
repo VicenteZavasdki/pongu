@@ -1,0 +1,11 @@
+{
+  // Publicar só com o ok do Vicente. Passos em ops/README.md.
+  "name": "pongu-resumo",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // Hora UTC: 8h no inverno, 9h no verão.
+  "triggers": { "crons": ["0 8 * * *"] },
+  // O ID não entra no repositório público: preencher só ao publicar.
+  "d1_databases": [{ "binding": "LEADS", "database_name": "pongu-leads", "database_id": "PREENCHER" }]
+}
