@@ -30,7 +30,8 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Formas redondas, tiradas do "o" do logótipo (dez 2026): cápsulas para a barra e os botões, círculos para a lente, o teste e o botão de contacto, arco para a porta, curva no rodapé. Sem sombras. Exceção: os três painéis da página inicial (Google, Menu, Mensagens) ficam retos e não se mexe neles.**
   Porquê: o Vicente achou o site "tudo quadrado, tudo igual"; dos painéis disse "isso está insanamente bom".
 - **Cada página fecha com a sua própria frase (`<Fim titulo>`) e abre no seu tom (`<Interior tom>`: laranja, preto ou papel). Nunca a mesma frase de fecho em duas páginas.**
-- **Barra, menu do telemóvel e rodapé usam os mesmos nomes, em `src/data/paginas.ts`.**
+- **A barra é a palavra `pongu`, pequena e fechada. Ao abrir, cada letra desce para uma linha e é uma página cujo nome começa por ela: Projetos, O que fazemos, Nós, Google e menu, Uma conversa. Nomes e subpáginas em `src/data/paginas.ts`; no rodapé cada nome fica por cima da sua letra.**
+  Porquê: escolha do Vicente. Rejeitou a versão com as letras e os nomes em linha na horizontal ("ficou horrível").
 - **Rodapé: a palavra `pongu` de ponta a ponta, debaixo de uma curva. Nunca voltar às quatro colunas de links: o Vicente chamou-lhes "genérico e padrão".**
 - **Sem etiqueta por cima do título da página inicial ("Restaurantes e pequenos negócios · Amarante"): o Vicente mandou tirar.**
 - **Medidas (letra, espaço, raios, sombras, logótipo): seguir `design/medidas.md`, sempre pelos tokens de `:root`.**

@@ -1,27 +1,47 @@
 ---
-import { paginas as links } from '../data/paginas';
+import { paginas } from '../data/paginas';
+import Letra from './Letra.astro';
 const aqui = Astro.url.pathname;
-const atual = (h: string) => (aqui.startsWith(h) ? 'page' : undefined);
+const atual = (h: string) => (aqui === h ? 'page' : undefined);
+// a letra acesa ao abrir é a da página onde se está
+const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]) => aqui.startsWith(h)));
 ---
 <nav class="top" aria-label="Principal"><div class="wrap">
-  <div class="caps">
-    <a class="logo" href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-escuro.svg?v=2" alt="Pongu" width="90" height="24" /></a>
-    <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={atual(h)}>{t}</a></li>)}</ul>
-  </div>
-  <a class="falar" href="/contacto/" aria-current={atual('/contacto/')}>Contacto</a>
-  <details class="mob">
-    <summary aria-label="Menu"><i aria-hidden="true"></i></summary>
-    <div class="folha laranja">
-      <ul>{links.map(([h, t]) => <li><a href={h} aria-current={atual(h)}>{t}</a></li>)}</ul>
-      <a class="cta" href="/contacto/"><span>Falar com a Pongu</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <details class="menu">
+    <summary class="tampa"><span class="fecha"><span class="pal" aria-hidden="true">{paginas.map((p) => <Letra l={p.letra} />)}</span><span class="sr">Pongu, </span>Menu</span><span class="abre">Fechar<i aria-hidden="true"></i></span></summary>
+    <div class="painel">
+      <a class="ini" href="/" aria-current={atual('/')}>Início</a>
+      <ul>{paginas.map((p, i) => <li class:list={{ on: i === Math.max(onde, 0), aqui: i === onde }}>
+        <a class="nome" href={p.href} aria-current={atual(p.href)}><Letra l={p.letra} /><span>{p.nome}</span></a>
+        <div class="gaveta laranja"><p>{p.frase}</p><div class="subs">{p.sub.map(([h, t]) => <a href={h} class:list={{ dup: h === p.href }} aria-current={atual(h)} rel={h.startsWith('http') ? 'noopener' : undefined}>{t}</a>)}</div><Letra l={p.letra} /></div>
+      </li>)}</ul>
     </div>
   </details>
+  <a class="falar" href="/contacto/" aria-current={atual('/contacto/')}>Contacto</a>
 </div></nav>
 <script>
   const nav = document.querySelector<HTMLElement>('.top')!;
-  const m = nav.querySelector<HTMLDetailsElement>('.mob')!;
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary')?.focus(); } });
-  // ao descer esconde, ao subir volta; sombra fina quando já não está no topo
+  const m = nav.querySelector<HTMLDetailsElement>('.menu')!, tampa = m.querySelector('summary')!;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  // as letras da palavra descem para a coluna do menu e voltam (view transition; sem suporte, abre logo)
+  const troca = (v: boolean) => {
+    if (m.open === v) return;
+    const f = () => { m.open = v; document.documentElement.toggleAttribute('data-menu', v); nav.removeAttribute('data-esconde'); };
+    if (document.startViewTransition && !calmo.matches) document.startViewTransition(f); else f();
+  };
+  tampa.addEventListener('click', (e) => { e.preventDefault(); troca(!m.open); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) { troca(false); tampa.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!m.contains(e.target as Node)) troca(false); });
+  m.addEventListener('focusout', (e) => { const r = e.relatedTarget as Node | null; if (r && !m.contains(r)) troca(false); });
+  addEventListener('pageshow', (e) => { if (e.persisted) troca(false); });
+  // cada letra mostra o que tem dentro; a pequena espera deixa o rato atravessar as outras letras a caminho do painel
+  const lis = [...m.querySelectorAll('li')]; let t = 0;
+  const acende = (li: Element) => lis.forEach((x) => x.classList.toggle('on', x === li));
+  for (const li of lis) {
+    li.addEventListener('pointerenter', () => { clearTimeout(t); t = window.setTimeout(acende, 110, li); });
+    li.addEventListener('focusin', () => acende(li));
+  }
+  // ao descer esconde, ao subir volta
   let y0 = scrollY, raf = 0;
   const ver = () => {
     raf = 0;
@@ -31,44 +51,77 @@ const atual = (h: string) => (aqui.startsWith(h) ? 'page' : undefined);
     y0 = y;
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(ver); }, { passive: true });
-  m.addEventListener('toggle', () => { document.documentElement.toggleAttribute('data-menu', m.open); nav.removeAttribute('data-esconde'); });
   ver();
 </script>
 <style>
-  /* a barra flutua sobre a página: uma cápsula de tinta com a palavra e os links; o ponto laranja marca onde se está */
+  /* a palavra é a barra: fechada lê-se "pongu"; aberta, cada letra é uma página que começa por ela */
   .top { position:sticky; top:0; z-index:40; height:var(--barra); margin-bottom:calc(-1 * var(--barra)); pointer-events:none; transition:translate 280ms var(--e); }
-  .top > .wrap { display:flex; align-items:center; justify-content:space-between; height:100%; }
-  .top > .wrap > * { pointer-events:auto; }
+  .top > .wrap { position:relative; display:flex; align-items:center; justify-content:space-between; height:100%; }
   :global(body:has(.topo) .top > .wrap) { max-width:none; } /* no início acompanha a frase, que vai de ponta a ponta */
-  .top[data-esconde] { translate:0 -100%; }
-  :global(html[data-menu]) { overflow:hidden; }
-  .caps { display:flex; align-items:center; gap:24px; height:56px; padding:0 8px 0 24px; border-radius:28px; background:var(--preto); box-shadow:0 0 0 1px rgb(244 241 234/.18); }
-  .logo { display:flex; align-items:center; height:56px; }
-  .desk { display:flex; gap:4px; list-style:none; margin:0; padding:0; font-size:var(--tx-s); font-weight:500; }
-  .l { display:flex; align-items:center; min-height:44px; padding:0 16px; border-radius:22px; color:var(--papel); text-decoration:none; transition:background-color .2s var(--e), color .2s var(--e); }
-  .l[aria-current] { background:var(--marca); color:var(--preto); }
-  @media (hover:hover) and (pointer:fine) { .l:not([aria-current]):hover { background:var(--papel); color:var(--preto); } }
-  .logo:focus-visible, .l:focus-visible, .falar:focus-visible, summary:focus-visible { outline-color:var(--marca); box-shadow:0 0 0 3px var(--preto); }
+  .menu, .falar { pointer-events:auto; }
+  .top[data-esconde]:not(:focus-within) { translate:0 -100%; }
+  .tampa { list-style:none; cursor:pointer; display:flex; align-items:center; height:64px; padding:0 24px; border-radius:28px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); font-weight:500; font-size:var(--tx-s); -webkit-user-select:none; user-select:none; }
+  .tampa::-webkit-details-marker { display:none; }
+  .fecha, .abre { display:flex; align-items:center; gap:20px; } .menu:not([open]) .abre, .menu[open] .fecha { display:none; }
+  .pal { display:flex; gap:4px; padding-top:8px; }
+  .menu :global(.le) { display:block; height:100%; width:auto; overflow:visible; } .menu :global(.pt) { fill:var(--marca); }
+  .pal :global(.le) { height:38px; }
+  .fecha :global(.pt) { transform-origin:269.28px 78.24px; transition:scale .35s var(--e); }
+  @media (hover:hover) and (pointer:fine) { .tampa:hover :global(.pt) { scale:1.6; } .abre:hover { color:var(--marca); } }
+  .menu[open] .tampa { position:absolute; z-index:2; top:16px; right:clamp(20px,2.8vw,40px); background:none; box-shadow:none; }
+  .abre { gap:12px; } .abre i { position:relative; width:18px; height:18px; } .abre i::before, .abre i::after { content:''; position:absolute; top:8px; left:0; width:100%; height:2px; background:currentColor; rotate:45deg; } .abre i::after { rotate:-45deg; }
+  .tampa:focus-visible, .falar:focus-visible { outline-color:var(--marca); box-shadow:0 0 0 3px var(--preto); }
+  .painel { --linha:clamp(56px,11svh,96px); position:absolute; z-index:1; top:16px; left:clamp(20px,2.8vw,40px); right:clamp(20px,2.8vw,40px); padding:0 12px 12px; border-radius:36px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); }
+  .painel a { color:inherit; text-decoration:none; }
+  .ini { display:inline-flex; align-items:center; height:64px; padding:0 20px; font-weight:500; font-size:var(--tx-s); } .ini:hover { color:var(--marca); }
+  .painel ul { position:relative; list-style:none; margin:0; padding:0 0 8px; }
+  .nome { display:flex; align-items:center; gap:clamp(16px,2vw,32px); width:42%; height:var(--linha); padding-left:20px; font-family:var(--tit); font-weight:500; font-size:clamp(32px,min(3.6vw,6.4svh),60px); letter-spacing:-.04em; line-height:1; white-space:nowrap; transition:color .2s var(--e); }
+  .nome :global(.le) { flex:none; width:calc(var(--linha) * .56); height:calc(var(--linha) * .72); translate:0 10%; transition:translate .3s var(--e); }
+  .on .nome, .painel .nome:focus-visible { color:var(--marca); } .on .nome :global(.pt) { fill:var(--papel); }
+  .aqui .nome span::after { content:''; display:inline-block; width:.22em; height:.22em; margin-left:.25em; border-radius:50%; background:currentColor; vertical-align:.12em; }
+  .painel a:focus-visible { outline-color:var(--marca); outline-offset:-3px; }
+  .gaveta { position:absolute; inset:0 0 0 44%; display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:clamp(24px,2.4vw,40px); border-radius:28px; overflow:hidden; isolation:isolate; visibility:hidden; opacity:0; transition:opacity .2s var(--e), visibility .2s; }
+  .on .gaveta { visibility:visible; opacity:1; }
+  .gaveta p { margin:0; max-width:13em; font-family:var(--tit); font-weight:500; font-size:clamp(26px,min(2.7vw,5svh),44px); letter-spacing:-.035em; line-height:1.05; text-wrap:balance; }
+  /* a letra enorme, um tom abaixo do laranja: o texto por cima mantém 5:1 */
+  .gaveta > :global(.le) { position:absolute; z-index:-1; right:-4%; bottom:-14%; height:112%; color:color-mix(in srgb, var(--marca), var(--preto) 12%); translate:0 8%; transition:translate .5s var(--e); } .gaveta > :global(.le .pt) { fill:var(--papel); }
+  .on .gaveta > :global(.le) { translate:none; }
+  .subs { display:flex; flex-direction:column; align-items:flex-start; }
+  .subs a { display:flex; align-items:center; min-height:44px; font-weight:500; font-size:var(--tx); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:6px; }
+  .subs a:hover { text-decoration-thickness:3px; }
+  .gaveta a:focus-visible { outline-color:var(--preto); outline-offset:2px; }
   /* Contacto: só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
-  .falar { display:inline-flex; align-items:center; gap:12px; min-height:56px; padding:0 28px 0 24px; border-radius:28px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); text-decoration:none; font-weight:500; font-size:var(--tx-s); opacity:0; visibility:hidden; transition:opacity 200ms var(--e), background-color 200ms var(--e), visibility 200ms; }
+  .falar { display:inline-flex; align-items:center; gap:12px; min-height:56px; margin-left:auto; padding:0 28px 0 24px; border-radius:28px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); text-decoration:none; font-weight:500; font-size:var(--tx-s); opacity:0; visibility:hidden; transition:opacity 200ms var(--e), visibility 200ms; }
   .falar::before { content:''; width:12px; height:12px; border-radius:50%; background:var(--marca); transition:scale .3s var(--e); }
   @media (hover:hover) and (pointer:fine) { .falar:hover::before { scale:1.6; } }
   .top[data-rolou] .falar, .falar[aria-current] { opacity:1; visibility:visible; }
-  .mob { display:none; }
-  .mob summary { position:relative; z-index:41; list-style:none; cursor:pointer; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:var(--preto); box-shadow:0 0 0 1px rgb(244 241 234/.18); touch-action:manipulation; }
-  .mob summary::-webkit-details-marker { display:none; }
-  .mob summary i { position:relative; width:22px; height:10px; }
-  .mob summary i::before, .mob summary i::after { content:''; position:absolute; left:0; width:100%; height:2px; border-radius:1px; background:var(--papel); transition:translate .25s var(--e), rotate .25s var(--e); }
-  .mob summary i::after { bottom:0; }
-  .mob[open] summary i::before { translate:0 4px; rotate:45deg; } .mob[open] summary i::after { translate:0 -4px; rotate:-45deg; }
-  /* telemóvel: o menu abre em círculo a partir do botão */
-  .folha { position:fixed; inset:0; height:100dvh; z-index:39; display:flex; flex-direction:column; padding:112px 24px max(24px, env(safe-area-inset-bottom)); overflow-y:auto; }
-  .folha ul { list-style:none; margin:0; padding:0; }
-  .folha li a { display:flex; align-items:center; gap:16px; min-height:64px; font-family:var(--tit); font-size:clamp(44px,13vw,64px); line-height:1.1; font-weight:500; letter-spacing:-.045em; color:var(--k); text-decoration:none; }
-  .folha li a[aria-current]::after { content:''; width:.3em; height:.3em; border-radius:50%; background:var(--k); }
-  .folha .cta { margin-top:auto; align-self:stretch; justify-content:space-between; height:64px; border-radius:32px; padding:0 28px; font-size:var(--tx); }
-  @media (prefers-reduced-motion: no-preference) { .mob[open] .folha { animation:abre .45s var(--e); } }
-  @keyframes abre { from { clip-path:circle(28px at calc(100% - 48px) 38px); } to { clip-path:circle(150vmax at calc(100% - 48px) 38px); } }
-  @media (prefers-reduced-motion: reduce) { .top, .falar, .falar::before, .mob summary i::before, .mob summary i::after { transition:none; } .top[data-esconde] { translate:none; } }
-  @media (max-width:960px) { .desk, .falar { display:none; } .mob { display:block; } .caps { padding:0 24px; } }
+  .menu[open] + .falar { visibility:hidden; }
+  @media (max-width:960px) {
+    :global(html[data-menu]) { overflow:hidden; }
+    .falar { display:none; }
+    .painel { --linha:clamp(56px,9svh,76px); left:10px; right:10px; top:10px; max-height:calc(100dvh - 20px); overflow-y:auto; overscroll-behavior:contain; border-radius:32px; padding-bottom:16px; }
+    .menu[open] .tampa { top:10px; right:10px; }
+    .nome { width:100%; padding-left:12px; font-size:clamp(32px,9.6vw,44px); }
+    /* por baixo do nome só o que não se alcança por ele: a coluna cabe no ecrã sem scroll */
+    .gaveta { position:static; visibility:visible; opacity:1; background:none; color:var(--papel); border-radius:0; padding:0 0 8px calc(var(--linha) * .56 + 28px); }
+    .gaveta p, .gaveta > :global(.le), .subs .dup, li:first-child .gaveta, li:nth-child(3) .gaveta { display:none; }
+    .subs { flex-direction:row; flex-wrap:wrap; gap:0 20px; } .subs a { font-size:var(--tx-s); font-weight:400; color:#B5ADA3; text-decoration:none; }
+    .on:not(.aqui) .nome { color:inherit; } .on:not(.aqui) .nome :global(.pt) { fill:var(--marca); }
+  }
+  @media (prefers-reduced-motion: reduce) { .top, .falar, .falar::before, .gaveta, .nome, .menu :global(.le), .menu :global(.pt) { transition:none; } .top[data-esconde] { translate:none; } }
+</style>
+<style is:global>
+  /* a cápsula cresce até ser painel e cada letra vai da palavra para a sua linha. Também entre páginas */
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:not([open]) .tampa, .menu[open] .painel { view-transition-name:barra; }
+    .menu:not([open]) .pal .le-p, .menu[open] .nome .le-p { view-transition-name:letra-p; }
+    .menu:not([open]) .pal .le-o, .menu[open] .nome .le-o { view-transition-name:letra-o; }
+    .menu:not([open]) .pal .le-n, .menu[open] .nome .le-n { view-transition-name:letra-n; }
+    .menu:not([open]) .pal .le-g, .menu[open] .nome .le-g { view-transition-name:letra-g; }
+    .menu:not([open]) .pal .le-u, .menu[open] .nome .le-u { view-transition-name:letra-u; }
+  }
+  ::view-transition-group(*) { animation-duration:.42s; animation-timing-function:cubic-bezier(.2,.7,.2,1); }
+  ::view-transition-group(barra) { overflow:clip; border-radius:1.75rem; background:#14110F; }
+  ::view-transition-old(barra) { display:none; }
+  ::view-transition-new(barra) { width:auto; height:auto; max-width:none; animation-duration:.42s; }
 </style>
