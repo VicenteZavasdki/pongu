@@ -58,6 +58,7 @@ Astro.csp?.insertScriptHash(`sha256-${hashCsp('sha256').update(especulacao).dige
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
+  {inicio && <meta name="msvalidate.01" content="1C31A0654C56D9A4BC66A1405E8CB7C1" />}{/* Bing Webmaster Tools: se sair, o site deixa de estar verificado */}
   <meta name="theme-color" content="#FF5A1F" />
   <link rel="preload" href={familjen} as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon.ico?v=3" sizes="32x32" />
