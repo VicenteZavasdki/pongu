@@ -1,6 +1,7 @@
 ---
 import { paginas } from '../data/paginas';
 import Letra from './Letra.astro';
+import Corrente from './Corrente.astro';
 const aqui = Astro.url.pathname;
 const atual = (h: string) => (aqui === h ? 'page' : undefined);
 // a letra acesa ao abrir é a da página onde se está
@@ -8,7 +9,7 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
 ---
 <nav class="top" aria-label="Principal"><div class="wrap">
   <details class="menu">
-    <summary class="tampa"><span class="fecha"><span class="pal" aria-hidden="true">{paginas.map((p) => <Letra l={p.letra} />)}</span><span class="sr">Pongu, </span>Menu</span><span class="abre">Fechar<i aria-hidden="true"></i></span></summary>
+    <summary class="tampa"><span class="fecha"><span class="pal" aria-hidden="true">{paginas.map((p) => <span class="pende"><Corrente /><span class="placa"><Letra l={p.letra} /></span><span class="diz"><Corrente /><span class="placa">{p.nome}</span></span></span>)}</span><span class="sr">Pongu, </span><span class="pende"><Corrente /><span class="placa">Menu</span></span></span><span class="abre">Fechar<i aria-hidden="true"></i></span></summary>
     <div class="painel"><i class="fundo" aria-hidden="true"></i><div class="rola">
       <a class="ini" href="/" aria-current={atual('/')}>Início</a>
       <ul>{paginas.map((p, i) => <li class:list={{ on: i === Math.max(onde, 0), aqui: i === onde }}>
@@ -49,7 +50,13 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
     for (const a of an) { a.updatePlaybackRate(v ? 1 : -1.5); a.play(); }
     if (!v) Promise.all(an.map((a) => a.finished)).then(() => { if (!alvo) { poe(false); an.forEach((a) => a.cancel()); } }, () => {});
   };
-  tampa.addEventListener('click', (e) => { e.preventDefault(); troca(!alvo); });
+  tampa.addEventListener('click', (e) => {
+    e.preventDefault();
+    // a tabuleta em que se carrega é a página que aparece acesa
+    const i = [...tampa.querySelectorAll('.pal .pende')].indexOf((e.target as Element).closest('.pende')!);
+    if (!alvo && i >= 0) acende(lis[i]);
+    troca(!alvo);
+  });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && alvo) { troca(false); tampa.focus(); } });
   document.addEventListener('pointerdown', (e) => { if (!m.contains(e.target as Node)) troca(false); });
   m.addEventListener('focusout', (e) => { const r = e.relatedTarget as Node | null; if (r && !m.contains(r)) troca(false); });
@@ -61,6 +68,16 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
     li.addEventListener('pointerenter', () => { clearTimeout(t); t = window.setTimeout(acende, 110, li); });
     li.addEventListener('focusin', () => acende(li));
   }
+  // sobre uma zona preta as placas passam a papel, cada lado por si
+  const pretos = [...document.querySelectorAll<HTMLElement>('.preto, .vila')].filter((x) => !nav.contains(x));
+  const falar = nav.querySelector('.falar');
+  const zona = () => {
+    const rs = pretos.map((x) => x.getBoundingClientRect());
+    for (const el of [m, falar]) if (el) {
+      const x = el === m ? 80 : innerWidth - 100;
+      el.toggleAttribute('data-claro', rs.some((q, i) => q.left < x && q.right > x && q.top + (pretos[i].matches('.vila') ? q.height * .75 : 0) < 50 && q.bottom > 50));
+    }
+  };
   // ao descer esconde, ao subir volta
   let y0 = scrollY, raf = 0;
   const ver = () => {
@@ -69,7 +86,9 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
     nav.toggleAttribute('data-rolou', y > 8);
     if (!m.open && Math.abs(y - y0) > 6) nav.toggleAttribute('data-esconde', y > y0 && y > 200);
     y0 = y;
+    if (!m.open) zona();
   };
+  addEventListener('resize', zona, { passive: true });
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(ver); }, { passive: true });
   ver();
 </script>
@@ -80,17 +99,32 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   :global(body:has(.topo) .top > .wrap) { max-width:none; } /* no início acompanha a frase, que vai de ponta a ponta */
   .menu, .falar { pointer-events:auto; }
   .top[data-esconde]:not(:focus-within) { translate:0 -100%; }
-  .tampa { list-style:none; cursor:pointer; display:flex; align-items:center; height:64px; padding:0 24px; border-radius:28px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); font-weight:500; font-size:var(--tx-s); -webkit-user-select:none; user-select:none; }
+  .menu, .falar { --t:var(--preto); --i:var(--papel); } :is(.menu, .falar)[data-claro], :global(html:has(main > header.preto)) .top:not([data-rolou]) .menu { --t:var(--papel); --i:var(--preto); }
+  .menu { align-self:flex-start; }
+  .tampa { list-style:none; cursor:pointer; display:block; font-weight:500; font-size:var(--tx-s); -webkit-user-select:none; user-select:none; }
   .tampa::-webkit-details-marker { display:none; }
-  .fecha, .abre { display:flex; align-items:center; gap:20px; } .menu:not([open]) .abre, .menu[open] .fecha { display:none; }
-  .pal { display:flex; gap:4px; padding-top:8px; }
+  .fecha, .abre { display:flex; align-items:center; } .fecha { gap:5px; } .menu:not([open]) .abre, .menu[open] .fecha { display:none; }
+  /* cinco tabuletas, uma por letra, presas ao topo da página como a da tasca. Cada uma baloiça e diz a sua página */
+  .pal { display:flex; gap:5px; }
+  .pende { position:relative; display:flex; flex-direction:column; align-items:center; transform-origin:50% 0; color:var(--t); }
+  .pende :global(.corr) { display:block; width:8px; height:22px; }
+  .placa { display:grid; place-items:center; min-width:52px; height:58px; padding:0 14px; border-radius:18px; background:var(--t); color:var(--i); white-space:nowrap; }
+  .pal > .pende > .placa { padding:10px 0 0; }
+  .diz { position:absolute; z-index:1; top:100%; left:50%; display:flex; flex-direction:column; align-items:center; --x:-50%; transform-origin:50% 0; transform:translateX(var(--x)) scaleY(0); opacity:0; pointer-events:none; transition:transform .28s var(--e), opacity .12s; }
+  .pal .pende:first-child .diz { left:0; --x:0%; align-items:flex-start; } .pal .pende:first-child .diz :global(.corr) { margin-left:22px; }
+  .diz :global(.corr) { height:14px; } .diz .placa { height:44px; padding:0 18px; font-family:var(--tit); font-size:var(--tx-l); letter-spacing:-.02em; }
+  @keyframes baloica { 18% { rotate:4deg; } 42% { rotate:-3deg; } 66% { rotate:1.6deg; } 85% { rotate:-.7deg; } }
+  @media (hover:hover) and (pointer:fine) { .pende:hover .diz { transform:translateX(var(--x)); opacity:1; } }
+  @media (prefers-reduced-motion:no-preference) { .pende { animation:baloica 1.3s ease-in-out both; } .pal .pende:nth-child(2) { animation-delay:.05s; } .pal .pende:nth-child(3) { animation-delay:.1s; } .pal .pende:nth-child(4) { animation-delay:.15s; } .pal .pende:nth-child(5) { animation-delay:.2s; } .fecha > .pende { animation-delay:.25s; }
+    @media (hover:hover) and (pointer:fine) { .pende:hover { animation-name:baloica-rato; animation-delay:0s !important; } } }
+  @keyframes baloica-rato { 18% { rotate:4deg; } 42% { rotate:-3deg; } 66% { rotate:1.6deg; } 85% { rotate:-.7deg; } }
   .menu :global(.le) { display:block; height:100%; width:auto; overflow:visible; } .menu :global(.pt) { fill:var(--marca); }
-  .pal :global(.le) { height:38px; }
+  .pal :global(.le) { height:36px; }
   .fecha :global(.pt) { transform-origin:269.28px 78.24px; transition:scale .35s var(--e); }
-  @media (hover:hover) and (pointer:fine) { .tampa:hover :global(.pt) { scale:1.6; } .abre:hover { color:var(--marca); } }
-  .menu[open] .tampa { position:absolute; z-index:2; top:16px; right:clamp(20px,2.8vw,40px); background:none; box-shadow:none; }
+  @media (hover:hover) and (pointer:fine) { .pende:hover :global(.pt) { scale:1.6; } .abre:hover { color:var(--marca); } }
+  .menu[open] .tampa { position:absolute; z-index:2; top:16px; right:clamp(20px,2.8vw,40px); display:flex; align-items:center; height:64px; padding:0 24px; color:var(--papel); }
   .abre { gap:12px; } .abre i { position:relative; width:18px; height:18px; } .abre i::before, .abre i::after { content:''; position:absolute; top:8px; left:0; width:100%; height:2px; background:currentColor; rotate:45deg; } .abre i::after { rotate:-45deg; }
-  .tampa:focus-visible, .falar:focus-visible { outline-color:var(--marca); box-shadow:0 0 0 3px var(--preto); }
+  .tampa { border-radius:20px; } .tampa:focus-visible, .falar:focus-visible { outline-color:var(--marca); box-shadow:0 0 0 3px var(--preto); }
   .painel { --linha:clamp(56px,11svh,96px); position:absolute; z-index:1; top:16px; left:clamp(20px,2.8vw,40px); right:clamp(20px,2.8vw,40px); color:var(--papel); }
   .fundo { position:absolute; inset:0; z-index:-1; border-radius:36px; background:var(--preto); box-shadow:0 0 0 1px rgb(244 241 234/.18); transform-origin:0 0; }
   .painel { isolation:isolate; } .rola { padding:0 12px 12px; }
@@ -114,9 +148,9 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   .subs a:hover { text-decoration-thickness:3px; }
   .gaveta a:focus-visible { outline-color:var(--preto); outline-offset:2px; }
   /* Contacto: só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
-  .falar { position:relative; display:inline-flex; align-items:center; gap:5px; min-height:56px; margin-left:auto; padding:0 26px 0 22px; border-radius:28px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); text-decoration:none; font-weight:500; font-size:var(--tx-s); opacity:0; visibility:hidden; transition:opacity 200ms var(--e), visibility 200ms; }
+  .falar { position:relative; display:inline-flex; align-items:center; gap:5px; min-height:56px; margin-left:auto; padding:0 26px 0 22px; border-radius:28px; background:var(--t); color:var(--i); text-decoration:none; font-weight:500; font-size:var(--tx-s); opacity:0; visibility:hidden; transition:opacity 200ms var(--e), visibility 200ms; }
   /* um balão de fala: os três pontos são alguém a escrever */
-  .falar::after { content:''; position:absolute; right:26px; top:calc(100% - 2px); width:20px; height:14px; background:var(--preto); clip-path:polygon(0 0,100% 0,100% 100%); }
+  .falar::after { content:''; position:absolute; right:26px; top:calc(100% - 2px); width:20px; height:14px; background:var(--t); clip-path:polygon(0 0,100% 0,100% 100%); }
   .falar i { width:7px; height:7px; border-radius:50%; background:var(--marca); } .falar i:last-of-type { margin-right:9px; }
   @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { .falar:hover i { animation:escreve .9s var(--e) infinite; } .falar i:nth-of-type(2) { animation-delay:.12s !important; } .falar i:nth-of-type(3) { animation-delay:.24s !important; } }
   @keyframes escreve { 30% { transform:translateY(-6px); } 60% { transform:none; } }
@@ -125,6 +159,7 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   @media (max-width:960px) {
     :global(html[data-menu]) { overflow:hidden; }
     .falar { display:none; }
+    .fecha, .pal { gap:4px; } .pende :global(.corr) { height:14px; } .placa { min-width:44px; height:52px; border-radius:16px; } .pal :global(.le) { height:32px; } .fecha > .pende .placa { padding:0 12px; }
     .painel { --linha:clamp(56px,9svh,76px); left:10px; right:10px; top:10px; }
     .rola { max-height:calc(100dvh - 20px); overflow-y:auto; overscroll-behavior:contain; padding-bottom:16px; }
     .menu[open] .tampa { top:10px; right:10px; }
@@ -135,5 +170,5 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
     .subs { flex-direction:row; flex-wrap:wrap; gap:0 20px; } .subs a { font-size:var(--tx-s); font-weight:400; color:#B5ADA3; text-decoration:none; }
     .on:not(.aqui) .nome { color:inherit; } .on:not(.aqui) .nome :global(.pt) { fill:var(--marca); }
   }
-  @media (prefers-reduced-motion: reduce) { .top, .falar, .gaveta, .nome, .menu :global(.le), .menu :global(.pt) { transition:none; } .top[data-esconde] { translate:none; } }
+  @media (prefers-reduced-motion: reduce) { .top, .falar, .diz, .gaveta, .nome, .menu :global(.le), .menu :global(.pt) { transition:none; } .top[data-esconde] { translate:none; } }
 </style>
