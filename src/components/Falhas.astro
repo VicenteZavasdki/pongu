@@ -1,8 +1,8 @@
 ---
 // A falha nas palavras do dono, o conserto numa frase e, quando há, onde se vê.
-const { falhas } = Astro.props as { falhas: [string, string, string?, string?][] };
+const { falhas, rotulo = 'Falhas que costumamos encontrar' } = Astro.props as { falhas: [string, string, string?, string?][]; rotulo?: string };
 ---
-<section class="wrap falhas" aria-label="Falhas que costumamos encontrar">
+<section class="wrap falhas" aria-label={rotulo}>
   {falhas.map(([t, m, h, l]) => (
     <article>
       <h2>{t}</h2>

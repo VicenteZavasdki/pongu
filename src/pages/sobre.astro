@@ -1,21 +1,18 @@
 ---
 import cena from '../assets/cenas/nos.webp';
 import Interior from '../layouts/Interior.astro';
+import Falhas from '../components/Falhas.astro';
 import Fim from '../components/Fim.astro';
+
+// A página da confiança: só compromissos que o resto do site já assume. Falta o texto do Vicente sobre quem é.
+const compromissos: [string, string, string?, string?][] = [
+  ['Não inventamos casos.', 'A Pongu é recente e ainda não tem trabalhos de clientes publicados. O que mostramos é um restaurante inventado, e dizemo-lo.', '/projetos/', 'Ver as demonstrações'],
+  ['Não prometemos o que não controlamos.', 'Nem resultados, nem uma posição no Google. Dizemos com honestidade o que mudou e o que ainda pode ser feito.'],
+  ['O que é seu fica consigo.', 'O perfil no Google e o menu são seus. Se sair, leva tudo.'],
+  ['Se não fizer sentido, dizemo-lo.', 'A primeira conversa é gratuita e não fica obrigado a nada.'],
+];
 ---
-<Interior cena={cena} tom="preto" title="Nós" seo="Sobre a Pongu, consultoria de Amarante" description="A Pongu nasceu em 2026 em Amarante para ajudar pequenos negócios e restaurantes a ver o negócio como um cliente o vê." intro="A Pongu nasceu em 2026, em Amarante, com uma ideia simples: muitos negócios passam tanto tempo a funcionar que acabam por ter pouco espaço para observar a forma como funcionam.">
-  <section class="wrap split">
-    <h2>A origem</h2>
-    <div class="txt">
-      <p class="lead">Muitos problemas de um negócio não estão escondidos: são pequenas coisas no ritmo da operação, no contacto com clientes e no trabalho em equipa que, quando se acumulam, acabam por consumir tempo e recursos.</p>
-      <p>A Pongu procura trazer uma perspetiva externa. Observamos, fazemos perguntas, identificamos oportunidades e desenvolvemos soluções ajustadas à realidade de cada negócio.</p>
-      <p>Cada intervenção começa por compreender o negócio e termina com uma avaliação do trabalho realizado.</p>
-    </div>
-  </section>
-  <section class="wrap split bloco-laranja laranja">
-    <h2>Quem está por trás</h2>
-    <div class="txt"><p class="lead">Vicente, fundador.</p></div>
-  </section>
-  <Fim titulo="Fala sempre com quem faz o trabalho." proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
+<Interior cena={cena} tom="preto" title="Nós" seo="Sobre a Pongu, consultoria de Amarante" description="A Pongu nasceu em 2026 em Amarante para ajudar pequenos negócios e restaurantes a ver o negócio como um cliente o vê." h1="Vemos o negócio de fora." intro="Quem passa o dia a servir tem pouco tempo para ver a casa como um cliente a vê. É isso que a Pongu faz, desde 2026, em Amarante.">
+  <Falhas falhas={compromissos} rotulo="Com o que pode contar" />
+  <Fim titulo="Fala sempre com quem faz o trabalho." depois="Vicente, fundador da Pongu." proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
-<style>.txt p:not(.lead) { color:var(--meio); max-width:34em; margin:16px 0 0; }</style>
