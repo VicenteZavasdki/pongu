@@ -4,8 +4,9 @@ import Arte from './Arte.astro';
 import conversa from '../assets/cenas/conversa.webp';
 import type { negocios, areas } from '../data/contacto';
 // Cada página fecha com a sua frase: a mesma pergunta em todas fazia o site parecer uma página só.
-const { titulo, proximo, negocio, area } = Astro.props as {
+const { titulo, depois, proximo, negocio, area } = Astro.props as {
   titulo: string;
+  depois?: string; // o que acontece depois da conversa, onde a página ainda não o disse
   proximo?: { href: string; texto: string };
   negocio?: (typeof negocios)[number][0];
   area?: (typeof areas)[number][0];
@@ -17,6 +18,7 @@ const contacto = '/contacto/' + (qs ? `?${qs}` : '');
   <div class="mesa laranja">
     <div class="diz">
       <h2 id="fim">{titulo}</h2>
+      {depois && <p class="depois">{depois}</p>}
       <div class="accoes"><Botao href={contacto}>Falar com a Pongu</Botao><p>A primeira conversa é gratuita.</p></div>
     </div>
     <Arte src={conversa} sizes="(max-width: 960px) 100vw, 52vw" />
@@ -30,6 +32,7 @@ const contacto = '/contacto/' + (qs ? `?${qs}` : '');
   .diz { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(24px,3.4vw,64px); padding-right:0; }
   h2 { font-size:clamp(38px,4.2vw,80px); line-height:1; letter-spacing:-.04em; max-width:7.5em; text-wrap:balance; }
   .diz p { margin:0; font-size:var(--tx-s); }
+  .diz .depois { max-width:22em; text-wrap:balance; margin-top:clamp(16px,1.6vw,28px); font-size:var(--tx-l); line-height:1.45; }
   .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin-top:auto; padding-top:32px; }
   .mesa img { align-self:end; display:block; width:100%; height:auto; padding-top:clamp(24px,3.4vw,64px); }
   .proximo { margin-top:24px; }
