@@ -1,12 +1,14 @@
 ---
 import Arte from '../components/Arte.astro';
 import Base from './Base.astro';
-const { title, seo, description, intro, oferta, tom = 'laranja', cena, h1 } = Astro.props;
+const { title, seo, description, intro, oferta, tom = 'laranja', cena, h1, migalha } = Astro.props;
+// `migalha`: nome curto das páginas dentro de Projetos; as outras usam o título e ficam logo abaixo do início
+const pai = migalha && { href: '/projetos/', nome: 'Projetos' };
 ---
-<Base title={`${seo ?? title} — Pongu`} migalha={title} description={description}>
+<Base title={`${seo ?? title} — Pongu`} migalha={migalha ?? title} pai={pai} description={description}>
   <main>
     <header class:list={[tom, { com: cena, pede: Astro.slots.has('cab') }]}><div class="wrap cab"><div class="texto">
-      <nav class="migalhas" aria-label="Está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{title}</li></ol></nav>
+      <nav class="migalhas" aria-label="Está em"><ol><li><a href="/">Início</a></li>{pai && <li><a href={pai.href}>{pai.nome}</a></li>}<li aria-current="page">{migalha ?? title}</li></ol></nav>
       <h1>{h1 ?? title}</h1>
       {intro && <p class="lead">{intro}</p>}
       {oferta && <p class="oferta">{oferta}</p>}
