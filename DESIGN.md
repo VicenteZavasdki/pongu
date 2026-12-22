@@ -22,17 +22,19 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Estilo "A lente" (dez 2026): três cores, as do símbolo. Papel `#F4F1EA`, tinta `#14110F` e o laranja do ponto `#FF5A1F`, em faixas a toda a largura. Sobre laranja o texto é sempre tinta (6:1), nunca branco. `.laranja` e `.preto` redefinem os tokens da zona; não escrever cores à mão.**
   Porquê: o laranja e a lente são a única coisa que só a Pongu tem. Gradientes, vidro, grão e papel com serifas há em todo o lado.
 - **Entrada (`Entrada.astro`): a câmara entra pelo ponto do símbolo e o ponto é a página. Só na página inicial, uma vez por sessão, 2,4 s, qualquer gesto salta, não aparece com "reduzir movimento" nem sem JS.**
-- **Gancho da página inicial: uma situação que o dono reconhece, nunca uma frase sobre a Pongu. "No Google, aberto. À porta, fechado."; a lente mostra a última palavra e segue o rato ou o dedo. Parada, a frase inteira tem de se ler.**
+- **Gancho da página inicial: uma situação que o dono reconhece, nunca uma frase sobre a Pongu. "No Google, aberto. À porta, fechado." O topo tem só quatro coisas: a frase, uma linha, um botão e a vila. Nada de cartões, exemplos fictícios ou segunda história: o Vicente chamou-lhe "muita informação no mesmo lugar".**
   <!-- 2026-12-13: "queria melhorar o nosso design e o hook" -->
 - **O traço desenhado (risco, círculo, visto) só aparece onde a Pongu corrige algo.** Nunca como enfeite.
 - **Letra: Familjen Grotesk nos títulos (grandes e apertados), IBM Plex Sans no texto, IBM Plex Mono em rótulos e números.**
 - **Os retângulos redondos usam squircle (`corner-shape:superellipse(1.5)`, curvatura contínua G2, "a curva da Apple"), nunca o canto circular simples: pedido do Vicente. A lista está no fim de `global.css`.**
-- **Formas redondas, tiradas do "o" do logótipo (dez 2026): cápsulas para a barra e os botões, círculos para a lente, o teste e o botão de contacto, arco para a porta, curva no rodapé. Sem sombras. Exceção: os três painéis da página inicial (Google, Menu, Mensagens) ficam retos e não se mexe neles.**
-  Porquê: o Vicente achou o site "tudo quadrado, tudo igual"; dos painéis disse "isso está insanamente bom".
+- **Uma só família de formas em todo o site (dez 2026): painéis de 36px com squircle, botões e respostas em cápsula, a cena assente no fundo do painel. O círculo é só a lente e o "o" do logótipo; o arco, só a porta e o rodapé. Nenhuma secção pode misturar peças de famílias diferentes (cantos retos, círculos soltos, linhas de tabela). Sem sombras.**
+  Porquê: do teste com linhas, círculos e painéis retos, o Vicente disse que parecia "um quebra-cabeça com peças diferentes". Os três painéis retos de antes foram refeitos por isso.
 - **Cada página fecha com a sua própria frase (`<Fim titulo>`) e abre no seu tom (`<Interior tom>`: laranja, preto ou papel). Nunca a mesma frase de fecho em duas páginas.**
 - **A barra é a palavra `pongu`, pequena e fechada. Ao abrir, cada letra desce para uma linha e é uma página cujo nome começa por ela: Projetos, O que fazemos, Nós, Google e menu, Uma conversa. Nomes e subpáginas em `src/data/paginas.ts`; no rodapé cada nome fica por cima da sua letra.**
   Porquê: escolha do Vicente. Rejeitou a versão com as letras e os nomes em linha na horizontal ("ficou horrível").
-- **Ilustração: serigrafia plana em três tintas (papel, tinta, laranja), sem texto, com fundo igual ao papel e assente numa linha da página. Mostra a situação do topo (cliente à porta fechada, telemóvel na mão). Nunca com ar de fotografia de um cliente real, nem monumentos de Amarante gerados.**
+- **Ilustração: serigrafia plana só nas três tintas (papel, tinta, laranja), sem texto, com o fundo exato da zona e assente na base do bloco. Cada página tem a sua, em `src/assets/cenas/`, e a mesma tasca e as mesmas pessoas voltam em todas. Nunca com ar de fotografia de um cliente real, nem monumentos de Amarante gerados.**
+- **`Cena.astro`: a lente da Pongu passa pela tasca fechada e mostra-a aberta e com gente. Corre uma vez; com o rato, quem visita segura a lente. As duas imagens têm de estar alinhadas ao píxel.**
+- **Animações só com `transform` e `opacity`. O menu não usa view transitions: no Firefox paravam a página 400 ms.**
   Porquê: o Vicente estranhou tanto espaço vazio; quem chega por partilha ou por um link tem de perceber para quem é sem ler tudo. A imagem de partilha (`pongu-og.png`) usa a mesma cena.
 - **Rodapé: a palavra `pongu` de ponta a ponta, debaixo de uma curva. Nunca voltar às quatro colunas de links: o Vicente chamou-lhes "genérico e padrão".**
 - **Sem etiqueta por cima do título da página inicial ("Restaurantes e pequenos negócios · Amarante"): o Vicente mandou tirar.**

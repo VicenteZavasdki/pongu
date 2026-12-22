@@ -1,4 +1,5 @@
 ---
+import cena from '../assets/cenas/menu.webp';
 import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 import { faq } from '../data/conteudo';
@@ -19,7 +20,7 @@ const perguntas: [string, string, string?][] = [
   ['Os clientes podem fazer pedidos pelo menu?', 'Esta página é só sobre o menu. Reservas e encomendas estão em restaurantes, cafés e bares.', '/restauracao/'],
 ];
 ---
-<Interior title="Menu digital e código QR" seo="Menu digital para restaurantes em Amarante" description="Menu digital para telemóvel e código QR para restaurantes em Amarante, Porto e Vila Real. O que a lei pede para a lista de preços. Primeira conversa gratuita." intro="Um menu que o cliente lê no telemóvel, sem abrir um PDF. O código QR é só a porta de entrada: o que importa é o menu estar certo, em todo o lado." oferta="A primeira conversa é gratuita e pode ser no seu restaurante. Vemos o Google, o menu e a forma como chegam os pedidos, e deixamos um orçamento por escrito, feito à medida.">
+<Interior cena={cena} title="Menu digital e código QR" seo="Menu digital para restaurantes em Amarante" description="Menu digital para telemóvel e código QR para restaurantes em Amarante, Porto e Vila Real. O que a lei pede para a lista de preços. Primeira conversa gratuita." intro="Um menu que o cliente lê no telemóvel, sem abrir um PDF. O código QR é só a porta de entrada: o que importa é o menu estar certo, em todo o lado." oferta="A primeira conversa é gratuita e pode ser no seu restaurante. Vemos o Google, o menu e a forma como chegam os pedidos, e deixamos um orçamento por escrito, feito à medida.">
   <section class="wrap leitura" aria-labelledby="leitura">
     <div class="telemovel" aria-hidden="true">
       <p class="t-nome">Tasca do Exemplo</p>
@@ -77,7 +78,7 @@ const perguntas: [string, string, string?][] = [
   .telemovel i:nth-of-type(2n) { width:70%; }
   .texto h2 { font-size:clamp(28px,3.4vw,40px); margin:0 0 16px; }
   .texto p { max-width:34em; }
-  .rotulo { display:inline-block; font-family:var(--mono); border:1px solid var(--line); padding:8px 12px; font-size:var(--t4); margin:0 0 16px; }
+  .rotulo { display:inline-block; border-radius:var(--r-p); font-family:var(--mono); border:1px solid var(--line); padding:8px 12px; font-size:var(--t4); margin:0 0 16px; }
   .inclui { list-style:none; margin:0; padding:0; counter-reset:x; }
   .inclui li { display:grid; grid-template-columns:auto 1fr; gap:24px; padding:16px 0; border-top:1px solid var(--line); }
   .inclui li:first-child { border-top:0; padding-top:0; }

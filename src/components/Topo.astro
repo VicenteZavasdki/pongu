@@ -1,119 +1,23 @@
 ---
 import Botao from './Botao.astro';
+import vila from '../assets/cenas/vila.webp';
 ---
-<header class="topo laranja"><div class="wrap grelha-t">
-  <h1>
-    <span class="frase" aria-hidden="true"><span>No Google,</span><span>aberto.</span><span class="porta">À porta,</span><span>aberto.</span></span>
-    <span class="frase dentro"><span>No Google,</span> <span>aberto.</span> <span class="porta">À porta,</span> <span>fechado.</span></span>
-    <span class="aro" aria-hidden="true"></span>
-  </h1>
-  <p class="conta">É domingo à tarde e um cliente voltou para trás sem lhe dizer nada. A Pongu encontra e corrige estas falhas consigo.</p>
-  <div class="acao"><Botao href="/contacto/">Falar com a Pongu</Botao></div>
-  <figure class="cena" aria-label="Exemplo: o Google diz aberto e a porta está fechada">
-    <div class="google">
-      <p class="nome">Tasca do Exemplo</p>
-      <p class="nota">4,3 <span aria-hidden="true">●●●●○</span> 212 avaliações</p>
-      <p class="est" role="status"><s>Aberto até às 22:00<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 7C20 3.5 45 9 99 4.5"/></svg></s><b>Fechou às 15:00</b></p>
-    </div>
-    <div class="casa preto">
-      <div class="placa"><b>Fechado</b><span>Ao domingo abrimos das 12:00 às 15:00</span></div>
-      <button type="button" class="corrige" hidden>Corrigir o Google</button>
-      <figcaption>Restaurante fictício. <a href="/projetos/">Ver a Tasca do Exemplo</a></figcaption>
-    </div>
-  </figure>
-</div></header>
+<header class="topo laranja">
+  <div class="wrap">
+    <h1><span>No Google, aberto.</span> <span>À porta, fechado.</span></h1>
+    <div class="diz"><p>A Pongu encontra estas falhas no seu negócio e corrige-as consigo.</p><Botao href="/contacto/">Falar com a Pongu</Botao></div>
+  </div>
+  <img src={vila.src} width={vila.width} height={vila.height} fetchpriority="high" alt="Ilustração: uma vila à beira da rua. Um cliente está parado à porta fechada de uma tasca, a olhar para o telemóvel." />
+</header>
 <style>
-  /* grelha de 4 colunas com as linhas à vista: as mesmas que a entrada desenha */
-  .topo { overflow-x:clip; }
-  .grelha-t { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding-top:calc(var(--barra) + 16px); }
-  .grelha-t > * { min-width:0; }
-  /* a lente: as duas frases são iguais menos a última palavra (aberto / fechado). --x (da esquerda) e --b (de baixo) são o centro, --r o raio */
-  h1 { --x:1.9em; --b:.5em; --r:2.1em; --m:4em; position:relative; z-index:1; font-size:clamp(60px,18.5vw,128px); line-height:1; text-wrap:initial; margin-block:0 1.65em; cursor:crosshair; touch-action:pan-y; }
-  .frase { display:grid; justify-content:start; white-space:nowrap; }
-  .porta { margin:.65em 0 0 .35em; }
-  .dentro { position:absolute; inset:calc(-1 * var(--m)); padding:var(--m); background:var(--papel); clip-path:circle(calc(var(--r) - 2px) at calc(var(--x) + var(--m)) calc(100% - var(--m) - var(--b))); pointer-events:none; }
-  .aro { position:absolute; left:var(--x); top:calc(100% - var(--b)); width:calc(2 * var(--r)); height:calc(2 * var(--r)); translate:-50% -50%; box-sizing:border-box; border:.11em solid var(--k); border-radius:50%; pointer-events:none; }
-  .conta { margin:0; font-size:var(--tx-l); line-height:1.4; max-width:26em; text-wrap:pretty; }
-  @media (min-width:1240px) {
-    .grelha-t { max-width:none; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:1fr auto; column-gap:0; row-gap:clamp(24px,4vh,56px); padding-top:calc(var(--barra) + 24px); min-height:100svh; }
-    /* em duas colunas, como uma comparação: o que diz o Google por cima, a porta por baixo */
-    h1 { --x:6.8em; --b:.75em; --r:2.15em; grid-column:1 / 4; align-self:center; margin-block:0 .9em; font-size:clamp(60px,min(7.5vw,17svh),168px); }
-    .frase { grid-template-columns:4.95em auto; }
-    .porta { margin:0; }
-    .conta { grid-column:2 / 4; grid-row:2; align-self:end; padding:0 32px 40px 20px; }
-    .cena { grid-column:4; grid-row:1 / 3; align-self:end; padding-left:20px; }
-    .acao { grid-column:1; grid-row:2; align-self:end; padding-bottom:40px; }
-  }
-  /* momento: o que o Google diz, por cima; o que o cliente encontra, por baixo. O puxador é o ponto do símbolo */
-  .cena { margin:16px 0 0; min-width:0; }
-  .google { padding:20px 24px; border-radius:28px; background:var(--papel); }
-  .google p { margin:0; }
-  .nome { font-weight:500; font-size:var(--tx); line-height:1.3; }
-  .nota { color:#57514B; font-size:var(--tx-xs); }
-  .est { display:grid; margin-top:8px !important; font-family:var(--tit); font-weight:500; font-size:clamp(24px,1.8vw,30px); letter-spacing:-.03em; line-height:1.2; }
-  .est s { position:relative; justify-self:start; text-decoration:none; white-space:nowrap; }
-  .est svg { position:absolute; left:-4px; top:50%; width:calc(100% + 8px); height:12px; translate:0 -50%; overflow:visible; fill:none; stroke:var(--marca); stroke-width:3.5; stroke-linecap:round; stroke-dasharray:1; vector-effect:non-scaling-stroke; }
-  .est b { font-weight:500; }
-  .casa { position:relative; display:flex; flex-direction:column; align-items:center; margin-top:16px; padding:clamp(40px,7vh,88px) 20px 20px; min-height:clamp(360px,54svh,600px); border-radius:999px 999px 0 0; text-align:center; }
-  .casa::after { content:''; position:absolute; right:24px; bottom:140px; width:20px; height:20px; border-radius:50%; background:var(--marca); }
-  .placa { position:relative; margin-top:56px; padding:20px 24px; border-radius:20px; background:var(--papel); color:var(--preto); transform-origin:50% -56px; }
-  .placa::before { content:''; position:absolute; left:50%; bottom:100%; width:96px; height:56px; translate:-50% 0; background:linear-gradient(to top right, transparent calc(50% - 1px), var(--papel) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0/50% 100% no-repeat, linear-gradient(to bottom right, transparent calc(50% - 1px), var(--papel) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 100% 0/50% 100% no-repeat; }
-  .placa b { display:block; font-family:var(--tit); font-weight:500; font-size:clamp(36px,2.9vw,52px); letter-spacing:-.045em; line-height:1; }
-  .placa span { display:block; margin-top:8px; font-size:var(--tx-xs); line-height:1.3; }
-  .corrige { margin-top:auto; min-height:48px; padding:0 24px; border:0; border-radius:24px; background:var(--marca); color:var(--preto); font:inherit; font-weight:500; font-size:var(--tx-s); cursor:pointer; }
-  .corrige[hidden] { display:none; }
-  figcaption { margin-top:16px; font-size:var(--tx-xs); line-height:1.4; color:var(--meio); } .corrige[hidden] + figcaption { margin-top:auto; }
-  figcaption a { display:inline-block; padding-block:4px; text-underline-offset:4px; }
-  .cena.antes .est b { visibility:hidden; } .cena.antes .est svg { visibility:hidden; }
-  @media (prefers-reduced-motion: no-preference) {
-    .cena.mudou .est svg { animation:desenha .45s var(--e) both; }
-    .cena.mudou .est b { animation:escreve .6s .35s var(--e) both; }
-    .placa { animation:baloica 1.8s .3s ease-out backwards; }
-    :global(html[data-entrada]) .placa { animation-play-state:paused; }
-  }
-  @keyframes baloica { 0% { rotate:7deg; } 30% { rotate:-4deg; } 60% { rotate:2deg; } 82% { rotate:-.8deg; } }
-  /* ao abrir, a lente percorre a frase uma vez e pára na palavra que importa */
-  @property --x { syntax:'<length>'; inherits:true; initial-value:0px; }
-  @property --b { syntax:'<length>'; inherits:true; initial-value:0px; }
-  @media (prefers-reduced-motion: no-preference) {
-    h1 { animation:procura 1.6s .3s var(--e) backwards; }
-    :global(html[data-entrada]) h1 { animation-play-state:paused; } /* espera pelo fim da entrada */
-    h1.mao { animation:none; transition:--x .18s ease-out, --b .18s ease-out; }
-  }
-  @keyframes procura { from { --x:1em; --b:1.6em; } }
-  @keyframes desenha { from { stroke-dashoffset:1; opacity:0; } 1% { opacity:1; } }
-  @keyframes escreve { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
-  /* telemóveis baixos: o botão cabe no primeiro ecrã */
-  @media (max-width:760px) and (max-height:780px) {
-    h1 { font-size:clamp(48px,min(18.5vw,7.3svh),72px); }
-    .conta { font-size:18px; }
-  }
-  /* ecrãs baixos: a frase e o botão sobem para se verem sem scroll */
-  @media (min-width:1240px) and (max-height:860px) {
-    h1 { margin-block:0 1.1em; }
-    .casa::after { display:none; }
-    .casa { padding-top:16px; min-height:min(46svh,400px); }
-  }
+  /* uma frase, uma linha, um botão, uma cena. A vila sobe da esquerda para a direita: o céu vazio é do texto */
+  .topo { display:flex; flex-direction:column; justify-content:space-between; gap:32px; min-height:100svh; overflow:clip; }
+  .topo > .wrap { width:100%; padding-top:calc(var(--barra) + clamp(16px,4svh,56px)); position:relative; z-index:1; }
+  h1 { font-size:clamp(48px,min(9vw,17svh),176px); line-height:.94; letter-spacing:-.05em; text-wrap:initial; }
+  h1 span { display:block; }
+  .diz { display:flex; flex-wrap:wrap; align-items:center; gap:24px 40px; margin-top:clamp(24px,3.5svh,40px); }
+  .diz p { margin:0; max-width:21em; font-size:var(--tx-l); line-height:1.4; }
+  .topo > img { display:block; width:100%; height:auto; }
+  @media (min-width:961px) { .topo { position:relative; } .topo > img { position:absolute; inset:auto 0 0; max-height:62svh; object-fit:cover; object-position:100% 100%; } }
+  @media (max-width:960px) { h1 { font-size:clamp(48px,14.6vw,120px); } .topo > img { height:min(46svh,90vw); object-fit:cover; object-position:78% 100%; } }
 </style>
-<script>
-  // a lente segue o rato ou o dedo, sem sair da frase
-  const h1 = document.querySelector<HTMLElement>('.topo h1');
-  h1?.addEventListener('pointerleave', () => { h1.style.removeProperty('--x'); h1.style.removeProperty('--b'); });
-  h1?.addEventListener('pointermove', (e) => {
-    const c = h1.getBoundingClientRect();
-    h1.classList.add('mao');
-    h1.style.setProperty('--x', `${Math.min(Math.max(e.clientX - c.left, 0), c.width)}px`);
-    h1.style.setProperty('--b', `${Math.min(Math.max(c.bottom - e.clientY, 0), c.height)}px`);
-  });
-
-  // "Corrigir": o Google passa a dizer o mesmo que a porta. Sem JS vê-se já corrigido
-  const cena = document.querySelector<HTMLElement>('.cena'), bt = cena?.querySelector<HTMLButtonElement>('.corrige');
-  if (cena && bt) {
-    cena.classList.add('antes'); bt.hidden = false;
-    bt.addEventListener('click', () => {
-      const antes = cena.classList.toggle('antes');
-      cena.classList.toggle('mudou', !antes);
-      bt.textContent = antes ? 'Corrigir o Google' : 'Ver como estava';
-    });
-  }
-</script>

@@ -1,10 +1,11 @@
 ---
+import cena from '../assets/cenas/conversa.webp';
 // Contacto em forma de frase: o visitante escreve o pedido como uma frase e, ao lado, a ficha mostra o que chega à Pongu.
 // Um ecrã só. Sem JS é um formulário normal (POST para /api/contacto, campos com os mesmos nomes); com JS envia JSON, guarda as respostas e preenche a ficha.
 import Interior from '../layouts/Interior.astro';
 import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto';
 ---
-<Interior title="Uma conversa" seo="Contacto: primeira conversa gratuita em Amarante" description="Marque uma primeira conversa gratuita com a Pongu, em Amarante, Porto ou Vila Real." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
+<Interior cena={cena} title="Uma conversa" seo="Contacto: primeira conversa gratuita em Amarante" description="Marque uma primeira conversa gratuita com a Pongu, em Amarante, Porto ou Vila Real." intro="Não precisa de ter uma solução definida. Responda a algumas perguntas rápidas e começamos por perceber se podemos ajudar.">
   <div class="wrap contacto">
     <form class="frase-f" id="contacto" method="post" action="/api/contacto">
       <p id="enviado" class="aviso" tabindex="-1">Pedido recebido. Obrigado pelo seu contacto: vamos responder através do meio que escolheu. Enquanto espera, veja <a href="/como-trabalhamos/">como trabalhamos</a>.</p>
@@ -115,7 +116,7 @@ import { email, negocios, areas, zonas, prazos, origens } from '../data/contacto
   /* ficha ao lado: a comanda do que chega à Pongu, a encher-se */
   .fp-cab { margin:0 0 12px; font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); display:flex; justify-content:space-between; gap:12px; }
   #faltam { color:var(--acento); font-weight:500; }
-  .fp { padding:24px; transition:box-shadow .3s var(--e); }
+  .fp { padding:28px; border-radius:36px; transition:box-shadow .3s var(--e); }
   .fp-quem { margin:0; font-size:var(--tx-xl); font-weight:500; line-height:1.2; }
   .fp-meta { margin:4px 0 16px; color:var(--meio); font-family:var(--mono); font-size:var(--tx-xs); }
   .fp dl { margin:0; display:grid; }

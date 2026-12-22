@@ -9,13 +9,13 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
 <nav class="top" aria-label="Principal"><div class="wrap">
   <details class="menu">
     <summary class="tampa"><span class="fecha"><span class="pal" aria-hidden="true">{paginas.map((p) => <Letra l={p.letra} />)}</span><span class="sr">Pongu, </span>Menu</span><span class="abre">Fechar<i aria-hidden="true"></i></span></summary>
-    <div class="painel">
+    <div class="painel"><i class="fundo" aria-hidden="true"></i><div class="rola">
       <a class="ini" href="/" aria-current={atual('/')}>Início</a>
       <ul>{paginas.map((p, i) => <li class:list={{ on: i === Math.max(onde, 0), aqui: i === onde }}>
         <a class="nome" href={p.href} aria-current={atual(p.href)}><Letra l={p.letra} /><span>{p.nome}</span></a>
         <div class="gaveta laranja"><p>{p.frase}</p><div class="subs">{p.sub.map(([h, t]) => <a href={h} class:list={{ dup: h === p.href }} aria-current={atual(h)} rel={h.startsWith('http') ? 'noopener' : undefined}>{t}</a>)}</div><Letra l={p.letra} /></div>
       </li>)}</ul>
-    </div>
+    </div></div>
   </details>
   <a class="falar" href="/contacto/" aria-current={atual('/contacto/')}>Contacto</a>
 </div></nav>
@@ -23,17 +23,37 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   const nav = document.querySelector<HTMLElement>('.top')!;
   const m = nav.querySelector<HTMLDetailsElement>('.menu')!, tampa = m.querySelector('summary')!;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
-  // as letras da palavra descem para a coluna do menu e voltam (view transition; sem suporte, abre logo)
-  const troca = (v: boolean) => {
-    if (m.open === v) return;
-    const f = () => { m.open = v; document.documentElement.toggleAttribute('data-menu', v); nav.removeAttribute('data-esconde'); };
-    if (document.startViewTransition && !calmo.matches) document.startViewTransition(f); else f();
+  // Só transform e opacity, para a placa gráfica fazer tudo: a cápsula cresce, cada letra voa da palavra para a sua linha.
+  // Fechar é o mesmo ao contrário, e pode-se mudar de ideias a meio.
+  let an: Animation[] = [], alvo = false;
+  const poe = (v: boolean) => { m.open = v; document.documentElement.toggleAttribute('data-menu', v); nav.removeAttribute('data-esconde'); };
+  const caixas = (q: string) => [...m.querySelectorAll(q)].map((e) => e.getBoundingClientRect());
+  const abre = () => {
+    const c = tampa.getBoundingClientRect(), de = caixas('.pal .le > :first-child');
+    poe(true);
+    const fundo = m.querySelector<HTMLElement>('.fundo')!, p = fundo.getBoundingClientRect(), ate = caixas('.nome .le > :first-child'), base = caixas('.nome .le'); // ler tudo antes de animar: alternar obriga a recalcular a página
+    const e = 'cubic-bezier(.22,.9,.24,1)', op = (delay: number, duration = 260): KeyframeAnimationOptions => ({ duration, delay, easing: e, fill: 'both' });
+    an = [fundo.animate({ transform: [`translate(${c.x - p.x}px,${c.y - p.y}px) scale(${c.width / p.width},${c.height / p.height})`, 'none'] }, op(0, 440))];
+    m.querySelectorAll('.nome .le').forEach((l, i) => {
+      const b = base[i], g = ate[i], w = de[i], k = w.height / g.height;
+      an.push(l.animate({ transform: [`translate(${w.x - b.x - k * (g.x - b.x)}px,${w.y - b.y - k * (g.y - b.y)}px) scale(${k})`, 'none'] }, op(i * 18, 440)));
+    });
+    m.querySelectorAll('.nome span').forEach((x, i) => an.push(x.animate({ opacity: [0, 1], transform: ['translateX(-16px)', 'none'] }, op(110 + i * 30))));
+    m.querySelectorAll('.on .gaveta, .ini, .abre, .subs').forEach((x) => an.push(x.animate({ opacity: [0, 1] }, op(150))));
   };
-  tampa.addEventListener('click', (e) => { e.preventDefault(); troca(!m.open); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) { troca(false); tampa.focus(); } });
+  const troca = (v: boolean) => {
+    if (v === alvo) return;
+    alvo = v;
+    if (calmo.matches) return poe(v);
+    if (v && !m.open) return abre();
+    for (const a of an) { a.updatePlaybackRate(v ? 1 : -1.5); a.play(); }
+    if (!v) Promise.all(an.map((a) => a.finished)).then(() => { if (!alvo) { poe(false); an.forEach((a) => a.cancel()); } }, () => {});
+  };
+  tampa.addEventListener('click', (e) => { e.preventDefault(); troca(!alvo); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && alvo) { troca(false); tampa.focus(); } });
   document.addEventListener('pointerdown', (e) => { if (!m.contains(e.target as Node)) troca(false); });
   m.addEventListener('focusout', (e) => { const r = e.relatedTarget as Node | null; if (r && !m.contains(r)) troca(false); });
-  addEventListener('pageshow', (e) => { if (e.persisted) troca(false); });
+  addEventListener('pageshow', (e) => { if (e.persisted && alvo) { alvo = false; poe(false); an.forEach((a) => a.cancel()); } });
   // cada letra mostra o que tem dentro; a pequena espera deixa o rato atravessar as outras letras a caminho do painel
   const lis = [...m.querySelectorAll('li')]; let t = 0;
   const acende = (li: Element) => lis.forEach((x) => x.classList.toggle('on', x === li));
@@ -71,12 +91,15 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   .menu[open] .tampa { position:absolute; z-index:2; top:16px; right:clamp(20px,2.8vw,40px); background:none; box-shadow:none; }
   .abre { gap:12px; } .abre i { position:relative; width:18px; height:18px; } .abre i::before, .abre i::after { content:''; position:absolute; top:8px; left:0; width:100%; height:2px; background:currentColor; rotate:45deg; } .abre i::after { rotate:-45deg; }
   .tampa:focus-visible, .falar:focus-visible { outline-color:var(--marca); box-shadow:0 0 0 3px var(--preto); }
-  .painel { --linha:clamp(56px,11svh,96px); position:absolute; z-index:1; top:16px; left:clamp(20px,2.8vw,40px); right:clamp(20px,2.8vw,40px); padding:0 12px 12px; border-radius:36px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); }
+  .painel { --linha:clamp(56px,11svh,96px); position:absolute; z-index:1; top:16px; left:clamp(20px,2.8vw,40px); right:clamp(20px,2.8vw,40px); color:var(--papel); }
+  .fundo { position:absolute; inset:0; z-index:-1; border-radius:36px; background:var(--preto); box-shadow:0 0 0 1px rgb(244 241 234/.18); transform-origin:0 0; }
+  .painel { isolation:isolate; } .rola { padding:0 12px 12px; }
+  .menu[open] :is(.fundo, .nome span, .gaveta), .menu[open] .nome :global(.le) { will-change:transform, opacity; }
   .painel a { color:inherit; text-decoration:none; }
   .ini { display:inline-flex; align-items:center; height:64px; padding:0 20px; font-weight:500; font-size:var(--tx-s); } .ini:hover { color:var(--marca); }
   .painel ul { position:relative; list-style:none; margin:0; padding:0 0 8px; }
   .nome { display:flex; align-items:center; gap:clamp(16px,2vw,32px); width:42%; height:var(--linha); padding-left:20px; font-family:var(--tit); font-weight:500; font-size:clamp(32px,min(3.6vw,6.4svh),60px); letter-spacing:-.04em; line-height:1; white-space:nowrap; transition:color .2s var(--e); }
-  .nome :global(.le) { flex:none; width:calc(var(--linha) * .56); height:calc(var(--linha) * .72); translate:0 10%; transition:translate .3s var(--e); }
+  .nome :global(.le) { flex:none; width:calc(var(--linha) * .56); height:calc(var(--linha) * .72); translate:0 10%; transform-origin:0 0; }
   .on .nome, .painel .nome:focus-visible { color:var(--marca); } .on .nome :global(.pt) { fill:var(--papel); }
   .aqui .nome span::after { content:''; display:inline-block; width:.22em; height:.22em; margin-left:.25em; border-radius:50%; background:currentColor; vertical-align:.12em; }
   .painel a:focus-visible { outline-color:var(--marca); outline-offset:-3px; }
@@ -99,7 +122,8 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   @media (max-width:960px) {
     :global(html[data-menu]) { overflow:hidden; }
     .falar { display:none; }
-    .painel { --linha:clamp(56px,9svh,76px); left:10px; right:10px; top:10px; max-height:calc(100dvh - 20px); overflow-y:auto; overscroll-behavior:contain; border-radius:32px; padding-bottom:16px; }
+    .painel { --linha:clamp(56px,9svh,76px); left:10px; right:10px; top:10px; }
+    .rola { max-height:calc(100dvh - 20px); overflow-y:auto; overscroll-behavior:contain; padding-bottom:16px; }
     .menu[open] .tampa { top:10px; right:10px; }
     .nome { width:100%; padding-left:12px; font-size:clamp(32px,9.6vw,44px); }
     /* por baixo do nome só o que não se alcança por ele: a coluna cabe no ecrã sem scroll */
@@ -109,19 +133,4 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
     .on:not(.aqui) .nome { color:inherit; } .on:not(.aqui) .nome :global(.pt) { fill:var(--marca); }
   }
   @media (prefers-reduced-motion: reduce) { .top, .falar, .falar::before, .gaveta, .nome, .menu :global(.le), .menu :global(.pt) { transition:none; } .top[data-esconde] { translate:none; } }
-</style>
-<style is:global>
-  /* a cápsula cresce até ser painel e cada letra vai da palavra para a sua linha. Também entre páginas */
-  @media (prefers-reduced-motion: no-preference) {
-    .menu:not([open]) .tampa, .menu[open] .painel { view-transition-name:barra; }
-    .menu:not([open]) .pal .le-p, .menu[open] .nome .le-p { view-transition-name:letra-p; }
-    .menu:not([open]) .pal .le-o, .menu[open] .nome .le-o { view-transition-name:letra-o; }
-    .menu:not([open]) .pal .le-n, .menu[open] .nome .le-n { view-transition-name:letra-n; }
-    .menu:not([open]) .pal .le-g, .menu[open] .nome .le-g { view-transition-name:letra-g; }
-    .menu:not([open]) .pal .le-u, .menu[open] .nome .le-u { view-transition-name:letra-u; }
-  }
-  ::view-transition-group(*) { animation-duration:.42s; animation-timing-function:cubic-bezier(.2,.7,.2,1); }
-  ::view-transition-group(barra) { overflow:clip; border-radius:1.75rem; background:#14110F; }
-  ::view-transition-old(barra) { display:none; }
-  ::view-transition-new(barra) { width:auto; height:auto; max-width:none; animation-duration:.42s; }
 </style>

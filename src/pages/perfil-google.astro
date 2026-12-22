@@ -1,4 +1,5 @@
 ---
+import cena from '../assets/cenas/google.webp';
 import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 import { faq } from '../data/conteudo';
@@ -37,7 +38,7 @@ const perguntas: [string, string, string?][] = [
   ['Garantem mais clientes?', 'Não garantimos resultados. Avaliamos com honestidade o que mudou e o que ainda pode ser feito.'],
 ];
 ---
-<Interior title="Perfil da Empresa no Google" seo="Perfil no Google para restaurantes em Amarante" description="Horário, menu, fotografias e críticas no Google e no Maps. Revemos o perfil do seu restaurante em Amarante, Porto e Vila Real. Primeira conversa gratuita." intro="É a ficha que aparece no Google e no Maps quando alguém procura o seu restaurante: horário, telefone, menu, fotografias e críticas. Quando está desatualizada, o cliente decide por ela, antes de falar consigo." oferta="A primeira conversa é gratuita e pode ser no seu restaurante. Vemos o Google, o menu e a forma como chegam os pedidos, e deixamos um orçamento por escrito, feito à medida.">
+<Interior cena={cena} title="Perfil da Empresa no Google" seo="Perfil no Google para restaurantes em Amarante" description="Horário, menu, fotografias e críticas no Google e no Maps. Revemos o perfil do seu restaurante em Amarante, Porto e Vila Real. Primeira conversa gratuita." intro="É a ficha que aparece no Google e no Maps quando alguém procura o seu restaurante: horário, telefone, menu, fotografias e críticas. Quando está desatualizada, o cliente decide por ela, antes de falar consigo." oferta="A primeira conversa é gratuita e pode ser no seu restaurante. Vemos o Google, o menu e a forma como chegam os pedidos, e deixamos um orçamento por escrito, feito à medida.">
   <section class="wrap vista" aria-labelledby="vista">
     <h2 id="vista">O que o cliente vê</h2>
     <ol>
