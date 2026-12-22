@@ -1,39 +1,51 @@
 ---
 import cena from '../assets/cenas/projetos.webp';
+import menu from '../assets/cenas/menu.webp';
+import mensagem from '../assets/cenas/p-mensagem.webp';
+import balcao from '../assets/cenas/servicos.webp';
+import rua from '../assets/cenas/google.webp';
 import Interior from '../layouts/Interior.astro';
+import Arte from '../components/Arte.astro';
 import Fim from '../components/Fim.astro';
-import { demos } from '../data/conteudo';
-const estrutura = ['Contexto inicial', 'Problema identificado', 'Objetivo', 'Solução desenvolvida', 'Processo de implementação', 'Resultado observado', 'Limitações ou o que ficou por resolver'];
+
+// Primeiro o que há para ver. Cada painel diz como fica a tasca e abre a demonstração.
+const paineis = [
+  { zona: 'laranja', href: '/projetos/menu-digital/', t: 'O menu lê-se no telemóvel.', ver: 'Abrir o menu', img: menu },
+  { zona: 'preto', href: '/projetos/processo-atendimento/', t: 'A equipa responde toda igual.', ver: 'Ver o guia da equipa', img: mensagem },
+  { zona: 'papel', href: '/projetos/organizacao-pedidos/', t: 'Os pedidos ficam num só sítio.', ver: 'Ver antes e depois', img: balcao },
+  { zona: 'laranja', href: '/projetos/website-restaurante/', t: 'Quem procura, encontra.', ver: 'Abrir o site', img: rua },
+];
 ---
-<Interior cena={cena} tom="preto" title="Projetos" seo="Projetos: trabalhos e demonstrações" description="Trabalhos feitos para clientes e demonstrações conceptuais da Pongu, separados para saber sempre o que é real e o que é exemplo." intro="Separamos o que foi feito para clientes do que são demonstrações. Não misturamos as duas coisas.">
-  <section class="wrap split">
-    <h2>Projetos realizados</h2>
-    <div>
-      <p class="lead">Ainda não há projetos de clientes publicados. A Pongu é recente e não vamos inventar casos.</p>
-      <p class="nota">Cada projeto, quando existir, será apresentado com esta estrutura:</p>
-      <ol class="estr">{estrutura.map((x) => <li>{x}</li>)}</ol>
-    </div>
+<Interior cena={cena} tom="preto" title="Projetos" seo="Projetos: trabalhos e demonstrações" description="Trabalhos feitos para clientes e demonstrações conceptuais da Pongu, separados para saber sempre o que é real e o que é exemplo." h1="Veja antes de decidir." intro="Inventámos um restaurante, a Tasca do Exemplo, e corrigimos-lhe quatro falhas. Abra e experimente.">
+  <section class="wrap demos" aria-label="Demonstrações da Tasca do Exemplo">
+    {paineis.map((p) => (
+      <article class:list={['demo', p.zona]}>
+        <p class="etiqueta">Demonstração</p>
+        <h2>{p.t}</h2>
+        <a class="link" href={p.href}>{p.ver}</a>
+        <Arte src={p.img} sizes="(max-width: 760px) 100vw, 50vw" />
+      </article>
+    ))}
   </section>
-  <section class="wrap split">
-    <h2>Demonstrações conceptuais</h2>
-    <div class="demos">
-      <p class="nota">Um só restaurante fictício, a Tasca do Exemplo, e quatro problemas que costumamos encontrar. Exemplos feitos por nós para mostrar como pensamos; não são trabalho para clientes reais.</p>
-      {demos.map(({ t, d, href: h }) => (
-        <article>
-          <p class="etiqueta">Demonstração conceptual</p>
-          <h3>{t}</h3>
-          <p>{d}</p>
-          <a class="link" href={h}>Ver demonstração</a>
-        </article>
-      ))}
-    </div>
+  <section class="wrap reais" aria-labelledby="reais">
+    <h2 id="reais">E trabalhos para clientes?</h2>
+    <p class="lead">Ainda não há nenhum publicado. A Pongu é recente e não vamos inventar casos.</p>
   </section>
   <Fim titulo="E no seu negócio, o que mudava?" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
-  .demos article { border-top:1px solid var(--line); padding:24px 0 32px; }
-  .demos article p:not(.etiqueta) { margin:0 0 12px; }
-  h3 { font-size:var(--tx-l); font-weight:500; margin:0 0 12px; }
-  .estr { margin:0; padding-left:20px; } .estr li { padding:4px 0; }
-  .nota { color:var(--meio); margin:16px 0; }
+  .demos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-top:12px; }
+  .demo { position:relative; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(24px,2.4vw,44px) clamp(24px,2.4vw,44px) 0; border-radius:36px; overflow:hidden; }
+  .demo.papel::after { content:''; position:absolute; inset:0; border-radius:inherit; border:2px solid var(--preto); pointer-events:none; }
+  .demo .etiqueta { margin:0 0 16px; }
+  .demo h2 { font-size:clamp(36px,3.9vw,72px); line-height:1; letter-spacing:-.04em; max-width:7.5em; text-wrap:balance; }
+  .demo .link { margin-top:12px; } .demo .link::after { content:''; position:absolute; inset:0; border-radius:36px; }
+  .demo .link:focus-visible { outline:0; } .demo .link:focus-visible::after { outline:3px solid var(--k); outline-offset:-8px; }
+  /* a cena assenta no fundo e vai de ponta a ponta do painel */
+  .demo img { display:block; width:calc(100% + 2 * clamp(24px,2.4vw,44px)); max-width:none; height:auto; margin:auto calc(-1 * clamp(24px,2.4vw,44px)) 0; padding-top:24px; }
+  .demo.preto img { width:min(100%,560px); margin-inline:auto; }
+  .reais { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; padding-top:clamp(56px,7vw,120px); }
+  .reais h2 { font-size:clamp(28px,3.4vw,56px); line-height:1.05; letter-spacing:-.035em; }
+  .reais .lead { margin:0; max-width:24em; color:var(--meio); }
+  @media (max-width:760px) { .demos, .reais { grid-template-columns:minmax(0,1fr); } }
 </style>
