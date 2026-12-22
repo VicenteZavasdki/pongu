@@ -17,7 +17,7 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
       </li>)}</ul>
     </div></div>
   </details>
-  <a class="falar" href="/contacto/" aria-current={atual('/contacto/')}>Contacto</a>
+  {aqui !== '/contacto/' && <a class="falar" href="/contacto/"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>Falar connosco</a>}
 </div></nav>
 <script>
   const nav = document.querySelector<HTMLElement>('.top')!;
@@ -114,10 +114,13 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   .subs a:hover { text-decoration-thickness:3px; }
   .gaveta a:focus-visible { outline-color:var(--preto); outline-offset:2px; }
   /* Contacto: só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
-  .falar { display:inline-flex; align-items:center; gap:12px; min-height:56px; margin-left:auto; padding:0 28px 0 24px; border-radius:28px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); text-decoration:none; font-weight:500; font-size:var(--tx-s); opacity:0; visibility:hidden; transition:opacity 200ms var(--e), visibility 200ms; }
-  .falar::before { content:''; width:12px; height:12px; border-radius:50%; background:var(--marca); transition:scale .3s var(--e); }
-  @media (hover:hover) and (pointer:fine) { .falar:hover::before { scale:1.6; } }
-  .top[data-rolou] .falar, .falar[aria-current] { opacity:1; visibility:visible; }
+  .falar { position:relative; display:inline-flex; align-items:center; gap:5px; min-height:56px; margin-left:auto; padding:0 26px 0 22px; border-radius:28px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); text-decoration:none; font-weight:500; font-size:var(--tx-s); opacity:0; visibility:hidden; transition:opacity 200ms var(--e), visibility 200ms; }
+  /* um balão de fala: os três pontos são alguém a escrever */
+  .falar::after { content:''; position:absolute; right:26px; top:calc(100% - 2px); width:20px; height:14px; background:var(--preto); clip-path:polygon(0 0,100% 0,100% 100%); }
+  .falar i { width:7px; height:7px; border-radius:50%; background:var(--marca); } .falar i:last-of-type { margin-right:9px; }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { .falar:hover i { animation:escreve .9s var(--e) infinite; } .falar i:nth-of-type(2) { animation-delay:.12s !important; } .falar i:nth-of-type(3) { animation-delay:.24s !important; } }
+  @keyframes escreve { 30% { transform:translateY(-6px); } 60% { transform:none; } }
+  .top[data-rolou] .falar { opacity:1; visibility:visible; }
   .menu[open] + .falar { visibility:hidden; }
   @media (max-width:960px) {
     :global(html[data-menu]) { overflow:hidden; }
@@ -132,5 +135,5 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
     .subs { flex-direction:row; flex-wrap:wrap; gap:0 20px; } .subs a { font-size:var(--tx-s); font-weight:400; color:#B5ADA3; text-decoration:none; }
     .on:not(.aqui) .nome { color:inherit; } .on:not(.aqui) .nome :global(.pt) { fill:var(--marca); }
   }
-  @media (prefers-reduced-motion: reduce) { .top, .falar, .falar::before, .gaveta, .nome, .menu :global(.le), .menu :global(.pt) { transition:none; } .top[data-esconde] { translate:none; } }
+  @media (prefers-reduced-motion: reduce) { .top, .falar, .gaveta, .nome, .menu :global(.le), .menu :global(.pt) { transition:none; } .top[data-esconde] { translate:none; } }
 </style>

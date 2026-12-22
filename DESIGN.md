@@ -33,10 +33,13 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **A barra é a palavra `pongu`, pequena e fechada. Ao abrir, cada letra desce para uma linha e é uma página cujo nome começa por ela: Projetos, O que fazemos, Nós, Google e menu, Uma conversa. Nomes e subpáginas em `src/data/paginas.ts`; no rodapé cada nome fica por cima da sua letra.**
   Porquê: escolha do Vicente. Rejeitou a versão com as letras e os nomes em linha na horizontal ("ficou horrível").
 - **Ilustração: serigrafia plana só nas três tintas (papel, tinta, laranja), sem texto, com o fundo exato da zona e assente na base do bloco. Cada página tem a sua, em `src/assets/cenas/`, e a mesma tasca e as mesmas pessoas voltam em todas. Nunca com ar de fotografia de um cliente real, nem monumentos de Amarante gerados.**
-- **`Cena.astro`: a lente da Pongu passa pela tasca fechada e mostra-a aberta e com gente. Corre uma vez; com o rato, quem visita segura a lente. As duas imagens têm de estar alinhadas ao píxel.**
+- **`Cena.astro`: a lente da Pongu passa pela tasca fechada e volta à porta. Parada, tem de mostrar ao mesmo tempo a falha (cliente à porta fechada) e a solução (dentro da lente): sem isso o Vicente não percebeu a cena. Com o rato, quem visita segura a lente. As duas imagens têm de estar alinhadas ao píxel.**
+- **Os três painéis da página inicial (frase, pergunta, cápsulas, cena) são "a melhor parte": não mexer.**
+- **Formulário de contacto: uma pergunta de cada vez, dentro do cabeçalho, com as cápsulas dos painéis. Dois toques e três campos (nome, negócio, telemóvel ou email). Nada de cartões de resumo, frases para completar ou campos opcionais: "muita informação". Não voltar a pedir prazo ou tipo de negócio no site.**
+- **O fecho (`Fim.astro`) tem só a frase, o botão e "A primeira conversa é gratuita". O protagonista é a cena.**
 - **Animações só com `transform` e `opacity`. O menu não usa view transitions: no Firefox paravam a página 400 ms.**
   Porquê: o Vicente estranhou tanto espaço vazio; quem chega por partilha ou por um link tem de perceber para quem é sem ler tudo. A imagem de partilha (`pongu-og.png`) usa a mesma cena.
-- **Rodapé: a palavra `pongu` de ponta a ponta, debaixo de uma curva. Nunca voltar às quatro colunas de links: o Vicente chamou-lhes "genérico e padrão".**
+- **Rodapé: a vila do topo, agora com a tasca aberta e o cliente a entrar; no chão dela, a palavra `pongu` de ponta a ponta feita da mesma pedra das casas, com o nome de cada página por cima da sua letra. A página começa com a falha e acaba com ela resolvida. Nunca voltar às quatro colunas de links nem à curva grande: "não encaixa com o resto".**
 - **Sem etiqueta por cima do título da página inicial ("Restaurantes e pequenos negócios · Amarante"): o Vicente mandou tirar.**
 - **Medidas (letra, espaço, raios, sombras, logótipo): seguir `design/medidas.md`, sempre pelos tokens de `:root`.**
   Porquê: o Vicente pediu "coerência no site todo, como regrinha".

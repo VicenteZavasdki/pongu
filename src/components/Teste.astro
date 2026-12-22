@@ -13,8 +13,8 @@ const paineis = [
 const opcoes = [['sim', 'Sim'], ['nao', 'Não'], ['ns', 'Não sei']];
 ---
 <div class="cab-t">
-  <h2 id="p2">O cliente repara primeiro.</h2>
-  <p class="lead">Abra o telemóvel e veja o seu negócio como ele o vê. As respostas não saem do seu ecrã.</p>
+  <h2 id="p2"><span>Perdeu este cliente.</span> <span>E nem soube.</span></h2>
+  <p class="lead">O Google dizia que estava aberto. Dentro da lente, a mesma tasca com tudo certo.</p>
   <Cena />
 </div>
 <form class="perg" autocomplete="off">
@@ -31,7 +31,7 @@ const opcoes = [['sim', 'Sim'], ['nao', 'Não'], ['ns', 'Não sei']];
   /* a rua da cena é a base do cabeçalho; os painéis pousam logo abaixo, com a mesma curva da barra e as cenas assentes no fundo */
   .cab-t { --sai:max(clamp(20px,2.8vw,40px), (100vw - var(--largura)) / 2 + 40px); display:grid; grid-template-columns:minmax(0,1fr) clamp(480px,47vw,900px); grid-template-rows:auto 1fr; column-gap:clamp(24px,3vw,64px); }
   .cab-t :global(.cena) { grid-column:2; grid-row:1 / 3; margin-right:calc(-1 * var(--sai)); }
-  h2 { font-size:var(--tx-h1); max-width:6em; }
+  h2 { font-size:var(--tx-h1); max-width:6em; } h2 span { display:block; }
   .lead { align-self:end; max-width:22em; padding-bottom:40px; font-size:var(--tx-l); line-height:1.5; color:var(--meio); }
   .perg { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; }
   .painel-t { position:relative; display:flex; flex-direction:column; align-items:flex-start; min-width:0; min-height:clamp(560px,46vw,860px); padding:clamp(20px,2vw,36px); border-radius:36px; overflow:hidden; }
@@ -69,6 +69,8 @@ const opcoes = [['sim', 'Sim'], ['nao', 'Não'], ['ns', 'Não sei']];
   const mostra = () => {
     const r = [0, 1, 2].map((i) => new FormData(form).get(`t${i}`)), dadas = r.filter(Boolean), falhas = r.filter((v) => v === 'nao').length;
     form.querySelectorAll('.painel-t').forEach((p, i) => p.classList.toggle('falha', r[i] === 'nao' || r[i] === 'ns'));
+    // a primeira falha segue no link: o formulário já começa na pergunta seguinte
+    const i = r.indexOf('nao'); saldo.querySelector('a')!.search = i < 0 ? '' : `?area=${['presenca', 'presenca', 'comunicacao'][i]}`;
     saldo.hidden = !dadas.length; saldo.classList.toggle('bem', !falhas && !r.includes('ns'));
     saldo.querySelector('p')!.textContent = falhas ? `${falhas} ${falhas === 1 ? 'falha' : 'falhas'} que o cliente vê antes de entrar.`
       : r.includes('ns') ? 'Não precisa de saber onde está o problema. O diagnóstico é trabalho nosso.'

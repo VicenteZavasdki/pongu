@@ -18,7 +18,7 @@ assert.equal(campo({ meio: 'telefone', contacto: '12345678' }), 'contacto');
 assert.equal(campo({ mensagem: 'x'.repeat(2001) }), 'mensagem');
 for (const z of ['lisboa', '', undefined, 'toString']) assert.equal(campo({ zona: z }), 'zona');
 assert.equal(campo({ zona: 'vila-real' }), 'ok');
-for (const p of ['amanha', undefined, '__proto__']) assert.equal(campo({ prazo: p }), 'prazo');
+for (const p of ['amanha', 5, '__proto__']) assert.equal(campo({ prazo: p }), 'prazo');
 assert.equal(campo({ prazo: 'a-explorar' }), 'ok');
 assert.equal(campo({ nomeNegocio: 'x'.repeat(81) }), 'nomeNegocio');
 assert.equal(campo({ nomeNegocio: 123 }), 'nomeNegocio');
@@ -27,6 +27,14 @@ for (const o of ['tv', 5, 'constructor']) assert.equal(campo({ origem: o }), 'or
 for (const o of ['', undefined, null, 'redes', 'nao-dizer']) assert.equal(campo({ origem: o }), 'ok');
 const guardado = validar({ ...base, nomeNegocio: '  Tasca  ', origem: undefined });
 assert.ok(!('campo' in guardado) && guardado.nomeNegocio === 'Tasca' && guardado.origem === '');
+// O formulário de três perguntas não manda prazo nem tipo de negócio; sem JS também não manda o meio.
+const curto = { prazo: undefined, negocio: '', meio: undefined };
+assert.equal(campo(curto), 'ok');
+for (const [c, m] of [['ana@exemplo.pt', 'email'], ['912 345 678', 'telefone']]) {
+  const p = validar({ ...base, ...curto, contacto: c } as any); assert.ok(!('campo' in p) && p.meio === m);
+  const e = compor(p); assert.ok(!/undefined/.test(e.assunto + e.texto + e.html + textoConfirmacao(p)));
+}
+assert.equal(campo({ ...curto, contacto: 'ana arroba' }), 'contacto');
 console.log('✓ validar');
 
 // F9: classificação e assunto.

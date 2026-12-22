@@ -83,8 +83,10 @@ interface Pedido {
 export function validar(b: Bruto): { campo: string } | Pedido {
   const txt = (v: unknown) => (typeof v === 'string' ? v.trim() : undefined);
 
-  const negocio = txt(b.negocio);
-  if (!negocio || !Object.hasOwn(NEGOCIOS, negocio)) return { campo: 'negocio' };
+  const opcional = (v: unknown) => (v === undefined || v === null ? '' : typeof v === 'string' ? v.trim() : undefined);
+  // tipo de negócio e prazo já não se perguntam no site: podem faltar, mas se vierem têm de ser da lista
+  const negocio = opcional(b.negocio);
+  if (negocio === undefined || (negocio !== '' && !Object.hasOwn(NEGOCIOS, negocio))) return { campo: 'negocio' };
 
   if (!Array.isArray(b.areas) || b.areas.length < 1 || b.areas.length > 5) return { campo: 'areas' };
   const escolhidas = b.areas.map(txt);
@@ -94,16 +96,16 @@ export function validar(b: Bruto): { campo: string } | Pedido {
 
   const zona = txt(b.zona);
   if (!zona || !Object.hasOwn(ZONAS, zona)) return { campo: 'zona' };
-  const prazo = txt(b.prazo);
-  if (!prazo || !Object.hasOwn(PRAZOS, prazo)) return { campo: 'prazo' };
+  const prazo = opcional(b.prazo);
+  if (prazo === undefined || (prazo !== '' && !Object.hasOwn(PRAZOS, prazo))) return { campo: 'prazo' };
 
   const nome = txt(b.nome);
   if (!nome || nome.length > 80) return { campo: 'nome' };
-  const opcional = (v: unknown) => (v === undefined || v === null ? '' : typeof v === 'string' ? v.trim() : undefined);
   const nomeNegocio = opcional(b.nomeNegocio);
   if (nomeNegocio === undefined || nomeNegocio.length > 80) return { campo: 'nomeNegocio' };
 
-  const meio = txt(b.meio);
+  // um só campo no formulário: sem JS o meio não vem e tira-se do que foi escrito
+  const meio = txt(b.meio) ?? (typeof b.contacto === 'string' ? (b.contacto.includes('@') ? 'email' : 'telefone') : undefined);
   if (!meio || !Object.hasOwn(MEIOS, meio)) return { campo: 'meio' };
 
   const contacto = txt(b.contacto);
@@ -156,11 +158,11 @@ export function compor(p: Pedido) {
     `Prioridade: ${classe} (${RESPOSTA[classe]})`,
     `Nome: ${linha(p.nome)}`,
     `Nome do negócio: ${linha(p.nomeNegocio) || '(não indicado)'}`,
-    `Tipo de negócio: ${NEGOCIOS[p.negocio]}`,
+    `Tipo de negócio: ${NEGOCIOS[p.negocio] ?? '(não indicado)'}`,
     'Áreas de interesse:',
     ...p.areas.map((a) => `  - ${AREAS[a]}`),
     `Onde fica: ${ZONAS[p.zona]}`,
-    `Para quando: ${PRAZOS[p.prazo]}`,
+    `Para quando: ${PRAZOS[p.prazo] ?? '(não indicado)'}`,
     `Como nos conheceu: ${p.origem ? ORIGENS[p.origem] : '(não indicado)'}`,
     `Meio de contacto preferido: ${MEIOS[p.meio]}`,
     `${p.meio === 'email' ? 'Email' : 'Telefone'}: ${p.contacto}`,
@@ -175,7 +177,7 @@ export function compor(p: Pedido) {
 <div style="background:${COR[classe]};color:#fff;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600">${EMOJI[classe]} ${classe}: ${RESPOSTA[classe]}</div>
 <div style="border:1px solid #e3ddd0;border-top:0;border-radius:0 0 12px 12px;padding:16px">
 <p style="margin:0 0 4px;font-size:20px;font-weight:600">${esc(quem)}</p>
-<p style="margin:0 0 12px;color:#55506A">${esc(NEGOCIO_CURTO[p.negocio])} · ${esc(ZONAS[p.zona])} · ${esc(PRAZOS[p.prazo])}</p>
+<p style="margin:0 0 12px;color:#55506A">${[NEGOCIO_CURTO[p.negocio], ZONAS[p.zona], PRAZOS[p.prazo]].filter(Boolean).map(esc).join(' · ')}</p>
 <table style="border-collapse:collapse">${fila('Nome', linha(p.nome))}${fila('Quer melhorar', p.areas.map((a) => AREAS[a]).join(', '))}${fila(MEIOS[p.meio], p.contacto)}${fila('Conheceu por', p.origem ? ORIGENS[p.origem] : '(não indicado)')}</table>
 ${p.mensagem ? `<p style="margin:12px 0 0;padding:12px;background:#F3EEE3;border-radius:8px;white-space:pre-wrap">${esc(p.mensagem)}</p>` : ''}
 </div></div>`;
@@ -202,10 +204,10 @@ export function textoConfirmacao(p: Pedido): string {
     '3. Se fizer sentido, segue uma proposta escrita.',
     '',
     'Guardámos estas respostas:',
-    `Negócio: ${NEGOCIO_CURTO[p.negocio]}`,
+    ...(p.negocio ? [`Negócio: ${NEGOCIO_CURTO[p.negocio]}`] : []),
     `A melhorar: ${p.areas.map((a) => AREAS[a]).join(' · ')}`,
     `Zona: ${ZONAS[p.zona]}`,
-    `Prazo: ${PRAZOS[p.prazo]}`,
+    ...(p.prazo ? [`Prazo: ${PRAZOS[p.prazo]}`] : []),
     '',
     'Quer acrescentar ou corrigir alguma coisa? Responda a este email.',
     '',

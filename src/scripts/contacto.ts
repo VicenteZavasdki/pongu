@@ -1,135 +1,92 @@
-import { lerLink, negocios, areas as AREAS, zonas, prazos } from '../data/contacto';
-// Contacto em frase: liga a ficha ao lado, guarda as respostas (sessionStorage, 2 h), envia JSON.
-// Sem JS o formulário faz POST normal; nada aqui é necessário para enviar.
+import { lerLink, RE_EMAIL } from '../data/contacto';
+// Mostra uma pergunta de cada vez, guarda as respostas neste separador (2 h) e envia JSON. Sem JS o formulário faz POST normal.
 const f = document.querySelector<HTMLFormElement>('#contacto');
 if (f) {
   const inicio = Date.now();
-  const $ = <T extends Element>(s: string) => f.querySelector<T>(s)!;
-  const ficha = document.querySelector<HTMLElement>('.ficha-p')!;
-  const estado = $<HTMLElement>('#estado');
-  const enviar = $<HTMLButtonElement>('#enviar');
-  const contacto = $<HTMLInputElement>('#f-contacto');
-  const meio = $<HTMLSelectElement>('#f-meio');
-  const nome = (l: readonly (readonly string[])[], v: string) => l.find((x) => x[0] === v)?.[1] ?? '';
-  const val = (n: string) => (f.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? '';
-  const areas = () => [...f.querySelectorAll<HTMLInputElement>('input[name=areas]:checked')].map((i) => i.value);
+  const $ = <T extends HTMLElement>(s: string) => f.querySelector<T>(s)!;
+  const passos = [...f.querySelectorAll<HTMLElement>('.passo')];
+  const estado = $('#estado'), enviar = $<HTMLButtonElement>('#enviar'), segue = $('#segue'), volta = $('#volta');
+  const contacto = $<HTMLInputElement>('[name=contacto]');
+  const val = (n: string) => String(new FormData(f).get(n) ?? '').trim();
+  let n = 0;
 
-  // email ou telefone: o mesmo campo muda de tipo e de teclado
-  const trocaMeio = () => {
-    const tel = meio.value === 'telefone';
-    Object.assign(contacto, tel ? { type: 'tel', inputMode: 'tel', autocomplete: 'tel', placeholder: '912 345 678' } : { type: 'email', inputMode: 'email', autocomplete: 'email', placeholder: 'nome@exemplo.pt' });
+  const mostra = (i: number, foca = true) => {
+    n = i;
+    passos.forEach((p, k) => p.classList.toggle('ativo', k === i));
+    $('.anda').hidden = false;
+    volta.hidden = i === 0;
+    segue.hidden = i === passos.length - 1 || !passos[i].querySelector('input:checked');
+    $('#onde').textContent = `${i + 1} de ${passos.length}`;
+    if (foca) passos[i].querySelector('legend')!.focus();
   };
-  meio.addEventListener('change', trocaMeio);
+  const seguinte = () => { if (n < passos.length - 1) mostra(n + 1); };
 
-  // "Ainda não sei" exclui as outras áreas e vice-versa
-  f.addEventListener('change', (e) => {
-    const i = e.target as HTMLInputElement;
-    if (i.name !== 'areas' || !i.checked) return;
-    f.querySelectorAll<HTMLInputElement>('input[name=areas]').forEach((o) => { if (o !== i && (o.value === 'nao-sei' || i.value === 'nao-sei')) o.checked = false; });
-  });
+  // Tocar numa resposta avança. Com o teclado as setas só escolhem, e avança-se com Enter ou "Continuar".
+  let toque = false;
+  f.addEventListener('pointerdown', () => { toque = true; });
+  f.addEventListener('keydown', () => { toque = false; });
+  f.addEventListener('click', (e) => { if (toque && (e.target as HTMLElement).matches('.ops input')) setTimeout(seguinte, 180); });
+  segue.addEventListener('click', seguinte);
+  volta.addEventListener('click', () => mostra(n - 1));
 
-  // ficha: cada linha passa de "por preencher" a escrita à mão quando a resposta chega
-  const escreve = (k: string, texto: string) => {
-    const el = ficha.querySelector<HTMLElement>(`[data-f="${k}"]`);
-    if (!el) return;
-    const vazio = !texto;
-    const antes = el.textContent;
-    el.toggleAttribute('data-vazio', vazio);
-    el.textContent = vazio ? (el.dataset.ph ??= antes ?? '') : texto;
-    if (!vazio && antes !== texto) { el.classList.remove('acabou'); void el.offsetWidth; el.classList.add('acabou'); }
-  };
-  const obrigatorios = ['nome', 'negocio', 'zona', 'areas', 'prazo', 'contacto'];
-  const atualiza = () => {
-    ficha.querySelectorAll<HTMLElement>('[data-f]').forEach((el) => { el.dataset.ph ??= el.textContent ?? ''; });
-    const n = val('nome'), nn = val('nomeNegocio');
-    escreve('quem', nn || n);
-    escreve('meta', [nome(negocios, val('negocio')), nome(zonas, val('zona')), nome(prazos, val('prazo'))].filter(Boolean).join(' · '));
-    escreve('nome', n);
-    escreve('areas', areas().map((a) => nome(AREAS, a)).join(', '));
-    escreve('contacto', val('contacto') ? `${meio.value === 'email' ? 'Email' : 'Telefone'}: ${val('contacto')}` : '');
-    const m = val('mensagem');
-    ficha.querySelector<HTMLElement>('[data-msg]')!.hidden = !m;
-    escreve('mensagem', m);
-    const falta = obrigatorios.filter((k) => (k === 'areas' ? !areas().length : !val(k))).length;
-    const fl = ficha.querySelector<HTMLElement>('#faltam')!;
-    fl.hidden = falta === 0;
-    fl.textContent = falta === 1 ? 'falta 1 resposta' : `faltam ${falta} respostas`;
-    ficha.classList.toggle('pronta', falta === 0);
+  const confere = () => {
+    const v = contacto.value.trim(), d = v.replace(/\D/g, '').length;
+    contacto.setCustomValidity(!v || RE_EMAIL.test(v) || (/^\+?[\d ]+$/.test(v) && d >= 9 && d <= 15) ? '' : 'Escreva um telemóvel com 9 algarismos ou um email.');
   };
 
-  // guardar e repor (só neste separador; com armazenamento bloqueado funciona na mesma)
   const CHAVE = 'pongu-contacto', TTL = 2 * 60 * 60 * 1000;
-  const guarda = () => {
-    const d: Record<string, string | string[]> = {};
-    for (const [k, v] of new FormData(f)) if (k !== 'website' && k !== 't') d[k] = k === 'areas' ? areas() : String(v);
-    try { sessionStorage.setItem(CHAVE, JSON.stringify({ ts: Date.now(), d })); } catch { /* sem armazenamento */ }
-  };
-  const limpa = () => { try { sessionStorage.removeItem(CHAVE); } catch { /* idem */ } };
-  const repoe = (k: string, v: string | string[]) => {
-    if (k === 'areas') f.querySelectorAll<HTMLInputElement>('input[name=areas]').forEach((i) => { i.checked = ([] as string[]).concat(v).includes(i.value); });
-    else { const el = f.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null; if (el && typeof v === 'string') el.value = v; }
-  };
+  const repoe = (k: string, v: unknown) => { const el = f.elements.namedItem(k) as RadioNodeList | HTMLInputElement | null; if (el && typeof v === 'string') el.value = v; };
   try {
     const s = JSON.parse(sessionStorage.getItem(CHAVE) ?? 'null');
-    if (s && Date.now() - s.ts < TTL && s.d) for (const [k, v] of Object.entries(s.d)) repoe(k, v as string | string[]);
-  } catch { /* ignora */ }
-  // o link ganha ao guardado
-  const lk = lerLink(location.search);
-  if (lk.negocio) repoe('negocio', lk.negocio);
-  if (lk.area) repoe('areas', [lk.area]);
-  if (lk.origem) repoe('origem', lk.origem);
-  trocaMeio();
-  atualiza();
-  f.addEventListener('input', () => { atualiza(); guarda(); });
-  f.addEventListener('change', () => { atualiza(); guarda(); });
-
+    if (s && Date.now() - s.ts < TTL && s.d) for (const [k, v] of Object.entries(s.d)) repoe(k, v);
+  } catch { /* sem armazenamento */ }
+  const lk = lerLink(location.search); // o link ganha ao guardado
+  repoe('negocio', lk.negocio); repoe('areas', lk.area); repoe('origem', lk.origem);
+  const limpa = () => { try { sessionStorage.removeItem(CHAVE); } catch { /* idem */ } };
+  f.addEventListener('input', () => {
+    confere(); segue.hidden = n === passos.length - 1 || !passos[n].querySelector('input:checked');
+    const { website, t, ...d } = Object.fromEntries(new FormData(f));
+    try { sessionStorage.setItem(CHAVE, JSON.stringify({ ts: Date.now(), d })); } catch { /* idem */ }
+  });
+  confere();
+  // quem vem de um link que já diz o problema começa na segunda pergunta
+  mostra(lk.area ? 1 : 0, false);
   if (location.hash === '#enviado') limpa();
 
   let aEnviar = false;
+  f.noValidate = true; // um campo obrigatório escondido bloqueava o envio sem se ver porquê
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (aEnviar) return;
-    if (!f.reportValidity()) return;
-    if (!areas().length) { estado.className = 'estado erro'; estado.textContent = 'Escolha pelo menos uma coisa que gostava de melhorar.'; f.querySelector<HTMLInputElement>('input[name=areas]')!.focus(); return; }
-    aEnviar = true;
-    enviar.disabled = true;
-    enviar.setAttribute('aria-busy', 'true');
-    estado.className = 'estado';
+    if (n < passos.length - 1) { if (passos[n].querySelector('input:checked')) seguinte(); return; }
+    const falta = passos.findIndex((p) => p.querySelector('input:invalid'));
+    if (falta >= 0) { if (falta !== n) mostra(falta); passos[falta].querySelector<HTMLInputElement>('input:invalid')!.reportValidity(); return; }
+    aEnviar = enviar.disabled = true;
     estado.textContent = 'A enviar…';
+    const c = val('contacto'), porEmail = c.includes('@');
     const corpo = {
-      nome: val('nome'), nomeNegocio: val('nomeNegocio'), negocio: val('negocio'), areas: areas(), zona: val('zona'), prazo: val('prazo'),
-      meio: meio.value, contacto: val('contacto'), origem: val('origem'), mensagem: val('mensagem'),
-      website: val('website'), t: Date.now() - inicio,
+      nome: val('nome'), nomeNegocio: val('nomeNegocio'), negocio: val('negocio'), areas: [val('areas')], zona: val('zona'),
+      meio: porEmail ? 'email' : 'telefone', contacto: c, origem: val('origem'), website: val('website'), t: Date.now() - inicio,
     };
     try {
       const r = await fetch('/api/contacto', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(corpo) });
       const j = await r.json().catch(() => ({ ok: false }));
       if (!r.ok || j?.ok !== true) throw Object.assign(new Error(j?.erro || String(r.status)), { campo: j?.campo });
       limpa();
-      const primeiro = corpo.nome.split(/\s+/)[0];
-      estado.className = 'estado';
-      estado.textContent = '';
-      f.querySelector<HTMLElement>('#enviado')!.textContent = `Obrigado${primeiro ? `, ${primeiro}` : ''}. Pedido recebido: respondemos normalmente no próximo dia útil, ${corpo.meio === 'email' ? `por email${' '}(enviámos uma confirmação para ${corpo.contacto})` : 'por telefone'}.`;
-      f.querySelector<HTMLElement>('#enviado')!.classList.add('ver');
-      f.querySelectorAll<HTMLElement>('.linha, .mais, .enviar').forEach((el) => { el.hidden = true; });
-      f.querySelector<HTMLElement>('#enviado')!.focus?.();
-      ficha.querySelector('.fp-cab')!.firstChild!.textContent = 'Chegou à Pongu ';
+      const feito = $('#enviado');
+      feito.querySelector('h2')!.textContent = `Obrigado, ${corpo.nome.split(/\s+/)[0]}.`;
+      feito.querySelector('p')!.textContent = `Respondemos normalmente no próximo dia útil, para ${c}.`;
+      feito.classList.add('ver');
+      feito.focus();
     } catch (err) {
-      const cod = (err as Error).message;
-      const campo = (err as { campo?: string }).campo;
-      if (campo) f.querySelector<HTMLElement>(`[name="${campo === 'email' || campo === 'telefone' ? 'contacto' : campo}"]`)?.focus();
-      estado.className = 'estado erro';
-      estado.textContent = cod === 'limite'
-        ? 'Recebemos vários pedidos seguidos. Tente de novo daqui a uns minutos ou escreva para '
-        : cod === 'validacao'
-        ? 'Há uma resposta que não conseguimos validar. Reveja-a (as respostas foram mantidas) ou escreva para '
+      const { message: cod, campo } = err as Error & { campo?: string };
+      const i = campo ? passos.findIndex((p) => p.querySelector(`[name="${campo}"]`)) : -1;
+      if (i >= 0 && i !== n) mostra(i);
+      estado.textContent = cod === 'limite' ? 'Recebemos vários pedidos seguidos. Tente de novo daqui a uns minutos ou escreva para '
+        : cod === 'validacao' ? 'Há uma resposta que não conseguimos validar. Reveja-a ou escreva para '
         : 'Não foi possível enviar agora. As respostas foram mantidas: tente de novo ou escreva para ';
       const a = document.createElement('a'); a.href = 'mailto:ola@pongu.pt'; a.textContent = 'ola@pongu.pt';
       estado.append(a, '.');
-    } finally {
-      aEnviar = false;
-      enviar.disabled = false;
-      enviar.removeAttribute('aria-busy');
-    }
+    } finally { aEnviar = enviar.disabled = false; }
   });
 }

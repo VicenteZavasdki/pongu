@@ -1,32 +1,36 @@
 ---
 import { readFileSync } from 'node:fs';
-import { email } from '../data/contacto';
+import { email, mensagem, whatsappTexto } from '../data/contacto';
+import vila from '../assets/cenas/noite.webp';
+import muro from '../assets/cenas/muro.webp';
 import { paginas } from '../data/paginas';
-const palavra = readFileSync('public/brand/pongu-logo-escuro.svg', 'utf8').replace(/ role="img" aria-label="Pongu"/, ' aria-hidden="true"').replace(/viewBox="[^"]+"/, 'viewBox="168.4 46.8 341.6 85.2"'); // sem a margem do ficheiro, para alinhar com o texto
+const palavra = readFileSync('public/brand/pongu-logo-escuro.svg', 'utf8').replace(/ role="img" aria-label="Pongu"/, ' aria-hidden="true"').replace(/viewBox="[^"]+"/, 'viewBox="168.4 46.8 341.6 85.2"') // sem a margem do ficheiro, para alinhar com o texto
+  // as letras são da mesma pedra das casas
+  .replace(/#F4F1EA/g, 'url(#pedra)').replace(/(<svg[^>]*>)/, `$1<defs><pattern id="pedra" patternUnits="userSpaceOnUse" x="168.4" y="46.8" width="170.8" height="113.9"><image href="${muro.src}" width="170.8" height="113.9" preserveAspectRatio="none"/></pattern></defs>`);
 ---
-<footer class="foot preto">
-  <div class="wrap corpo">
-    <p>Amarante, Portugal</p><a class="mail" href={`mailto:${email}`}>{email}</a>
-  </div>
+<footer class="foot">
+  <img class="vila" src={vila.src} width={vila.width} height={vila.height} loading="lazy" decoding="async" alt="Ilustração: a mesma vila do início da página. Agora a tasca está aberta, há gente à mesa e o cliente entra." />
+  <div class="chao preto">
   <nav class="nomes" aria-label="Páginas">{paginas.map((p) => <a href={p.href}>{p.nome}</a>)}</nav>
   <a class="palavra" href="/" aria-label="Pongu, início" set:html={palavra} />
-  <div class="wrap fundo"><span>© {new Date().getFullYear()} Pongu</span><nav aria-label="Legal"><a href="/termos/">Termos e informação legal</a><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações<span class="sr"> (abre numa nova janela)</span></a></nav></div>
+  <div class="wrap fundo"><nav aria-label="Contactos"><a href={`mailto:${email}`}>{email}</a><a href={mensagem} rel="noopener">WhatsApp {whatsappTexto}</a><span>© {new Date().getFullYear()} Pongu, Amarante</span></nav><nav aria-label="Legal"><a href="/termos/">Termos e informação legal</a><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações<span class="sr"> (abre numa nova janela)</span></a></nav></div>
+  </div>
 </footer>
 <style>
-  /* o horizonte: a página acaba numa curva, e a palavra ocupa-a de ponta a ponta */
-  .foot { border-radius:50% 50% 0 0 / clamp(40px,9vw,160px) clamp(40px,9vw,160px) 0 0; padding:clamp(96px,13vw,224px) 0 24px; overflow:clip; }
-  .corpo { display:flex; justify-content:space-between; align-items:center; gap:24px; } .corpo p { margin:0; }
+  /* a página acaba na vila onde começou, com a tasca já aberta; o chão da vila é o fundo do rodapé */
+  .foot { overflow:clip; }
+  .vila { display:block; width:100%; height:auto; margin-bottom:-1px; }
+  .chao { padding-bottom:24px; }
   /* cada nome fica por cima da sua letra: as colunas são as posições das letras no logótipo */
-  .nomes { display:grid; grid-template-columns:20.4% 21.2% 19.6% 21% 1fr; margin:clamp(48px,6vw,96px) clamp(20px,2.8vw,40px) 0; }
+  .nomes { display:grid; grid-template-columns:20.4% 21.2% 19.6% 21% 1fr; padding:clamp(32px,3.4vw,72px) clamp(20px,2.8vw,40px) 0; }
   .nomes a { font-family:var(--tit); font-weight:500; font-size:clamp(20px,2.35vw,44px); letter-spacing:-.035em; line-height:1.1; color:var(--k); white-space:nowrap; transition:color .2s var(--e); }
   .nomes a:hover { color:var(--marca); }
-  .mail { justify-content:center; min-height:56px !important; padding:0 28px; border-radius:28px; background:var(--marca); color:var(--preto) !important; font-weight:500; font-size:var(--tx); }
   .foot .palavra { display:block; margin:clamp(12px,1.4vw,24px) clamp(20px,2.8vw,40px) clamp(24px,3vw,48px); }
   .palavra :global(svg) { display:block; width:100%; height:auto; overflow:visible; }
   .palavra :global(circle:last-of-type) { transform:translate(var(--ox,0px),var(--oy,0px)); transition:transform .25s ease-out; }
   .fundo { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 32px; font-size:var(--tx-xs); }
-  .fundo nav { display:flex; flex-wrap:wrap; gap:0 24px; }
-  @media (max-width:760px) { .nomes { grid-template-columns:minmax(0,1fr); } .nomes a { font-size:32px; } .foot .palavra { margin-top:32px; } }
+  .fundo nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 24px; }
+  @media (max-width:760px) { .vila { height:62vw; object-fit:cover; object-position:80% 100%; } .nomes { grid-template-columns:minmax(0,1fr); } .nomes a { font-size:32px; } .foot .palavra { margin-top:32px; } }
   @media (prefers-reduced-motion:reduce) { .palavra :global(circle) { transition:none; } }
 </style>
 <script>

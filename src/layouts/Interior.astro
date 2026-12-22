@@ -1,14 +1,15 @@
 ---
 import Base from './Base.astro';
-const { title, seo, description, intro, oferta, tom = 'laranja', cena } = Astro.props;
+const { title, seo, description, intro, oferta, tom = 'laranja', cena, h1 } = Astro.props;
 ---
 <Base title={`${seo ?? title} — Pongu`} migalha={title} description={description}>
   <main>
-    <header class:list={[tom, { com: cena }]}><div class="wrap cab"><div class="texto">
+    <header class:list={[tom, { com: cena, pede: Astro.slots.has('cab') }]}><div class="wrap cab"><div class="texto">
       <nav class="migalhas" aria-label="Está em"><ol><li><a href="/">Início</a></li><li aria-current="page">{title}</li></ol></nav>
-      <h1>{title}</h1>
+      <h1>{h1 ?? title}</h1>
       {intro && <p class="lead">{intro}</p>}
       {oferta && <p class="oferta">{oferta}</p>}
+      <slot name="cab" />
       </div>{cena && <img src={cena.src} width={cena.width} height={cena.height} fetchpriority="high" alt="" />}
     </div></header>
     <slot />
@@ -20,6 +21,7 @@ const { title, seo, description, intro, oferta, tom = 'laranja', cena } = Astro.
   h1 { font-size:var(--tx-h1); margin:clamp(48px,9vw,144px) 0 32px; }
   /* a cena assenta na base do cabeçalho e sai pela direita do ecrã */
   .com { overflow:clip; } .com .cab { padding-bottom:0; } .com .texto { padding-bottom:clamp(32px,6vw,96px); } .com h1 { font-size:clamp(48px,6.6vw,124px); margin-top:clamp(32px,6vw,112px); }
+  .pede h1 { font-size:clamp(44px,5vw,96px); margin:0; } .pede .texto { padding-bottom:clamp(32px,3vw,56px); } .pede .migalhas ol { margin-bottom:clamp(16px,2vw,32px); }
   .cab img { display:block; width:100%; height:auto; align-self:end; }
   @media (min-width:961px) { .com .cab { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); column-gap:clamp(24px,3vw,64px); min-height:min(72svh,860px); } .com .cab img { width:calc(100% + max(clamp(20px,2.8vw,40px), (100vw - var(--largura)) / 2 + 40px)); max-width:none; max-height:78svh; object-fit:contain; object-position:100% 100%; } }
   @media (max-width:960px) { .cab img { width:calc(100% + clamp(20px,2.8vw,40px)); max-width:none; } }

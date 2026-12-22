@@ -24,6 +24,15 @@ export const areas = [
   ['processos', 'Processos e automação'],
   ['nao-sei', 'Ainda não sei. Preciso de ajuda a identificar.'],
 ] as const;
+// As mesmas áreas, ditas como o dono as sente: é a primeira pergunta do formulário.
+export const falhas = [
+  ['presenca', 'O Google e o site'],
+  ['comunicacao', 'Mensagens sem resposta'],
+  ['reservas', 'Reservas que se perdem'],
+  ['organizacao', 'Anda tudo em papéis'],
+  ['processos', 'Trabalho repetido'],
+  ['nao-sei', 'Não sei. Vejam vocês.'],
+] as const;
 export const zonas = [
   ['amarante', 'Amarante'],
   ['porto', 'Porto'],
