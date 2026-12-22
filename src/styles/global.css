@@ -76,13 +76,6 @@ h3 { font-size:var(--t3); line-height:1.4; letter-spacing:0; }
 .link:hover { text-decoration-color:var(--k); }
 /* rótulo pequeno */
 .etiqueta { display:inline-block; font-family:var(--mono); font-size:var(--tx-xs); font-weight:400; color:var(--meio); margin:0 0 12px; }
-/* processo numerado */
-.processo { list-style:none; margin:0; padding:0; counter-reset:p; }
-.processo > li { counter-increment:p; display:grid; grid-template-columns:80px 1fr; gap:0 16px; padding:24px 0; border-top:1px solid var(--line); }
-.processo > li::before { content:counter(p, decimal-leading-zero); color:var(--muted); font-family:var(--mono); font-size:var(--tx-xs); font-weight:400; line-height:32px; grid-row:span 3; }
-@media (max-width:600px) { .processo > li { grid-template-columns:56px 1fr; } }
-.processo h3 { font-size:var(--tx-l); font-weight:500; margin:0 0 8px; }
-.processo p { margin:0 0 8px; color:var(--meio); }
 /* perguntas */
 .faq details { border-bottom:1px solid var(--line); }
 .faq summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:500; display:flex; justify-content:space-between; gap:16px; min-height:44px; }
@@ -101,20 +94,12 @@ h3 { font-size:var(--t3); line-height:1.4; letter-spacing:0; }
 /* link dentro de uma frase: sem padding (a regra de toque de 44px isenta links em texto corrido, WCAG 2.5.8) */
 p > .link, li > .link { display:inline; padding-block:0; }
 
-/* ✓ de caneta no fim de cada passo: desenha-se quando entra no ecrã */
-.processo h3 { display:flex; align-items:center; gap:12px; }
-.processo h3::after { content:''; width:24px; height:24px; flex:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.8c1.6 1.5 3.2 3.4 4.6 5.4 3.1-5.6 7.3-10.2 12.4-13.6'/%3E%3C/svg%3E") center/contain no-repeat; }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .processo h3::after { animation:visto linear both; animation-timeline:view(); animation-range:entry 60% cover 40%; }
-} }
-@keyframes visto { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
-
 /* primeira secção depois do cabeçalho */
 main > header + :not(.contacto) { padding-top:clamp(48px,6vw,96px); }
 
 /* Squircle suave (curvatura contínua, como os cantos da Apple; 1 = círculo, 2 = squircle puro, que fica quadrado) em tudo o que é retângulo redondo. Os círculos e o arco ficam circulares: são o "o" do logótipo.
    Browsers sem corner-shape mostram a cápsula normal */
-.placa, .menu .fundo, .gaveta, .falar, .cta, .ops span, .campos input, .painel-t, .mesa, .aviso, .itens li, .cartoes article, .casos article, .um-so dl > div, .fp, .ecra, .rotulo, blockquote, .telemovel, .chat li { corner-shape:superellipse(1.5); }
+.placa, .menu .fundo, .gaveta, .falar, .cta, .ops span, .campos input, .painel-t, .mesa, .prova, .mostra, .quadro, .feito, .demo, .demo::after, .aviso, .itens li, .cartoes article, .casos article, .um-so dl > div, .fp, .ecra, .rotulo, blockquote, .telemovel, .chat li { corner-shape:superellipse(1.5); }
 /* Firefox e Safari ainda não têm corner-shape: a mesma curva desenhada em SVG e esticada em 9 partes */
 @supports not (corner-shape:superellipse(1.5)) {
   :root { --sq-tinta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57' height='57' viewBox='0 0 57 57'%3E%3Cpath fill='%2314110F' d='M57.0 29.0L56.8 35.6L56.3 39.8L55.5 43.2L54.3 46.2L52.8 48.7L50.9 50.9L48.7 52.8L46.2 54.3L43.2 55.5L39.8 56.3L35.6 56.8L29.0 57.0L28.0 57.0L21.4 56.8L17.2 56.3L13.8 55.5L10.8 54.3L8.3 52.8L6.1 50.9L4.2 48.7L2.7 46.2L1.5 43.2L0.7 39.8L0.2 35.6L0.0 29.0L0.0 28.0L0.2 21.4L0.7 17.2L1.5 13.8L2.7 10.8L4.2 8.3L6.1 6.1L8.3 4.2L10.8 2.7L13.8 1.5L17.2 0.7L21.4 0.2L28.0 0.0L29.0 0.0L35.6 0.2L39.8 0.7L43.2 1.5L46.2 2.7L48.7 4.2L50.9 6.1L52.8 8.3L54.3 10.8L55.5 13.8L56.3 17.2L56.8 21.4L57.0 28.0Z'/%3E%3C/svg%3E"); --sq-papel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57' height='57' viewBox='0 0 57 57'%3E%3Cpath fill='%23F4F1EA' d='M57.0 29.0L56.8 35.6L56.3 39.8L55.5 43.2L54.3 46.2L52.8 48.7L50.9 50.9L48.7 52.8L46.2 54.3L43.2 55.5L39.8 56.3L35.6 56.8L29.0 57.0L28.0 57.0L21.4 56.8L17.2 56.3L13.8 55.5L10.8 54.3L8.3 52.8L6.1 50.9L4.2 48.7L2.7 46.2L1.5 43.2L0.7 39.8L0.2 35.6L0.0 29.0L0.0 28.0L0.2 21.4L0.7 17.2L1.5 13.8L2.7 10.8L4.2 8.3L6.1 6.1L8.3 4.2L10.8 2.7L13.8 1.5L17.2 0.7L21.4 0.2L28.0 0.0L29.0 0.0L35.6 0.2L39.8 0.7L43.2 1.5L46.2 2.7L48.7 4.2L50.9 6.1L52.8 8.3L54.3 10.8L55.5 13.8L56.3 17.2L56.8 21.4L57.0 28.0Z'/%3E%3C/svg%3E"); --sq-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57' height='57' viewBox='0 0 57 57'%3E%3Cpath fill='%23FF5A1F' d='M57.0 29.0L56.8 35.6L56.3 39.8L55.5 43.2L54.3 46.2L52.8 48.7L50.9 50.9L48.7 52.8L46.2 54.3L43.2 55.5L39.8 56.3L35.6 56.8L29.0 57.0L28.0 57.0L21.4 56.8L17.2 56.3L13.8 55.5L10.8 54.3L8.3 52.8L6.1 50.9L4.2 48.7L2.7 46.2L1.5 43.2L0.7 39.8L0.2 35.6L0.0 29.0L0.0 28.0L0.2 21.4L0.7 17.2L1.5 13.8L2.7 10.8L4.2 8.3L6.1 6.1L8.3 4.2L10.8 2.7L13.8 1.5L17.2 0.7L21.4 0.2L28.0 0.0L29.0 0.0L35.6 0.2L39.8 0.7L43.2 1.5L46.2 2.7L48.7 4.2L50.9 6.1L52.8 8.3L54.3 10.8L55.5 13.8L56.3 17.2L56.8 21.4L57.0 28.0Z'/%3E%3C/svg%3E"); }

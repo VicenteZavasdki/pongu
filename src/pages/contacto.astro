@@ -9,6 +9,7 @@ import { email, falhas, zonas, mensagem, whatsappTexto } from '../data/contacto'
   <form slot="cab" class="pede" id="contacto" method="post" action="/api/contacto">
     <p id="erro" class="aviso">Não foi possível enviar o pedido. Confirme as respostas e tente de novo, ou escreva para <a href={`mailto:${email}`}>{email}</a>.</p>
 
+    <div class="ja" id="ja" role="group" aria-label="O que já respondeu" hidden></div>
     <fieldset class="passo ativo">
       <legend tabindex="-1">O que o incomoda mais?</legend>
       <div class="ops">{falhas.map(([v, t]) => <label><input type="radio" name="areas" value={v} required /><span>{t}</span></label>)}</div>
@@ -65,6 +66,10 @@ import { email, falhas, zonas, mensagem, whatsappTexto } from '../data/contacto'
   .ops input:checked + span { background:var(--k); color:var(--c); }
   .ops input:focus-visible + span { outline:3px solid var(--acento); outline-offset:3px; }
   @media (hover:hover) and (pointer:fine) { .ops input:not(:checked):hover + span { box-shadow:inset 0 0 0 2px var(--k); } }
+  /* o que já respondeu fica à vista, e toca-se para mudar */
+  .ja { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; } .ja[hidden] { display:none; }
+  .ja :global(button) { min-height:44px; padding:0 16px; border:0; border-radius:16px; background:none; box-shadow:inset 0 0 0 1.5px var(--k); color:var(--k); font:inherit; font-size:var(--tx-s); font-weight:500; cursor:pointer; }
+  .ja :global(button:focus-visible) { outline:3px solid var(--k); outline-offset:3px; }
   .campos { display:grid; grid-template-columns:1fr 1fr; gap:16px 12px; max-width:640px; margin-bottom:20px; } .todo { grid-column:1 / -1; }
   .campos label { font-size:var(--tx-s); font-weight:500; }
   .campos input { display:block; width:100%; height:56px; margin-top:6px; padding:0 18px; border:0; border-radius:20px; background:var(--papel); color:var(--preto); font:inherit; font-size:var(--tx-l); font-weight:400; }

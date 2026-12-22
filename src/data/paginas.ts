@@ -10,6 +10,6 @@ export const paginas: Pagina[] = [
   { letra: 'n', href: '/sobre/', nome: 'Nós', frase: 'A Pongu nasceu em 2026, em Amarante. Fala sempre com quem faz o trabalho.', sub: [['/sobre/', 'Quem está por trás']] },
   { letra: 'g', href: '/perfil-google/', nome: 'Google e menu', frase: 'O que o cliente vê antes de entrar: horário, fotografias, pratos e preços.',
     sub: [['/perfil-google/', 'Perfil no Google'], ['/menu-digital/', 'Menu digital e código QR']] },
-  { letra: 'u', href: '/contacto/', nome: 'Uma conversa', frase: 'A primeira é gratuita. Se fizer sentido avançar, recebe um orçamento por escrito.',
+  { letra: 'u', href: '/contacto/', nome: 'Uma conversa', frase: 'A primeira é gratuita. Se fizer sentido avançar, recebe uma proposta com o orçamento por escrito.',
     sub: [['/contacto/', 'Formulário'], [mensagem, `WhatsApp ${whatsappTexto}`], [`mailto:${email}`, email]] },
 ];

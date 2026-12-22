@@ -6,7 +6,7 @@ import Rodape from '../components/Rodape.astro';
 import Entrada from '../components/Entrada.astro';
 import familjen from '../assets/fonts/familjen.woff2?url';
 import '../styles/global.css';
-const { title, migalha = title.replace(/ — Pongu$/, ''), description, noindex = false, inicio = false } = Astro.props;
+const { title, migalha = title.replace(/ — Pongu$/, ''), description, noindex = false, inicio = false, pai } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/pongu-og.png?v=5', Astro.site).href;
 const org = new URL('#organizacao', Astro.site).href;
@@ -32,7 +32,8 @@ const ld = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Início', item: Astro.site.href },
-        { '@type': 'ListItem', position: 2, name: migalha, item: canonical.href },
+        ...(pai ? [{ '@type': 'ListItem', position: 2, name: pai.nome, item: new URL(pai.href, Astro.site).href }] : []),
+        { '@type': 'ListItem', position: pai ? 3 : 2, name: migalha, item: canonical.href },
       ],
     }] : []),
   ],

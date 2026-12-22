@@ -26,7 +26,7 @@ export const areas = [
 ] as const;
 // As mesmas áreas, ditas como o dono as sente: é a primeira pergunta do formulário.
 export const falhas = [
-  ['presenca', 'O Google e o site'],
+  ['presenca', 'O Google, o site ou o menu'],
   ['comunicacao', 'Mensagens sem resposta'],
   ['reservas', 'Reservas que se perdem'],
   ['organizacao', 'Anda tudo em papéis'],
