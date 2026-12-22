@@ -23,7 +23,6 @@ export const passosDetalhe = [
   ['Execução', 'Fazemos o trabalho combinado, consigo, sem acrescentar complexidade ao seu dia a dia. Se algo mudar, avisamos antes de avançar.', 'Recebe: o que está na proposta.'],
   ['Avaliação e acompanhamento', 'Comparamos a situação inicial com os indicadores acordados. Não apresentamos resultados como garantidos: mostramos o que mudou e o que não mudou.', 'Pode terminar aqui ou continuar com acompanhamento.'],
 ];
-export const proposta = ['Trabalho incluído', 'Entregáveis', 'Preço', 'Prazo', 'Responsabilidades', 'Exclusões', 'Critérios de avaliação'];
 export const restauracao = [
   ['Presença no Google', 'Um cliente procura o restaurante no Google, encontra um horário desatualizado e decide não ir.'],
   ['Menus e informação digital', 'O menu online ainda tem os preços do ano passado, e a conversa à mesa começa por um mal-entendido.'],

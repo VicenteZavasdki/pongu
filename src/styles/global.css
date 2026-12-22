@@ -76,13 +76,6 @@ h3 { font-size:var(--t3); line-height:1.4; letter-spacing:0; }
 .link:hover { text-decoration-color:var(--k); }
 /* rótulo pequeno */
 .etiqueta { display:inline-block; font-family:var(--mono); font-size:var(--tx-xs); font-weight:400; color:var(--meio); margin:0 0 12px; }
-/* processo numerado */
-.processo { list-style:none; margin:0; padding:0; counter-reset:p; }
-.processo > li { counter-increment:p; display:grid; grid-template-columns:80px 1fr; gap:0 16px; padding:24px 0; border-top:1px solid var(--line); }
-.processo > li::before { content:counter(p, decimal-leading-zero); color:var(--muted); font-family:var(--mono); font-size:var(--tx-xs); font-weight:400; line-height:32px; grid-row:span 3; }
-@media (max-width:600px) { .processo > li { grid-template-columns:56px 1fr; } }
-.processo h3 { font-size:var(--tx-l); font-weight:500; margin:0 0 8px; }
-.processo p { margin:0 0 8px; color:var(--meio); }
 /* perguntas */
 .faq details { border-bottom:1px solid var(--line); }
 .faq summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:500; display:flex; justify-content:space-between; gap:16px; min-height:44px; }
@@ -100,14 +93,6 @@ h3 { font-size:var(--t3); line-height:1.4; letter-spacing:0; }
 
 /* link dentro de uma frase: sem padding (a regra de toque de 44px isenta links em texto corrido, WCAG 2.5.8) */
 p > .link, li > .link { display:inline; padding-block:0; }
-
-/* ✓ de caneta no fim de cada passo: desenha-se quando entra no ecrã */
-.processo h3 { display:flex; align-items:center; gap:12px; }
-.processo h3::after { content:''; width:24px; height:24px; flex:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.8c1.6 1.5 3.2 3.4 4.6 5.4 3.1-5.6 7.3-10.2 12.4-13.6'/%3E%3C/svg%3E") center/contain no-repeat; }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .processo h3::after { animation:visto linear both; animation-timeline:view(); animation-range:entry 60% cover 40%; }
-} }
-@keyframes visto { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
 
 /* primeira secção depois do cabeçalho */
 main > header + :not(.contacto) { padding-top:clamp(48px,6vw,96px); }
