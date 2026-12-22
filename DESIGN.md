@@ -32,6 +32,8 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Cada página fecha com a sua própria frase (`<Fim titulo>`) e abre no seu tom (`<Interior tom>`: laranja, preto ou papel). Nunca a mesma frase de fecho em duas páginas.**
 - **A barra é a palavra `pongu`, pequena e fechada. Ao abrir, cada letra desce para uma linha e é uma página cujo nome começa por ela: Projetos, O que fazemos, Nós, Google e menu, Uma conversa. Nomes e subpáginas em `src/data/paginas.ts`; no rodapé cada nome fica por cima da sua letra.**
   Porquê: escolha do Vicente. Rejeitou a versão com as letras e os nomes em linha na horizontal ("ficou horrível").
+- **Ilustração: serigrafia plana em três tintas (papel, tinta, laranja), sem texto, com fundo igual ao papel e assente numa linha da página. Mostra a situação do topo (cliente à porta fechada, telemóvel na mão). Nunca com ar de fotografia de um cliente real, nem monumentos de Amarante gerados.**
+  Porquê: o Vicente estranhou tanto espaço vazio; quem chega por partilha ou por um link tem de perceber para quem é sem ler tudo. A imagem de partilha (`pongu-og.png`) usa a mesma cena.
 - **Rodapé: a palavra `pongu` de ponta a ponta, debaixo de uma curva. Nunca voltar às quatro colunas de links: o Vicente chamou-lhes "genérico e padrão".**
 - **Sem etiqueta por cima do título da página inicial ("Restaurantes e pequenos negócios · Amarante"): o Vicente mandou tirar.**
 - **Medidas (letra, espaço, raios, sombras, logótipo): seguir `design/medidas.md`, sempre pelos tokens de `:root`.**
