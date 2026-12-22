@@ -1,0 +1,22 @@
+---
+// Layout do CRM interno: sem cabeçalho nem rodapé do site, noindex. Os dados chegam por /api/crm/ depois do Access.
+import '../styles/crm.css';
+import monaSans from '../assets/fonts/mona-sans-vf.woff2?url';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" href={monaSans} as="font" type="font/woff2" crossorigin />
+  <title>{title}</title>
+  <meta name="description" content="Área interna da Pongu." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F4F1EA" />
+  <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml" />
+</head>
+<body>
+  <slot />
+</body>
+</html>

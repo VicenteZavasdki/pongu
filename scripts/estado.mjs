@@ -1,8 +1,8 @@
 // Resumo curto para começar uma sessão sem gastar tokens: ramo, commits, pendentes.
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-execSync('git fetch -q', { stdio: 'ignore' });
 const sh = (c) => { try { return execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
+sh('git fetch -q'); // sem rede o resumo sai na mesma
 const out = [];
 out.push(`Ramo: ${sh('git branch --show-current')}  (${sh('git rev-list --count origin/main..HEAD')} commits à frente do main remoto)`);
 const st = sh('git status -s'); out.push(`Por commitar: ${st ? st.split('\n').length + ' ficheiros' : 'nada'}`);
