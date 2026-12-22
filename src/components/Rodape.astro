@@ -6,11 +6,11 @@ import Arte from './Arte.astro';
 import vila from '../assets/cenas/noite.webp';
 import muro from '../assets/cenas/muro.webp';
 import { paginas } from '../data/paginas';
-// o SVG não escolhe tamanhos nem espera pelo scroll: leva uma cópia pequena
+// o SVG não escolhe tamanhos nem espera pelo scroll: leva uma cópia pequena, e o script só a pede perto do rodapé (senão disputa a rede com a cena do topo)
 const pedra = await getImage({ src: muro, width: 800, format: 'webp', quality: 60 });
 const palavra = readFileSync('public/brand/pongu-logo-escuro.svg', 'utf8').replace(/ role="img" aria-label="Pongu"/, ' aria-hidden="true"').replace(/viewBox="[^"]+"/, 'viewBox="168.4 46.8 341.6 85.2"') // sem a margem do ficheiro, para alinhar com o texto
   // as letras são da mesma pedra das casas
-  .replace(/#F4F1EA/g, 'url(#pedra)').replace(/(<svg[^>]*>)/, `$1<defs><pattern id="pedra" patternUnits="userSpaceOnUse" x="168.4" y="46.8" width="170.8" height="113.9"><image href="${pedra.src}" width="170.8" height="113.9" preserveAspectRatio="none"/></pattern></defs>`);
+  .replace(/#F4F1EA/g, 'url(#pedra)').replace(/(<svg[^>]*>)/, `$1<defs><pattern id="pedra" patternUnits="userSpaceOnUse" x="168.4" y="46.8" width="170.8" height="113.9"><rect width="170.8" height="113.9" fill="#F4F1EA"/><image data-href="${pedra.src}" width="170.8" height="113.9" preserveAspectRatio="none"/></pattern></defs>`);
 ---
 <footer class="foot">
   <Arte class="vila" src={vila} sizes="(max-width: 760px) 220vw, 100vw" alt="Ilustração: a mesma vila do início da página. Agora a tasca está aberta, há gente à mesa e o cliente entra." />
@@ -40,6 +40,8 @@ const palavra = readFileSync('public/brand/pongu-logo-escuro.svg', 'utf8').repla
 <script>
   // o ponto do "o" olha para o rato. 5 unidades do desenho: nunca toca no anel
   const pe = document.querySelector<HTMLElement>('.foot'), ponto = pe?.querySelector('.palavra circle:last-of-type');
+  const pedra = pe?.querySelector('image');
+  if (pe && pedra) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { pedra.setAttribute('href', pedra.getAttribute('data-href')!); o.disconnect(); } }, { rootMargin: '1200px' }).observe(pe);
   if (pe && ponto && matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches) {
     pe.addEventListener('pointermove', (e) => {
       const r = ponto.getBoundingClientRect(), x = e.clientX - r.x - r.width / 2, y = e.clientY - r.y - r.height / 2, d = Math.max(Math.hypot(x, y), r.width);
