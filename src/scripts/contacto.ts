@@ -16,6 +16,17 @@ if (f) {
     $('.anda').hidden = false;
     volta.hidden = i === 0;
     segue.hidden = i === passos.length - 1 || !passos[i].querySelector('input:checked');
+    // quem chega com o problema já escolhido precisa de ver o que ficou respondido
+    const ja = $('#ja');
+    ja.replaceChildren(...passos.slice(0, i).flatMap((p, k) => {
+      const t = p.querySelector('input:checked')?.nextElementSibling?.textContent;
+      if (!t) return [];
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', `${t}: mudar a resposta`);
+      b.addEventListener('click', () => mostra(k));
+      return [b];
+    }));
+    ja.hidden = !ja.childElementCount;
     $('#onde').textContent = `${i + 1} de ${passos.length}`;
     if (foca) passos[i].querySelector('legend')!.focus();
   };
