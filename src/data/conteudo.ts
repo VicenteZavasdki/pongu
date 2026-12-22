@@ -1,5 +1,5 @@
 // frase da marca provisória (10 dez)
-export const frase = 'Para donos de restaurantes e pequenos negócios da zona de Amarante que não têm tempo para o digital, somos a consultoria local que vê o negócio de fora e trata do Google, do menu e das mensagens. Ao contrário de uma agência à distância, vamos ao negócio e conhecemos a restauração por dentro.';
+export const frase = 'Para donos de restaurantes e pequenos negócios de Amarante, Porto e Vila Real que não têm tempo para o digital, somos a consultoria local que vê o negócio de fora e trata do Google, do menu e das mensagens. Ao contrário de uma agência à distância, vamos ao negócio e vemos como funciona.';
 export const perguntas = [
   'Quem procura o seu negócio consegue encontrá-lo?',
   'A informação que apresenta corresponde à realidade?',
@@ -15,15 +15,14 @@ export const areas = [
   { id: 'reservas', t: 'Captação e oportunidades', c: ['Catering e eventos', 'Encomendas e reservas', 'Campanhas sazonais', 'Páginas específicas para serviços', 'Identificação da origem dos pedidos'], r: 'Aproveitar oportunidades comerciais que podem estar a passar despercebidas.' },
   { id: 'organizacao', t: 'Organização e melhoria', c: ['Processos internos', 'Registos e controlo de informação', 'Organização de tarefas', 'Identificação de desperdícios', 'Ferramentas digitais simples'], r: 'Melhorar a organização e dar mais visibilidade ao funcionamento do negócio.' },
 ];
-export const passosDetalhe = [
-  ['Observação inicial', 'Antes de falarmos, olhamos para o negócio como um cliente o vê: Google, site, redes, avaliações, menus.', 'Recebe: uma lista curta do que observámos.'],
-  ['Conversa com o responsável', 'Conta-nos como corre o dia a dia e o que gostaria que fosse diferente. Não precisa de saber onde está o problema.', 'Sem custo e sem compromisso.'],
-  ['Identificação e priorização', 'Juntamos o que vimos ao que ouvimos e escolhemos o que vale a pena tratar primeiro, e porquê.', 'Recebe: as prioridades, explicadas.'],
-  ['Proposta de intervenção', 'Uma proposta escrita, que pode aceitar, ajustar ou recusar. A execução só começa depois da sua aprovação.', 'Recebe: trabalho incluído, entregáveis, preço, prazo, responsabilidades de cada parte, exclusões e critérios de avaliação.'],
-  ['Execução', 'Fazemos o trabalho combinado, consigo, sem acrescentar complexidade ao seu dia a dia. Se algo mudar, avisamos antes de avançar.', 'Recebe: o que está na proposta.'],
-  ['Avaliação e acompanhamento', 'Comparamos a situação inicial com os indicadores acordados. Não apresentamos resultados como garantidos: mostramos o que mudou e o que não mudou.', 'Pode terminar aqui ou continuar com acompanhamento.'],
+// Contado do lado do dono: o que lhe acontece, e não o que nós fazemos por dentro.
+export const passos: [string, string][] = [
+  ['Conversamos.', 'Antes, olhamos para o Google, o site e o menu como um cliente os vê. A conversa é gratuita, sem compromisso, e pode ser no seu restaurante.'],
+  ['Recebe uma proposta escrita.', 'Junta o que vimos com o que nos contou: os problemas, por onde começar e quanto custa. Se não fizer sentido, dizemo-lo.'],
+  ['Decide.', 'Pode aceitar, ajustar ou recusar. O trabalho só começa depois da sua aprovação.'],
+  ['Fazemos o combinado.', 'Vê o trabalho e valida-o connosco antes de o darmos por concluído.'],
+  ['Vemos se funcionou.', 'Não garantimos resultados. Dizemos com honestidade o que mudou e o que ainda pode ser feito.'],
 ];
-export const proposta = ['Trabalho incluído', 'Entregáveis', 'Preço', 'Prazo', 'Responsabilidades', 'Exclusões', 'Critérios de avaliação'];
 export const restauracao = [
   ['Presença no Google', 'Um cliente procura o restaurante no Google, encontra um horário desatualizado e decide não ir.'],
   ['Menus e informação digital', 'O menu online ainda tem os preços do ano passado, e a conversa à mesa começa por um mal-entendido.'],
@@ -34,7 +33,7 @@ export const restauracao = [
   ['Organização', 'No fim do mês o dinheiro não bate certo, e ninguém sabe quanto foi desperdício ou consumo da casa.'],
 ];
 export const faq = [
-  ['Quanto custa?', 'Depende do que o negócio precisa. A primeira conversa é gratuita, muitas vezes à volta de um café. Depois de percebermos o que faz falta, recebe um orçamento por escrito, antes de qualquer compromisso.'],
+  ['Quanto custa?', 'Depende do que o negócio precisa. A primeira conversa é gratuita e pode ser à volta de um café. Depois de percebermos o que faz falta, recebe uma proposta com o orçamento por escrito, antes de qualquer compromisso.'],
   ['O que acontece depois da primeira conversa?', 'Se fizer sentido, preparamos uma proposta. Se não fizer, dizemos-lho. Não fica obrigado a nada.'],
   ['Como são definidos os resultados?', 'Na proposta, antes de começar: o que vamos medir e qual é o ponto de partida.'],
   ['E se uma solução não funcionar?', 'Mostramos o que os números dizem, explicamos porquê e propomos o que fazer. Não escondemos o que correu mal.'],

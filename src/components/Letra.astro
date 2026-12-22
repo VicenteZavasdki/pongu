@@ -1,0 +1,9 @@
+---
+// Uma letra do logótipo, cortada do próprio ficheiro da marca. Os subcaminhos distinguem-se pela posição horizontal.
+import { readFileSync } from 'node:fs';
+const { l } = Astro.props as { l: 'p' | 'o' | 'n' | 'g' | 'u' };
+const caixa = { p: [168.4, 62.7], o: [237.9, 62.8], n: [310.4, 57.6], g: [377.4, 62.7], u: [449, 61] }[l];
+const d = readFileSync('public/brand/pongu-logo-escuro.svg', 'utf8').match(/ d="([^"]+)"/)![1];
+const forma = d.match(/M[^M]+/g)!.filter((s) => { const x = parseFloat(s.slice(1)); return x >= caixa[0] - 1 && x < caixa[0] + caixa[1]; }).join('');
+---
+<svg class={`le le-${l}`} viewBox={`${caixa[0]} 46.8 ${caixa[1]} 85.2`} fill="currentColor" aria-hidden="true">{l === 'o' ? <Fragment><circle cx="269.28" cy="78.24" r="23.8" fill="none" stroke="currentColor" stroke-width="15" /><circle class="pt" cx="269.28" cy="78.24" r="9" /></Fragment> : <path d={forma} />}</svg>

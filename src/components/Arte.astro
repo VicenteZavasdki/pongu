@@ -1,0 +1,6 @@
+---
+// Uma ilustração em vários tamanhos: o telemóvel não recebe a do computador. AVIF, com WebP para browsers antigos.
+import { Picture } from 'astro:assets';
+const { src, sizes, larga = src.width, ...resto } = Astro.props;
+---
+<Picture src={src} formats={['avif', 'webp']} fallbackFormat="webp" widths={[600, 1100, larga]} sizes={sizes} quality={55} alt="" loading="lazy" decoding="async" {...resto} />

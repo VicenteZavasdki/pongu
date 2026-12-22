@@ -1,48 +1,41 @@
 ---
+import cena from '../assets/cenas/restaurantes.webp';
+import maquete from '../assets/cenas/projetos.webp';
 import Interior from '../layouts/Interior.astro';
+import Arte from '../components/Arte.astro';
+import Falhas from '../components/Falhas.astro';
 import Fim from '../components/Fim.astro';
 
-const situacoes: [string, string, string, string][] = [
-  ['Horários desatualizados no Google', 'O Google mostra um horário antigo, um feriado sem ajuste ou um dia de folga que já mudou.', 'Um cliente pode deslocar-se e encontrar a porta fechada, ou desistir de vir quando estava aberto.', 'Rever o perfil no Google e combinar quem atualiza os horários e quando.'],
-  ['Menu digital diferente do atual', 'O menu no site ou no QR code tem pratos e preços que já não se praticam.', 'Gera pedidos que não podem ser servidos e conversas desconfortáveis sobre preços à mesa.', 'Ter um único menu de referência e uma forma simples de o atualizar em todos os sítios.'],
-  ['Pedidos de catering sem processo consistente', 'Os pedidos chegam por telefone, mensagem ou e-mail e cada um é tratado de maneira diferente.', 'Faltam dados, as respostas demoram e é fácil esquecer um pormenor ou um pedido.', 'Um formulário ou lista de perguntas fixa e um sítio único onde os pedidos ficam registados.'],
-  ['A equipa responde sempre às mesmas perguntas', 'Estacionamento, reservas, opções sem glúten, animais: as mesmas dúvidas repetem-se por telefone e mensagem.', 'Ocupa tempo da equipa em horas de serviço e as respostas nem sempre são iguais.', 'Reunir as respostas num só lugar, visível no site e no Google, e partilhá-las com a equipa.'],
-  ['O responsável não sabe de onde chegam os pedidos', 'Há reservas e encomendas, mas ninguém sabe se vieram do Google, das redes sociais ou de passagem.', 'Sem esta informação, é difícil decidir onde vale a pena investir tempo ou dinheiro.', 'Uma forma simples de registar a origem dos pedidos, sem complicar o trabalho da equipa.'],
-  ['Informação importante espalhada por vários canais', 'Contactos, encomendas e avisos estão divididos entre WhatsApp, cadernos, e-mail e a memória de alguém.', 'Quando essa pessoa falta, a informação perde-se ou fica difícil de encontrar.', 'Escolher onde cada tipo de informação deve ficar e combinar isso com a equipa.'],
+// A falha como o dono a diz, o conserto numa frase e onde se vê. Quem já a vive não precisa que lhe expliquem o problema.
+const falhas: [string, string, string?, string?][] = [
+  ['O Google mostra o horário antigo.', 'Revemos o perfil e combinamos quem muda os horários, e quando.', '/perfil-google/', 'Perfil no Google'],
+  ['O menu online tem preços que já mudaram.', 'Fica um só menu de referência, simples de atualizar em todos os sítios.', '/menu-digital/', 'Menu digital'],
+  ['O catering chega por telefone, mensagem e email.', 'As mesmas perguntas para todos os pedidos e um só sítio onde ficam registados.', '/projetos/organizacao-pedidos/', 'Exemplo de pedidos'],
+  ['A equipa responde sempre às mesmas perguntas.', 'Juntamos as respostas num só lugar, à vista no site e no Google.', '/projetos/processo-atendimento/', 'Exemplo de atendimento'],
+  ['Não sabe de onde vêm os clientes.', 'Uma forma simples de registar a origem dos pedidos, sem complicar o serviço.'],
+  ['Está tudo na cabeça de uma pessoa.', 'Combinamos com a equipa onde fica cada informação, para nada se perder quando alguém falta.'],
 ];
 ---
-{/* frase da marca provisória (10 dez) */}
-<Interior title="Restauração" seo="Consultoria para restaurantes, cafés e bares" description="Menu digital, perfil no Google, avaliações e pedidos para restaurantes, cafés e bares em Amarante. Primeira conversa gratuita, no seu restaurante." oferta="A primeira conversa é gratuita e pode ser no seu restaurante. Vemos o Google, o menu e a forma como chegam os pedidos, e deixamos um orçamento por escrito, feito à medida." intro="Ao contrário de uma agência à distância, vamos ao negócio e conhecemos a restauração por dentro. Cada restaurante tem necessidades diferentes e nem todos têm estes problemas: um bar cheio à noite não é um restaurante cheio ao almoço. São situações que costumamos encontrar.">
-  <section class="wrap split">
-    <h2>Situações que reconhece</h2>
-    <div class="casos">
-      {situacoes.map(([t, a, p, m]) => (
-        <article>
-          <h3>{t}</h3>
-          <dl>
-            <dt class="etiqueta">O que acontece</dt><dd>{a}</dd>
-            <dt class="etiqueta">Porque pode ser um problema</dt><dd>{p}</dd>
-            <dt class="etiqueta">Que melhoria pode fazer sentido</dt><dd>{m}</dd>
-          </dl>
-        </article>
-      ))}
+<Interior cena={cena} title="Restauração" seo="Consultoria para restaurantes, cafés e bares" description="Menu digital, perfil no Google e pedidos para restaurantes, cafés e bares em Amarante, Porto e Vila Real. Primeira conversa gratuita."
+  servico="Consultoria para restaurantes, cafés e bares" h1="Qual destas falhas é a sua?" intro="Vamos ao seu restaurante e vemos como funciona: o Google, o menu e a forma como chegam os pedidos." oferta="A primeira conversa é gratuita. Se fizer sentido, recebe uma proposta com o orçamento por escrito.">
+  <Falhas falhas={falhas} />
+  <section class="wrap" aria-labelledby="prova"><div class="prova preto">
+    <div class="diz">
+      <h2 id="prova">Veja primeiro numa tasca inventada.</h2>
+      <p>A Tasca do Exemplo não existe. Serve para ver o resultado antes de decidir.</p>
+      <a class="link" href="/projetos/menu-digital/">Abrir o menu da Tasca</a>
     </div>
-  </section>
-  <section class="wrap seguinte" aria-label="Em detalhe">
-    <p>Em detalhe: o <a class="link" href="/perfil-google/">Perfil da Empresa no Google</a> e o <a class="link" href="/menu-digital/">menu digital</a>.</p>
-  </section>
-  <Fim negocio="restauracao" proximo={{ href: '/projetos/menu-digital/', texto: 'Ver a Tasca do Exemplo' }} />
+    <Arte src={maquete} sizes="(max-width: 960px) 100vw, 50vw" />
+  </div></section>
+  <Fim titulo="Falamos quando a cozinha acalmar." negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
-  .seguinte { padding-top:32px; padding-bottom:32px; }
-  .seguinte p { margin:0; max-width:44em; }
-  /* Casos como fichas, duas a duas no computador. */
-  .casos { display:grid; gap:16px; }
-  .casos article { background:var(--folha); border-radius:16px; padding:24px; box-shadow:var(--sombra-cartao); }
-  @media (min-width:900px) { .casos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  .casos h3 { font-size:22px; font-weight:550; font-stretch:105%; margin:0 0 16px; line-height:1.3; }
-  .casos dl { margin:0; }
-  .casos dt { display:block; margin:0 0 4px; }
-  .casos dd { margin:0 0 16px; max-width:34em; line-height:1.5; }
-  .casos dd:last-child { margin-bottom:0; }
+  /* a prova antes do pedido, no mesmo painel do fecho */
+  .prova { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1fr); column-gap:clamp(24px,3vw,64px); border-radius:36px; overflow:hidden; }
+  .diz { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(24px,3.4vw,64px); padding-right:0; }
+  .prova h2 { font-size:clamp(38px,4.2vw,80px); line-height:1; letter-spacing:-.04em; max-width:7.5em; text-wrap:balance; }
+  .prova p { margin:24px 0 0; max-width:24em; color:var(--meio); }
+  .prova .link { margin-top:auto; padding-top:32px; }
+  .prova img { align-self:end; display:block; width:100%; height:auto; }
+  @media (max-width:960px) { .prova { grid-template-columns:minmax(0,1fr); } .diz { padding-right:clamp(24px,3.4vw,64px); padding-bottom:8px; } }
 </style>

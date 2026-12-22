@@ -1,7 +1,7 @@
 // Corre com: npm test. Fica fora de functions/ para o Pages não o tornar numa rota.
 import assert from 'node:assert/strict';
 import { validar, tratar, onRequest, classificar, compor, primeiroNome, textoConfirmacao } from '../functions/api/contacto.ts';
-import { lerLink, contador } from '../src/data/contacto.ts';
+import { lerLink } from '../src/data/contacto.ts';
 
 const base = { nome: 'Ana', negocio: 'restauracao', areas: ['presenca'], zona: 'amarante', prazo: 'ja', nomeNegocio: '', meio: 'email', contacto: 'ana@exemplo.pt', origem: '', mensagem: '', website: '', t: '5000', semJs: false };
 const campo = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); return 'campo' in r ? r.campo : 'ok'; };
@@ -18,7 +18,7 @@ assert.equal(campo({ meio: 'telefone', contacto: '12345678' }), 'contacto');
 assert.equal(campo({ mensagem: 'x'.repeat(2001) }), 'mensagem');
 for (const z of ['lisboa', '', undefined, 'toString']) assert.equal(campo({ zona: z }), 'zona');
 assert.equal(campo({ zona: 'vila-real' }), 'ok');
-for (const p of ['amanha', undefined, '__proto__']) assert.equal(campo({ prazo: p }), 'prazo');
+for (const p of ['amanha', 5, '__proto__']) assert.equal(campo({ prazo: p }), 'prazo');
 assert.equal(campo({ prazo: 'a-explorar' }), 'ok');
 assert.equal(campo({ nomeNegocio: 'x'.repeat(81) }), 'nomeNegocio');
 assert.equal(campo({ nomeNegocio: 123 }), 'nomeNegocio');
@@ -27,6 +27,14 @@ for (const o of ['tv', 5, 'constructor']) assert.equal(campo({ origem: o }), 'or
 for (const o of ['', undefined, null, 'redes', 'nao-dizer']) assert.equal(campo({ origem: o }), 'ok');
 const guardado = validar({ ...base, nomeNegocio: '  Tasca  ', origem: undefined });
 assert.ok(!('campo' in guardado) && guardado.nomeNegocio === 'Tasca' && guardado.origem === '');
+// O formulário de três perguntas não manda prazo nem tipo de negócio; sem JS também não manda o meio.
+const curto = { prazo: undefined, negocio: '', meio: undefined };
+assert.equal(campo(curto), 'ok');
+for (const [c, m] of [['ana@exemplo.pt', 'email'], ['912 345 678', 'telefone']]) {
+  const p = validar({ ...base, ...curto, contacto: c } as any); assert.ok(!('campo' in p) && p.meio === m);
+  const e = compor(p); assert.ok(!/undefined/.test(e.assunto + e.texto + e.html + textoConfirmacao(p)));
+}
+assert.equal(campo({ ...curto, contacto: 'ana arroba' }), 'contacto');
 console.log('✓ validar');
 
 // F9: classificação e assunto.
@@ -38,7 +46,14 @@ const combos: [string, string, string][] = [
 for (const [z, p, c] of combos) assert.equal(classificar(z, p), c, `${z}/${p}`);
 const ped = (m: Record<string, unknown>) => { const r = validar({ ...base, ...m }); assert.ok(!('campo' in r)); return r as Exclude<typeof r, { campo: string }>; };
 const { assunto } = compor(ped({ nome: 'Ana\r\nBcc: x@y.pt' }));
-assert.ok(assunto.startsWith('[Quente] Restauração · Amarante · Já · Ana'));
+assert.ok(assunto.startsWith('🔴 Ana'), assunto);
+// assunto começa pelo negócio quando existe, depois o que quer
+assert.ok(compor(ped({ nomeNegocio: 'Tasca do Zé', areas: ['presenca', 'reservas'] })).assunto.startsWith('🔴 Tasca do Zé · Google e website +1 · Quente · Amarante'));
+assert.ok(compor(ped({ zona: 'outro', prazo: 'a-explorar' })).assunto.startsWith('⚪'));
+assert.ok(!/[\r\n]/.test(compor(ped({ nomeNegocio: 'Tasca\r\nBcc: x@y.pt' })).assunto));
+// HTML escapa o que vem do visitante
+const h = compor(ped({ mensagem: '<script>x</script>', nomeNegocio: '<b>T</b>' })).html;
+assert.ok(!h.includes('<script>') && h.includes('&lt;script&gt;') && h.includes('&lt;b&gt;T'));
 assert.ok(!/[—–\r\n]/.test(assunto));
 const interno = compor(ped({ zona: 'outro', prazo: 'a-explorar', origem: 'redes', nomeNegocio: 'Tasca' })).texto;
 for (const s of ['Prioridade: Fora', 'Onde fica: Outro', 'Para quando: Só a explorar', 'Nome do negócio: Tasca', 'Como nos conheceu: Redes sociais']) assert.ok(interno.includes(s), s);
@@ -64,14 +79,6 @@ assert.deepEqual(lerLink('?negocio=comercio&negocio=outro'), { negocio: 'comerci
 assert.deepEqual(lerLink('?area=nao-sei'), { area: 'nao-sei' });
 console.log('✓ lerLink');
 
-// Contador.
-assert.deepEqual(contador('negocio', []), { x: 1, n: 7 });
-assert.deepEqual(contador('extra', []), { x: 7, n: 7 });
-assert.equal(contador('resumo', []), null);
-assert.deepEqual(contador('areas', ['negocio']), { x: 1, n: 6 });
-assert.deepEqual(contador('extra', ['negocio']), { x: 6, n: 6 });
-assert.equal(contador('negocio', ['negocio']), null);
-console.log('✓ contador');
 
 // Anti-spam e envio: captura o corpo de cada chamada à Resend.
 const chamadas: any[] = [];

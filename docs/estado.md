@@ -1,6 +1,14 @@
 # Estado do projeto Pongu
 
-Atualizado a 11 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
+Atualizado a 22 de dezembro de 2026 (só a secção do design novo; o resto é de 11 dez). Atualiza com `/fechar-sessao` antes de dar `/clear`.
+
+## Design novo "A lente" (ramo `design-lente`, por publicar)
+- Preview: https://design.pongu.pages.dev (`npx wrangler pages deploy dist --project-name pongu --branch design`). Regras em DESIGN.md. Sem push nem PR.
+- Feito: ilustrações nas páginas principais, menu em cinco tabuletas (P·O·N·G·U), lente na tasca, três painéis de perguntas (aprovados, não mexer), contacto em três perguntas, rodapé com a vila.
+- Imagens: usar sempre `src/components/Arte.astro` (AVIF e WebP em três tamanhos).
+- Verificado a 22 dez: `npm test`, build, 16 páginas a 390 e 1280 sem erros, scroll lateral nem falhas do axe; menu, lente e formulário no Firefox e no WebKit.
+- Falta: envio real do formulário; telemóvel verdadeiro; decidir as placas pretas por cima de títulos pretos ao subir a página no telemóvel.
+- Junção com o CRM ensaiada no ramo local `ensaio-design-crm`: conflitos resolvidos e testes a passar. O formulário novo não pede prazo nem tipo de negócio: sem as correções desse ramo, o pedido não entra na D1. Se `design-lente` ou `ops-leads` avançarem, repetir a junção.
 
 ## No ar
 - pongu.pt = `main` (funil, PR #70, publicado a 11 dez: formulário de 8 passos com zona/prazo/origem, email de confirmação, assunto classificado; /perfil-google/, /menu-digital/; 4 demonstrações da Tasca do Exemplo em série; ícones do navegador completos; Termos com TRIAVE). Antes: novo design (PR #68). Pages por upload direto: `npm run deploy`; preview `npm run deploy:preview` → https://proposta.pongu.pages.dev

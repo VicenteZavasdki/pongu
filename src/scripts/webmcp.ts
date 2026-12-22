@@ -1,6 +1,6 @@
 // WebMCP: expõe o pedido de contacto a agentes de IA no browser do visitante (https://webmachinelearning.github.io/webmcp/).
 // Envia para a mesma /api/contacto do formulário, por isso a validação e o anti-spam são os mesmos.
-import { negocios, areas } from '../data/contacto';
+import { negocios, areas, zonas } from '../data/contacto';
 
 const mc = (navigator as any).modelContext;
 mc?.registerTool({
@@ -12,11 +12,12 @@ mc?.registerTool({
       nome: { type: 'string', maxLength: 80 },
       negocio: { type: 'string', enum: negocios.map(([v]) => v) },
       areas: { type: 'array', items: { type: 'string', enum: areas.map(([v]) => v) }, minItems: 1, maxItems: 5, uniqueItems: true, description: "'nao-sei' só sozinho." },
+      zona: { type: 'string', enum: zonas.map(([v]) => v) },
       meio: { type: 'string', enum: ['email', 'telefone'] },
       contacto: { type: 'string', maxLength: 160, description: 'Email ou telefone, conforme o meio.' },
       mensagem: { type: 'string', maxLength: 2000 },
     },
-    required: ['nome', 'negocio', 'areas', 'meio', 'contacto'],
+    required: ['nome', 'areas', 'zona', 'meio', 'contacto'],
   },
   async execute(dados: Record<string, unknown>) {
     // A API finge sucesso abaixo de 3 s desde a abertura (anti-spam): espera em vez de perder o pedido.

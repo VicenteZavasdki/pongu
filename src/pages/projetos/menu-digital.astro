@@ -1,6 +1,7 @@
 ---
 import Interior from '../../layouts/Interior.astro';
 import Fim from '../../components/Fim.astro';
+import Mostra from '../../components/Mostra.astro';
 import Serie from '../../components/Serie.astro';
 const menu = [
   ['Entradas', [['Pão da casa com manteiga', 'Pão de forno a lenha', '2,50'], ['Azeitonas temperadas', 'Alho, orégãos e casca de laranja', '3,00'], ['Caldo verde', 'Couve, batata e rodela de chouriço', '3,50']]],
@@ -8,12 +9,14 @@ const menu = [
   ['Sobremesas', [['Arroz doce', 'Com canela', '3,50'], ['Fruta da época', '', '2,50']]],
   ['Bebidas', [['Água 50 cl', '', '1,50'], ['Vinho da casa (copo)', 'Tinto ou branco', '2,50'], ['Café', '', '0,90']]],
 ] as const;
+const notas: [string, string][] = [
+  ['Abre logo.', 'Não há PDF para descarregar nem para ampliar.'],
+  ['Um toque leva aos pratos.', 'As secções estão logo no topo.'],
+  ['Um só menu.', 'O preço muda num sítio, e é esse que o cliente lê.'],
+];
 ---
-<Interior title="Demonstração de menu digital" seo="Demonstração de menu digital num telemóvel" description="Exemplo de menu digital num telemóvel, com um restaurante fictício. Veja como um cliente o leria." intro="Exemplo de como um menu pode ser lido no telemóvel sem abrir um PDF.">
-  <section class="wrap">
-    <p class="aviso" role="note">Demonstração conceptual: restaurante fictício. Nomes, pratos e preços são inventados.</p>
-    <p class="serv">Quer isto no seu restaurante? <a class="link" href="/menu-digital/">Ver como fazemos o menu digital</a>.</p>
-    <div class="ecra">
+<Interior tom="papel" migalha="Menu" title="Demonstração de menu digital" seo="Demonstração de menu digital num telemóvel" description="Exemplo de menu digital num telemóvel, com um restaurante fictício. Veja como um cliente o leria." h1="O menu da Tasca, no telemóvel." intro="Experimente: é assim que o seu cliente o lê, à mesa ou antes de sair de casa." oferta="Demonstração: o restaurante, os pratos e os preços são inventados.">
+  <Mostra notas={notas} href="/menu-digital/" ver="Ver como fazemos o menu digital">
       <header class="topo">
         <p class="nome">Tasca do Exemplo</p>
         <p class="info">Rua Imaginária, 0 · Aberto das 12h às 15h e das 19h às 22h</p>
@@ -32,25 +35,19 @@ const menu = [
         </section>
       ))}
       <p class="rodape">Preços com IVA incluído. Informe a equipa sobre alergias.</p>
-    </div>
-  </section>
+  </Mostra>
   <Serie />
-  <Fim negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
+  <Fim titulo="E o seu menu, como se lê no telemóvel?" negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
-  .aviso { border:1px solid var(--line); padding:12px 16px; margin:0 0 32px; font-size:var(--t4); }
-  .serv { margin:-16px 0 32px; }
-  .ecra { max-width:420px; border:1px solid var(--line); padding:24px 20px; margin:0 0 32px; }
-  .nome { font-size:28px; font-weight:500; letter-spacing:-.02em; margin:0; }
-  .info { color:var(--meio); font-size:14px; margin:4px 0 16px; }
-  .secoes { display:flex; flex-wrap:wrap; gap:4px 16px; border-block:1px solid var(--line); padding:8px 0; margin-bottom:8px; }
+  .secoes { position:sticky; top:-24px; z-index:1; background:var(--papel); display:flex; flex-wrap:wrap; gap:4px 16px; border-block:1px solid var(--line); padding:8px 0; margin-bottom:8px; }
   .secoes a { padding-block:8px; display:inline-block; transition:transform 160ms var(--e); }
   .secoes a:active { transform:scale(.97); }
   @media (prefers-reduced-motion: reduce) { .secoes a:active { transform:none; } }
-  h2 { font-size:18px; font-weight:500; margin:24px 0 8px; }
+  h2 { font-size:var(--tx); font-weight:500; margin:24px 0 8px; }
   ul { list-style:none; margin:0; padding:0; }
   li { display:grid; grid-template-columns:1fr auto; gap:2px 16px; padding:12px 0; border-top:1px solid var(--line); }
   .p { font-variant-numeric:tabular-nums; }
-  .d { grid-column:1 / -1; color:var(--meio); font-size:14px; }
-  .rodape { color:var(--meio); font-size:14px; margin:24px 0 0; }
+  .d { grid-column:1 / -1; color:var(--meio); font-size:var(--tx-xs); }
+  @media (max-width:960px) { .secoes { position:static; } }
 </style>

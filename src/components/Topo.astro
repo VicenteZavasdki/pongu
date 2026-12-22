@@ -1,114 +1,24 @@
 ---
 import Botao from './Botao.astro';
+import Arte from './Arte.astro';
+import vila from '../assets/cenas/vila.webp';
 ---
-<header class="wrap topo">
-  <h1><span class="l1">O seu negócio visto de fora.</span> <span class="l2">Melhorado por dentro.</span></h1>
-  <div class="grelha">
-  <figure class="ficha" data-estado="antes" aria-label="Exemplo do que um cliente vê no Google, antes e depois da Pongu">
-    <div class="seg" role="group" aria-label="Ver a ficha" data-espera><button type="button" data-ir="antes" aria-pressed="true">Antes</button><button type="button" data-ir="depois" aria-pressed="false">Com a Pongu</button><i aria-hidden="true"></i></div>
-    <div class="pilha">
-    <div class="cartao antes">
-      <p class="nome">Tasca do Exemplo</p>
-      <p class="meta"><span class="nota">4,3</span> <span class="est" aria-hidden="true">●●●●○</span> 212 avaliações</p>
-      <p class="meta">Restaurante · Amarante</p>
-      <dl>
-        <div><dt>Horário</dt><dd>Domingo: aberto até às 22:00</dd><dd class="rev">fecha às 15:00 desde maio</dd></div>
-        <div><dt>Menu</dt><dd>pdf · atualizado em 2022</dd><dd class="rev">preços antigos</dd></div>
-        <div><dt>Fotos</dt><dd class="fotos" aria-hidden="true"><i></i><i></i><i></i></dd><dd class="rev">nenhuma dos pratos</dd></div>
-      </dl>
-    </div>
-    <div class="cartao depois" aria-hidden="true">
-      <p class="nome">Tasca do Exemplo</p>
-      <p class="meta"><span class="nota">4,3</span> <span class="est" aria-hidden="true">●●●●○</span> 212 avaliações</p>
-      <p class="meta">Restaurante · Amarante</p>
-      <dl>
-        <div><dt>Horário</dt><dd>Domingo: das 12:00 às 15:00</dd><dd class="ok">certo e confirmado</dd></div>
-        <div><dt>Menu</dt><dd>online · desta semana</dd><dd class="ok">com preços e pratos do dia</dd></div>
-        <div><dt>Fotos</dt><dd class="fotos"><span class="f p1"><small>Arroz de pato</small></span><span class="f p2"><small>Bacalhau à Brás</small></span><span class="f p3"><small>Pudim caseiro</small></span></dd><dd class="ok">fotos dos pratos</dd></div>
-      </dl>
-    </div>
-    </div>
-    <figcaption>Restaurante fictício. Deslize a ficha para ver a diferença, ou <a class="link" href="/projetos/">veja a Tasca do Exemplo completa</a>.</figcaption>
-  </figure>
-  {/* frase da marca provisória (10 dez) */}
-  <p class="sub">Para donos de restaurantes e pequenos negócios da zona de Amarante que não têm tempo para o digital, somos a consultoria local que vê o negócio de fora e trata do Google, do menu e das mensagens.</p>
-  <div class="corpo">
-    <p class="oferta">A primeira conversa é gratuita. Depois entregamos, por escrito, o que mudar e quanto custa. Em Amarante, Porto e Vila Real.</p>
-    <div class="accoes"><Botao href="/contacto/">Falar com a Pongu</Botao><a class="link" href="/como-trabalhamos/">Como trabalhamos</a></div>
+<header class="topo laranja">
+  <div class="wrap">
+    <h1><span>No Google, aberto.</span> <span>À porta, fechado.</span></h1>
+    <div class="diz"><p>A Pongu é uma consultoria de Amarante para restaurantes e pequenos negócios. Encontra estas falhas e corrige-as consigo.</p><Botao href="/contacto/">Falar com a Pongu</Botao></div>
   </div>
-  </div>
+  <Arte src={vila} sizes="(max-width: 960px) 310vw, 100vw" loading="eager" fetchpriority="high" alt="Ilustração: uma vila à beira da rua. Um cliente está parado à porta fechada de uma tasca, a olhar para o telemóvel." />
 </header>
 <style>
-  .topo { position:relative; isolation:isolate; padding-top:24px; padding-bottom:96px; }
-  /* capa: título enorme; no computador a ficha sobe e sobrepõe-se ao fim do título */
-  h1 { font-size:clamp(48px,10vw,160px); font-weight:680; font-stretch:112.5%; line-height:.95; letter-spacing:-.025em; }
-  .l1, .l2 { display:block; }
-  .l2 { color:var(--meio); }
-  .grelha { margin-top:24px; display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start; }
-  .sub { max-width:28em; }
-  @media (min-width:900px) {
-    .grelha { grid-template-columns:minmax(0,1fr) minmax(0,440px); grid-template-areas:"sub ficha" "corpo ficha"; gap:24px clamp(40px,6vw,96px); margin-top:-280px; }
-    .sub { grid-area:sub; padding-top:320px; }
-    .corpo { grid-area:corpo; }
-    .ficha { grid-area:ficha; transform:rotate(2deg); }
-  }
-  .corpo { max-width:560px; }
-  /* momento: a ficha do Google vista de fora, com notas de revisão */
-  .ficha { margin:0; max-width:min(440px,100%); min-width:0; position:relative; }
-  .grelha > * { min-width:0; }
-  .cartao dl div > * { min-width:0; }
-  .cartao { background:var(--folha); border:1px solid var(--line); border-radius:16px; padding:20px 24px; box-shadow:var(--sombra-cartao); }
-  .nome { margin:0; font-size:20px; font-weight:500; }
-  .meta { margin:4px 0 0; color:var(--meio); font-size:14px; font-variant-numeric:tabular-nums; }
-  .nota { color:var(--k); font-weight:500; }
-  .est { color:var(--meio); }
-  .cartao dl { margin:16px 0 0; display:grid; }
-  .cartao dl div { display:grid; grid-template-columns:64px 1fr; column-gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14px; }
-  .cartao dt { color:var(--meio); grid-row:1 / 3; }
-  .cartao dd { margin:0; }
-  .rev { margin-top:4px !important; color:var(--ot); font-weight:500; text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:4px; }
-  .fotos { display:flex; gap:4px; }
-  .fotos i { width:40px; height:28px; border-radius:4px; background:var(--veu-2); }
-  /* antes / com a Pongu: as duas fichas sobrepostas; o interruptor troca-as */
-  .ficha { position:relative; }
-  .pilha { display:grid; touch-action:pan-y; -webkit-user-select:none; user-select:none; }
-  .pilha > .cartao { grid-area:1/1; }
-  /* o "com a Pongu" cobre o "antes" a partir da direita; o dedo controla o corte 1:1 */
-  .depois { clip-path:inset(0 0 0 100% round 16px); transition:clip-path 320ms var(--e); }
-  .ficha[data-estado=depois] .depois { clip-path:inset(0 0 0 0 round 16px); }
-  .ficha[data-arrasto] .depois { transition:none; }
-  .ficha[data-arrasto] .depois :is(.ok, .fotos .f) { opacity:1; transform:none; transition:none; }
-  @media (prefers-reduced-motion: reduce) { .depois { transition:clip-path 1ms; } }
-  /* com a Pongu: as correções assentam em escada */
-  .depois .ok, .depois .fotos .f { opacity:0; transform:translateY(4px); transition:opacity 200ms var(--e), transform 200ms var(--e); }
-  .ficha[data-estado=depois] .depois :is(.ok, .fotos .f) { opacity:1; transform:none; }
-  .depois dl div:nth-child(2) .ok { transition-delay:40ms; }
-  .depois .fotos .f:nth-child(1) { transition-delay:80ms; } .depois .fotos .f:nth-child(2) { transition-delay:120ms; } .depois .fotos .f:nth-child(3) { transition-delay:160ms; }
-  .depois dl div:nth-child(3) .ok { transition-delay:200ms; }
-  @media (prefers-reduced-motion: reduce) { .depois .ok, .depois .fotos .f { transform:none; } }
-  .ok { margin-top:4px !important; color:var(--verde); font-weight:500; }
-  .ok::before { content:'✓ '; }
-  .fotos .f { position:relative; flex:1 1 0; min-width:0; max-width:76px; height:56px; border-radius:8px; display:flex; align-items:flex-end; padding:4px 8px; box-sizing:border-box; }
-  .fotos .f small { color:var(--folha); font-size:11px; line-height:1.1; font-weight:500; text-shadow:var(--sombra-texto); }
-  .p1 { background:var(--foto-1); }
-  .p2 { background:var(--foto-2); }
-  .p3 { background:var(--foto-3); }
-  .seg { position:relative; z-index:2; margin-bottom:12px; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:4px; border-radius:99px; background:var(--veu); font-size:12px; }
-  .seg[data-espera] { visibility:hidden; } /* guarda o lugar até o JS ligar: sem salto */
-  @media (scripting: none) { .seg { display:none; } } /* sem JS não há interruptor nem espaço vazio */
-  .seg button { position:relative; z-index:1; border:0; background:none; font:inherit; font-weight:500; padding:12px 16px; min-height:44px; border-radius:99px; color:var(--meio); cursor:pointer; transition:color 150ms ease, transform 160ms var(--e); touch-action:manipulation; -webkit-user-select:none; user-select:none; }
-  .seg button[aria-pressed=true] { color:var(--k); }
-  .seg button:active { transform:scale(.97); }
-  @media (hover:hover) and (pointer:fine) { .seg button[aria-pressed=false]:hover { color:var(--k); } }
-  .seg button:focus-visible { outline:2px solid var(--ot); outline-offset:2px; }
-  .seg i.sem { transition:none; }
-  .seg i { position:absolute; top:4px; bottom:4px; left:4px; border-radius:99px; background:var(--folha); box-shadow:var(--sombra-pilula); transition:transform 220ms var(--e); }
-  @media (prefers-reduced-motion: reduce) { .seg i { transition:none; } }
-  figcaption { margin-top:12px; font-size:14px; color:var(--meio); }
-  .sub { font-size:20px; line-height:1.5; margin:0; }
-  .oferta { font-weight:600; margin:0 0 32px; }
-  .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
-  @media (max-width:760px) { .topo { padding-bottom:48px; } .sub { font-size:18px; } }
+  /* uma frase, uma linha, um botão, uma cena. A vila sobe da esquerda para a direita: o céu vazio é do texto */
+  .topo { display:flex; flex-direction:column; justify-content:space-between; gap:32px; min-height:100svh; overflow:clip; }
+  .topo > .wrap { width:100%; padding-top:calc(var(--barra) + clamp(16px,4svh,56px)); position:relative; z-index:1; }
+  h1 { font-size:clamp(48px,min(9vw,17svh),176px); line-height:.94; letter-spacing:-.05em; text-wrap:initial; }
+  h1 span { display:block; }
+  .diz { display:flex; flex-wrap:wrap; align-items:center; gap:24px 40px; margin-top:clamp(24px,3.5svh,40px); }
+  .diz p { margin:0; max-width:21em; font-size:var(--tx-l); line-height:1.4; }
+  .topo img { display:block; width:100%; height:auto; }
+  @media (min-width:961px) { .topo { position:relative; } .topo img { position:absolute; inset:auto 0 0; max-height:62svh; object-fit:cover; object-position:100% 100%; } }
+  @media (max-width:960px) { h1 { font-size:clamp(48px,14.6vw,120px); } .topo img { height:min(46svh,90vw); object-fit:cover; object-position:78% 100%; } }
 </style>
-<script>
-import '../scripts/tasca';</script>

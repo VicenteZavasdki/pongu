@@ -1,24 +1,52 @@
 ---
-import { email } from '../data/contacto';
+import { readFileSync } from 'node:fs';
+import { email, mensagem, whatsappTexto } from '../data/contacto';
+import { getImage } from 'astro:assets';
+import Arte from './Arte.astro';
+import vila from '../assets/cenas/noite.webp';
+import muro from '../assets/cenas/muro.webp';
+import { paginas } from '../data/paginas';
+// o SVG não escolhe tamanhos nem espera pelo scroll: leva uma cópia pequena, e o script só a pede perto do rodapé (senão disputa a rede com a cena do topo)
+const pedra = await getImage({ src: muro, width: 800, format: 'webp', quality: 60 });
+const palavra = readFileSync('public/brand/pongu-logo-escuro.svg', 'utf8').replace(/ role="img" aria-label="Pongu"/, ' aria-hidden="true"').replace(/viewBox="[^"]+"/, 'viewBox="168.4 46.8 341.6 85.2"') // sem a margem do ficheiro, para alinhar com o texto
+  // as letras são da mesma pedra das casas
+  .replace(/#F4F1EA/g, 'url(#pedra)').replace(/(<svg[^>]*>)/, `$1<defs><pattern id="pedra" patternUnits="userSpaceOnUse" x="168.4" y="46.8" width="170.8" height="113.9"><rect width="170.8" height="113.9" fill="#F4F1EA"/><image data-href="${pedra.src}" width="170.8" height="113.9" preserveAspectRatio="none"/></pattern></defs>`);
 ---
-<footer class="foot"><div class="wrap grelha">
-  <div><img src="/brand/pongu-logo-claro.svg?v=2" alt="Pongu" width="90" height="24" /><p>O seu negócio visto de fora. Melhorado por dentro.</p><p>Amarante, Portugal</p></div>
-  <nav aria-label="Páginas"><p class="t">Páginas</p><a href="/o-que-fazemos/">O que fazemos</a><a href="/como-trabalhamos/">Como trabalhamos</a><a href="/restauracao/">Restauração</a><a href="/projetos/">Projetos</a><a href="/sobre/">Sobre</a></nav>
-  <div><p class="t">Contacto</p><a href={`mailto:${email}`}>{email}</a><a href="/contacto/">Formulário</a></div>
-  <nav aria-label="Legal"><p class="t">Legal</p><a href="/termos/">Termos e informação legal</a><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações<span class="sr"> (abre numa nova janela)</span></a></nav>
-</div><div class="wrap c">© {new Date().getFullYear()} Pongu</div></footer>
+<footer class="foot">
+  <Arte class="vila" src={vila} sizes="(max-width: 760px) 220vw, 100vw" alt="Ilustração: a mesma vila do início da página. Agora a tasca está aberta, há gente à mesa e o cliente entra." />
+  <div class="chao preto">
+  <nav class="nomes" aria-label="Páginas">{paginas.map((p) => <a href={p.href}>{p.nome}</a>)}</nav>
+  <a class="palavra" href="/" aria-label="Pongu, início" set:html={palavra} />
+  <div class="wrap fundo"><nav aria-label="Contactos"><a href={`mailto:${email}`}>{email}</a><a href={mensagem} rel="noopener">WhatsApp {whatsappTexto}</a><span>© {new Date().getFullYear()} Pongu, Amarante</span></nav><nav aria-label="Legal"><a href="/termos/">Termos e informação legal</a><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações<span class="sr"> (abre numa nova janela)</span></a></nav></div>
+  </div>
+</footer>
 <style>
-  .grelha { display:grid !important; grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)); gap:32px; }
-  .grelha > * { display:flex; flex-direction:column; align-items:flex-start; }
-  .grelha p { margin:12px 0 0; } .grelha img { height:24px; width:auto; }
-  .t { color:var(--k); font-weight:500; margin:0 0 4px !important; }
-  .grelha a { padding-block:4px; min-height:44px; }
-  .c { margin-top:40px; }
-  @media (max-width:760px) {
-    .grelha { grid-template-columns:minmax(0,1fr); gap:16px; }
-    /* links lado a lado: cada um mantém os 44px de toque, mas a lista ocupa metade da altura */
-    .grelha > nav, .grelha > div:not(:first-child) { flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:20px; }
-    .t { flex-basis:100%; }
-    .c { margin-top:24px; }
-  }
+  /* a página acaba na vila onde começou, com a tasca já aberta; o chão da vila é o fundo do rodapé */
+  .foot { overflow:clip; }
+  .vila { display:block; width:100%; height:auto; margin-bottom:-1px; }
+  .chao { padding-bottom:24px; }
+  /* cada nome fica por cima da sua letra: as colunas são as posições das letras no logótipo */
+  .nomes { display:grid; grid-template-columns:20.4% 21.2% 19.6% 21% 1fr; padding:clamp(32px,3.4vw,72px) clamp(20px,2.8vw,40px) 0; }
+  .nomes a { font-family:var(--tit); font-weight:500; font-size:clamp(20px,2.35vw,44px); letter-spacing:-.035em; line-height:1.1; color:var(--k); white-space:nowrap; transition:color .2s var(--e); }
+  .nomes a:hover { color:var(--marca); }
+  .foot .palavra { display:block; margin:clamp(12px,1.4vw,24px) clamp(20px,2.8vw,40px) clamp(24px,3vw,48px); }
+  .palavra :global(svg) { display:block; width:100%; height:auto; overflow:visible; }
+  .palavra :global(circle:last-of-type) { transform:translate(var(--ox,0px),var(--oy,0px)); transition:transform .25s ease-out; }
+  .fundo { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 32px; font-size:var(--tx-xs); }
+  .fundo nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 24px; }
+  @media (max-width:760px) { .vila { height:62vw; object-fit:cover; object-position:80% 100%; } .nomes { grid-template-columns:minmax(0,1fr); } .nomes a { font-size:32px; } .foot .palavra { margin-top:32px; } }
+  @media (prefers-reduced-motion:reduce) { .palavra :global(circle) { transition:none; } }
 </style>
+<script>
+  // o ponto do "o" olha para o rato. 5 unidades do desenho: nunca toca no anel
+  const pe = document.querySelector<HTMLElement>('.foot'), ponto = pe?.querySelector('.palavra circle:last-of-type');
+  const pedra = pe?.querySelector('image');
+  if (pe && pedra) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { pedra.setAttribute('href', pedra.getAttribute('data-href')!); o.disconnect(); } }, { rootMargin: '1200px' }).observe(pe);
+  if (pe && ponto && matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches) {
+    pe.addEventListener('pointermove', (e) => {
+      const r = ponto.getBoundingClientRect(), x = e.clientX - r.x - r.width / 2, y = e.clientY - r.y - r.height / 2, d = Math.max(Math.hypot(x, y), r.width);
+      pe.style.setProperty('--ox', `${(x / d) * 5}px`); pe.style.setProperty('--oy', `${(y / d) * 5}px`);
+    }, { passive: true });
+    pe.addEventListener('pointerleave', () => { pe.style.removeProperty('--ox'); pe.style.removeProperty('--oy'); });
+  }
+</script>

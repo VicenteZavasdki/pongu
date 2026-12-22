@@ -1,94 +1,61 @@
 ---
+import cena from '../assets/cenas/metodo.webp';
 import Interior from '../layouts/Interior.astro';
+import Lados from '../components/Lados.astro';
 import Fim from '../components/Fim.astro';
-import { faq, proposta } from '../data/conteudo';
+import { faq, passos } from '../data/conteudo';
 
-const etapas: { t: string; d: string; r: string[]; nota?: string }[] = [
-  { t: 'Observamos', d: 'Olhamos para o negócio como um cliente o vê: site, Google, redes sociais, menus e canais de contacto.', r: ['Análise da presença digital pública', 'Verificação da informação e comunicação', 'Identificação de possíveis pontos de fricção'] },
-  { t: 'Conversamos', d: 'Falamos consigo para perceber como o negócio funciona no dia a dia e o que mais o preocupa.', r: ['Compreensão do funcionamento do negócio', 'Contextualização dos problemas', 'Identificação das prioridades do responsável'] },
-  { t: 'Identificamos', d: 'Juntamos o que observámos e o que nos contou num diagnóstico claro.', r: ['Problemas identificados', 'Oportunidades de melhoria', 'Priorização por impacto, esforço e viabilidade'] },
-  { t: 'Propomos', d: 'Entregamos um documento com tudo o que propomos fazer. Só avançamos depois da sua aprovação.', r: ['Trabalho a realizar', 'Objetivos', 'Entregáveis', 'Prazo estimado', 'Preço', 'O que está incluído', 'O que fica excluído'], nota: 'A execução só começa depois de aprovar a proposta.' },
-  { t: 'Implementamos', d: 'Fazemos o trabalho acordado e validamos consigo antes de dar por concluído.', r: ['Desenvolvimento da solução acordada', 'Validação consigo', 'Ajustes dentro do âmbito definido'] },
-  { t: 'Acompanhamos', d: 'Depois da entrega, verificamos se a mudança está a funcionar como esperado.', r: ['Avaliação segundo critérios acordados', 'Identificação de problemas', 'Recomendações e próximos passos'], nota: 'Não garantimos resultados. Avaliamos com honestidade o que mudou e o que ainda pode ser feito.' },
-];
-const conversa: [string, string][] = [
-  ['Antes', 'Olhamos para o negócio como um cliente o vê: o Google, o site, o menu.'],
-  ['Durante', 'Pode ser no seu restaurante. É gratuita e sem compromisso.'],
-  ['Depois', 'Se fizer sentido, preparamos uma proposta escrita. Se não fizer, dizemo-lo. Respondemos normalmente no próximo dia útil.'],
-];
 const perguntas = [
   ...faq,
   ['Quanto tempo demora?', 'O prazo estimado vem na proposta, antes de aprovar. Depende do que for combinado.'],
-  ['E se não gostar da proposta?', 'Pode aceitar, ajustar ou recusar. A execução só começa depois da sua aprovação.'],
-  ['A primeira conversa pode ser no meu restaurante?', 'Pode. A primeira conversa é gratuita e pode ser no seu restaurante.'],
+  ['E se não gostar da proposta?', 'Pode aceitar, ajustar ou recusar. O trabalho só começa depois da sua aprovação.'],
+  ['E se deixarmos de trabalhar juntos?', 'O perfil no Google e o menu são seus. Se sair, leva tudo.'],
+  ['A primeira conversa pode ser no meu restaurante?', 'Pode. A primeira conversa é gratuita e vamos ter consigo em Amarante, no Porto e em Vila Real.'],
 ];
 ---
-<Interior title="Como trabalhamos" seo="Como funciona: o método em seis etapas" description="Da primeira conversa gratuita à entrega: seis etapas, o que recebe em cada uma e nada avança sem a sua aprovação." intro="Seis etapas. Em cada uma sabe o que acontece e o que recebe. Nada avança sem a sua aprovação.">
-  <section class="wrap split">
-    <h2>As etapas</h2>
-    <ol class="processo">
-      {etapas.map((e) => (
-        <li><div>
-          <h3>{e.t}</h3>
-          <p set:html={e.d.replace('Google', '<a class="link" href="/perfil-google/">Google</a>').replace('menus', '<a class="link" href="/menu-digital/">menus</a>')} />
-          <p class="etiqueta">O que recebe</p>
-          <ul class="recebe">{e.r.map((x) => <li>{x}</li>)}</ul>
-          {e.nota && <p class="nota">{e.nota}</p>}
-        </div></li>
-      ))}
-    </ol>
+<Interior cena={cena} title="Como trabalhamos" seo="Como funciona: da conversa à entrega" description="Da primeira conversa gratuita à entrega: cinco passos, uma proposta por escrito e nada avança sem a sua aprovação." h1="Nada avança sem o seu sim." intro="Começa com uma conversa gratuita. Se fizer sentido, recebe uma proposta por escrito e decide com calma.">
+  <section class="wrap" aria-label="Os cinco passos">
+    <ol class="passos">{passos.map(([t, d], i) => <li><span class="n" aria-hidden="true">{i + 1}</span><h2>{t}</h2><p>{d}</p></li>)}</ol>
   </section>
-  <section class="wrap conversa" aria-labelledby="conversa">
-    <h2 id="conversa">A primeira conversa</h2>
-    <ol>{conversa.map(([t, d]) => (<li><h3>{t}</h3><p>{d}</p></li>))}</ol>
-  </section>
-  <section class="wrap split" aria-labelledby="proposta">
-    <h2 id="proposta">O que vai receber na proposta</h2>
+
+  <Lados>
     <div>
-      <p>Um documento escrito, com tudo o que propomos fazer. O preço é um dos pontos da proposta, sempre orçamentado por escrito, antes de qualquer compromisso.</p>
-      <ul class="itens">{proposta.map((x) => <li>{x}</li>)}</ul>
+      <h2>O que vem na proposta</h2>
+      <ul>
+        <li>O que fazemos e o que lhe entregamos</li>
+        <li>Quanto custa</li>
+        <li>Quanto tempo demora</li>
+        <li>Quem faz o quê</li>
+        <li>O que fica de fora</li>
+        <li>Como vemos se funcionou</li>
+      </ul>
     </div>
-  </section>
-  <section class="wrap split" aria-labelledby="pedimos">
-    <h2 id="pedimos">O que lhe pedimos</h2>
     <div>
-      <p>Que nos conte como o negócio funciona no dia a dia e o que mais o preocupa. E que valide connosco o trabalho antes de o darmos por concluído.</p>
-      <p>Não precisa de saber onde está o problema. Procuramo-lo consigo.</p>
+      <h2>O que lhe pedimos</h2>
+      <ul>
+        <li>Que nos conte como o negócio funciona no dia a dia</li>
+        <li>Que nos diga o que mais o preocupa</li>
+        <li>Que valide o trabalho antes de o fecharmos</li>
+      </ul>
+      <p class="calma">Não precisa de saber onde está o problema. <span>Procuramo-lo</span> consigo.</p>
     </div>
-  </section>
-  <section class="wrap split bloco-escuro">
-    <h2>Antes de começar</h2>
-    <p class="lead destaque">Antes de qualquer intervenção, sabe o que será feito, quanto custa, quanto tempo demora e onde termina o trabalho.</p>
-  </section>
+  </Lados>
+
   <section class="wrap split" aria-labelledby="faq">
     <h2 id="faq">Perguntas frequentes</h2>
     <div class="faq">{perguntas.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}</div>
   </section>
-  <section class="wrap seguinte" aria-label="Passo seguinte">
-    <p>Veja onde isto se aplica: o <a class="link" href="/perfil-google/">Perfil da Empresa no Google</a>, o <a class="link" href="/menu-digital/">menu digital</a> e os <a class="link" href="/restauracao/">restaurantes, cafés e bares</a>.</p>
-  </section>
-  <Fim area="nao-sei" />
+  <Fim titulo="Começa com uma conversa." area="nao-sei" proximo={{ href: '/projetos/', texto: 'Ver exemplos antes de falar' }} />
   <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: perguntas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })} />
 </Interior>
 <style>
-  /* Primeira conversa: linha do tempo no telemóvel, três colunas no computador. */
-  .conversa { padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
-  .conversa h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; font-stretch:105%; line-height:1.02; letter-spacing:-.025em; margin:0 0 32px; }
-  .conversa ol { list-style:none; margin:0; padding:0 0 0 24px; border-left:2px solid var(--o); display:grid; gap:32px; }
-  .conversa li { position:relative; }
-  .conversa li::before { content:''; position:absolute; left:-31px; top:8px; width:12px; height:12px; border-radius:50%; background:var(--k); }
-  .conversa h3 { margin:0 0 8px; font-size:24px; font-weight:550; }
-  .conversa p { margin:0; max-width:30em; }
-  @media (min-width:900px) { .conversa ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px; border-left:0; padding:32px 0 0; border-top:2px solid var(--o); } .conversa li::before { left:0; top:-39px; } }
-  .itens { list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
-  .itens li { margin:0; padding:8px 16px; border:1px solid var(--line); border-radius:99px; }
-  .seguinte { padding-top:32px; padding-bottom:32px; }
-  .seguinte p { margin:0; max-width:44em; }
-  .processo .etiqueta { margin:8px 0 4px; }
-  .recebe { list-style:none; margin:0 0 8px; padding:0; }
-  .recebe li { padding:8px 0 8px 20px; position:relative; color:var(--k); }
-  .recebe li::before { content:''; position:absolute; left:0; top:15px; width:6px; height:6px; border-radius:50%; background:var(--o); }
-  .processo .nota { color:var(--k); font-weight:500; margin-top:8px; }
-  .destaque { color:var(--k); font-weight:500; }
-  .bloco-escuro .destaque { color:var(--c); }
+  .passos { list-style:none; margin:0; padding:clamp(32px,5vw,88px) 0; }
+  .passos li { display:grid; grid-template-columns:clamp(56px,7vw,136px) minmax(0,1.1fr) minmax(0,1fr); column-gap:clamp(16px,3vw,64px); align-items:start; padding-block:clamp(28px,3vw,52px); border-bottom:1px solid var(--line); }
+  .passos li:last-child { border-bottom:0; }
+  .n, .passos h2 { font-family:var(--tit); font-weight:500; font-size:clamp(30px,3.5vw,64px); line-height:1.04; letter-spacing:-.035em; }
+  .n { color:var(--acento); }
+  .passos h2 { margin:0; max-width:12em; text-wrap:balance; }
+  .passos p { margin:0; max-width:27em; font-size:clamp(19px,1.5vw,26px); line-height:1.45; color:var(--meio); }
+  div p.calma { margin-top:32px; font-weight:500; } .calma span { white-space:nowrap; }
+  @media (max-width:960px) { .passos li { grid-template-columns:40px minmax(0,1fr); row-gap:12px; column-gap:8px; } .passos p { grid-column:2; } }
 </style>

@@ -1,24 +1,90 @@
 ---
+import { paginas } from '../data/paginas';
+import Letra from './Letra.astro';
+import Corrente from './Corrente.astro';
 const aqui = Astro.url.pathname;
-const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Como trabalhamos'], ['/restauracao/', 'Restauração'], ['/projetos/', 'Projetos'], ['/sobre/', 'Sobre']];
+const atual = (h: string) => (aqui === h ? 'page' : undefined);
+// a letra acesa ao abrir é a da página onde se está
+const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]) => aqui.startsWith(h)));
 ---
 <nav class="top" aria-label="Principal"><div class="wrap">
-  <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-claro.svg?v=2" alt="Pongu" width="120" height="32" /></a>
-  <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h || (h !== '/' && aqui.startsWith(h)) ? 'page' : undefined}>{t}</a></li>)}</ul>
-  <a class="falar" href="/contacto/" aria-current={aqui === '/contacto/' ? 'page' : undefined}>Contacto</a>
-  <details class="mob">
-    <summary aria-label="Abrir menu"><span class="abrir">Menu</span><span class="fechar">Fechar</span></summary>
-    <div class="folha">
-      <ul>{links.map(([h, t], i) => <li><a href={h} aria-current={aqui === h || (h !== '/' && aqui.startsWith(h)) ? 'page' : undefined}>{t}</a></li>)}</ul>
-      <a class="cta" href="/contacto/"><span>Falar com a Pongu</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
-    </div>
+  <details class="menu">
+    <summary class="tampa"><span class="fecha"><span class="pal" aria-hidden="true">{paginas.map((p) => <span class="pende"><Corrente /><span class="placa"><Letra l={p.letra} /></span><span class="diz"><Corrente /><span class="placa">{p.nome}</span></span></span>)}</span><span class="sr">Pongu, </span><span class="pende"><Corrente /><span class="placa">Menu</span></span></span><span class="abre">Fechar<i aria-hidden="true"></i></span></summary>
+    <div class="painel"><i class="fundo" aria-hidden="true"></i><div class="rola">
+      <a class="ini" href="/" aria-current={atual('/')}>Início</a>
+      <ul>{paginas.map((p, i) => <li class:list={{ on: i === Math.max(onde, 0), aqui: i === onde }}>
+        <a class="nome" href={p.href} aria-current={atual(p.href)}><Letra l={p.letra} /><span>{p.nome}</span></a>
+        <div class="gaveta laranja"><p>{p.frase}</p><div class="subs">{p.sub.map(([h, t]) => <a href={h} class:list={{ dup: h === p.href }} aria-current={atual(h)} rel={h.startsWith('http') ? 'noopener' : undefined}>{t}</a>)}</div><Letra l={p.letra} /></div>
+      </li>)}</ul>
+    </div></div>
   </details>
+  {aqui !== '/contacto/' && <a class="falar" href="/contacto/"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>Falar connosco</a>}
 </div></nav>
 <script>
   const nav = document.querySelector<HTMLElement>('.top')!;
-  const m = nav.querySelector<HTMLDetailsElement>('.mob')!;
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary')?.focus(); } });
-  // ao descer esconde, ao subir volta; sombra fina quando já não está no topo
+  const m = nav.querySelector<HTMLDetailsElement>('.menu')!, tampa = m.querySelector('summary')!;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), estreito = matchMedia('(max-width: 960px)');
+  // Só transform e opacity, para a placa gráfica fazer tudo: a cápsula cresce, cada letra voa da palavra para a sua linha.
+  // Fechar é o mesmo ao contrário, e pode-se mudar de ideias a meio.
+  let an: Animation[] = [], alvo = false;
+  const poe = (v: boolean) => { m.open = v; document.documentElement.toggleAttribute('data-menu', v); nav.removeAttribute('data-esconde'); };
+  const caixas = (q: string) => [...m.querySelectorAll(q)].map((e) => e.getBoundingClientRect());
+  const abre = () => {
+    const c = (nav.matches('[data-rolou]') && estreito.matches ? tampa.querySelector('.fecha > .pende .placa')! : tampa).getBoundingClientRect(), de = caixas('.pal .le > :first-child');
+    poe(true);
+    const fundo = m.querySelector<HTMLElement>('.fundo')!, p = fundo.getBoundingClientRect(), ate = caixas('.nome .le > :first-child'), base = caixas('.nome .le'); // ler tudo antes de animar: alternar obriga a recalcular a página
+    const e = 'cubic-bezier(.22,.9,.24,1)', op = (delay: number, duration = 260): KeyframeAnimationOptions => ({ duration, delay, easing: e, fill: 'backwards' });
+    an = [fundo.animate({ transform: [`translate(${c.x - p.x}px,${c.y - p.y}px) scale(${c.width / p.width},${c.height / p.height})`, 'none'] }, op(0, 440))];
+    m.querySelectorAll('.nome .le').forEach((l, i) => {
+      const b = base[i], g = ate[i], w = de[i], k = w.height / g.height;
+      an.push(l.animate({ transform: [`translate(${w.x - b.x - k * (g.x - b.x)}px,${w.y - b.y - k * (g.y - b.y)}px) scale(${k})`, 'none'] }, op(i * 18, 440)));
+    });
+    m.querySelectorAll('.nome span').forEach((x, i) => an.push(x.animate({ opacity: [0, 1], transform: ['translateX(-16px)', 'none'] }, op(110 + i * 30))));
+    m.querySelectorAll('.on .gaveta, .ini, .abre, .subs').forEach((x) => an.push(x.animate({ opacity: [0, 1] }, op(150))));
+  };
+  const troca = (v: boolean) => {
+    if (v === alvo) return;
+    alvo = v;
+    if (calmo.matches) return poe(v);
+    if (v && !m.open) return abre();
+    for (const a of an) { a.updatePlaybackRate(v ? 1 : -1.5); a.play(); }
+    if (!v) Promise.all(an.map((a) => a.finished)).then(() => { if (!alvo) { poe(false); an.forEach((a) => a.cancel()); } }, () => {});
+  };
+  tampa.addEventListener('click', (e) => {
+    e.preventDefault();
+    // a tabuleta em que se carrega é a página que aparece acesa
+    const i = [...tampa.querySelectorAll('.pal .pende')].indexOf((e.target as Element).closest('.pende')!);
+    if (!alvo && i >= 0) acende(lis[i]);
+    troca(!alvo);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && alvo) { troca(false); tampa.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!m.contains(e.target as Node)) troca(false); });
+  m.addEventListener('focusout', (e) => { const r = e.relatedTarget as Node | null; if (r && !m.contains(r)) troca(false); });
+  addEventListener('pageshow', (e) => { if (e.persisted && alvo) { alvo = false; poe(false); an.forEach((a) => a.cancel()); } });
+  // cada letra mostra o que tem dentro; a pequena espera deixa o rato atravessar as outras letras a caminho do painel
+  const lis = [...m.querySelectorAll('li')]; let t = 0;
+  const acende = (li: Element) => lis.forEach((x) => x.classList.toggle('on', x === li));
+  for (const li of lis) {
+    li.addEventListener('pointerenter', () => { clearTimeout(t); t = window.setTimeout(acende, 110, li); });
+    li.addEventListener('focusin', () => acende(li));
+  }
+  // sobre uma zona preta as placas passam a papel, cada lado por si
+  const pretos = [...document.querySelectorAll<HTMLElement>('.preto, .vila')].filter((x) => !nav.contains(x));
+  const falar = nav.querySelector<HTMLAnchorElement>('.falar');
+  // o balão leva o assunto da página e cala-se quando há outro pedido à vista
+  const pedidos = [...document.querySelectorAll<HTMLAnchorElement>('main .cta[href^="/contacto/"]')];
+  if (falar && pedidos.length) falar.href = pedidos.at(-1)!.href;
+  const vista = new Map<Element, boolean>();
+  const olho = new IntersectionObserver((es) => { for (const e of es) vista.set(e.target, e.isIntersecting); nav.toggleAttribute('data-pedido', [...vista.values()].includes(true)); });
+  if (falar) for (const x of [...pedidos, ...document.querySelectorAll('.foot, .painel-t')]) olho.observe(x);
+  const zona = () => {
+    const rs = pretos.map((x) => x.getBoundingClientRect());
+    for (const el of [m, falar]) if (el) {
+      const x = el === m && !estreito.matches ? 80 : innerWidth - 60, y = el === falar && estreito.matches ? innerHeight - 50 : 50;
+      el.toggleAttribute('data-claro', rs.some((q, i) => q.left < x && q.right > x && q.top + (pretos[i].matches('.vila') ? q.height * .75 : 0) < y && q.bottom > y));
+    }
+  };
+  // ao descer esconde, ao subir volta
   let y0 = scrollY, raf = 0;
   const ver = () => {
     raf = 0;
@@ -26,53 +92,96 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
     nav.toggleAttribute('data-rolou', y > 8);
     if (!m.open && Math.abs(y - y0) > 6) nav.toggleAttribute('data-esconde', y > y0 && y > 200);
     y0 = y;
+    if (!m.open) zona();
   };
+  addEventListener('resize', zona, { passive: true });
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(ver); }, { passive: true });
-  m.addEventListener('toggle', () => { document.documentElement.toggleAttribute('data-menu', m.open); nav.removeAttribute('data-esconde'); });
   ver();
 </script>
 <style>
-  .top { position:sticky; top:0; z-index:40; background:var(--c); transition:transform 240ms var(--e), box-shadow 200ms ease; }
-  .top[data-rolou] { box-shadow:0 1px 0 var(--line); }
-  .top[data-esconde] { transform:translateY(-100%); }
-  :global(html[data-menu]) { overflow:hidden; }
-  .desk { display:flex; gap:28px; list-style:none; margin:0 auto 0 56px; padding:0; font-size:15px; }
-  .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:16px; transition:color .15s ease; }
-  .l[aria-current] { color:var(--k); text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:6px; }
-  @media (hover:hover) and (pointer:fine) { .l:hover { color:var(--k); } }
-  /* Contacto: link discreto, só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
-  .falar { text-decoration:none; color:var(--k); font-weight:500; font-size:15px; padding:12px 0; opacity:0; visibility:hidden; transform:translateY(-4px); transition:opacity 200ms var(--e), transform 200ms var(--e), visibility 200ms; }
-  .top[data-rolou] .falar, .falar[aria-current] { opacity:1; visibility:visible; transform:none; }
-  .mob { display:none; }
-  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 20px; display:flex; align-items:center; border:1px solid var(--contorno); border-radius:99px; font-weight:600; font-size:15px; transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s var(--e); touch-action:manipulation; }
-  .mob summary::-webkit-details-marker { display:none; }
-  .mob summary:active { transform:scale(.97); }
-  .mob .fechar, .mob[open] .abrir { display:none; }
-  .mob[open] .fechar { display:inline; }
-  .mob[open] summary { background:var(--k); color:var(--c); border-color:var(--k); }
-  /* telemóvel: folha que ocupa o ecrã por baixo da barra, links grandes e o pedido de contacto no fundo */
-  .folha { position:fixed; inset:72px 0 0; z-index:39; background:var(--c); border-top:1px solid var(--line); display:flex; flex-direction:column; padding:8px 24px max(24px, env(safe-area-inset-bottom)); overflow-y:auto; }
-  .folha ul { list-style:none; margin:0; padding:0; }
-  .folha li a { display:block; padding:16px 0; font-size:28px; font-weight:500; letter-spacing:-.02em; color:var(--k); text-decoration:none; border-bottom:1px solid var(--line); }
-  .folha li a[aria-current] { color:var(--ot); }
-  .folha .cta { margin-top:auto; align-self:stretch; justify-content:space-between; }
-  .mob[open] .folha { animation:folha 200ms var(--e); }
-  /* fecho: a folha desvanece em 150ms antes de o details esconder o conteúdo */
-  .mob::details-content { transition:content-visibility 150ms allow-discrete; }
-  .mob:not([open]) .folha { opacity:0; transition:opacity 150ms ease-out; }
-  .folha li { --i:0; } .folha li:nth-child(2) { --i:1; } .folha li:nth-child(3) { --i:2; } .folha li:nth-child(4) { --i:3; } .folha li:nth-child(5) { --i:4; }
-  .mob[open] .folha li { animation:linha-menu 240ms var(--e) both; animation-delay:calc(var(--i) * 30ms + 40ms); }
-  @keyframes folha { from { opacity:0; } }
-  @keyframes linha-menu { from { opacity:0; transform:translateY(8px); } }
-  @media (prefers-reduced-motion: reduce) {
-    .top, .falar { transition:none; }
-    .top[data-esconde] { transform:none; }
-    .mob summary:active { transform:none; }
-    .mob[open] .folha li { animation:folha 200ms ease both; }
-  }
+  /* a palavra é a barra: fechada lê-se "pongu"; aberta, cada letra é uma página que começa por ela */
+  .top { position:sticky; top:0; z-index:40; height:var(--barra); margin-bottom:calc(-1 * var(--barra)); pointer-events:none; transition:translate 280ms var(--e); }
+  .top > .wrap { position:relative; display:flex; align-items:center; justify-content:space-between; height:100%; }
+  :global(body:has(.topo) .top > .wrap) { max-width:none; } /* no início acompanha a frase, que vai de ponta a ponta */
+  .menu, .falar { pointer-events:auto; }
+  .top[data-esconde]:not(:focus-within) { translate:0 -100%; }
+  .menu, .falar { --t:var(--preto); --i:var(--papel); } :is(.menu, .falar)[data-claro], :global(html:has(main > header.preto)) .top:not([data-rolou]) .menu { --t:var(--papel); --i:var(--preto); }
+  .menu { align-self:flex-start; }
+  .tampa { list-style:none; cursor:pointer; display:block; font-weight:500; font-size:var(--tx-s); -webkit-user-select:none; user-select:none; }
+  .tampa::-webkit-details-marker { display:none; }
+  .fecha, .abre { display:flex; align-items:center; } .fecha { gap:5px; } .menu:not([open]) .abre, .menu[open] .fecha { display:none; }
+  /* cinco tabuletas, uma por letra, presas ao topo da página como a da tasca. Cada uma baloiça e diz a sua página */
+  .pal { display:flex; gap:5px; }
+  .pende { position:relative; display:flex; flex-direction:column; align-items:center; transform-origin:50% 0; color:var(--t); }
+  .pende :global(.corr) { display:block; width:8px; height:22px; }
+  .placa { display:grid; place-items:center; min-width:52px; height:58px; padding:0 14px; border-radius:18px; background:var(--t); color:var(--i); white-space:nowrap; }
+  .pal > .pende > .placa { padding:10px 0 0; }
+  .diz { position:absolute; z-index:1; top:100%; left:50%; display:flex; flex-direction:column; align-items:center; --x:-50%; transform-origin:50% 0; transform:translateX(var(--x)) scaleY(0); opacity:0; pointer-events:none; transition:transform .28s var(--e), opacity .12s; }
+  .pal .pende:first-child .diz { left:0; --x:0%; align-items:flex-start; } .pal .pende:first-child .diz :global(.corr) { margin-left:22px; }
+  .diz :global(.corr) { height:14px; } .diz .placa { height:44px; padding:0 18px; font-family:var(--tit); font-size:var(--tx-l); letter-spacing:-.02em; }
+  @keyframes baloica { 18% { rotate:4deg; } 42% { rotate:-3deg; } 66% { rotate:1.6deg; } 85% { rotate:-.7deg; } }
+  @media (hover:hover) and (pointer:fine) { .pende:hover .diz { transform:translateX(var(--x)); opacity:1; } }
+  @media (prefers-reduced-motion:no-preference) { .pende { animation:baloica 1.3s ease-in-out both; } .pal .pende:nth-child(2) { animation-delay:.05s; } .pal .pende:nth-child(3) { animation-delay:.1s; } .pal .pende:nth-child(4) { animation-delay:.15s; } .pal .pende:nth-child(5) { animation-delay:.2s; } .fecha > .pende { animation-delay:.25s; }
+    @media (hover:hover) and (pointer:fine) { .pende:hover { animation-name:baloica-rato; animation-delay:0s !important; } } }
+  @keyframes baloica-rato { 18% { rotate:4deg; } 42% { rotate:-3deg; } 66% { rotate:1.6deg; } 85% { rotate:-.7deg; } }
+  .menu :global(.le) { display:block; height:100%; width:auto; overflow:visible; } .menu :global(.pt) { fill:var(--marca); }
+  .pal :global(.le) { height:36px; }
+  .fecha :global(.pt) { transform-origin:269.28px 78.24px; transition:scale .35s var(--e); }
+  @media (hover:hover) and (pointer:fine) { .pende:hover :global(.pt) { scale:1.6; } .abre:hover { color:var(--marca); } }
+  .menu[open] .tampa { position:absolute; z-index:2; top:16px; right:clamp(20px,2.8vw,40px); display:flex; align-items:center; height:64px; padding:0 24px; color:var(--papel); }
+  .abre { gap:12px; } .abre i { position:relative; width:18px; height:18px; } .abre i::before, .abre i::after { content:''; position:absolute; top:8px; left:0; width:100%; height:2px; background:currentColor; rotate:45deg; } .abre i::after { rotate:-45deg; }
+  .tampa { border-radius:20px; } .tampa:focus-visible, .falar:focus-visible { outline-color:var(--marca); box-shadow:0 0 0 3px var(--preto); }
+  .painel { --linha:clamp(56px,11svh,96px); position:absolute; z-index:1; top:16px; left:clamp(20px,2.8vw,40px); right:clamp(20px,2.8vw,40px); color:var(--papel); }
+  .fundo { position:absolute; inset:0; z-index:-1; border-radius:36px; background:var(--preto); box-shadow:0 0 0 1px rgb(244 241 234/.18); transform-origin:0 0; }
+  .painel { isolation:isolate; } .rola { padding:0 12px 12px; }
+  .menu[open] :is(.fundo, .nome span, .gaveta), .menu[open] .nome :global(.le) { will-change:transform, opacity; }
+  .painel a { color:inherit; text-decoration:none; }
+  .ini { display:inline-flex; align-items:center; height:64px; padding:0 20px; font-weight:500; font-size:var(--tx-s); } .ini:hover { color:var(--marca); }
+  .painel ul { position:relative; list-style:none; margin:0; padding:0 0 8px; }
+  .nome { display:flex; align-items:center; gap:clamp(16px,2vw,32px); width:42%; height:var(--linha); padding-left:20px; font-family:var(--tit); font-weight:500; font-size:clamp(32px,min(3.6vw,6.4svh),60px); letter-spacing:-.04em; line-height:1; white-space:nowrap; transition:color .2s var(--e); }
+  .nome :global(.le) { flex:none; width:calc(var(--linha) * .56); height:calc(var(--linha) * .72); translate:0 10%; transform-origin:0 0; }
+  .on .nome, .painel .nome:focus-visible { color:var(--marca); } .on .nome :global(.pt) { fill:var(--papel); }
+  .aqui .nome span::after { content:''; display:inline-block; width:.22em; height:.22em; margin-left:.25em; border-radius:50%; background:currentColor; vertical-align:.12em; }
+  .painel a:focus-visible { outline-color:var(--marca); outline-offset:-3px; }
+  .gaveta { position:absolute; inset:0 0 0 44%; display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:clamp(24px,2.4vw,40px); border-radius:28px; overflow:hidden; isolation:isolate; visibility:hidden; opacity:0; transition:opacity .2s var(--e), visibility .2s; }
+  .on .gaveta { visibility:visible; opacity:1; }
+  .gaveta p { margin:0; max-width:13em; font-family:var(--tit); font-weight:500; font-size:clamp(26px,min(2.7vw,5svh),44px); letter-spacing:-.035em; line-height:1.05; text-wrap:balance; }
+  /* a letra enorme, um tom abaixo do laranja: o texto por cima mantém 5:1 */
+  .gaveta > :global(.le) { position:absolute; z-index:-1; right:-4%; bottom:-14%; height:112%; color:color-mix(in srgb, var(--marca), var(--preto) 12%); translate:0 8%; transition:translate .5s var(--e); } .gaveta > :global(.le .pt) { fill:var(--papel); }
+  .on .gaveta > :global(.le) { translate:none; }
+  .subs { display:flex; flex-direction:column; align-items:flex-start; }
+  .subs a { display:flex; align-items:center; min-height:44px; font-weight:500; font-size:var(--tx); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:6px; }
+  .subs a:hover { text-decoration-thickness:3px; }
+  .gaveta a:focus-visible { outline-color:var(--preto); outline-offset:2px; }
+  /* Contacto: só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
+  .falar { position:relative; display:inline-flex; align-items:center; gap:5px; min-height:56px; margin-left:auto; padding:0 26px 0 22px; border-radius:28px; background:var(--t); color:var(--i); text-decoration:none; font-weight:500; font-size:var(--tx-s); opacity:0; visibility:hidden; transition:opacity 200ms var(--e), visibility 200ms; }
+  /* um balão de fala: os três pontos são alguém a escrever */
+  .falar::after { content:''; position:absolute; right:26px; top:calc(100% - 2px); width:20px; height:14px; background:var(--t); clip-path:polygon(0 0,100% 0,100% 100%); }
+  .falar i { width:7px; height:7px; border-radius:50%; background:var(--marca); } .falar i:last-of-type { margin-right:9px; }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { .falar:hover i { animation:escreve .9s var(--e) infinite; } .falar i:nth-of-type(2) { animation-delay:.12s !important; } .falar i:nth-of-type(3) { animation-delay:.24s !important; } }
+  @keyframes escreve { 30% { transform:translateY(-6px); } 60% { transform:none; } }
+  .top[data-rolou] .falar { opacity:1; visibility:visible; }
+  .menu[open] + .falar { visibility:hidden; }
   @media (max-width:960px) {
-    .desk, .falar { display:none; }
-    .mob { display:block; }
-    .top :global(.wrap) { height:72px; }
+    :global(html[data-menu]) { overflow:hidden; }
+    /* a palavra à esquerda, "Menu" à direita; ao rolar a palavra sai, para não tapar os títulos */
+    .menu:not([open]) { width:100%; } .menu:not([open]) .tampa { pointer-events:none; } .menu:not([open]) .fecha { justify-content:space-between; } .menu:not([open]) .tampa .pende { pointer-events:auto; }
+    .pal { transition:opacity .2s var(--e), visibility .2s; } .top[data-rolou] .menu:not([open]) .pal { opacity:0; visibility:hidden; } .top[data-rolou] .menu:not([open]) .pal .pende { pointer-events:none; }
+    .top[data-rolou] .menu:not([open]) .placa, .falar { box-shadow:0 0 0 4px var(--i); }
+    /* o pedido fica ao alcance do polegar; quem se esconde ao descer é o menu, não o balão */
+    .menu { transition:translate 280ms var(--e); } .top[data-esconde]:not(:focus-within) { translate:none; } .top[data-esconde] .menu:not(:focus-within) { translate:0 -100%; }
+    .falar { position:fixed; right:clamp(20px,2.8vw,40px); bottom:calc(24px + env(safe-area-inset-bottom)); }
+    .top[data-pedido] .falar { opacity:0; visibility:hidden; }
+    .fecha, .pal { gap:4px; } .pende :global(.corr) { height:14px; } .placa { min-width:44px; height:52px; border-radius:16px; } .pal :global(.le) { height:32px; } .fecha > .pende .placa { padding:0 12px; }
+    .painel { --linha:clamp(56px,9svh,76px); left:10px; right:10px; top:10px; }
+    .rola { max-height:calc(100dvh - 20px); overflow-y:auto; overscroll-behavior:contain; padding-bottom:16px; }
+    .menu[open] .tampa { top:10px; right:10px; }
+    .nome { width:100%; padding-left:12px; font-size:clamp(32px,9.6vw,44px); }
+    /* por baixo do nome só o que não se alcança por ele: a coluna cabe no ecrã sem scroll */
+    .gaveta { position:static; visibility:visible; opacity:1; background:none; color:var(--papel); border-radius:0; padding:0 0 8px calc(var(--linha) * .56 + 28px); }
+    .gaveta p, .gaveta > :global(.le), .subs .dup, li:first-child .gaveta, li:nth-child(3) .gaveta { display:none; }
+    .subs { flex-direction:row; flex-wrap:wrap; gap:0 20px; } .subs a { font-size:var(--tx-s); font-weight:400; color:#B5ADA3; text-decoration:none; }
+    .on:not(.aqui) .nome { color:inherit; } .on:not(.aqui) .nome :global(.pt) { fill:var(--marca); }
   }
+  @media (prefers-reduced-motion: reduce) { .top, .falar, .diz, .gaveta, .nome, .menu :global(.le), .menu :global(.pt) { transition:none; } .top[data-esconde] { translate:none; } }
 </style>

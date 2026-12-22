@@ -1,0 +1,21 @@
+---
+// A falha nas palavras do dono, o conserto numa frase e, quando há, onde se vê.
+const { falhas, rotulo = 'Falhas que costumamos encontrar' } = Astro.props as { falhas: [string, string, string?, string?][]; rotulo?: string };
+---
+<section class="wrap falhas" aria-label={rotulo}>
+  {falhas.map(([t, m, h, l]) => (
+    <article>
+      <h2>{t}</h2>
+      <div><p>{m}</p>{h && <a class="link" href={h}>{l}</a>}</div>
+    </article>
+  ))}
+</section>
+<style>
+  .falhas { padding-block:clamp(32px,5vw,88px); }
+  .falhas article { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:clamp(24px,5vw,112px); align-items:start; padding-block:clamp(28px,3vw,52px); border-bottom:1px solid var(--line); }
+  .falhas article:last-child { border-bottom:0; }
+  .falhas h2 { font-size:clamp(30px,3.5vw,64px); line-height:1.04; letter-spacing:-.035em; max-width:12em; text-wrap:balance; }
+  .falhas p { margin:0; max-width:27em; font-size:clamp(19px,1.5vw,26px); line-height:1.45; color:var(--meio); }
+  .falhas .link { margin-top:8px; }
+  @media (max-width:960px) { .falhas article { grid-template-columns:minmax(0,1fr); row-gap:12px; } }
+</style>

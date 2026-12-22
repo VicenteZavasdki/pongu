@@ -7,7 +7,7 @@ export const morada = 'Amarante, Portugal';
 export const whatsapp = '351911027933';
 export const mensagem = `https://wa.me/${whatsapp}`;
 // 351911027933 → 911 027 933
-export const whatsappTexto = whatsapp.slice(3).replace(/(\d{3})(?=\d)/g, '$1 ');
+export const whatsappTexto = whatsapp.slice(3).replace(/(\d{3})(?=\d)/g, '$1\u00a0'); // espaço que não parte: o número fica numa só linha
 
 // Opções do formulário de contacto: usadas pela página, pelo script e pela API.
 export const negocios = [
@@ -23,6 +23,15 @@ export const areas = [
   ['organizacao', 'Organização do negócio'],
   ['processos', 'Processos e automação'],
   ['nao-sei', 'Ainda não sei. Preciso de ajuda a identificar.'],
+] as const;
+// As mesmas áreas, ditas como o dono as sente: é a primeira pergunta do formulário.
+export const falhas = [
+  ['presenca', 'O Google, o site ou o menu'],
+  ['comunicacao', 'Mensagens sem resposta'],
+  ['reservas', 'Reservas que se perdem'],
+  ['organizacao', 'Anda tudo em papéis'],
+  ['processos', 'Trabalho repetido'],
+  ['nao-sei', 'Não sei. Vejam vocês.'],
 ] as const;
 export const zonas = [
   ['amarante', 'Amarante'],
@@ -44,9 +53,6 @@ export const origens = [
   ['nao-dizer', 'Prefiro não dizer'],
 ] as const;
 
-export const PASSOS = ['negocio', 'areas', 'zona', 'prazo', 'nome', 'contacto', 'extra', 'resumo'] as const;
-export type Passo = (typeof PASSOS)[number];
-
 // Pré-preenchimento pelo link (?negocio=, ?area=, ?origem=): só vale um valor que seja exatamente uma chave da lista.
 export function lerLink(search: string): { negocio?: string; area?: string; origem?: string } {
   const p = new URLSearchParams(search);
@@ -56,13 +62,6 @@ export function lerLink(search: string): { negocio?: string; area?: string; orig
   };
   const r = { negocio: aceita('negocio', negocios), area: aceita('area', areas), origem: aceita('origem', origens) };
   return Object.fromEntries(Object.entries(r).filter(([, v]) => v !== undefined));
-}
-
-// "Pergunta X de N": N conta só perguntas (sem o resumo nem os passos saltados).
-export function contador(passo: string, saltados: readonly string[]): { x: number; n: number } | null {
-  const perguntas = PASSOS.filter((q) => q !== 'resumo' && !saltados.includes(q));
-  const x = perguntas.indexOf(passo as Passo) + 1;
-  return x ? { x, n: perguntas.length } : null;
 }
 
 // Mesma regra no browser e no servidor.

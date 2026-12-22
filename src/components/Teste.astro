@@ -1,0 +1,81 @@
+---
+import Botao from './Botao.astro';
+import Arte from './Arte.astro';
+import Cena from './Cena.astro';
+import porta from '../assets/cenas/p-porta.webp';
+import menu from '../assets/cenas/p-menu.webp';
+import mensagem from '../assets/cenas/p-mensagem.webp';
+// Cada painel é uma falha: o que o cliente viveu, a pergunta ao dono e a cena. O link para a solução só aparece a quem precisa dela.
+const paineis = [
+  { zona: 'laranja', frase: 'Foi lá e estava fechado.', pergunta: 'O horário de domingo está certo?', cena: porta, href: '/perfil-google/', ver: 'Como se corrige no Google' },
+  { zona: 'preto', frase: 'O preço já era outro.', pergunta: 'O menu tem os preços de hoje?', cena: menu, href: '/menu-digital/', ver: 'Como se corrige o menu' },
+  { zona: 'preto', frase: 'Perguntou e ninguém respondeu.', pergunta: 'O último cliente teve resposta?', cena: mensagem, href: '/projetos/processo-atendimento/', ver: 'Como se responde a todos' },
+];
+const opcoes = [['sim', 'Sim'], ['nao', 'Não'], ['ns', 'Não sei']];
+---
+<div class="cab-t">
+  <h2 id="p2"><span>Perdeu este cliente.</span> <span>E nem soube.</span></h2>
+  <p class="lead">O Google dizia que estava aberto. Dentro da lente, a mesma tasca com tudo certo.</p>
+  <Cena />
+</div>
+<form class="perg" autocomplete="off">
+  {paineis.map((p, i) => <div class:list={['painel-t', p.zona]} role="radiogroup" aria-labelledby={`q${i}`}>
+    <h3>{p.frase}</h3>
+    <p id={`q${i}`}>{p.pergunta}</p>
+    <div class="ops">{opcoes.map(([v, t]) => <label class={v}><input type="radio" name={`t${i}`} value={v} /><span>{t}</span></label>)}</div>
+    <a class="ver" href={p.href}>{p.ver}</a>
+    <Arte src={p.cena} sizes={`(max-width: 960px) 100vw, ${p.zona === 'laranja' ? 50 : 25}vw`} />
+  </div>)}
+</form>
+<div class="saldo" hidden><p role="status"></p><Botao href="/contacto/">Falar com a Pongu</Botao></div>
+<style>
+  /* a rua da cena é a base do cabeçalho; os painéis pousam logo abaixo, com a mesma curva da barra e as cenas assentes no fundo */
+  .cab-t { --sai:max(clamp(20px,2.8vw,40px), (100vw - var(--largura)) / 2 + 40px); display:grid; grid-template-columns:minmax(0,1fr) clamp(480px,47vw,900px); grid-template-rows:auto 1fr; column-gap:clamp(24px,3vw,64px); }
+  .cab-t :global(.cena) { grid-column:2; grid-row:1 / 3; margin-right:calc(-1 * var(--sai)); }
+  h2 { font-size:var(--tx-h1); max-width:6em; } h2 span { display:block; }
+  .lead { align-self:end; max-width:22em; padding-bottom:40px; font-size:var(--tx-l); line-height:1.5; color:var(--meio); }
+  .perg { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; }
+  .painel-t { position:relative; display:flex; flex-direction:column; align-items:flex-start; min-width:0; min-height:clamp(560px,46vw,860px); padding:clamp(20px,2vw,36px); border-radius:36px; overflow:hidden; }
+  h3 { font-family:var(--tit); font-weight:500; font-size:clamp(32px,2.9vw,56px); letter-spacing:-.04em; line-height:1; max-width:5.4em; text-wrap:balance; }
+  .laranja h3 { font-size:clamp(40px,5.4vw,104px); max-width:6em; }
+  .painel-t p { margin:16px 0 16px; font-size:var(--tx); line-height:1.35; color:var(--k); }
+  .ops { display:flex; gap:8px; position:relative; z-index:1; }
+  .ops label { position:relative; cursor:pointer; }
+  .ops input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+  .ops span { display:grid; place-items:center; height:48px; padding:0 clamp(12px,1.1vw,20px); border-radius:20px; background:var(--botao); color:var(--k); font-size:var(--tx-s); font-weight:500; white-space:nowrap; transition:background-color .2s var(--e), color .2s var(--e); }
+  .laranja { --botao:color-mix(in srgb, var(--marca), var(--preto) 12%); } .preto { --botao:#302A26; }
+  .ops input:checked + span { background:var(--k); color:var(--c); }
+  .preto .nao input:checked + span { background:var(--marca); color:var(--preto); }
+  .ops input:focus-visible + span { outline:3px solid var(--acento); outline-offset:3px; }
+  @media (hover:hover) and (pointer:fine) { .ops input:not(:checked):hover + span { box-shadow:inset 0 0 0 2px var(--k); } }
+  .ver { position:relative; z-index:1; display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-weight:500; font-size:var(--tx-s); text-underline-offset:5px; text-decoration-thickness:1.5px; }
+  .js .ver { visibility:hidden; opacity:0; transition:opacity .25s var(--e); } .js .falha .ver { visibility:visible; opacity:1; }
+  .painel-t img { position:absolute; left:0; right:0; bottom:0; width:100%; height:auto; max-height:62%; object-fit:cover; object-position:50% 100%; }
+  .preto img { height:60%; object-fit:contain; }
+  .saldo { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; padding-top:16px; } .saldo[hidden] { display:none; }
+  .saldo p { margin:0; font-family:var(--tit); font-weight:500; font-size:clamp(28px,3.4vw,60px); letter-spacing:-.04em; line-height:1.05; text-wrap:balance; }
+  .saldo.bem :global(.cta) { display:none; }
+  @media (max-width:960px) {
+    .cab-t { grid-template-columns:minmax(0,1fr); grid-template-rows:none; row-gap:24px; } .lead { padding:0; }
+    .cab-t :global(.cena) { grid-column:1; grid-row:auto; }
+    .perg { grid-template-columns:minmax(0,1fr); }
+    .painel-t { min-height:0; padding-bottom:0; } .laranja h3, h3 { font-size:clamp(40px,11vw,72px); max-width:6em; }
+    .painel-t img { position:static; height:auto; width:calc(100% + 2 * clamp(20px,2vw,36px)); max-width:none; max-height:none; margin:8px calc(-1 * clamp(20px,2vw,36px)) 0; }
+  }
+  @media (prefers-reduced-motion:reduce) { .ops span, .js .ver { transition:none; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.perg')!, saldo = document.querySelector<HTMLElement>('.saldo')!;
+  form.classList.add('js');
+  const mostra = () => {
+    const r = [0, 1, 2].map((i) => new FormData(form).get(`t${i}`)), dadas = r.filter(Boolean), falhas = r.filter((v) => v === 'nao').length;
+    form.querySelectorAll('.painel-t').forEach((p, i) => p.classList.toggle('falha', r[i] === 'nao' || r[i] === 'ns'));
+    // a primeira falha segue no link: o formulário já começa na pergunta seguinte
+    const i = r.indexOf('nao'); saldo.querySelector('a')!.search = i < 0 ? '' : `?area=${['presenca', 'presenca', 'comunicacao'][i]}`;
+    saldo.hidden = !dadas.length; saldo.classList.toggle('bem', !falhas && !r.includes('ns'));
+    saldo.querySelector('p')!.textContent = falhas ? `${falhas} ${falhas === 1 ? 'falha' : 'falhas'} que o cliente vê antes de entrar.`
+      : r.includes('ns') ? 'Não precisa de saber onde está o problema. O diagnóstico é trabalho nosso.'
+      : dadas.length < 3 ? `Até aqui, tudo certo. ${dadas.length === 1 ? 'Faltam duas.' : 'Falta uma.'}` : 'Tudo certo. Para isto, não precisa de nós.';
+  };
+  form.addEventListener('change', mostra); mostra();
+</script>

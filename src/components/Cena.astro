@@ -1,0 +1,61 @@
+---
+import Arte from './Arte.astro';
+import antes from '../assets/cenas/tasca-fechada.webp';
+import depois from '../assets/cenas/tasca-aberta.webp';
+---
+<div class="cena">
+  <Arte src={antes} sizes="(max-width: 960px) 100vw, 50vw" alt="Ilustração: um cliente parado à porta fechada de uma tasca, a olhar para o telemóvel. Dentro da lente da Pongu, a mesma porta está aberta e o cozinheiro acena." />
+  <div class="leva" aria-hidden="true"><div class="lente"><Arte src={depois} sizes="(max-width: 960px) 100vw, 50vw" /></div></div>
+</div>
+<style>
+  /* a lente do logótipo passa pela tasca fechada e, por onde passa, vê-se a tasca a trabalhar. Só transform e opacity.
+     Parada, fica na porta: vê-se ao mesmo tempo o que falha e como devia estar. As percentagens são as de t(.355, .66), no script */
+  .cena { position:relative; overflow:clip; touch-action:pan-y; }
+  .cena img { display:block; width:100%; height:auto; }
+  .leva { position:absolute; left:0; top:0; width:42%; aspect-ratio:1; transform:translate(34.52%,76.86%); }
+  .lente { position:relative; width:100%; height:100%; border-radius:50%; overflow:hidden; transition:scale .45s var(--e); } .espera .lente { scale:0; }
+  .lente::after { content:''; position:absolute; inset:0; border:clamp(8px,.9vw,16px) solid var(--preto); border-radius:50%; }
+  .lente img { position:absolute; left:0; top:0; max-width:none; width:calc(100% / .42); transform:translate(-14.5%,-39.99%); }
+  .leva, .lente img { will-change:transform; }
+</style>
+<script>
+  const c = document.querySelector<HTMLElement>('.cena')!, leva = c.querySelector<HTMLElement>('.leva')!, dentro = leva.querySelector('img')!;
+  // centro da lente em fração da cena: telemóvel, porta, tabuleta, janela, mesa, porta
+  const porta = [.355, .66], passos = [[.21, .6], porta, [.6, .46], [.82, .5], [.78, .8], porta];
+  const D = .42, H = dentro.height / dentro.width || 1211 / 1500;
+  // em percentagem, para acompanhar o ecrã se mudar de tamanho: a imagem de dentro anda ao contrário da lente e fica parada no sítio
+  const t = (x: number, y: number) => [
+    `translate(${((x - D / 2) / D) * 100}%,${((y * H - D / 2) / D) * 100}%)`,
+    `translate(${(D / 2 - x) * 100}%,${(D / 2 / H - y) * 100}%)`,
+  ];
+  let auto: Animation[] = [];
+  const para = () => { auto.forEach((a) => a.cancel()); auto = []; };
+  const poe = (k: string[]) => { leva.style.transform = k[0]; dentro.style.transform = k[1]; };
+  const pousa = () => { para(); poe(['', '']); };
+  const corre = () => {
+    pousa(); c.classList.remove('espera');
+    const ts = passos.map(([x, y]) => t(x, y));
+    // menos de 5 s ao todo: acima disso uma animação automática precisa de botão de pausa (WCAG 2.2.2)
+    auto = [leva, dentro].map((el, i) => el.animate(ts.map((k) => ({ transform: k[i], easing: 'cubic-bezier(.6,0,.3,1)' })), { duration: 4500, delay: 350, fill: 'both' }));
+    auto[0].onfinish = pousa;
+  };
+  // o rato saiu: a lente volta sozinha à porta
+  const volta = () => {
+    const de = [leva.style.transform, dentro.style.transform], k = t(porta[0], porta[1]);
+    if (!de[0]) return;
+    para();
+    auto = [leva, dentro].map((el, i) => el.animate({ transform: [de[i], k[i]] }, { duration: 600, easing: 'cubic-bezier(.22,.9,.24,1)', fill: 'both' }));
+    auto[0].onfinish = pousa;
+  };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    c.classList.add('espera');
+    new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { corre(); io.disconnect(); } }, { threshold: .45 }).observe(c);
+    // com o rato, quem segura a lente é quem visita; ao toque, repete
+    c.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const b = c.getBoundingClientRect(); para(); c.classList.remove('espera'); poe(t((e.clientX - b.x) / b.width, (e.clientY - b.y) / b.height));
+    });
+    c.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') volta(); });
+    c.addEventListener('click', (e) => { if ((e as PointerEvent).pointerType !== 'mouse') corre(); });
+  }
+</script>

@@ -1,111 +1,112 @@
-/* Mona Sans (OFL, github/mona-sans v2.0.27): só latim, largura 100 a 112,5%, com tamanho ótico. O Vite dá-lhe nome com hash: cache de um ano. */
-@font-face { font-family:'Mona Sans'; src:url('../assets/fonts/mona-sans-vf.woff2') format('woff2'); font-style:normal; font-weight:200 900; font-stretch:100% 112.5%; font-display:swap; }
-@font-face { font-family:'Mona Sans'; src:url('../assets/fonts/mona-sans-vf-italic.woff2') format('woff2'); font-style:italic; font-weight:200 900; font-stretch:100% 112.5%; font-display:swap; }
-html { font-optical-sizing:auto; font-synthesis:none; font-feature-settings:"ss03","ss05"; }
-/* ss05 em todo o lado: corrige o a acentuado (a fonte só troca o a sem acento em tamanhos pequenos). ss06 só nos títulos, sem ss03. */
-h1, h2 { font-feature-settings:"ss05","ss06"; }
-:root { --k:#111111; --o:#FF5A1F; --c:#F4F1EA; --folha:#FDFBF7; --meio:#55504a; --ot:#BF3A06; --e:cubic-bezier(.22,1,.36,1); --line:rgba(17,17,17,.12); --cinza:#ECE8E0; --font:'Mona Sans',system-ui,sans-serif; --borda:#8a847b; --contorno:rgb(17 17 17/.4); --suave:rgba(17,17,17,.66); --veu:rgb(17 17 17/.06); --veu-2:rgb(17 17 17/.08); --veu-3:rgb(17 17 17/.1); --verde:#2f6b3a; --claro:#c4bfb5; --linha-escura:rgb(244 241 234/.18); --sombra-cartao:0 1px 2px rgb(17 17 17/.04), 0 12px 32px rgb(17 17 17/.06); --sombra-pilula:0 1px 2px rgb(17 17 17/.12); --sombra-texto:0 1px 2px rgb(0 0 0/.4);
+/* A lente (dez 2026). Familjen Grotesk (títulos), IBM Plex Sans (texto) e IBM Plex Mono (rótulos e números), todas OFL, só latim. O Vite dá-lhes nome com hash: cache de um ano. */
+@font-face { font-family:Familjen; src:url('../assets/fonts/familjen.woff2') format('woff2'); font-weight:400 700; font-display:swap; }
+@font-face { font-family:Plex; src:url('../assets/fonts/plex-sans.woff2') format('woff2'); font-weight:100 700; font-display:swap; }
+@font-face { font-family:PlexMono; src:url('../assets/fonts/plex-mono-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:PlexMono; src:url('../assets/fonts/plex-mono-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
+/* 16px até 1920px de largura; daí para cima tudo cresce em proporção. A altura trava os ecrãs muito largos e baixos */
+html { font-synthesis:none; font-size:max(100%, min(100vw / 120, 100svh / 54)); }
+/* Três cores, as do símbolo: papel, tinta e o laranja do ponto. Cada zona (.laranja, .preto) redefine os mesmos nomes, por isso as peças servem em qualquer fundo. */
+:root { --marca:#FF5A1F; --preto:#14110F; --papel:#F4F1EA;
+  --c:var(--papel); --folha:#FFFFFF; --k:var(--preto); --meio:#57514B; --muted:#6F6860; --line:rgb(20 17 15/.16);
+  --acento:#B93A0B; --verde:#2F6B3A; --tinta-hover:#3A332E;
+  --e:cubic-bezier(.2,.7,.2,1);
+  --sombra-papel:none;
   --foto-1:radial-gradient(circle at 35% 40%, #e9b872 0 18%, transparent 19%), radial-gradient(circle at 62% 55%, #8a3b1e 0 14%, transparent 15%), radial-gradient(circle at 50% 50%, #f3e3c4 0 42%, #6b5a48 43%);
   --foto-2:radial-gradient(circle at 45% 45%, #f2d27a 0 30%, transparent 31%), radial-gradient(circle at 60% 60%, #3f6b2f 0 6%, transparent 7%), radial-gradient(circle at 50% 50%, #f6efe2 0 44%, #2c2a28 45%);
-  --foto-3:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%); --t1:clamp(42px, 8vw, 84px); --t2:clamp(30px, 5vw, 48px); --t3:20px; --t4:14px; }
+  --foto-3:radial-gradient(circle at 50% 45%, #c9782e 0 14%, #e9b35c 15% 30%, transparent 31%), radial-gradient(circle at 50% 50%, #faf5ea 0 42%, #7a6a5a 43%);
+  /* Medidas (design/medidas.md): letra em 5 degraus + títulos fluidos; espaço em múltiplos de 4; controlos 24px, cartões 20px. */
+  --tx-xs:14px; --tx-s:16px; --tx:19px; --tx-l:23px; --tx-xl:28px; --tx-h2:clamp(36px,5.2vw,72px); --tx-h1:clamp(48px,8.4vw,128px);
+  --r-c:24px; --r-p:20px; --barra:96px;
+  --logo:24px; --toque:44px; --largura:1920px;
+  --font:Plex,system-ui,sans-serif; --mono:PlexMono,ui-monospace,monospace; --tit:Familjen,var(--font);
+  --t1:clamp(44px,8vw,72px); --t2:clamp(32px,5vw,44px); --t3:21px; --t4:16px; }
 *,*::before,*::after { box-sizing:border-box; }
+@media (max-width:960px) { :root { --barra:84px; } }
 html { overflow-x:clip; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
 /* toque: sem espera de duplo toque, sem selecionar o texto dos botões */
 button, a, label, [role=button] { touch-action:manipulation; }
 button, .cta { -webkit-user-select:none; user-select:none; }
 html { scroll-behavior:smooth; }
-body { margin:0; overflow-x:clip; font-family:var(--font); font-weight:400; color:var(--k); background:var(--c); line-height:1.6; -webkit-font-smoothing:antialiased; }
-h1,h2,h3 { font-weight:600; letter-spacing:-.025em; line-height:1.05; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0; }
+body { margin:0; overflow-x:clip; font-family:var(--font); font-size:var(--tx); font-weight:400; color:var(--k); background:var(--c); line-height:1.6; -webkit-font-smoothing:antialiased; }
+h1,h2,h3 { font-family:var(--tit); font-weight:500; letter-spacing:-.01em; line-height:1.1; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0; }
+h1 { letter-spacing:-.045em; line-height:.92; }
+h2 { letter-spacing:-.035em; line-height:.98; }
 p { text-wrap:pretty; }
 a { color:inherit; }
-.wrap { max-width:1248px; margin:0 auto; padding:0 24px; }
-:focus-visible { outline:3px solid var(--ot); outline-offset:3px; }
+.wrap { max-width:var(--largura); margin:0 auto; padding:0 clamp(20px,2.8vw,40px); }
+.laranja { --c:var(--marca); --folha:var(--marca); --meio:#3B1608; --muted:#3B1608; --line:rgb(20 17 15/.28); --acento:var(--preto); --verde:var(--preto); background:var(--c); color:var(--k); }
+.papel { background:var(--c); color:var(--k); }
+.preto { --c:var(--preto); --folha:var(--preto); --k:var(--papel); --meio:#B5ADA3; --muted:#8C847B; --line:rgb(244 241 234/.2); --acento:var(--marca); --verde:var(--papel); --tinta-hover:#fff; background:var(--c); color:var(--k); }
+::selection { background:var(--preto); color:var(--marca); }
+:focus-visible { outline:3px solid var(--acento); outline-offset:3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
-  html { scroll-behavior:auto; }
-  .cta::before, .cta svg, .cta, .faq summary::after { transition-property:color, background-color, opacity !important; } }
+  html { scroll-behavior:auto; } }
 @media (prefers-reduced-motion: reduce) { ::details-content { transition:none !important; } }
+picture { display:contents; } source { display:none; } /* só escolhem o ficheiro; quem manda no desenho é a imagem */
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.top .wrap { display:flex; align-items:center; justify-content:space-between; height:88px; }
-.top img { height:32px; width:auto; display:block; }
-.top a:first-child { display:block; padding-block:8px; }
-.foot { border-top:1px solid var(--line); padding:40px 0 56px; font-size:var(--t4); color:var(--suave); }
-.foot .wrap { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; }
-.foot nav { display:flex; flex-wrap:wrap; gap:8px 20px; }
-.foot a { text-decoration:none; display:inline-block; padding-block:12px; } .foot a:hover { color:var(--k); }
+.top img { height:var(--logo); width:auto; display:block; }
+.foot { font-size:var(--t4); color:var(--meio); }
+.foot a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; } .foot a:hover { color:var(--k); }
 
-/* partilhado entre secções */
+/* partilhado entre secções: espaço e linhas finas, sem caixas */
 section[id], section[aria-labelledby] { scroll-margin-top:96px; }
-.split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:48px; padding-bottom:48px; border-top:1px solid var(--line); }
-.faixa + .split { border-top:0; }
-.split h2 { font-size:clamp(28px,3.4vw,44px); font-weight:550; font-stretch:105%; line-height:1.02; letter-spacing:-.025em; }
-/* Blocos de cor a toda a largura: no máximo um laranja por página (DESIGN.md). */
-.bloco-laranja, .bloco-escuro { grid-template-columns:1fr; gap:24px; border-top:0; padding-top:80px; padding-bottom:80px; clip-path:inset(0 -100vmax); }
-.bloco-laranja { background:var(--o); box-shadow:0 0 0 100vmax var(--o); color:var(--k); }
-.bloco-escuro { background:var(--k); box-shadow:0 0 0 100vmax var(--k); color:var(--c); }
-.bloco-laranja h2, .bloco-escuro h2 { font-size:clamp(40px,6vw,88px); font-weight:650; font-stretch:112.5%; line-height:.98; }
+.split { display:grid; grid-template-columns:1fr 2fr; gap:32px; padding-top:64px; padding-bottom:64px; border-top:1px solid var(--line); }
+.cab + .split { border-top:0; }
+.split h2 { font-size:clamp(28px,3.4vw,40px); }
+/* Faixas a toda a largura; o conteúdo alinha com o .wrap */
+.bloco-laranja, .bloco-escuro { grid-template-columns:1fr; gap:24px; max-width:none; margin-block:64px; border:0; padding:clamp(64px,9vw,128px) max(clamp(20px,2.8vw,40px), calc((100% - var(--largura)) / 2 + 40px)); }
+.bloco-laranja h2, .bloco-escuro h2 { font-size:var(--tx-h2); }
 .bloco-laranja .lead, .bloco-escuro .lead { color:inherit; }
 .bloco-laranja + *, .bloco-escuro + * { border-top:0; }
-@media (max-width:900px) { .bloco-laranja, .bloco-escuro { padding-top:64px; padding-bottom:64px; } }
-h3 { font-size:var(--t3); line-height:1.4; }
+:is(.bloco-escuro, .bloco-laranja):has(+ .fim) { margin-bottom:0; }
+h3 { font-size:var(--t3); line-height:1.4; letter-spacing:0; }
 .lead { margin:0; font-size:var(--t3); max-width:34em; }
-/* botão que enche de tinta */
-.cta { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; gap:12px; height:44px; padding:0 8px 0 20px; border:1px solid var(--contorno); border-radius:99px; text-decoration:none; font-weight:600; font-size:15px; white-space:nowrap; }
-.cta::before { content:''; position:absolute; z-index:-1; right:8px; top:5px; width:32px; height:32px; border-radius:50%; background:var(--k); transform:scale(0); transition:transform .25s var(--e); }
-.cta i { width:32px; height:32px; border-radius:50%; background:var(--o); color:var(--k); display:grid; place-items:center; }
+/* botão: tinta com seta; hover só muda a cor de fundo */
+.cta { display:inline-flex; align-items:center; gap:12px; height:48px; padding:0 20px; border:0; border-radius:var(--r-c); background:var(--k); color:var(--c); text-decoration:none; font:inherit; font-weight:500; font-size:var(--tx-s); white-space:nowrap; cursor:pointer; transition:background-color .2s var(--e); }
+.cta i { display:grid; place-items:center; }
 .cta svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-@media (hover:hover) and (pointer:fine) { .cta:hover { color:var(--c); } .cta:hover::before { transform:scale(16); } }
-.cta:focus-visible { color:var(--c); }
-.cta:focus-visible::before { transform:scale(16); }
-@media (max-width: 760px) { .split { grid-template-columns:1fr; } }
-/* saída mais curta que a entrada */
-@media (hover:hover) and (pointer:fine) { .cta:hover::before { transition-duration:.3s; } }
-/* seta acertada a olho dentro do círculo */
-.cta svg { translate:-.5px .5px; }
-/* rodapé: alvos de toque de 44px */
-.foot a { display:inline-flex; align-items:center; min-height:44px; }
-
-/* botão secundário: contorno, sem disco */
-.cta.sec { padding:0 20px; }
-.cta.sec::before, .cta.sec i { display:none; }
-@media (hover:hover) and (pointer:fine) { .cta.sec:hover { color:var(--k); border-color:var(--k); } }
-.cta.sec:focus-visible { color:var(--k); }
+@media (hover:hover) and (pointer:fine) { .cta:hover { background:var(--tinta-hover); } }
+.cta:focus-visible { background:var(--tinta-hover); }
+@media (max-width: 760px) { .split { grid-template-columns:1fr; padding-top:48px; padding-bottom:48px; } }
+/* botão secundário: link sublinhado */
+.cta.sec { height:auto; min-height:44px; padding:0; background:none; color:var(--k); text-decoration:underline; text-decoration-color:var(--acento); text-decoration-thickness:1.5px; text-underline-offset:5px; }
+.cta.sec i { display:none; }
 /* link textual */
-.link { font-weight:500; text-decoration:underline; text-decoration-color:var(--o); text-decoration-thickness:1.5px; text-underline-offset:5px; display:inline-block; padding-block:12px; }
+.link { font-weight:500; text-decoration:underline; text-decoration-color:var(--acento); text-decoration-thickness:1.5px; text-underline-offset:5px; display:inline-block; padding-block:12px; }
 .link:hover { text-decoration-color:var(--k); }
-/* etiqueta pequena */
-.etiqueta { display:inline-block; font-size:13px; font-weight:500; color:var(--meio); margin:0 0 12px; }
-.casos dt.etiqueta::before { display:none; }
-.etiqueta::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--o); margin-right:8px; vertical-align:2px; }
-/* processo numerado */
-.processo { list-style:none; margin:0; padding:0; counter-reset:p; }
-.processo > li { counter-increment:p; display:grid; grid-template-columns:80px 1fr; gap:0 16px; padding:24px 0; border-top:1px solid var(--line); }
-.processo > li::before { content:counter(p, decimal-leading-zero); color:var(--ot); font-size:44px; font-weight:600; font-stretch:112.5%; line-height:.9; letter-spacing:-.04em; grid-row:span 3; }
-@media (max-width:600px) { .processo > li { grid-template-columns:56px 1fr; } .processo > li::before { font-size:32px; } }
-.processo h3 { font-size:22px; font-weight:550; font-stretch:105%; margin:0 0 8px; }
-.processo p { margin:0 0 8px; color:var(--meio); }
+/* rótulo pequeno */
+.etiqueta { display:inline-block; font-family:var(--mono); font-size:var(--tx-xs); font-weight:400; color:var(--meio); margin:0 0 12px; }
 /* perguntas */
 .faq details { border-bottom:1px solid var(--line); }
 .faq summary { cursor:pointer; list-style:none; padding:16px 0; font-weight:500; display:flex; justify-content:space-between; gap:16px; min-height:44px; }
 .faq summary::-webkit-details-marker { display:none; }
-.faq summary::after { content:'+'; color:var(--ot); font-size:20px; line-height:1; transition:rotate .25s var(--e); }
+.faq summary::after { content:'+'; color:var(--acento); font-size:var(--tx); line-height:1; transition:rotate .25s var(--e); }
 .faq details[open] summary::after { rotate:45deg; }
-.faq details[open] p { animation:faq-abre .25s var(--e); }
+@media (prefers-reduced-motion: no-preference) { .faq details[open] p { animation:faq-abre .25s var(--e); } }
 @keyframes faq-abre { from { opacity:0; transform:translateY(-4px); } }
 .faq p { margin:0 0 20px; max-width:36em; color:var(--meio); }
-/* botões: resposta ao toque e seta que aponta o caminho */
-.cta { transition:color .25s var(--e), border-color .25s ease, transform .16s var(--e); }
-@media (hover:hover) and (pointer:fine) { .cta:hover { transition-duration:.3s, .3s, .16s; } }
-.cta:active { transform:scale(.97); }
-.cta svg { transition:transform .2s var(--e); }
-.link { transition:text-decoration-color .16s ease, text-underline-offset .2s var(--e); }
-@media (hover:hover) and (pointer:fine) {
-  .cta:hover svg { transform:translate(2px,-2px); }
-  .link:hover { text-underline-offset:8px; }
-}
-@media (prefers-reduced-motion: reduce) { .cta:active { transform:none; } }
-
-/* .top: posição e camada em Cabecalho.astro */
+.link { transition:text-decoration-color .16s ease; }
 
 /* Transição entre páginas, só CSS (browsers sem suporte ignoram) */
 @view-transition { navigation:auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation:none; } }
+
+/* link dentro de uma frase: sem padding (a regra de toque de 44px isenta links em texto corrido, WCAG 2.5.8) */
+p > .link, li > .link { display:inline; padding-block:0; }
+
+/* primeira secção depois do cabeçalho */
+main > header + :not(.contacto) { padding-top:clamp(48px,6vw,96px); }
+
+/* Squircle suave (curvatura contínua, como os cantos da Apple; 1 = círculo, 2 = squircle puro, que fica quadrado) em tudo o que é retângulo redondo. Os círculos e o arco ficam circulares: são o "o" do logótipo.
+   Browsers sem corner-shape mostram a cápsula normal */
+.placa, .menu .fundo, .gaveta, .falar, .cta, .ops span, .campos input, .painel-t, .mesa, .prova, .mostra, .quadro, .feito, .demo, .demo::after, .aviso, .itens li, .cartoes article, .casos article, .um-so dl > div, .fp, .ecra, .rotulo, blockquote, .telemovel, .chat li { corner-shape:superellipse(1.5); }
+/* Firefox e Safari ainda não têm corner-shape: a mesma curva desenhada em SVG e esticada em 9 partes */
+@supports not (corner-shape:superellipse(1.5)) {
+  :root { --sq-tinta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57' height='57' viewBox='0 0 57 57'%3E%3Cpath fill='%2314110F' d='M57.0 29.0L56.8 35.6L56.3 39.8L55.5 43.2L54.3 46.2L52.8 48.7L50.9 50.9L48.7 52.8L46.2 54.3L43.2 55.5L39.8 56.3L35.6 56.8L29.0 57.0L28.0 57.0L21.4 56.8L17.2 56.3L13.8 55.5L10.8 54.3L8.3 52.8L6.1 50.9L4.2 48.7L2.7 46.2L1.5 43.2L0.7 39.8L0.2 35.6L0.0 29.0L0.0 28.0L0.2 21.4L0.7 17.2L1.5 13.8L2.7 10.8L4.2 8.3L6.1 6.1L8.3 4.2L10.8 2.7L13.8 1.5L17.2 0.7L21.4 0.2L28.0 0.0L29.0 0.0L35.6 0.2L39.8 0.7L43.2 1.5L46.2 2.7L48.7 4.2L50.9 6.1L52.8 8.3L54.3 10.8L55.5 13.8L56.3 17.2L56.8 21.4L57.0 28.0Z'/%3E%3C/svg%3E"); --sq-papel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57' height='57' viewBox='0 0 57 57'%3E%3Cpath fill='%23F4F1EA' d='M57.0 29.0L56.8 35.6L56.3 39.8L55.5 43.2L54.3 46.2L52.8 48.7L50.9 50.9L48.7 52.8L46.2 54.3L43.2 55.5L39.8 56.3L35.6 56.8L29.0 57.0L28.0 57.0L21.4 56.8L17.2 56.3L13.8 55.5L10.8 54.3L8.3 52.8L6.1 50.9L4.2 48.7L2.7 46.2L1.5 43.2L0.7 39.8L0.2 35.6L0.0 29.0L0.0 28.0L0.2 21.4L0.7 17.2L1.5 13.8L2.7 10.8L4.2 8.3L6.1 6.1L8.3 4.2L10.8 2.7L13.8 1.5L17.2 0.7L21.4 0.2L28.0 0.0L29.0 0.0L35.6 0.2L39.8 0.7L43.2 1.5L46.2 2.7L48.7 4.2L50.9 6.1L52.8 8.3L54.3 10.8L55.5 13.8L56.3 17.2L56.8 21.4L57.0 28.0Z'/%3E%3C/svg%3E"); --sq-marca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='57' height='57' viewBox='0 0 57 57'%3E%3Cpath fill='%23FF5A1F' d='M57.0 29.0L56.8 35.6L56.3 39.8L55.5 43.2L54.3 46.2L52.8 48.7L50.9 50.9L48.7 52.8L46.2 54.3L43.2 55.5L39.8 56.3L35.6 56.8L29.0 57.0L28.0 57.0L21.4 56.8L17.2 56.3L13.8 55.5L10.8 54.3L8.3 52.8L6.1 50.9L4.2 48.7L2.7 46.2L1.5 43.2L0.7 39.8L0.2 35.6L0.0 29.0L0.0 28.0L0.2 21.4L0.7 17.2L1.5 13.8L2.7 10.8L4.2 8.3L6.1 6.1L8.3 4.2L10.8 2.7L13.8 1.5L17.2 0.7L21.4 0.2L28.0 0.0L29.0 0.0L35.6 0.2L39.8 0.7L43.2 1.5L46.2 2.7L48.7 4.2L50.9 6.1L52.8 8.3L54.3 10.8L55.5 13.8L56.3 17.2L56.8 21.4L57.0 28.0Z'/%3E%3C/svg%3E"); }
+  :root :is(.placa, .menu .fundo, .falar, .cta:not(.sec), .gaveta) { background:none; box-shadow:none; border:0; border-image:var(--sq) 28 fill / 28px; }
+  .placa, .menu .fundo, .falar, .cta:not(.sec) { --sq:var(--sq-tinta); } .gaveta { --sq:var(--sq-marca); }
+  .top .placa { border-image-width:18px; }
+  .top [data-claro] .placa, .falar[data-claro], html:has(main > header.preto) .top:not([data-rolou]) .menu .placa { --sq:var(--sq-papel); }
+  .cta:not(.sec):hover { opacity:.86; }
+  @media (max-width:960px) { :root .gaveta { border-image:none; } }
+}

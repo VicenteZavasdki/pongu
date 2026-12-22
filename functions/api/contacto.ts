@@ -83,8 +83,10 @@ interface Pedido {
 export function validar(b: Bruto): { campo: string } | Pedido {
   const txt = (v: unknown) => (typeof v === 'string' ? v.trim() : undefined);
 
-  const negocio = txt(b.negocio);
-  if (!negocio || !Object.hasOwn(NEGOCIOS, negocio)) return { campo: 'negocio' };
+  const opcional = (v: unknown) => (v === undefined || v === null ? '' : typeof v === 'string' ? v.trim() : undefined);
+  // tipo de negócio e prazo já não se perguntam no site: podem faltar, mas se vierem têm de ser da lista
+  const negocio = opcional(b.negocio);
+  if (negocio === undefined || (negocio !== '' && !Object.hasOwn(NEGOCIOS, negocio))) return { campo: 'negocio' };
 
   if (!Array.isArray(b.areas) || b.areas.length < 1 || b.areas.length > 5) return { campo: 'areas' };
   const escolhidas = b.areas.map(txt);
@@ -94,16 +96,16 @@ export function validar(b: Bruto): { campo: string } | Pedido {
 
   const zona = txt(b.zona);
   if (!zona || !Object.hasOwn(ZONAS, zona)) return { campo: 'zona' };
-  const prazo = txt(b.prazo);
-  if (!prazo || !Object.hasOwn(PRAZOS, prazo)) return { campo: 'prazo' };
+  const prazo = opcional(b.prazo);
+  if (prazo === undefined || (prazo !== '' && !Object.hasOwn(PRAZOS, prazo))) return { campo: 'prazo' };
 
   const nome = txt(b.nome);
   if (!nome || nome.length > 80) return { campo: 'nome' };
-  const opcional = (v: unknown) => (v === undefined || v === null ? '' : typeof v === 'string' ? v.trim() : undefined);
   const nomeNegocio = opcional(b.nomeNegocio);
   if (nomeNegocio === undefined || nomeNegocio.length > 80) return { campo: 'nomeNegocio' };
 
-  const meio = txt(b.meio);
+  // um só campo no formulário: sem JS o meio não vem e tira-se do que foi escrito
+  const meio = txt(b.meio) ?? (typeof b.contacto === 'string' ? (b.contacto.includes('@') ? 'email' : 'telefone') : undefined);
   if (!meio || !Object.hasOwn(MEIOS, meio)) return { campo: 'meio' };
 
   const contacto = txt(b.contacto);
@@ -138,20 +140,29 @@ const RESPOSTA: Record<Classe, string> = {
 };
 const linha = (s: string) => s.replace(/[\r\n\t]+/g, ' ');
 
+const EMOJI: Record<Classe, string> = { Quente: '🔴', Morno: '🟡', Fora: '⚪' };
+const COR: Record<Classe, string> = { Quente: '#B4321F', Morno: '#C98A1E', Fora: '#8A8499' };
+// Nome curto da necessidade, para o assunto se ler de relance.
+const AREA_CURTA: Record<string, string> = { presenca: 'Google e website', comunicacao: 'Mensagens', reservas: 'Reservas', organizacao: 'Organização', processos: 'Automação', 'nao-sei': 'Diagnóstico' };
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+// Assunto: emoji da prioridade, quem (negócio ou pessoa), o que quer, e só depois prioridade e zona.
 export function compor(p: Pedido) {
   const classe = classificar(p.zona, p.prazo);
-  const assunto = `[${classe}] ${NEGOCIO_CURTO[p.negocio]} · ${ZONAS[p.zona]} · ${PRAZO_CURTO[p.prazo]} · ${linha(p.nome).slice(0, 40)}`;
+  const quem = (linha(p.nomeNegocio) || linha(p.nome)).slice(0, 40);
+  const quer = AREA_CURTA[p.areas[0]] + (p.areas.length > 1 ? ` +${p.areas.length - 1}` : '');
+  const assunto = `${EMOJI[classe]} ${quem} · ${quer} · ${classe} · ${ZONAS[p.zona]}`;
   const texto = [
     'Novo pedido de contacto recebido pelo site pongu.pt.',
     '',
     `Prioridade: ${classe} (${RESPOSTA[classe]})`,
     `Nome: ${linha(p.nome)}`,
     `Nome do negócio: ${linha(p.nomeNegocio) || '(não indicado)'}`,
-    `Tipo de negócio: ${NEGOCIOS[p.negocio]}`,
+    `Tipo de negócio: ${NEGOCIOS[p.negocio] ?? '(não indicado)'}`,
     'Áreas de interesse:',
     ...p.areas.map((a) => `  - ${AREAS[a]}`),
     `Onde fica: ${ZONAS[p.zona]}`,
-    `Para quando: ${PRAZOS[p.prazo]}`,
+    `Para quando: ${PRAZOS[p.prazo] ?? '(não indicado)'}`,
     `Como nos conheceu: ${p.origem ? ORIGENS[p.origem] : '(não indicado)'}`,
     `Meio de contacto preferido: ${MEIOS[p.meio]}`,
     `${p.meio === 'email' ? 'Email' : 'Telefone'}: ${p.contacto}`,
@@ -160,7 +171,17 @@ export function compor(p: Pedido) {
     p.mensagem || '(sem mensagem)',
     '',
   ].join('\n');
-  return { assunto, texto };
+  // HTML: faixa com a cor da prioridade e um cartão de resumo; todos os campos escapados (vêm de desconhecidos).
+  const fila = (k: string, v: string) => `<tr><td style="padding:6px 12px 6px 0;color:#55506A;vertical-align:top">${k}</td><td style="padding:6px 0">${esc(v)}</td></tr>`;
+  const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;color:#1E1B2E;max-width:560px">
+<div style="background:${COR[classe]};color:#fff;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600">${EMOJI[classe]} ${classe}: ${RESPOSTA[classe]}</div>
+<div style="border:1px solid #e3ddd0;border-top:0;border-radius:0 0 12px 12px;padding:16px">
+<p style="margin:0 0 4px;font-size:20px;font-weight:600">${esc(quem)}</p>
+<p style="margin:0 0 12px;color:#55506A">${[NEGOCIO_CURTO[p.negocio], ZONAS[p.zona], PRAZOS[p.prazo]].filter(Boolean).map(esc).join(' · ')}</p>
+<table style="border-collapse:collapse">${fila('Nome', linha(p.nome))}${fila('Quer melhorar', p.areas.map((a) => AREAS[a]).join(', '))}${fila(MEIOS[p.meio], p.contacto)}${fila('Conheceu por', p.origem ? ORIGENS[p.origem] : '(não indicado)')}</table>
+${p.mensagem ? `<p style="margin:12px 0 0;padding:12px;background:#F3EEE3;border-radius:8px;white-space:pre-wrap">${esc(p.mensagem)}</p>` : ''}
+</div></div>`;
+  return { assunto, texto, html };
 }
 
 // Só o primeiro nome, filtrado: o nome vem de um desconhecido e a mensagem sai do domínio da Pongu.
@@ -183,10 +204,10 @@ export function textoConfirmacao(p: Pedido): string {
     '3. Se fizer sentido, segue uma proposta escrita.',
     '',
     'Guardámos estas respostas:',
-    `Negócio: ${NEGOCIO_CURTO[p.negocio]}`,
+    ...(p.negocio ? [`Negócio: ${NEGOCIO_CURTO[p.negocio]}`] : []),
     `A melhorar: ${p.areas.map((a) => AREAS[a]).join(' · ')}`,
     `Zona: ${ZONAS[p.zona]}`,
-    `Prazo: ${PRAZOS[p.prazo]}`,
+    ...(p.prazo ? [`Prazo: ${PRAZOS[p.prazo]}`] : []),
     '',
     'Quer acrescentar ou corrigir alguma coisa? Responda a este email.',
     '',
@@ -267,7 +288,7 @@ export const tratar: PagesFunction<Env> = async ({ request, env }) => {
   const ip = request.headers.get('cf-connecting-ip');
   if (ip && excedeLimite(ip, Date.now())) return falha(429, 'limite');
 
-  const { assunto, texto } = compor(r);
+  const { assunto, texto, html } = compor(r);
   const from = env.EMAIL_FROM || 'site@pongu.pt';
   const replyTo = r.meio === 'email' ? r.contacto : undefined;
 
@@ -276,7 +297,7 @@ export const tratar: PagesFunction<Env> = async ({ request, env }) => {
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ from: `Site PONGU <${from}>`, to: [DESTINO], subject: assunto, text: texto, ...(replyTo && { reply_to: replyTo }) }),
+        body: JSON.stringify({ from: `Site PONGU <${from}>`, to: [DESTINO], subject: assunto, text: texto, html, ...(replyTo && { reply_to: replyTo }) }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}`);
       await confirmar(r, env.RESEND_API_KEY, from);
