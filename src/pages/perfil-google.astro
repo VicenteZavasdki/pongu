@@ -2,6 +2,7 @@
 import cena from '../assets/cenas/google.webp';
 import Interior from '../layouts/Interior.astro';
 import Falhas from '../components/Falhas.astro';
+import Lados from '../components/Lados.astro';
 import Fim from '../components/Fim.astro';
 import { faq } from '../data/conteudo';
 
@@ -36,7 +37,7 @@ const perguntas: [string, string, string?][] = [
 <Interior cena={cena} title="Perfil da Empresa no Google" seo="Perfil no Google para restaurantes em Amarante" description="Horário, menu, fotografias e críticas no Google e no Maps. Revemos o perfil do seu restaurante em Amarante, Porto e Vila Real. Primeira conversa gratuita." h1="O Google diz que está aberto. Está?" intro="Quem procura o seu restaurante decide pelo que lá vê, antes de falar consigo. Vemos o perfil e corrigimos o que está errado." oferta="A primeira conversa é gratuita. Se fizer sentido, recebe um orçamento por escrito.">
   <Falhas falhas={falhas} />
 
-  <section class="wrap"><div class="feito preto">
+  <Lados>
     <div>
       <h2>O que fazemos</h2>
       <ul>
@@ -55,9 +56,9 @@ const perguntas: [string, string, string?][] = [
         <li>Publicar sem a sua aprovação</li>
       </ul>
     </div>
-  </div></section>
+  </Lados>
 
-  <section class="wrap split perg" aria-labelledby="faq">
+  <section class="wrap split" aria-labelledby="faq">
     <h2 id="faq">Perguntas frequentes</h2>
     <div class="faq">
       {perguntas.map(([q, a, h]) => (<details><summary>{q}</summary><p>{a}{h && <> <a class="link" href={h}>Ver o menu digital</a>.</>}</p></details>))}
@@ -68,10 +69,5 @@ const perguntas: [string, string, string?][] = [
   <Fim titulo="Procure o seu restaurante no Google. Está tudo certo?" negocio="restauracao" area="presenca" proximo={{ href: '/projetos/website-restaurante/', texto: 'Ver o site da Tasca do Exemplo' }} />
 </Interior>
 <style>
-  .feito { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(40px,5vw,112px); padding:clamp(24px,3.4vw,64px); border-radius:36px; }
-  .feito h2 { font-size:clamp(32px,3.5vw,64px); line-height:1; letter-spacing:-.035em; margin:0 0 clamp(20px,2vw,36px); }
-  .feito ul { list-style:none; margin:0; padding:0; } .feito li { padding:14px 0; border-top:1px solid var(--line); line-height:1.4; }
-  .perg { border-top:0; margin-top:clamp(24px,4vw,64px); }
   .fontes { list-style:none; margin:0; padding:0 0 16px; } .fontes li { margin-bottom:8px; }
-  @media (max-width:760px) { .feito { grid-template-columns:minmax(0,1fr); } }
 </style>
