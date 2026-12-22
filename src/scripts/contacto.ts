@@ -22,16 +22,18 @@ if (f) {
   const seguinte = () => { if (n < passos.length - 1) mostra(n + 1); };
 
   // Tocar numa resposta avança. Com o teclado as setas só escolhem, e avança-se com Enter ou "Continuar".
-  let toque = false;
+  let toque = false, relogio = 0;
   f.addEventListener('pointerdown', () => { toque = true; });
   f.addEventListener('keydown', () => { toque = false; });
-  f.addEventListener('click', (e) => { if (toque && (e.target as HTMLElement).matches('.ops input')) setTimeout(seguinte, 180); });
+  f.addEventListener('click', (e) => { if (toque && (e.target as HTMLElement).matches('.ops input')) { const de = n; clearTimeout(relogio); relogio = window.setTimeout(() => { if (n === de) seguinte(); }, 180); } });
   segue.addEventListener('click', seguinte);
   volta.addEventListener('click', () => mostra(n - 1));
 
+  const textos = [...f.querySelectorAll<HTMLInputElement>('.campos input')];
   const confere = () => {
+    for (const i of textos) i.setCustomValidity(i.value.trim() ? '' : 'Preencha este campo.'); // só espaços não conta
     const v = contacto.value.trim(), d = v.replace(/\D/g, '').length;
-    contacto.setCustomValidity(!v || RE_EMAIL.test(v) || (/^\+?[\d ]+$/.test(v) && d >= 9 && d <= 15) ? '' : 'Escreva um telemóvel com 9 algarismos ou um email.');
+    if (v) contacto.setCustomValidity(RE_EMAIL.test(v) || (/^\+?[\d ]+$/.test(v) && d >= 9 && d <= 15) ? '' : 'Escreva um telemóvel com 9 algarismos ou um email.');
   };
 
   const CHAVE = 'pongu-contacto', TTL = 2 * 60 * 60 * 1000;
@@ -50,6 +52,7 @@ if (f) {
   });
   confere();
   // quem vem de um link que já diz o problema começa na segunda pergunta
+  f.classList.add('js');
   mostra(lk.area ? 1 : 0, false);
   if (location.hash === '#enviado') limpa();
 
@@ -63,6 +66,8 @@ if (f) {
     if (falta >= 0) { if (falta !== n) mostra(falta); passos[falta].querySelector<HTMLInputElement>('input:invalid')!.reportValidity(); return; }
     aEnviar = enviar.disabled = true;
     estado.textContent = 'A enviar…';
+    // abaixo de 3 s a API toma-nos por um robô e finge sucesso: quem volta com tudo preenchido perdia o pedido
+    await new Promise((ok) => setTimeout(ok, Math.max(0, 3100 - (Date.now() - inicio))));
     const c = val('contacto'), porEmail = c.includes('@');
     const corpo = {
       nome: val('nome'), nomeNegocio: val('nomeNegocio'), negocio: val('negocio'), areas: [val('areas')], zona: val('zona'),

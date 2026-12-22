@@ -52,7 +52,10 @@ import { email, falhas, zonas, mensagem, whatsappTexto } from '../data/contacto'
   .pede { --botao:color-mix(in srgb, var(--marca), var(--preto) 12%); position:relative; margin-top:clamp(24px,3vw,48px); min-height:clamp(300px,31.5vw,470px); }
   fieldset { border:0; margin:0; padding:0; min-width:0; }
   legend { padding:0; margin:0 0 20px; font-family:var(--tit); font-weight:500; font-size:clamp(26px,2.2vw,40px); letter-spacing:-.03em; line-height:1.1; outline:0; }
-  @media (scripting:enabled) { .passo:not(.ativo) { display:none; } }
+  .js .passo:not(.ativo) { display:none; }
+  /* se o script não chegar em 4 s, aparece o formulário inteiro, que envia sem ele */
+  @media (scripting:enabled) { .pede:not(.js) .passo:not(.ativo) { animation:revela 1ms 4s both; } }
+  @keyframes revela { from { height:0; overflow:hidden; visibility:hidden; } to { height:auto; overflow:visible; visibility:visible; } }
   @media (scripting:none) { .passo { margin-bottom:40px; } }
   /* as mesmas cápsulas de resposta da página inicial */
   .ops { display:flex; flex-wrap:wrap; gap:8px; max-width:640px; }

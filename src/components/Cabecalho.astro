@@ -33,7 +33,7 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
     const c = tampa.getBoundingClientRect(), de = caixas('.pal .le > :first-child');
     poe(true);
     const fundo = m.querySelector<HTMLElement>('.fundo')!, p = fundo.getBoundingClientRect(), ate = caixas('.nome .le > :first-child'), base = caixas('.nome .le'); // ler tudo antes de animar: alternar obriga a recalcular a página
-    const e = 'cubic-bezier(.22,.9,.24,1)', op = (delay: number, duration = 260): KeyframeAnimationOptions => ({ duration, delay, easing: e, fill: 'both' });
+    const e = 'cubic-bezier(.22,.9,.24,1)', op = (delay: number, duration = 260): KeyframeAnimationOptions => ({ duration, delay, easing: e, fill: 'backwards' });
     an = [fundo.animate({ transform: [`translate(${c.x - p.x}px,${c.y - p.y}px) scale(${c.width / p.width},${c.height / p.height})`, 'none'] }, op(0, 440))];
     m.querySelectorAll('.nome .le').forEach((l, i) => {
       const b = base[i], g = ate[i], w = de[i], k = w.height / g.height;
