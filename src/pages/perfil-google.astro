@@ -48,7 +48,7 @@ const perguntas: [string, string, string?][] = [
 
   <section class="wrap split falhas" aria-labelledby="falhas">
     <h2 id="falhas">Onde costuma falhar</h2>
-    <div class="cartoes">
+    <div class="cartoes" role="group" aria-label="Falhas mais comuns" tabindex="0">
       {falhas.map(([t, a, m]) => (
         <article>
           <h3>{t}</h3>

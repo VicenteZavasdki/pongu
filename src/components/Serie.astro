@@ -15,6 +15,7 @@ const aqui = Astro.url.pathname;
   a { display:flex; gap:12px; align-items:baseline; min-height:48px; padding:16px; border:1px solid var(--line); border-radius:var(--r-c); color:var(--k); text-decoration:none; font-weight:500; }
   a:hover { border-color:var(--k); }
   a[aria-current] { background:var(--k); color:var(--folha); border-color:var(--k); }
+  a[aria-current] span { color:inherit; }
   span { font-family:var(--mono); color:var(--meio); font-variant-numeric:tabular-nums; }
   @media (max-width:900px) { ol { grid-template-columns:1fr 1fr; } }
   @media (max-width:480px) { ol { grid-template-columns:1fr; } }

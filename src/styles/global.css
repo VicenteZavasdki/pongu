@@ -54,6 +54,7 @@ section[id], section[aria-labelledby] { scroll-margin-top:96px; }
 .bloco-laranja h2, .bloco-escuro h2 { font-size:var(--tx-h2); }
 .bloco-laranja .lead, .bloco-escuro .lead { color:inherit; }
 .bloco-laranja + *, .bloco-escuro + * { border-top:0; }
+.bloco-escuro:has(+ .fim) { margin-bottom:0; }
 h3 { font-size:var(--t3); line-height:1.4; letter-spacing:0; }
 .lead { margin:0; font-size:var(--t3); max-width:34em; }
 /* botão: tinta com seta; hover só muda a cor de fundo */
