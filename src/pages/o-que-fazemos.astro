@@ -3,7 +3,7 @@ import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 import { areas, demos } from '../data/conteudo';
 ---
-<Interior title="O que fazemos" seo="Serviços para pequenos negócios em Amarante" description="Presença no Google, comunicação com clientes, captação de pedidos e organização interna, para pequenos negócios em Amarante, Porto e Vila Real." intro="Trabalhamos em diferentes áreas do negócio. A solução depende do que precisa de ser melhorado, não de um pacote predefinido.">
+<Interior tom="papel" title="O que fazemos" seo="Serviços para pequenos negócios em Amarante" description="Presença no Google, comunicação com clientes, captação de pedidos e organização interna, para pequenos negócios em Amarante, Porto e Vila Real." intro="Trabalhamos em diferentes áreas do negócio. A solução depende do que precisa de ser melhorado, não de um pacote predefinido.">
   {areas.map((a, i) => (
     <section class="wrap area" id={a.id}>
       <h2><span>{String(i + 1).padStart(2, '0')}</span>{a.t}</h2>
@@ -16,7 +16,7 @@ import { areas, demos } from '../data/conteudo';
     <h2>Pontual ou continuado</h2>
     <p class="lead">Pode contratar um trabalho pontual, numa só área, ou acompanhamento continuado. Não precisa de contratar tudo.</p>
   </section>
-  <Fim proximo={{ href: '/restauracao/', texto: 'Ver como fica num restaurante' }} />
+  <Fim titulo="Por onde começamos?" proximo={{ href: '/restauracao/', texto: 'Ver como fica num restaurante' }} />
 </Interior>
 <style>
   .area { display:grid; grid-template-columns:1.2fr 1.4fr 1fr; gap:32px; padding-top:64px; padding-bottom:64px; border-top:1px solid var(--line); scroll-margin-top:96px; }

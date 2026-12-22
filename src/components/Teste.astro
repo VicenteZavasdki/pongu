@@ -1,0 +1,54 @@
+---
+// As três perguntas correspondem, pela mesma ordem, aos três painéis que vêm a seguir na página inicial.
+const perguntas = ['O horário de domingo está certo?', 'O menu tem os preços de hoje?', 'O último cliente que perguntou teve resposta?'];
+const opcoes = [['sim', 'Sim'], ['nao', 'Não'], ['ns', 'Não sei']];
+---
+<div class="teste">
+  <div class="cab-t">
+    <h2 id="p2">O cliente repara primeiro.</h2>
+    <p class="lead">Abra o telemóvel e veja o seu negócio como ele o vê. Três perguntas, um minuto. As respostas não saem do seu ecrã.</p>
+  </div>
+  <form class="perg" autocomplete="off">
+    {perguntas.map((p, i) => <fieldset><legend>{p}</legend><div class="ops">{opcoes.map(([v, t]) => <label class={v}><input type="radio" name={`t${i}`} value={v} /><span>{t}</span></label>)}</div></fieldset>)}
+  </form>
+  <div class="lente" role="status"><strong>Não sabe?</strong><p>Não precisa de saber onde está o problema. O diagnóstico é trabalho nosso.</p></div>
+</div>
+<style>
+  .teste { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(40px,5vw,80px) clamp(32px,6vw,96px); align-items:center; }
+  .cab-t { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:24px clamp(32px,6vw,96px); align-items:end; }
+  h2 { font-size:var(--tx-h1); max-width:6em; }
+  .lead { font-size:var(--tx-l); line-height:1.5; color:var(--meio); }
+  fieldset { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px 32px; align-items:center; margin:0; padding:24px 0; border:0; border-top:2px solid var(--k); min-width:0; }
+  legend { float:left; padding:0; font-family:var(--tit); font-weight:500; font-size:clamp(26px,2.9vw,44px); letter-spacing:-.035em; line-height:1.05; text-wrap:balance; }
+  .ops { display:flex; gap:8px; }
+  .ops label { position:relative; cursor:pointer; }
+  .ops input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+  .ops span { display:grid; place-items:center; width:80px; height:80px; border:2px solid var(--k); border-radius:50%; font-size:var(--tx-s); font-weight:500; line-height:1.1; text-align:center; transition:background-color .2s var(--e), color .2s var(--e); }
+  .ops input:checked + span { background:var(--k); color:var(--papel); }
+  .ops .nao input:checked + span { background:var(--marca); color:var(--preto); }
+  .ops input:focus-visible + span { outline:3px solid var(--acento); outline-offset:3px; }
+  @media (hover:hover) and (pointer:fine) { .ops input:not(:checked):hover + span { background:rgb(20 17 15/.08); } }
+  .lente { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; width:clamp(300px,30vw,440px); aspect-ratio:1; padding:48px; border:clamp(14px,1.4vw,20px) solid var(--k); border-radius:50%; text-align:center; transition:background-color .4s var(--e); }
+  .lente strong { font-family:var(--tit); font-weight:500; font-size:clamp(44px,4.6vw,72px); letter-spacing:-.045em; line-height:.95; font-variant-numeric:tabular-nums; }
+  .lente p { margin:0; max-width:15em; font-size:var(--tx-s); line-height:1.4; }
+  .lente:global(.falhas) { background:var(--marca); }
+  .lente :global(a) { display:inline-flex; align-items:center; min-height:44px; font-weight:500; font-size:var(--tx-s); text-underline-offset:5px; }
+  @media (max-width:1100px) { .teste { grid-template-columns:minmax(0,1fr); } .lente { justify-self:center; } }
+  @media (max-width:760px) { .cab-t, fieldset { grid-template-columns:minmax(0,1fr); } .ops span { width:72px; height:72px; } }
+  @media (prefers-reduced-motion:reduce) { .ops span, .lente { transition:none; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.perg')!, lente = document.querySelector<HTMLElement>('.lente')!;
+  const mostra = () => {
+    const r = [...new FormData(form).values()], falhas = r.filter((v) => v === 'nao').length;
+    const [t, p] = falhas ? [`${falhas} ${falhas === 1 ? 'falha' : 'falhas'}`, 'que o cliente vê antes de entrar.']
+      : r.length < 3 ? [`${r.length} de 3`, r.length ? 'Continue.' : 'Responda com o telemóvel na mão.']
+      : r.includes('ns') ? ['Não sabe?', 'Não precisa de saber onde está o problema. O diagnóstico é trabalho nosso.']
+      : ['Tudo certo.', 'Para isto, não precisa de nós.'];
+    lente.classList.toggle('falhas', falhas > 0);
+    lente.querySelector('strong')!.textContent = t; lente.querySelector('p')!.textContent = p;
+    lente.querySelector('a')?.remove();
+    if (r.length === 3 && (falhas || r.includes('ns'))) { const a = document.createElement('a'); a.href = '/contacto/'; a.textContent = 'Falar com a Pongu'; lente.append(a); }
+  };
+  form.addEventListener('change', mostra); mostra();
+</script>

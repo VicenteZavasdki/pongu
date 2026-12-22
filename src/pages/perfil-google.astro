@@ -100,7 +100,7 @@ const perguntas: [string, string, string?][] = [
     <div class="faq">{perguntas.map(([q, a, h]) => (<details><summary>{q}</summary><p>{a}{h && <> <a class="link" href={h}>Ver o menu digital</a>.</>}</p></details>))}</div>
   </section>
 
-  <Fim negocio="restauracao" area="presenca" proximo={{ href: '/menu-digital/', texto: 'Ver o menu digital' }} />
+  <Fim titulo="Procure o seu restaurante no Google. Está tudo certo?" negocio="restauracao" area="presenca" proximo={{ href: '/menu-digital/', texto: 'Ver o menu digital' }} />
 </Interior>
 <style>
   .vista { padding-top:16px; padding-bottom:64px; }

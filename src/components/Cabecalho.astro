@@ -1,15 +1,18 @@
 ---
+import { paginas as links } from '../data/paginas';
 const aqui = Astro.url.pathname;
-const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Como trabalhamos'], ['/restauracao/', 'Restauração'], ['/projetos/', 'Projetos'], ['/sobre/', 'Sobre']];
+const atual = (h: string) => (aqui.startsWith(h) ? 'page' : undefined);
 ---
-<nav class:list={['top laranja', { larga: aqui === '/' }]} aria-label="Principal"><div class="wrap">
-  <a href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-laranja.svg?v=3" alt="Pongu" width="90" height="24" /></a>
-  <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={aqui === h || (h !== '/' && aqui.startsWith(h)) ? 'page' : undefined}>{t}</a></li>)}</ul>
-  <a class="falar" href="/contacto/" aria-current={aqui === '/contacto/' ? 'page' : undefined}>Contacto</a>
+<nav class="top" aria-label="Principal"><div class="wrap">
+  <div class="caps">
+    <a class="logo" href="/" aria-label="Pongu, início"><img src="/brand/pongu-logo-escuro.svg?v=2" alt="Pongu" width="90" height="24" /></a>
+    <ul class="desk">{links.map(([h, t]) => <li><a class="l" href={h} aria-current={atual(h)}>{t}</a></li>)}</ul>
+  </div>
+  <a class="falar" href="/contacto/" aria-current={atual('/contacto/')}>Contacto</a>
   <details class="mob">
-    <summary aria-label="Abrir menu"><span class="abrir">Menu</span><span class="fechar">Fechar</span></summary>
-    <div class="folha">
-      <ul>{links.map(([h, t], i) => <li><a href={h} aria-current={aqui === h || (h !== '/' && aqui.startsWith(h)) ? 'page' : undefined}>{t}</a></li>)}</ul>
+    <summary aria-label="Menu"><i aria-hidden="true"></i></summary>
+    <div class="folha laranja">
+      <ul>{links.map(([h, t]) => <li><a href={h} aria-current={atual(h)}>{t}</a></li>)}</ul>
       <a class="cta" href="/contacto/"><span>Falar com a Pongu</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
     </div>
   </details>
@@ -32,51 +35,40 @@ const links = [['/o-que-fazemos/', 'O que fazemos'], ['/como-trabalhamos/', 'Com
   ver();
 </script>
 <style>
-  /* barra simples a toda a largura: papel, linha fina em baixo, 64px */
-  .top { position:sticky; top:0; z-index:40; background:var(--c); border-bottom:1px solid var(--line); transition:transform 240ms var(--e); }
-  .top > :global(.wrap) { display:flex; align-items:center; justify-content:space-between; height:64px; }
-  .top > :global(.wrap) > a:first-child { display:block; padding-block:12px; }
-  .top[data-esconde] { transform:translateY(-100%); }
+  /* a barra flutua sobre a página: uma cápsula de tinta com a palavra e os links; o ponto laranja marca onde se está */
+  .top { position:sticky; top:0; z-index:40; height:var(--barra); margin-bottom:calc(-1 * var(--barra)); pointer-events:none; transition:translate 280ms var(--e); }
+  .top > .wrap { display:flex; align-items:center; justify-content:space-between; height:100%; }
+  .top > .wrap > * { pointer-events:auto; }
+  :global(body:has(.topo) .top > .wrap) { max-width:none; } /* no início acompanha a frase, que vai de ponta a ponta */
+  .top[data-esconde] { translate:0 -100%; }
   :global(html[data-menu]) { overflow:hidden; }
-  .desk { display:flex; gap:28px; list-style:none; margin:0 auto 0 56px; padding:0; font-size:var(--tx-s); }
-  .l { text-decoration:none; color:var(--meio); display:inline-block; padding-block:12px; transition:color .15s ease; }
-  .l[aria-current] { color:var(--k); text-decoration:underline; text-decoration-color:var(--acento); text-decoration-thickness:1.5px; text-underline-offset:6px; }
-  @media (hover:hover) and (pointer:fine) { .l:hover { color:var(--k); } }
+  .caps { display:flex; align-items:center; gap:24px; height:56px; padding:0 8px 0 24px; border-radius:28px; background:var(--preto); box-shadow:0 0 0 1px rgb(244 241 234/.18); }
+  .logo { display:flex; align-items:center; height:56px; }
+  .desk { display:flex; gap:4px; list-style:none; margin:0; padding:0; font-size:var(--tx-s); font-weight:500; }
+  .l { display:flex; align-items:center; min-height:44px; padding:0 16px; border-radius:22px; color:var(--papel); text-decoration:none; transition:background-color .2s var(--e), color .2s var(--e); }
+  .l[aria-current] { background:var(--marca); color:var(--preto); }
+  @media (hover:hover) and (pointer:fine) { .l:not([aria-current]):hover { background:var(--papel); color:var(--preto); } }
+  .logo:focus-visible, .l:focus-visible, .falar:focus-visible, summary:focus-visible { outline-color:var(--marca); box-shadow:0 0 0 3px var(--preto); }
   /* Contacto: só aparece depois do primeiro ecrã (no 1.º ecrã há um só pedido de contacto) */
-  .falar { text-decoration:none; color:var(--papel); background:var(--k); border-radius:var(--r-c); font-weight:500; font-size:var(--tx-s); min-height:44px; display:inline-flex; align-items:center; padding:0 16px; opacity:0; visibility:hidden; transition:opacity 200ms var(--e), background-color 200ms var(--e), visibility 200ms; }
-  .falar:hover { background:var(--tinta-hover); }
+  .falar { display:inline-flex; align-items:center; gap:12px; min-height:56px; padding:0 28px 0 24px; border-radius:28px; background:var(--preto); color:var(--papel); box-shadow:0 0 0 1px rgb(244 241 234/.18); text-decoration:none; font-weight:500; font-size:var(--tx-s); opacity:0; visibility:hidden; transition:opacity 200ms var(--e), background-color 200ms var(--e), visibility 200ms; }
+  .falar::before { content:''; width:12px; height:12px; border-radius:50%; background:var(--marca); transition:scale .3s var(--e); }
+  @media (hover:hover) and (pointer:fine) { .falar:hover::before { scale:1.6; } }
   .top[data-rolou] .falar, .falar[aria-current] { opacity:1; visibility:visible; }
   .mob { display:none; }
-  .mob summary { list-style:none; cursor:pointer; height:44px; padding:0 16px; display:flex; align-items:center; border:1px solid var(--line); border-radius:var(--r-c); font-weight:500; font-size:var(--tx-s); transition:background-color .16s ease, color .16s ease; touch-action:manipulation; }
+  .mob summary { position:relative; z-index:41; list-style:none; cursor:pointer; display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:var(--preto); box-shadow:0 0 0 1px rgb(244 241 234/.18); touch-action:manipulation; }
   .mob summary::-webkit-details-marker { display:none; }
-  .mob .fechar, .mob[open] .abrir { display:none; }
-  .mob[open] .fechar { display:inline; }
-  .mob[open] summary { background:var(--k); color:var(--papel); border-color:var(--k); }
-  /* telemóvel: folha que ocupa o ecrã por baixo da barra, links grandes e o pedido de contacto no fundo */
-  .folha { position:fixed; inset:56px 0 0; z-index:39; background:var(--c); border-top:1px solid var(--line); display:flex; flex-direction:column; padding:8px 24px max(24px, env(safe-area-inset-bottom)); overflow-y:auto; }
+  .mob summary i { position:relative; width:22px; height:10px; }
+  .mob summary i::before, .mob summary i::after { content:''; position:absolute; left:0; width:100%; height:2px; border-radius:1px; background:var(--papel); transition:translate .25s var(--e), rotate .25s var(--e); }
+  .mob summary i::after { bottom:0; }
+  .mob[open] summary i::before { translate:0 4px; rotate:45deg; } .mob[open] summary i::after { translate:0 -4px; rotate:-45deg; }
+  /* telemóvel: o menu abre em círculo a partir do botão */
+  .folha { position:fixed; inset:0; height:100dvh; z-index:39; display:flex; flex-direction:column; padding:112px 24px max(24px, env(safe-area-inset-bottom)); overflow-y:auto; }
   .folha ul { list-style:none; margin:0; padding:0; }
-  .folha li a { display:block; padding:16px 0; font-family:var(--tit); font-size:40px; line-height:1; font-weight:500; letter-spacing:-.04em; color:var(--k); text-decoration:none; border-bottom:1px solid var(--line); }
-  .folha li a[aria-current] { text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px; }
-  .folha .cta { margin-top:auto; align-self:stretch; justify-content:space-between; }
-  @media (prefers-reduced-motion: no-preference) {
-    .mob[open] .folha { animation:folha 200ms var(--e); }
-    .mob[open] .folha li { animation:linha-menu 240ms var(--e) both; animation-delay:calc(var(--i) * 30ms + 40ms); }
-  }
-  /* fecho: a folha desvanece em 150ms antes de o details esconder o conteúdo */
-  .mob::details-content { transition:content-visibility 150ms allow-discrete; }
-  .mob:not([open]) .folha { opacity:0; transition:opacity 150ms ease-out; }
-  .folha li { --i:0; } .folha li:nth-child(2) { --i:1; } .folha li:nth-child(3) { --i:2; } .folha li:nth-child(4) { --i:3; } .folha li:nth-child(5) { --i:4; }
-  @keyframes folha { from { opacity:0; } }
-  @keyframes linha-menu { from { opacity:0; transform:translateY(8px); } }
-  @media (prefers-reduced-motion: reduce) {
-    .top, .falar { transition:none; }
-    .top[data-esconde] { transform:none; }
-  }
-  /* no início a grelha vai de margem a margem: o logótipo alinha com ela */
-  @media (min-width:1240px) { .larga > :global(.wrap) { max-width:none; } }
-  @media (max-width:960px) {
-    .desk, .falar { display:none; }
-    .mob { display:block; }
-    .top > :global(.wrap) { height:56px; }
-  }
+  .folha li a { display:flex; align-items:center; gap:16px; min-height:64px; font-family:var(--tit); font-size:clamp(44px,13vw,64px); line-height:1.1; font-weight:500; letter-spacing:-.045em; color:var(--k); text-decoration:none; }
+  .folha li a[aria-current]::after { content:''; width:.3em; height:.3em; border-radius:50%; background:var(--k); }
+  .folha .cta { margin-top:auto; align-self:stretch; justify-content:space-between; height:64px; border-radius:32px; padding:0 28px; font-size:var(--tx); }
+  @media (prefers-reduced-motion: no-preference) { .mob[open] .folha { animation:abre .45s var(--e); } }
+  @keyframes abre { from { clip-path:circle(28px at calc(100% - 48px) 38px); } to { clip-path:circle(150vmax at calc(100% - 48px) 38px); } }
+  @media (prefers-reduced-motion: reduce) { .top, .falar, .falar::before, .mob summary i::before, .mob summary i::after { transition:none; } .top[data-esconde] { translate:none; } }
+  @media (max-width:960px) { .desk, .falar { display:none; } .mob { display:block; } .caps { padding:0 24px; } }
 </style>

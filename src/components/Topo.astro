@@ -2,7 +2,6 @@
 import Botao from './Botao.astro';
 ---
 <header class="topo laranja"><div class="wrap grelha-t">
-  <p class="quem">Restaurantes e pequenos negócios · Amarante</p>
   <h1>
     <span class="frase" aria-hidden="true"><span>No Google,</span><span>aberto.</span><span class="porta">À porta,</span><span>aberto.</span></span>
     <span class="frase dentro"><span>No Google,</span> <span>aberto.</span> <span class="porta">À porta,</span> <span>fechado.</span></span>
@@ -10,30 +9,24 @@ import Botao from './Botao.astro';
   </h1>
   <p class="conta">É domingo à tarde e um cliente voltou para trás sem lhe dizer nada. A Pongu encontra e corrige estas falhas consigo.</p>
   <div class="acao"><Botao href="/contacto/">Falar com a Pongu</Botao></div>
-  <figure class="ficha" aria-label="Exemplo: o que um cliente vê no Google e o que a Pongu corrige">
-    <ol class="passos" aria-hidden="true"><li>Vemos</li><li>Riscamos</li><li>Corrigimos</li></ol>
-    <div class="cartao preto">
-      <div class="linha-nome">
-        <p class="nome">Tasca do Exemplo</p>
-        <button type="button" class="outra" aria-label="Ver outra vez" title="Ver outra vez" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-      </div>
-      <p class="meta"><span class="nota">4,3</span> <span class="est" aria-hidden="true">●●●●○</span> 212 avaliações</p>
-      <p class="meta">Restaurante · Amarante</p>
-      <dl>
-        <div class="r1"><dt>Horário</dt><dd><s>Domingo: aberto até às 22:00<svg class="pen risco" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 7C20 3.5 45 9 99 4.5"/></svg></s></dd><dd class="rev">fecha às 15:00 desde maio</dd><dd class="cor">Domingo: das 12:00 às 15:00</dd></div>
-        <div class="r2"><dt>Menu</dt><dd><s>pdf · atualizado em 2022<svg class="pen risco" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 5C25 8.5 60 3 99 7"/></svg></s></dd><dd class="rev">preços antigos</dd><dd class="cor">online · desta semana</dd></div>
-        <div class="r3"><dt>Fotos</dt><dd class="fotos"><span class="f p1"><small>Arroz de pato</small></span><span class="f p2"><small>Bacalhau à Brás</small></span><span class="f p3"><small>Pudim caseiro</small></span><svg class="pen circulo" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M92 8C78 1 40 0 14 5 2 8 1 22 8 31c9 8 50 10 77 6 12-2 15-14 8-25-2-4-7-7-13-8"/></svg></dd><dd class="rev">nenhuma dos pratos</dd><dd class="cor">fotos dos pratos</dd></div>
-      </dl>
+  <figure class="cena" aria-label="Exemplo: o Google diz aberto e a porta está fechada">
+    <div class="google">
+      <p class="nome">Tasca do Exemplo</p>
+      <p class="nota">4,3 <span aria-hidden="true">●●●●○</span> 212 avaliações</p>
+      <p class="est" role="status"><s>Aberto até às 22:00<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 7C20 3.5 45 9 99 4.5"/></svg></s><b>Fechou às 15:00</b></p>
     </div>
-    <figcaption>Restaurante fictício. <a class="link" href="/projetos/">Veja a Tasca do Exemplo completa</a></figcaption>
+    <div class="casa preto">
+      <div class="placa"><b>Fechado</b><span>Ao domingo abrimos das 12:00 às 15:00</span></div>
+      <button type="button" class="corrige" hidden>Corrigir o Google</button>
+      <figcaption>Restaurante fictício. <a href="/projetos/">Ver a Tasca do Exemplo</a></figcaption>
+    </div>
   </figure>
 </div></header>
 <style>
   /* grelha de 4 colunas com as linhas à vista: as mesmas que a entrada desenha */
   .topo { overflow-x:clip; }
-  .grelha-t { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding-top:24px; padding-bottom:64px; }
+  .grelha-t { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding-top:calc(var(--barra) + 16px); }
   .grelha-t > * { min-width:0; }
-  .quem { margin:0; font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); }
   /* a lente: as duas frases são iguais menos a última palavra (aberto / fechado). --x (da esquerda) e --b (de baixo) são o centro, --r o raio */
   h1 { --x:1.9em; --b:.5em; --r:2.1em; --m:4em; position:relative; z-index:1; font-size:clamp(60px,18.5vw,128px); line-height:1; text-wrap:initial; margin-block:0 1.65em; cursor:crosshair; touch-action:pan-y; }
   .frase { display:grid; justify-content:start; white-space:nowrap; }
@@ -42,55 +35,43 @@ import Botao from './Botao.astro';
   .aro { position:absolute; left:var(--x); top:calc(100% - var(--b)); width:calc(2 * var(--r)); height:calc(2 * var(--r)); translate:-50% -50%; box-sizing:border-box; border:.11em solid var(--k); border-radius:50%; pointer-events:none; }
   .conta { margin:0; font-size:var(--tx-l); line-height:1.4; max-width:26em; text-wrap:pretty; }
   @media (min-width:1240px) {
-    .topo { background:linear-gradient(var(--line) 0 0) 25% 0/1px 100% no-repeat, linear-gradient(var(--line) 0 0) 50% 0/1px 100% no-repeat, linear-gradient(var(--line) 0 0) 75% 0/1px 100% no-repeat, var(--c); }
-    .grelha-t { max-width:none; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:auto 1fr auto; column-gap:0; row-gap:clamp(24px,4vh,56px); padding-top:32px; min-height:calc(100svh - 64px); padding-bottom:40px; }
-    .quem { grid-column:1; max-width:18em; }
+    .grelha-t { max-width:none; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:1fr auto; column-gap:0; row-gap:clamp(24px,4vh,56px); padding-top:calc(var(--barra) + 24px); min-height:100svh; }
     /* em duas colunas, como uma comparação: o que diz o Google por cima, a porta por baixo */
     h1 { --x:6.8em; --b:.75em; --r:2.15em; grid-column:1 / 4; align-self:center; margin-block:0 .9em; font-size:clamp(60px,min(7.5vw,17svh),168px); }
     .frase { grid-template-columns:4.95em auto; }
     .porta { margin:0; }
-    .conta { grid-column:2 / 4; grid-row:3; align-self:end; padding-left:20px; }
-    .ficha { grid-column:4; grid-row:1 / 4; align-self:end; padding-left:20px; }
-    .acao { grid-column:1; grid-row:3; align-self:end; }
+    .conta { grid-column:2 / 4; grid-row:2; align-self:end; padding:0 32px 40px 20px; }
+    .cena { grid-column:4; grid-row:1 / 3; align-self:end; padding-left:20px; }
+    .acao { grid-column:1; grid-row:2; align-self:end; padding-bottom:40px; }
   }
-  /* momento: a ficha do Google vista de fora, com as correções */
-  .ficha { margin:0; min-width:0; position:relative; width:100%; }
-  .cartao { padding:8px 24px 24px; }
-  .cartao dl div > * { min-width:0; }
-  .linha-nome { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-top:16px; }
-  .nome { margin:0; font-size:var(--tx); font-weight:500; line-height:32px; }
-  .meta { margin:4px 0 0; color:var(--meio); font-family:var(--mono); font-size:var(--tx-xs); font-variant-numeric:tabular-nums; }
-  .nota { color:var(--k); font-weight:500; }
-  .est { color:var(--meio); letter-spacing:.1em; }
-  .cartao dl { margin:16px 0 0; display:grid; }
-  .cartao dl div { display:grid; grid-template-columns:minmax(0,1fr); padding:12px 0; border-top:1px solid var(--line); font-family:var(--mono); font-size:var(--tx-xs); }
-  .cartao dt { color:var(--meio); }
-  .cartao dd { margin:0; }
-  .rev { margin-top:4px !important; font-family:var(--mono); font-weight:500; font-size:var(--tx-s); line-height:1.4; color:var(--acento); }
-  .rev::before { content:"↖ "; }
-  .cartao .fotos { display:flex; gap:4px; position:relative; margin-block:12px; }
-  /* sequência: vemos o erro, riscamos, escrevemos a correção; linha a linha */
-  .passos { list-style:none; margin:0 0 16px; padding:0; display:flex; gap:24px; font-family:var(--mono); font-size:var(--tx-xs); counter-reset:ps; }
-  .passos li { counter-increment:ps; padding:4px 0; border-bottom:2px solid transparent; color:var(--meio); }
-  .passos li::before { content:counter(ps, decimal-leading-zero) ' '; color:var(--muted); }
-  .ficha s { text-decoration:none; position:relative; color:var(--meio); display:inline-block; }
-  .pen { fill:none; stroke:var(--acento); stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:0; }
-  .risco { position:absolute; left:-2px; width:calc(100% + 4px); top:50%; height:10px; translate:0 -50%; overflow:visible; stroke-width:2.5; }
-  .circulo { position:absolute; left:-8px; top:-8px; width:calc(100% + 16px); height:calc(100% + 16px); overflow:visible; stroke-width:2.2; pointer-events:none; }
-  .cor { font-family:var(--font); font-size:var(--tx-s); color:var(--verde); margin-top:4px !important; }
-  .cor::before { content:''; display:inline-block; width:16px; height:16px; margin-right:8px; vertical-align:-2px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.8c1.6 1.5 3.2 3.4 4.6 5.4 3.1-5.6 7.3-10.2 12.4-13.6'/%3E%3C/svg%3E") center/contain no-repeat; }
+  /* momento: o que o Google diz, por cima; o que o cliente encontra, por baixo. O puxador é o ponto do símbolo */
+  .cena { margin:16px 0 0; min-width:0; }
+  .google { padding:20px 24px; border-radius:28px; background:var(--papel); }
+  .google p { margin:0; }
+  .nome { font-weight:500; font-size:var(--tx); line-height:1.3; }
+  .nota { color:#57514B; font-size:var(--tx-xs); }
+  .est { display:grid; margin-top:8px !important; font-family:var(--tit); font-weight:500; font-size:clamp(24px,1.8vw,30px); letter-spacing:-.03em; line-height:1.2; }
+  .est s { position:relative; justify-self:start; text-decoration:none; white-space:nowrap; }
+  .est svg { position:absolute; left:-4px; top:50%; width:calc(100% + 8px); height:12px; translate:0 -50%; overflow:visible; fill:none; stroke:var(--marca); stroke-width:3.5; stroke-linecap:round; stroke-dasharray:1; vector-effect:non-scaling-stroke; }
+  .est b { font-weight:500; }
+  .casa { position:relative; display:flex; flex-direction:column; align-items:center; margin-top:16px; padding:clamp(40px,7vh,88px) 20px 20px; min-height:clamp(360px,54svh,600px); border-radius:999px 999px 0 0; text-align:center; }
+  .casa::after { content:''; position:absolute; right:24px; bottom:152px; width:20px; height:20px; border-radius:50%; background:var(--marca); }
+  .placa { position:relative; margin-top:56px; padding:20px 24px; border-radius:20px; background:var(--papel); color:var(--preto); transform-origin:50% -56px; }
+  .placa::before { content:''; position:absolute; left:50%; bottom:100%; width:96px; height:56px; translate:-50% 0; background:linear-gradient(to top right, transparent calc(50% - 1px), var(--papel) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0/50% 100% no-repeat, linear-gradient(to bottom right, transparent calc(50% - 1px), var(--papel) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 100% 0/50% 100% no-repeat; }
+  .placa b { display:block; font-family:var(--tit); font-weight:500; font-size:clamp(36px,2.9vw,52px); letter-spacing:-.045em; line-height:1; }
+  .placa span { display:block; margin-top:8px; font-size:var(--tx-xs); line-height:1.3; }
+  .corrige { margin-top:auto; min-height:48px; padding:0 24px; border:0; border-radius:24px; background:var(--marca); color:var(--preto); font:inherit; font-weight:500; font-size:var(--tx-s); cursor:pointer; }
+  .corrige[hidden] { display:none; }
+  figcaption { margin-top:16px; font-size:var(--tx-xs); line-height:1.4; color:var(--meio); } .corrige[hidden] + figcaption { margin-top:auto; }
+  figcaption a { display:inline-block; padding-block:4px; text-underline-offset:4px; }
+  .cena.antes .est b { visibility:hidden; } .cena.antes .est svg { visibility:hidden; }
   @media (prefers-reduced-motion: no-preference) {
-    .ficha.anima .rev { animation:aparece .35s var(--e) both; }
-    .ficha.anima .pen { animation:desenha .45s var(--e) both; }
-    .ficha.anima .cor { animation:escreve .7s var(--e) both; }
-    .ficha.anima .fotos .f { animation:aparece .4s var(--e) both; }
-    .ficha.anima .passos li { animation:passo 1s var(--e) both; }
-    /* linha n: nota, risco e correção com ~1,4s de intervalo */
-    .ficha.anima .r1 .rev { animation-delay:.4s; } .ficha.anima .r1 .pen { animation-delay:.9s; } .ficha.anima .r1 .cor { animation-delay:1.3s; }
-    .ficha.anima .r2 .rev { animation-delay:1.8s; } .ficha.anima .r2 .pen { animation-delay:2.3s; } .ficha.anima .r2 .cor { animation-delay:2.7s; }
-    .ficha.anima .r3 .rev { animation-delay:3.2s; } .ficha.anima .r3 .f:nth-child(1) { animation-delay:3.7s; } .ficha.anima .r3 .f:nth-child(2) { animation-delay:3.8s; } .ficha.anima .r3 .f:nth-child(3) { animation-delay:3.9s; } .ficha.anima .r3 .pen { animation-delay:3.4s; animation-duration:.7s; } .ficha.anima .r3 .cor { animation-delay:4.1s; }
-    .ficha.anima .passos li:nth-child(1) { animation-delay:.3s; } .ficha.anima .passos li:nth-child(2) { animation-delay:.9s; } .ficha.anima .passos li:nth-child(3) { animation-delay:1.3s; }
+    .cena.mudou .est svg { animation:desenha .45s var(--e) both; }
+    .cena.mudou .est b { animation:escreve .6s .35s var(--e) both; }
+    .placa { animation:baloica 1.8s .3s ease-out backwards; }
+    :global(html[data-entrada]) .placa { animation-play-state:paused; }
   }
+  @keyframes baloica { 0% { rotate:7deg; } 30% { rotate:-4deg; } 60% { rotate:2deg; } 82% { rotate:-.8deg; } }
   /* ao abrir, a lente percorre a frase uma vez e pára na palavra que importa */
   @property --x { syntax:'<length>'; inherits:true; initial-value:0px; }
   @property --b { syntax:'<length>'; inherits:true; initial-value:0px; }
@@ -100,38 +81,18 @@ import Botao from './Botao.astro';
     h1.mao { animation:none; transition:--x .18s ease-out, --b .18s ease-out; }
   }
   @keyframes procura { from { --x:1em; --b:1.6em; } }
-  @keyframes aparece { from { opacity:0; transform:translateY(4px); } }
   @keyframes desenha { from { stroke-dashoffset:1; opacity:0; } 1% { opacity:1; } }
   @keyframes escreve { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
-  @keyframes passo { 0%, 100% { color:var(--meio); border-bottom-color:transparent; } 30%, 70% { color:var(--k); border-bottom-color:var(--acento); } }
-  /* ↻ no canto da ficha: recomeça a sequência (32px visíveis, 44px de toque) */
-  .outra { position:relative; flex:none; width:32px; height:32px; border-radius:var(--r-c); border:1px solid var(--line); background:transparent; color:var(--meio); display:grid; place-items:center; cursor:pointer; transition:background-color .16s ease, color .16s ease; }
-  .outra::after { content:''; position:absolute; inset:-6px; }
-  .outra svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  @media (hover:hover) and (pointer:fine) { .outra:hover { background:var(--k); color:var(--c); } }
-  .outra:focus-visible { outline:2px solid var(--acento); outline-offset:2px; }
-  .outra[hidden] { display:none; }
-  .fotos .f { position:relative; flex:1 1 0; min-width:0; height:56px; border-radius:var(--r-p); display:flex; align-items:flex-end; padding:4px 8px; box-sizing:border-box; }
-  .fotos .f small { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } /* o nome do prato fica para leitores de ecrã; não cabe em 56px */
-  .p1 { background:var(--foto-1); }
-  .p2 { background:var(--foto-2); }
-  .p3 { background:var(--foto-3); }
-  figcaption { margin-top:16px; font-size:var(--tx-xs); color:var(--meio); }
   /* telemóveis baixos: o botão cabe no primeiro ecrã */
   @media (max-width:760px) and (max-height:780px) {
     h1 { font-size:clamp(48px,min(18.5vw,7.3svh),72px); }
     .conta { font-size:18px; }
   }
-  /* portáteis: a coluna da ficha é estreita e o risco só funciona numa linha */
-  @media (min-width:1240px) and (max-width:1439px) { .cartao { padding-inline:12px; } .passos { gap:8px; justify-content:space-between; } }
-  /* ecrãs baixos: a ficha é mais alta do que o ecrã; a frase e o botão sobem para se verem sem scroll */
+  /* ecrãs baixos: a frase e o botão sobem para se verem sem scroll */
   @media (min-width:1240px) and (max-height:860px) {
-    .grelha-t { grid-template-rows:auto auto 1fr; row-gap:24px; }
-    h1 { align-self:start; margin-block:.3em 1.4em; }
-    .conta, .acao { align-self:start; }
+    h1 { margin-block:0 1.1em; }
+    .casa { padding-top:16px; min-height:min(46svh,400px); }
   }
-  /* ecrãs largos: a barra do topo acompanha a grelha, que vai de ponta a ponta */
-  :global(body:has(.topo) .top > .wrap) { max-width:none; }
 </style>
 <script>
   // a lente segue o rato ou o dedo, sem sair da frase
@@ -144,13 +105,14 @@ import Botao from './Botao.astro';
     h1.style.setProperty('--b', `${Math.min(Math.max(c.bottom - e.clientY, 0), c.height)}px`);
   });
 
-  // corre a sequência quando a ficha entra no ecrã; "Ver outra vez" recomeça
-  const fig = document.querySelector<HTMLElement>('.topo .ficha');
-  const bt = fig?.querySelector<HTMLButtonElement>('.outra');
-  if (fig && bt && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const corre = () => { fig.classList.remove('anima'); void fig.offsetWidth; fig.classList.add('anima'); };
-    new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { corre(); io.disconnect(); } }, { threshold: .4 }).observe(fig);
-    bt.hidden = false;
-    bt.addEventListener('click', corre);
+  // "Corrigir": o Google passa a dizer o mesmo que a porta. Sem JS vê-se já corrigido
+  const cena = document.querySelector<HTMLElement>('.cena'), bt = cena?.querySelector<HTMLButtonElement>('.corrige');
+  if (cena && bt) {
+    cena.classList.add('antes'); bt.hidden = false;
+    bt.addEventListener('click', () => {
+      const antes = cena.classList.toggle('antes');
+      cena.classList.toggle('mudou', !antes);
+      bt.textContent = antes ? 'Corrigir o Google' : 'Ver como estava';
+    });
   }
 </script>

@@ -1,24 +1,45 @@
 ---
+import { readFileSync } from 'node:fs';
 import { email } from '../data/contacto';
+import { paginas } from '../data/paginas';
+const palavra = readFileSync('public/brand/pongu-logo-escuro.svg', 'utf8').replace(/ role="img" aria-label="Pongu"/, ' aria-hidden="true"').replace(/viewBox="[^"]+"/, 'viewBox="168.4 46.8 341.6 85.2"'); // sem a margem do ficheiro, para alinhar com o texto
 ---
-<footer class="foot preto"><div class="wrap grelha">
-  <div><img src="/brand/pongu-logo-escuro.svg?v=2" alt="Pongu" width="90" height="24" /><p>O seu negócio visto de fora. Melhorado por dentro.</p><p>Amarante, Portugal</p></div>
-  <nav aria-label="Páginas"><p class="t">Páginas</p><a href="/o-que-fazemos/">O que fazemos</a><a href="/como-trabalhamos/">Como trabalhamos</a><a href="/restauracao/">Restauração</a><a href="/projetos/">Projetos</a><a href="/sobre/">Sobre</a></nav>
-  <div><p class="t">Contacto</p><a href={`mailto:${email}`}>{email}</a><a href="/contacto/">Formulário</a></div>
-  <nav aria-label="Legal"><p class="t">Legal</p><a href="/termos/">Termos e informação legal</a><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações<span class="sr"> (abre numa nova janela)</span></a></nav>
-</div><div class="wrap c">© {new Date().getFullYear()} Pongu</div></footer>
+<footer class="foot preto">
+  <div class="wrap corpo">
+    <nav aria-label="Páginas">{paginas.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+    <div class="onde"><a class="mail" href={`mailto:${email}`}>{email}</a><p>Amarante, Portugal</p></div>
+  </div>
+  <a class="palavra" href="/" aria-label="Pongu, início" set:html={palavra} />
+  <div class="wrap fundo"><span>© {new Date().getFullYear()} Pongu</span><nav aria-label="Legal"><a href="/termos/">Termos e informação legal</a><a href="/privacidade/">Privacidade</a><a href="/cookies/">Cookies</a><a href="https://www.livroreclamacoes.pt" rel="noopener" target="_blank">Livro de Reclamações<span class="sr"> (abre numa nova janela)</span></a></nav></div>
+</footer>
 <style>
-  .grelha { display:grid !important; grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)); gap:32px; }
-  .grelha > * { display:flex; flex-direction:column; align-items:flex-start; }
-  .grelha p { margin:12px 0 0; } .grelha img { height:24px; width:auto; }
-  .t { color:var(--meio); font-family:var(--mono); font-size:var(--tx-xs); font-weight:400; margin:0 0 4px !important; }
-  .grelha a { padding-block:4px; min-height:44px; }
-  .c { margin-top:48px; font-family:var(--mono); font-size:var(--tx-xs); }
+  /* o horizonte: a página acaba numa curva, e a palavra ocupa-a de ponta a ponta */
+  .foot { border-radius:50% 50% 0 0 / clamp(40px,9vw,160px) clamp(40px,9vw,160px) 0 0; padding:clamp(96px,13vw,224px) 0 24px; overflow:clip; }
+  .corpo { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:32px 40px; align-items:end; }
+  .corpo nav { display:flex; flex-wrap:wrap; gap:0 clamp(20px,2.4vw,40px); }
+  .corpo nav a { font-family:var(--tit); font-weight:500; font-size:clamp(28px,3.2vw,48px); letter-spacing:-.035em; line-height:1.1; color:var(--k); padding-block:8px; transition:color .2s var(--e); }
+  .corpo nav a:hover { color:var(--marca); }
+  .onde { justify-self:end; text-align:right; } .onde p { margin:12px 0 0; }
+  .mail { justify-content:center; min-height:56px !important; padding:0 28px; border-radius:28px; background:var(--marca); color:var(--preto) !important; font-weight:500; font-size:var(--tx); }
+  .foot .palavra { display:block; margin:clamp(48px,6vw,96px) clamp(20px,2.8vw,40px) clamp(24px,3vw,48px); }
+  .palavra :global(svg) { display:block; width:100%; height:auto; overflow:visible; }
+  .palavra :global(circle:last-of-type) { transform:translate(var(--ox,0px),var(--oy,0px)); transition:transform .25s ease-out; }
+  .fundo { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 32px; font-size:var(--tx-xs); }
+  .fundo nav { display:flex; flex-wrap:wrap; gap:0 24px; }
   @media (max-width:760px) {
-    .grelha { grid-template-columns:minmax(0,1fr); gap:16px; }
-    /* links lado a lado: cada um mantém os 44px de toque, mas a lista ocupa metade da altura */
-    .grelha > nav, .grelha > div:not(:first-child) { flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:20px; }
-    .t { flex-basis:100%; }
-    .c { margin-top:24px; }
+    .corpo { grid-template-columns:minmax(0,1fr); }
+    .onde { justify-self:start; text-align:left; }
   }
+  @media (prefers-reduced-motion:reduce) { .palavra :global(circle) { transition:none; } }
 </style>
+<script>
+  // o ponto do "o" olha para o rato. 5 unidades do desenho: nunca toca no anel
+  const pe = document.querySelector<HTMLElement>('.foot'), ponto = pe?.querySelector('.palavra circle:last-of-type');
+  if (pe && ponto && matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches) {
+    pe.addEventListener('pointermove', (e) => {
+      const r = ponto.getBoundingClientRect(), x = e.clientX - r.x - r.width / 2, y = e.clientY - r.y - r.height / 2, d = Math.max(Math.hypot(x, y), r.width);
+      pe.style.setProperty('--ox', `${(x / d) * 5}px`); pe.style.setProperty('--oy', `${(y / d) * 5}px`);
+    }, { passive: true });
+    pe.addEventListener('pointerleave', () => { pe.style.removeProperty('--ox'); pe.style.removeProperty('--oy'); });
+  }
+</script>

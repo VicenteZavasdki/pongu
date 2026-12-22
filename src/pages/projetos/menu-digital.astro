@@ -9,7 +9,7 @@ const menu = [
   ['Bebidas', [['Água 50 cl', '', '1,50'], ['Vinho da casa (copo)', 'Tinto ou branco', '2,50'], ['Café', '', '0,90']]],
 ] as const;
 ---
-<Interior title="Demonstração de menu digital" seo="Demonstração de menu digital num telemóvel" description="Exemplo de menu digital num telemóvel, com um restaurante fictício. Veja como um cliente o leria." intro="Exemplo de como um menu pode ser lido no telemóvel sem abrir um PDF.">
+<Interior tom="papel" title="Demonstração de menu digital" seo="Demonstração de menu digital num telemóvel" description="Exemplo de menu digital num telemóvel, com um restaurante fictício. Veja como um cliente o leria." intro="Exemplo de como um menu pode ser lido no telemóvel sem abrir um PDF.">
   <section class="wrap">
     <p class="aviso" role="note">Demonstração conceptual: restaurante fictício. Nomes, pratos e preços são inventados.</p>
     <p class="serv">Quer isto no seu restaurante? <a class="link" href="/menu-digital/">Ver como fazemos o menu digital</a>.</p>
@@ -35,7 +35,7 @@ const menu = [
     </div>
   </section>
   <Serie />
-  <Fim negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
+  <Fim titulo="E o seu menu, como se lê no telemóvel?" negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
   .aviso { border:1px solid var(--line); padding:12px 16px; margin:0 0 32px; font-size:var(--t4); }

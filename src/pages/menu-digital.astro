@@ -65,7 +65,7 @@ const perguntas: [string, string, string?][] = [
     <div class="faq">{perguntas.map(([q, a, h]) => (<details><summary>{q}</summary><p>{a}{h && <> <a class="link" href={h}>Ver a página</a>.</>}</p></details>))}</div>
   </section>
 
-  <Fim negocio="restauracao" area="presenca" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
+  <Fim titulo="O seu menu está certo hoje?" negocio="restauracao" area="presenca" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
   .leitura { display:grid; gap:32px; align-items:center; padding-top:16px; padding-bottom:64px; }

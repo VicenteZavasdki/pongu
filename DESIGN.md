@@ -26,7 +26,12 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
   <!-- 2026-12-13: "queria melhorar o nosso design e o hook" -->
 - **O traço desenhado (risco, círculo, visto) só aparece onde a Pongu corrige algo.** Nunca como enfeite.
 - **Letra: Familjen Grotesk nos títulos (grandes e apertados), IBM Plex Sans no texto, IBM Plex Mono em rótulos e números.**
-- **Cantos retos, sem sombras. A página inicial mostra a grelha de 4 colunas, a mesma que a entrada desenha. A ficha não tem rotação: o Vicente pediu que não ficasse torta.**
+- **Formas redondas, tiradas do "o" do logótipo (dez 2026): cápsulas para a barra e os botões, círculos para a lente, o teste e o botão de contacto, arco para a porta, curva no rodapé. Sem sombras. Exceção: os três painéis da página inicial (Google, Menu, Mensagens) ficam retos e não se mexe neles.**
+  Porquê: o Vicente achou o site "tudo quadrado, tudo igual"; dos painéis disse "isso está insanamente bom".
+- **Cada página fecha com a sua própria frase (`<Fim titulo>`) e abre no seu tom (`<Interior tom>`: laranja, preto ou papel). Nunca a mesma frase de fecho em duas páginas.**
+- **Barra, menu do telemóvel e rodapé usam os mesmos nomes, em `src/data/paginas.ts`.**
+- **Rodapé: a palavra `pongu` de ponta a ponta, debaixo de uma curva. Nunca voltar às quatro colunas de links: o Vicente chamou-lhes "genérico e padrão".**
+- **Sem etiqueta por cima do título da página inicial ("Restaurantes e pequenos negócios · Amarante"): o Vicente mandou tirar.**
 - **Medidas (letra, espaço, raios, sombras, logótipo): seguir `design/medidas.md`, sempre pelos tokens de `:root`.**
   Porquê: o Vicente pediu "coerência no site todo, como regrinha".
   <!-- 2026-12-11: "faça uma teoria de como tudo se mede" -->

@@ -14,7 +14,7 @@ const { title, updated } = Astro.props;
   .migalhas ol { display:flex; align-items:center; flex-wrap:wrap; list-style:none; margin:0 0 32px; padding:0; font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); }
   .migalhas li + li::before { content:'/'; margin:0 12px; }
   .migalhas a { display:inline-block; padding-block:8px; }
-  .legal { max-width:720px; padding-top:24px; padding-bottom:96px; }
+  .legal { max-width:720px; padding-top:calc(var(--barra) + 8px); padding-bottom:96px; }
   h1 { font-size:var(--t2); margin:0 0 12px; }
   .upd { color:var(--meio); font-size:var(--t4); margin:0 0 48px; }
   .legal :global(h2) { font-size:var(--t3); margin:40px 0 12px; }

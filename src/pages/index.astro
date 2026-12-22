@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Topo from '../components/Topo.astro';
+import Teste from '../components/Teste.astro';
 import Fim from '../components/Fim.astro';
 ---
 <Base title="Pongu: consultoria para pequenos negócios em Amarante" description="Consultoria local para donos de restaurantes e pequenos negócios de Amarante: tratamos do Google, do menu e das mensagens. Primeira conversa gratuita." inicio>
@@ -8,8 +9,7 @@ import Fim from '../components/Fim.astro';
     <Topo />
     <section class="meio-bloco" aria-labelledby="p2">
       <div class="wrap meio">
-        <h2 id="p2"><span class="pal p1">Não</span> <span class="pal p2">precisa</span> <span class="pal p3">de</span> <span class="pal p4">saber</span> <span class="pal p5">onde</span> <span class="pal p6">está</span> <span class="pal p7">o</span> <span class="pal p8">problema.</span></h2>
-        <p class="lead">Por vezes está à vista de todos. Outras vezes só se percebe quando alguém olha de outra perspetiva. O diagnóstico é trabalho nosso, não seu.</p>
+        <Teste />
         <nav class="cartoes" aria-label="Ver em detalhe">
           <a class="cc laranja" href="/perfil-google/"><span>Google</span><b>Foi lá e estava fechado.</b>
             <div class="mock" aria-hidden="true"><p class="m-nome">Tasca do Exemplo</p><p class="m-l"><i></i>Domingo</p><p class="m-ok">12:00 às 15:00</p></div></a>
@@ -21,18 +21,15 @@ import Fim from '../components/Fim.astro';
         <a class="mais" href="/como-trabalhamos/">Ver o método passo a passo</a>
       </div>
     </section>
-    <Fim proximo={{ href: '/restauracao/', texto: 'Ver o que muda num restaurante' }} />
+    <Fim titulo="Um café, e contamos o que vimos." proximo={{ href: '/restauracao/', texto: 'Ver o que muda num restaurante' }} />
   </main>
 </Base>
 <style>
-  /* bloco do meio: a frase acende palavra a palavra; depois, três painéis: o que aconteceu ao cliente em grande, a correção por baixo */
+  /* bloco do meio: o teste; depois, três painéis: o que aconteceu ao cliente em grande, a correção por baixo */
   .meio-bloco { padding:clamp(80px,11vw,176px) 0; overflow-x:clip; }
   .meio { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; }
-  .meio h2 { font-size:var(--tx-h1); max-width:9.5em; }
-  .lead { font-size:var(--tx-l); line-height:1.5; max-width:30em; margin:0; color:var(--meio); }
-  @media (min-width:900px) { .lead { margin-left:50%; } }
   /* objetos de papel: larguras diferentes, cada um mostra em miniatura o que muda */
-  .cartoes { display:grid; grid-template-columns:2fr 1fr 1fr; gap:0; align-items:stretch; margin-top:clamp(32px,6vw,96px); }
+  .cartoes { display:grid; grid-template-columns:2fr 1fr 1fr; gap:0; --r-c:0px; align-items:stretch; margin-top:clamp(32px,6vw,96px); }
   .cc { position:relative; display:flex; flex-direction:column; gap:8px; min-height:clamp(320px,28vw,420px); padding:24px; color:var(--k); text-decoration:none; transition:background-color 240ms var(--e); }
   .cc.m { font-family:var(--mono); }
   .cc + .cc { border-left:1px solid var(--line); }
@@ -62,19 +59,4 @@ import Fim from '../components/Fim.astro';
     .cartoes { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:76%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:16px -20px 0; padding:0 20px; scroll-padding-inline:20px; }
     .cc { scroll-snap-align:start; }
   }
-  /* Movimento ligado ao scroll: sem suporte ou com "reduzir movimento" fica o estado final. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .pal { animation-name:acende; animation-fill-mode:both; animation-timing-function:linear; animation-timeline:view(); }
-      .p1 { animation-range:cover 10% cover 22%; }
-      .p2 { animation-range:cover 13% cover 25%; }
-      .p3 { animation-range:cover 16% cover 28%; }
-      .p4 { animation-range:cover 19% cover 31%; }
-      .p5 { animation-range:cover 22% cover 34%; }
-      .p6 { animation-range:cover 25% cover 37%; }
-      .p7 { animation-range:cover 28% cover 40%; }
-      .p8 { animation-range:cover 31% cover 43%; }
-    }
-  }
-  @keyframes acende { from { opacity:.5; } } /* .5: contraste >= 3:1 (texto grande) mesmo antes de acender */
 </style>

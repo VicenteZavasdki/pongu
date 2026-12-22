@@ -67,7 +67,7 @@ const perguntas = [
   <section class="wrap seguinte" aria-label="Passo seguinte">
     <p>Veja onde isto se aplica: o <a class="link" href="/perfil-google/">Perfil da Empresa no Google</a>, o <a class="link" href="/menu-digital/">menu digital</a> e os <a class="link" href="/restauracao/">restaurantes, cafés e bares</a>.</p>
   </section>
-  <Fim area="nao-sei" />
+  <Fim titulo="Começa com uma conversa." area="nao-sei" />
   <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: perguntas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })} />
 </Interior>
 <style>

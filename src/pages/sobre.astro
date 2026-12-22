@@ -2,7 +2,7 @@
 import Interior from '../layouts/Interior.astro';
 import Fim from '../components/Fim.astro';
 ---
-<Interior title="Sobre" seo="Sobre a Pongu, consultoria de Amarante" description="A Pongu nasceu em 2026 em Amarante para ajudar pequenos negócios e restaurantes a ver o negócio como um cliente o vê." intro="A Pongu nasceu em 2026, em Amarante, com uma ideia simples: muitos negócios passam tanto tempo a funcionar que acabam por ter pouco espaço para observar a forma como funcionam.">
+<Interior tom="preto" title="Sobre" seo="Sobre a Pongu, consultoria de Amarante" description="A Pongu nasceu em 2026 em Amarante para ajudar pequenos negócios e restaurantes a ver o negócio como um cliente o vê." intro="A Pongu nasceu em 2026, em Amarante, com uma ideia simples: muitos negócios passam tanto tempo a funcionar que acabam por ter pouco espaço para observar a forma como funcionam.">
   <section class="wrap split">
     <h2>A origem</h2>
     <div class="txt">
@@ -11,10 +11,10 @@ import Fim from '../components/Fim.astro';
       <p>Cada intervenção começa por compreender o negócio e termina com uma avaliação do trabalho realizado.</p>
     </div>
   </section>
-  <section class="wrap split bloco-escuro preto">
+  <section class="wrap split bloco-laranja laranja">
     <h2>Quem está por trás</h2>
     <div class="txt"><p class="lead">Vicente, fundador.</p></div>
   </section>
-  <Fim proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
+  <Fim titulo="Fala sempre com quem faz o trabalho." proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>.txt p:not(.lead) { color:var(--meio); max-width:34em; margin:16px 0 0; }</style>

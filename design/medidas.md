@@ -25,7 +25,7 @@ Títulos em Familjen Grotesk (peso 500, tracking negativo só nos grandes), text
 
 ## 3. Raios
 
-Cantos retos: `--r-c` e `--r-p` são 0.
+Controlos `--r-c` 24px (cápsula a 48px de altura), cartões `--r-p` 20px. Os três painéis da página inicial ficam a 0.
 
 ## 4. Sombras
 
@@ -33,7 +33,7 @@ Nenhuma. A profundidade vem das três cores.
 
 ## 5. Marca, ícones, toque
 
-- Logótipo: `--logo` = 24px de altura, na barra e no rodapé. O rodapé é simples, sem palavra gigante.
+- Logótipo: `--logo` = 24px de altura, na barra. No rodapé a palavra ocupa a largura toda.
 - Ícones: 16px dentro de botões, 20px em listas, 24px sozinhos. Traço de 1,5 a 2px.
 - Toque: tudo o que se clica tem pelo menos `--toque` = 44px.
 - Largura máxima: `--largura` = 1248px; a barra e as molduras alinham por ela.

@@ -13,7 +13,7 @@ const pedidos = [
 ] as const;
 const forma: Record<string, string> = { Telefone: 'Recado de telefone', Mensagem: 'Mensagem recebida', Balcão: 'Papel ao balcão' };
 ---
-<Interior title="Demonstração de organização de pedidos" seo="Demonstração de organização de pedidos numa tasca" description="Exemplo antes e depois com um restaurante fictício: as mesmas seis encomendas, espalhadas por recados e mensagens ou num registo único." intro="As mesmas encomendas, de duas maneiras: espalhadas por vários sítios ou num só registo.">
+<Interior tom="papel" title="Demonstração de organização de pedidos" seo="Demonstração de organização de pedidos numa tasca" description="Exemplo antes e depois com um restaurante fictício: as mesmas seis encomendas, espalhadas por recados e mensagens ou num registo único." intro="As mesmas encomendas, de duas maneiras: espalhadas por vários sítios ou num só registo.">
   <section class="wrap">
     <p class="aviso" role="note">Demonstração conceptual: restaurante fictício. Nomes, pratos e encomendas são inventados.</p>
 
@@ -60,7 +60,7 @@ const forma: Record<string, string> = { Telefone: 'Recado de telefone', Mensagem
     </ol>
   </section>
   <Serie />
-  <Fim negocio="restauracao" area="organizacao" proximo={{ href: '/projetos/processo-atendimento/', texto: 'Ver o processo de atendimento' }} />
+  <Fim titulo="E os seus pedidos, onde ficam escritos?" negocio="restauracao" area="organizacao" proximo={{ href: '/projetos/processo-atendimento/', texto: 'Ver o processo de atendimento' }} />
 </Interior>
 <style>
   .aviso { border:1px solid var(--line); padding:12px 16px; margin:0 0 32px; font-size:var(--t4); }

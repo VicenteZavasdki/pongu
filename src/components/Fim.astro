@@ -1,7 +1,8 @@
 ---
-import Botao from './Botao.astro';
 import { mensagem, whatsappTexto, type negocios, type areas } from '../data/contacto';
-const { proximo, negocio, area } = Astro.props as {
+// Cada página fecha com a sua frase: a mesma pergunta em todas fazia o site parecer uma página só.
+const { titulo, proximo, negocio, area } = Astro.props as {
+  titulo: string;
   proximo?: { href: string; texto: string };
   negocio?: (typeof negocios)[number][0];
   area?: (typeof areas)[number][0];
@@ -9,21 +10,28 @@ const { proximo, negocio, area } = Astro.props as {
 const qs = new URLSearchParams(Object.entries({ negocio, area }).filter(([, v]) => v) as [string, string][]).toString();
 const contacto = '/contacto/' + (qs ? `?${qs}` : '');
 ---
-<section class="fim laranja" aria-labelledby="fim"><div class="wrap">
-  {proximo && <a class="seguinte" href={proximo.href}><span>{proximo.texto}</span><i aria-hidden="true">→</i></a>}
-  <h2 id="fim">Quer ver o seu negócio como um cliente o vê?</h2>
-  <p class="lead">A primeira conversa é gratuita. Se fizer sentido avançar, recebe um orçamento por escrito.</p>
-  <div class="accoes"><Botao href={contacto}>Falar com a Pongu</Botao><a class="link" href={mensagem} rel="noopener">Ou por WhatsApp: {whatsappTexto}</a></div>
+<section class="fim" aria-labelledby="fim"><div class="wrap">
+  <div class="diz">
+    <h2 id="fim">{titulo}</h2>
+    <p class="lead">A primeira conversa é gratuita. Se fizer sentido avançar, recebe um orçamento por escrito.</p>
+    <p class="outros"><a class="zap" href={mensagem} rel="noopener">WhatsApp {whatsappTexto}</a>{proximo && <a class="link" href={proximo.href}>{proximo.texto}</a>}</p>
+  </div>
+  <a class="olho" href={contacto}><span>Falar com<br />a Pongu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></section>
 <style>
-  .fim > :global(.wrap) > h2:first-child { padding-top:clamp(64px,9vw,128px); }
-  .fim { padding-bottom:clamp(64px,9vw,128px); }
-  h2 { font-size:var(--tx-h1); line-height:.94; letter-spacing:-.045em; max-width:11em; margin:0 0 24px; }
-  .seguinte { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:24px 0; margin-bottom:clamp(64px,10vw,160px); border-bottom:1px solid var(--line); font-size:clamp(24px,3.4vw,36px); font-family:var(--tit); font-weight:500; letter-spacing:-.03em; line-height:1.1; text-decoration:none; color:var(--k); min-height:44px; }
-  .seguinte i { font-style:normal; transition:translate 160ms var(--e); }
-  .seguinte:hover i, .seguinte:focus-visible i { translate:8px 0; }
-  .seguinte:hover span, .seguinte:focus-visible span { text-decoration:underline; text-decoration-color:var(--acento); text-underline-offset:8px; text-decoration-thickness:2px; }
-  @media (prefers-reduced-motion: reduce) { .seguinte i { transition:none; } }
-  .lead { margin:0 0 32px; }
-  .accoes { display:flex; flex-wrap:wrap; align-items:center; gap:16px 32px; }
+  .fim { background:var(--papel); padding-block:clamp(80px,10vw,176px) clamp(64px,8vw,128px); overflow-x:clip; }
+  .fim > .wrap { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:48px clamp(32px,6vw,96px); align-items:center; }
+  h2 { font-size:clamp(44px,7vw,112px); line-height:.94; letter-spacing:-.045em; max-width:8em; margin:0 0 32px; }
+  .lead { max-width:26em; margin:0 0 32px; color:var(--meio); }
+  .outros { display:flex; flex-wrap:wrap; align-items:center; gap:12px 32px; margin:0; }
+  .zap { display:inline-flex; align-items:center; min-height:48px; padding:0 24px; border:2px solid var(--k); border-radius:24px; font-weight:500; font-size:var(--tx-s); text-decoration:none; transition:background-color .2s var(--e), color .2s var(--e); }
+  .outros .link { padding-block:12px; }
+  /* o símbolo da Pongu é o botão: anel de tinta, ponto laranja. Ao passar, o ponto abre */
+  .olho { position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; width:clamp(280px,36vw,560px); aspect-ratio:1; border-radius:50%; background:var(--preto); color:var(--preto); text-align:center; text-decoration:none; font-family:var(--tit); font-weight:500; font-size:clamp(32px,4vw,64px); line-height:1; letter-spacing:-.04em; }
+  .olho::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:50%; background:var(--marca); scale:.84; transition:scale .45s var(--e); }
+  .olho svg { width:clamp(32px,3.4vw,56px); fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:translate .45s var(--e); }
+  .olho:focus-visible { outline-offset:6px; } .olho:focus-visible::before { scale:.94; }
+  @media (hover:hover) and (pointer:fine) { .olho:hover::before { scale:.94; } .olho:hover svg { translate:12px 0; } .zap:hover { background:var(--k); color:var(--papel); } }
+  @media (prefers-reduced-motion:reduce) { .olho::before, .olho svg, .zap { transition:none; } }
+  @media (max-width:860px) { .fim > .wrap { grid-template-columns:minmax(0,1fr); } .olho { justify-self:end; margin-right:-48px; width:min(84vw,400px); } }
 </style>

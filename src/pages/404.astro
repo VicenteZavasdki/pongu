@@ -11,7 +11,7 @@ import Botao from '../components/Botao.astro';
   </main>
 </Base>
 <style>
-  .perdido { padding-top:64px; padding-bottom:128px; }
+  .perdido { padding-top:calc(var(--barra) + 48px); padding-bottom:128px; }
   .num { font-size:clamp(96px,24vw,220px); font-family:var(--mono); font-weight:400; line-height:1; letter-spacing:-.04em; color:var(--muted); margin:0; }
   h1 { font-size:var(--t2); margin:16px 0; }
   p { margin:0 0 32px; }
