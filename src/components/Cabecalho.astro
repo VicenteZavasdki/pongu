@@ -23,14 +23,14 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
 <script>
   const nav = document.querySelector<HTMLElement>('.top')!;
   const m = nav.querySelector<HTMLDetailsElement>('.menu')!, tampa = m.querySelector('summary')!;
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), estreito = matchMedia('(max-width: 960px)');
   // Só transform e opacity, para a placa gráfica fazer tudo: a cápsula cresce, cada letra voa da palavra para a sua linha.
   // Fechar é o mesmo ao contrário, e pode-se mudar de ideias a meio.
   let an: Animation[] = [], alvo = false;
   const poe = (v: boolean) => { m.open = v; document.documentElement.toggleAttribute('data-menu', v); nav.removeAttribute('data-esconde'); };
   const caixas = (q: string) => [...m.querySelectorAll(q)].map((e) => e.getBoundingClientRect());
   const abre = () => {
-    const c = tampa.getBoundingClientRect(), de = caixas('.pal .le > :first-child');
+    const c = (nav.matches('[data-rolou]') && estreito.matches ? tampa.querySelector('.fecha > .pende .placa')! : tampa).getBoundingClientRect(), de = caixas('.pal .le > :first-child');
     poe(true);
     const fundo = m.querySelector<HTMLElement>('.fundo')!, p = fundo.getBoundingClientRect(), ate = caixas('.nome .le > :first-child'), base = caixas('.nome .le'); // ler tudo antes de animar: alternar obriga a recalcular a página
     const e = 'cubic-bezier(.22,.9,.24,1)', op = (delay: number, duration = 260): KeyframeAnimationOptions => ({ duration, delay, easing: e, fill: 'backwards' });
@@ -70,12 +70,18 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   }
   // sobre uma zona preta as placas passam a papel, cada lado por si
   const pretos = [...document.querySelectorAll<HTMLElement>('.preto, .vila')].filter((x) => !nav.contains(x));
-  const falar = nav.querySelector('.falar');
+  const falar = nav.querySelector<HTMLAnchorElement>('.falar');
+  // o balão leva o assunto da página e cala-se quando há outro pedido à vista
+  const pedidos = [...document.querySelectorAll<HTMLAnchorElement>('main .cta[href^="/contacto/"]')];
+  if (falar && pedidos.length) falar.href = pedidos.at(-1)!.href;
+  const vista = new Map<Element, boolean>();
+  const olho = new IntersectionObserver((es) => { for (const e of es) vista.set(e.target, e.isIntersecting); nav.toggleAttribute('data-pedido', [...vista.values()].includes(true)); });
+  if (falar) for (const x of [...pedidos, ...document.querySelectorAll('.foot, .painel-t')]) olho.observe(x);
   const zona = () => {
     const rs = pretos.map((x) => x.getBoundingClientRect());
     for (const el of [m, falar]) if (el) {
-      const x = el === m ? 80 : innerWidth - 100;
-      el.toggleAttribute('data-claro', rs.some((q, i) => q.left < x && q.right > x && q.top + (pretos[i].matches('.vila') ? q.height * .75 : 0) < 50 && q.bottom > 50));
+      const x = el === m && !estreito.matches ? 80 : innerWidth - 60, y = el === falar && estreito.matches ? innerHeight - 50 : 50;
+      el.toggleAttribute('data-claro', rs.some((q, i) => q.left < x && q.right > x && q.top + (pretos[i].matches('.vila') ? q.height * .75 : 0) < y && q.bottom > y));
     }
   };
   // ao descer esconde, ao subir volta
@@ -158,7 +164,14 @@ const onde = paginas.findIndex((p) => aqui.startsWith(p.href) || p.sub.some(([h]
   .menu[open] + .falar { visibility:hidden; }
   @media (max-width:960px) {
     :global(html[data-menu]) { overflow:hidden; }
-    .falar { display:none; }
+    /* a palavra à esquerda, "Menu" à direita; ao rolar a palavra sai, para não tapar os títulos */
+    .menu:not([open]) { width:100%; } .menu:not([open]) .tampa { pointer-events:none; } .menu:not([open]) .fecha { justify-content:space-between; } .menu:not([open]) .tampa .pende { pointer-events:auto; }
+    .pal { transition:opacity .2s var(--e), visibility .2s; } .top[data-rolou] .menu:not([open]) .pal { opacity:0; visibility:hidden; } .top[data-rolou] .menu:not([open]) .pal .pende { pointer-events:none; }
+    .top[data-rolou] .menu:not([open]) .placa, .falar { box-shadow:0 0 0 4px var(--i); }
+    /* o pedido fica ao alcance do polegar; quem se esconde ao descer é o menu, não o balão */
+    .menu { transition:translate 280ms var(--e); } .top[data-esconde]:not(:focus-within) { translate:none; } .top[data-esconde] .menu:not(:focus-within) { translate:0 -100%; }
+    .falar { position:fixed; right:clamp(20px,2.8vw,40px); bottom:calc(24px + env(safe-area-inset-bottom)); }
+    .top[data-pedido] .falar { opacity:0; visibility:hidden; }
     .fecha, .pal { gap:4px; } .pende :global(.corr) { height:14px; } .placa { min-width:44px; height:52px; border-radius:16px; } .pal :global(.le) { height:32px; } .fecha > .pende .placa { padding:0 12px; }
     .painel { --linha:clamp(56px,9svh,76px); left:10px; right:10px; top:10px; }
     .rola { max-height:calc(100dvh - 20px); overflow-y:auto; overscroll-behavior:contain; padding-bottom:16px; }
