@@ -3,6 +3,7 @@ import cena from '../assets/cenas/restaurantes.webp';
 import maquete from '../assets/cenas/projetos.webp';
 import Interior from '../layouts/Interior.astro';
 import Arte from '../components/Arte.astro';
+import Falhas from '../components/Falhas.astro';
 import Fim from '../components/Fim.astro';
 
 // A falha como o dono a diz, o conserto numa frase e onde se vê. Quem já a vive não precisa que lhe expliquem o problema.
@@ -16,14 +17,7 @@ const falhas: [string, string, string?, string?][] = [
 ];
 ---
 <Interior cena={cena} title="Restauração" seo="Consultoria para restaurantes, cafés e bares" description="Menu digital, perfil no Google, avaliações e pedidos para restaurantes, cafés e bares em Amarante. Primeira conversa gratuita, no seu restaurante." h1="Qual destas falhas é a sua?" intro="Vamos ao seu restaurante e vemos como funciona: o Google, o menu e a forma como chegam os pedidos." oferta="A primeira conversa é gratuita. Se fizer sentido, recebe um orçamento por escrito.">
-  <section class="wrap falhas" aria-label="Falhas que costumamos encontrar">
-    {falhas.map(([t, m, h, l]) => (
-      <article>
-        <h2>{t}</h2>
-        <div><p>{m}</p>{h && <a class="link" href={h}>{l}</a>}</div>
-      </article>
-    ))}
-  </section>
+  <Falhas falhas={falhas} />
   <section class="wrap" aria-labelledby="prova"><div class="prova preto">
     <div class="diz">
       <h2 id="prova">Veja primeiro numa tasca inventada.</h2>
@@ -35,12 +29,6 @@ const falhas: [string, string, string?, string?][] = [
   <Fim titulo="Falamos quando a cozinha acalmar." negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
 <style>
-  .falhas { padding-block:clamp(32px,5vw,88px); }
-  .falhas article { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:clamp(24px,5vw,112px); align-items:start; padding-block:clamp(28px,3vw,52px); border-bottom:1px solid var(--line); }
-  .falhas article:last-child { border-bottom:0; }
-  .falhas h2 { font-size:clamp(30px,3.5vw,64px); line-height:1.04; letter-spacing:-.035em; max-width:12em; text-wrap:balance; }
-  .falhas p { margin:0; max-width:27em; font-size:clamp(19px,1.5vw,26px); line-height:1.45; color:var(--meio); }
-  .falhas .link { margin-top:8px; }
   /* a prova antes do pedido, no mesmo painel do fecho */
   .prova { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1fr); column-gap:clamp(24px,3vw,64px); border-radius:36px; overflow:hidden; }
   .diz { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(24px,3.4vw,64px); padding-right:0; }
@@ -48,5 +36,5 @@ const falhas: [string, string, string?, string?][] = [
   .prova p { margin:24px 0 0; max-width:24em; color:var(--meio); }
   .prova .link { margin-top:auto; padding-top:32px; }
   .prova img { align-self:end; display:block; width:100%; height:auto; }
-  @media (max-width:960px) { .falhas article { grid-template-columns:minmax(0,1fr); row-gap:12px; } .prova { grid-template-columns:minmax(0,1fr); } .diz { padding-right:clamp(24px,3.4vw,64px); padding-bottom:8px; } }
+  @media (max-width:960px) { .prova { grid-template-columns:minmax(0,1fr); } .diz { padding-right:clamp(24px,3.4vw,64px); padding-bottom:8px; } }
 </style>
