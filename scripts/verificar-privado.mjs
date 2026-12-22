@@ -31,20 +31,27 @@ for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
   if (m) { console.error(`✗ travessão no texto de ${f}: "${m[0].trim()}"`); erros++; }
 }
 // SEO: cada página com título, descrição única, canonical, um só H1, imagens com alt e links internos que existem.
-const descricoes = new Map();
+const descricoes = new Map(), indexaveis = new Set();
 for (const f of ficheiros('dist').filter((f) => f.endsWith('.html'))) {
   const html = readFileSync(f, 'utf8');
   const falta = (o) => { console.error(`✗ SEO em ${f}: ${o}`); erros++; };
-  if (!/<title>[^<]+<\/title>/.test(html)) falta('sem <title>');
+  const titulo = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  if (!titulo) falta('sem <title>'); else if (titulo.length > 60) falta(`título com ${titulo.length} caracteres (máximo 60)`);
   const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   if (!desc) falta('sem descrição'); else if (descricoes.has(desc)) falta(`descrição igual a ${descricoes.get(desc)}`); else descricoes.set(desc, f);
   const noindex = /<meta name="robots" content="noindex"/.test(html);
-  if (!noindex && !/rel="canonical"/.test(html)) falta('sem canonical');
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  if (!noindex) { if (canonical) indexaveis.add(canonical); else falta('sem canonical'); }
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) falta('não tem exatamente um <h1>');
   if (/<img(?![^>]*\salt[\s=>])[^>]*>/.test(html)) falta('<img> sem alt');
   for (const [, p] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     if (![p, join(p, 'index.html'), p.replace(/\/$/, '') + '.html'].some((c) => { try { return statSync(join('dist', c)).isFile(); } catch { return false; } })) falta(`link interno partido: ${p}`);
   }
+}
+// Sitemaps: as mesmas páginas que se podem indexar, nem mais nem menos.
+for (const [f, urls] of [['sitemap.xml', [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)/g)].map((m) => m[1])], ['sitemap.txt', readFileSync('dist/sitemap.txt', 'utf8').trim().split('\n')]]) {
+  for (const u of indexaveis) if (!urls.includes(u)) { console.error(`✗ ${f}: falta ${u} (src/data/indice.ts)`); erros++; }
+  for (const u of urls) if (!indexaveis.has(u)) { console.error(`✗ ${f}: ${u} não existe ou não é indexável`); erros++; }
 }
 if (erros) process.exit(1);
 console.log('✓ sem NIF nem nome completo no site; scripts inline com hash no CSP; texto sem travessões; SEO das páginas');

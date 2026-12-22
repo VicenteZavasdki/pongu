@@ -1,15 +1,16 @@
 ---
 import { frase, intervir } from '../data/conteudo';
-import { email } from '../data/contacto';
+import { email, whatsapp } from '../data/contacto';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import Entrada from '../components/Entrada.astro';
 import familjen from '../assets/fonts/familjen.woff2?url';
 import '../styles/global.css';
-const { title, migalha = title.replace(/ — Pongu$/, ''), description, noindex = false, inicio = false, pai } = Astro.props;
+const { title, migalha = title.replace(/ — Pongu$/, ''), description, noindex = false, inicio = false, pai, servico } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/brand/pongu-og.png?v=5', Astro.site).href;
 const org = new URL('#organizacao', Astro.site).href;
+const zonas = ['Amarante', 'Porto', 'Vila Real'].map((name) => ({ '@type': 'City', name }));
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -21,13 +22,17 @@ const ld = {
       logo: new URL('/brand/pongu-icone.svg', Astro.site).href,
       image: og,
       email,
+      telephone: `+${whatsapp}`,
+      foundingDate: '2026',
+      sameAs: ['https://g.page/r/CSHmhi4tB8vIEBM'],
       description: frase,
       serviceType: 'Consultoria para pequenos negócios, a começar pela restauração',
       knowsAbout: intervir,
-      areaServed: ['Amarante', 'Porto', 'Vila Real'],
+      areaServed: zonas,
       address: { '@type': 'PostalAddress', addressLocality: 'Amarante', addressCountry: 'PT' },
     },
     { '@type': 'WebSite', url: Astro.site.href, name: 'Pongu', inLanguage: 'pt-PT', publisher: { '@id': org } },
+    ...(servico ? [{ '@type': 'Service', name: servico, description, url: canonical.href, provider: { '@id': org }, areaServed: zonas }] : []),
     ...(!inicio && !noindex ? [{
       '@type': 'BreadcrumbList',
       itemListElement: [
