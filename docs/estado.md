@@ -1,6 +1,6 @@
 # Estado do projeto Pongu
 
-Atualizado a 13 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
+Atualizado a 22 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
 - pongu.pt = `main` (funil, PR #70, publicado a 11 dez: formulário de 8 passos com zona/prazo/origem, email de confirmação, assunto classificado; /perfil-google/, /menu-digital/; 4 demonstrações da Tasca do Exemplo em série; ícones do navegador completos; Termos com TRIAVE). Antes: novo design (PR #68). Pages por upload direto: `npm run deploy`; preview `npm run deploy:preview` → https://proposta.pongu.pages.dev
@@ -50,7 +50,7 @@ Atualizado a 13 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 ## Próximos passos
 Uma coisa de cada vez, por esta ordem:
 1. **Vicente: perguntar a 5 donos** (3 perguntas, sem vender). Decide a oferta, o site e o resto.
-2. **CRM** (PR #74, `docs/plano-crm.md`): itens 1 a 7 feitos, menos 6b e 6c; os de 13 dez ainda não estão no preview. Proposto a seguir: botão "Acrescentar negócio", para registar visitas. Falta o Vicente testar o login no preview. Issue #76 para publicar.
+2. **CRM** (PR #74, `docs/plano-crm.md`): itens 1 a 7 feitos, menos 6b e 6c; os de 13 dez e o 14 (botão "Acrescentar negócio", para registar visitas) ainda não estão no preview. Antes de publicar: a Privacidade tem de falar também dos dados recolhidos em visitas. Falta o Vicente testar o login no preview. Issue #76 para publicar.
 3. **Textos legais**: ramo local `legal-site` (pasta ~/pongu-legal, 1 commit, testado, preview https://legal.pongu.pages.dev). Publicar antes do CRM; `privacidade.astro` dá conflito com o PR #74: manter os dois textos.
 4. **Redesign do site**: ramo local `carta` (~/pongu-carta, parte do `lente` de ~/pongu-caderno). Parado até haver oferta. Ver: `npx astro preview --port 4331` nessa pasta. Textos do preço misto no ramo `prototipos-ausencia`.
 5. Vicente: enviar a adesão ao TRIAVE, testar um envio real em pongu.pt/contacto/, submeter o sitemap no Search Console, falar com o contabilista (`founder/perguntas-contabilista.md`).

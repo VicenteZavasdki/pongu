@@ -35,6 +35,7 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 - [x] 11. Comando `npm run inbox`: as contagens do Hoje no terminal ou no Claude Code, sem nomes nem contactos
 - [x] 12. Avaliações novas no Google de clientes: investigado, nada a construir. O aviso por email do próprio Perfil da Empresa é gratuito: ligá-lo em cada cliente (Notificações, atividade dos clientes). A [API do Perfil da Empresa](https://developers.google.com/my-business/content/faq) pede aprovação da Google por projeto, e a [Places API](https://developers.google.com/maps/billing-and-pricing/pricing) é paga acima de um limite mensal
 - [x] 13. Prazo de 2 anos da Política de Privacidade: cartão no Hoje e aviso na ficha quando um lead o passa; apagar é à mão (`ops/README.md`)
+- [x] 14. Acrescentar negócio à mão (visitas): botão no Hoje, entra em Conversa com origem Visita
 
 ## Só com o ok do Vicente
 
@@ -86,7 +87,7 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | O item 6b conta com 6 horas por dia para a Pongu, mas com o horário atual do Vicente são bem menos | Aberta: confirmar as folgas antes de construir 6b e 6c |
 | 13 dez | Um "Fora" só começa a contar os 14 dias quando o Vicente o passa a "Conversa" depois de responder; se se esquecer, fica na fila "Fora" | Aceite: o CRM não lê os emails enviados |
 | 13 dez | Os "Fora" que já estavam em conversa antes desta mudança mantêm o passo antigo | Aceite |
-| 13 dez | A fila foi pensada para pedidos do formulário, mas os primeiros clientes devem vir de visitas, e não há forma de acrescentar um negócio à mão | Aberta: propor ao Vicente antes do item 8 |
+| 13 dez | A fila foi pensada para pedidos do formulário, mas os primeiros clientes devem vir de visitas, e não há forma de acrescentar um negócio à mão | Corrigida a 22 dez: item 14 |
 | 13 dez | O plano grátis dá 10 ms de processador por execução. Medido neste PC: 11 a 17 ms com 1500 leads abertos | Aceite: com poucas centenas sobra folga; rever antes de chegar a mil |
 | 13 dez | Num dia sem nada para fazer não chega aviso, e isso parece igual a uma avaria | Aceite: um aviso diário vazio deixa de ser lido; as falhas ficam no registo do Worker |
 | 13 dez | O resumo conta leads do formulário, e ainda não há leads reais | Aberta: não publicar antes de haver uso diário do CRM |
@@ -102,3 +103,5 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | O aviso dos 2 anos conta entrada, estado e notas: uma chamada sem nota não conta como contacto | Aceite |
 | 13 dez | Quem foi cliente e passou a "Perdido" também aparece no aviso, mas tem outro prazo na Política | Aberta: confirmar no histórico da ficha antes de apagar |
 | 13 dez | Item 12: não foi confirmado na ajuda oficial se um gestor, e não só o proprietário, recebe o email de avaliações novas | Aberta: ver no primeiro cliente |
+| 22 dez | A Política de Privacidade só fala dos dados do formulário; com o item 14 o CRM guarda também dados recolhidos em visitas | Aberta: rever o texto com o Vicente antes de publicar |
+| 22 dez | Depois de criado, o nome, a pessoa e o contacto não se podem corrigir na ficha: um telefone que só chega depois tem de ir para uma nota | Aberta: ver se faz falta nas primeiras visitas |

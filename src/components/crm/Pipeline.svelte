@@ -32,7 +32,7 @@
               ondragstart={(ev) => { a_arrastar = l.id; ev.dataTransfer?.setData('text/plain', String(l.id)); }} ondragend={() => (a_arrastar = alvo = null)}>
               <button class="abrir" onclick={() => abrir(l.id)}>{l.negocio}</button>
               <div class="meta"><Chip p={l.prioridade} /><span>{l.zona}</span></div>
-              <p class="areas">{l.areas}</p>
+              {#if l.areas}<p class="areas">{l.areas}</p>{/if}
               {#if l.passo}<p class="passo"><span class:atraso={!!l.passo_em && l.passo_em < hoje}>{quando(l.passo_em, hoje)}</span> · {l.passo}</p>{/if}
               <label class="mover"><span class="sr">Mudar o estado de {l.negocio}</span>
                 <select value={l.estado} onchange={(ev) => mover(l.id, ev.currentTarget.value as Estado)}>

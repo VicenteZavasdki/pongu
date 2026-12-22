@@ -206,7 +206,7 @@ console.log('✓ leads D1 e ntfy');
 // /api/crm: sem JWT (ou sem configuração) → 403 em todas as rotas e métodos.
 const env403 = { LEADS, ACCESS_TEAM: 'equipa', ACCESS_AUD: 'aud' };
 const rotas: [string, string, string][] = [
-  ['leads', 'onRequestGet', 'GET'], ['leads/[id]', 'onRequestPatch', 'PATCH'],
+  ['leads', 'onRequestGet', 'GET'], ['leads', 'onRequestPost', 'POST'], ['leads/[id]', 'onRequestPatch', 'PATCH'],
   ['leads/[id]/notas', 'onRequestGet', 'GET'], ['leads/[id]/notas', 'onRequestPost', 'POST'], ['leads/[id]/historico', 'onRequestGet', 'GET'], ['funil', 'onRequestGet', 'GET'],
 ];
 const modulos: Record<string, any> = {};
@@ -265,6 +265,52 @@ semColuna = true;
 assert.equal((await patch('1', 'cliente')).status, 200);
 assert.ok(!lotes[2][0].sql.includes('passo') && lotes[2][1].sql.startsWith('INSERT INTO historico'));
 assert.equal(lotes.length, 3);
+{
+  const db = new DatabaseSync(':memory:');
+  for (const m of readdirSync('ops/d1').filter((m) => /^000[1-3]_/.test(m)).sort())
+    db.exec(readFileSync(`ops/d1/${m}`, 'utf8'));
+  const LEADS = { prepare: (sql: string) => ({ bind: (...v: string[]) => ({ run: async () => ({
+    meta: { last_row_id: Number(db.prepare(sql).run(...v).lastInsertRowid) },
+  }) }) }) };
+  const post = (body: unknown, origin = 'https://pongu.pt') => modulos.leads.onRequestPost({
+    env: { ...env403, LEADS },
+    request: new Request('https://pongu.pt/api/crm/leads', { method: 'POST', headers: { 'cf-access-jwt-assertion': jwt, origin, 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+  });
+  const dados = { negocio: '  Tasca Teste  ', tipo: 'restauracao', zona: 'amarante', prioridade: 'Morno' };
+  assert.equal((await post(dados, 'https://outro.pt')).status, 403);
+  for (const corpo of [null, 1, [], {}, ...[
+    { negocio: 1 }, { negocio: ' ' }, { negocio: 'x'.repeat(81) }, { tipo: [] }, { tipo: 'Restauração' },
+    { zona: null }, { zona: 'Amarante' }, { prioridade: 'Fora' }, { prioridade: 1 },
+    { nome: null }, { nome: 'x'.repeat(81) }, { contacto: 1 }, { contacto: 'x'.repeat(161) },
+    { contacto: 'a@b' }, { contacto: '12345678' }, { contacto: '1234567890123456' }, { contacto: '123+456789' },
+  ].map((extra) => ({ ...dados, ...extra }))]) {
+    const r = await post(corpo);
+    assert.equal(r.status, 400, JSON.stringify(corpo));
+    assert.ok((await r.json()).erro);
+  }
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM leads').get()?.n, 0);
+  for (const [extra, meio, contacto, nome] of [
+    [{}, '', '', ''],
+    [{ contacto: ' +351 912 345 678 ', nome: ' Ana ', prioridade: 'Quente' }, 'Telefone', '+351 912 345 678', 'Ana'],
+    [{ contacto: ' ana@exemplo.pt ' }, 'Email', 'ana@exemplo.pt', ''],
+  ] as const) {
+    const pedido = { ...dados, ...extra };
+    const r = await post(pedido);
+    assert.equal(r.status, 201);
+    const l = await r.json();
+    assert.deepEqual(l, { id: l.id, criado: l.criado, negocio: 'Tasca Teste', tipo: 'Restauração', areas: '', zona: 'Amarante',
+      prazo: '', origem: 'Visita', prioridade: pedido.prioridade, nome, meio, contacto, mensagem: '', estado: 'conversa',
+      atualizado: l.criado, passo: '', passo_em: null });
+    assert.deepEqual({ ...db.prepare('SELECT * FROM leads WHERE id = ?').get(l.id) }, l);
+  }
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM historico').get()?.n, 0);
+  const f = funil(db.prepare(SQL_FUNIL).all() as unknown as LinhaFunil[]);
+  assert.deepEqual(f.origens, [{ origem: 'Visita', entraram: 3, responderam: 3, proposta: 0, clientes: 0 }]);
+  assert.deepEqual([f.resposta, f.comResposta], [null, 0]);
+  // Uma visita perdida continua a contar como respondida.
+  db.exec("UPDATE leads SET estado = 'perdido' WHERE id = 1; INSERT INTO historico (lead_id, criado, de, para) VALUES (1, '2026-06-01T10:00:00Z', 'conversa', 'perdido')");
+  assert.equal(funil(db.prepare(SQL_FUNIL).all() as unknown as LinhaFunil[]).total.responderam, 3);
+}
 globalThis.fetch = fetchAnterior;
 console.log('✓ crm: PATCH grava histórico');
 

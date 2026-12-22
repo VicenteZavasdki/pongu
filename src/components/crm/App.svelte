@@ -1,11 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { lerLeads, mudarEstado, guardarPasso, mesmoContacto, type Lead, type Estado } from '../../lib/crm.ts';
+  import { criarLead, type DadosLead, lerLeads, mudarEstado, guardarPasso, mesmoContacto, type Lead, type Estado } from '../../lib/crm.ts';
   import Hoje from './Hoje.svelte';
   import Pipeline from './Pipeline.svelte';
   import Tabela from './Tabela.svelte';
   import { passoSugerido, hojeLisboa, somarDias } from '../../lib/passos.ts';
   import Numeros from './Numeros.svelte';
+  import Acrescentar from './Acrescentar.svelte';
   import Ficha from './Ficha.svelte';
 
   const VISTAS = [['hoje', 'Hoje'], ['pipeline', 'Pipeline'], ['leads', 'Leads'], ['clientes', 'Clientes'], ['numeros', 'Números']] as const;
@@ -15,6 +16,7 @@
   let carga = $state<'a-carregar' | 'ok' | 'erro'>('a-carregar');
   let erro = $state('');
   let aviso = $state('');
+  let a_acrescentar = $state(false);
   let aberta = $state<number | null>(null);
   const lead = $derived(leads.find((l) => l.id === aberta));
   const clientes = $derived(leads.filter((l) => l.estado === 'cliente'));
@@ -36,12 +38,23 @@
   // Ao voltar ao separador traz os leads novos. Com a ficha aberta ou uma mudança a meio não mexe, para não apagar o que está a ser feito.
   let mudancas = 0, emCurso = 0;
   async function atualizar() {
-    if (document.hidden || carga !== 'ok' || aberta !== null || emCurso) return;
+    if (document.hidden || carga !== 'ok' || aberta !== null || a_acrescentar || emCurso) return;
     const antes = mudancas;
     try {
       const novos = await lerLeads();
-      if (aberta === null && !emCurso && mudancas === antes) leads = novos;
+      if (aberta === null && !a_acrescentar && !emCurso && mudancas === antes) leads = novos;
     } catch (e) { aviso = (e as Error).message; }
+  }
+
+  async function gravar(dados: DadosLead) {
+    mudancas++; emCurso++;
+    try { return await criarLead(dados); }
+    finally { emCurso--; }
+  }
+  function gravado(l: Lead) {
+    leads = [l, ...leads];
+    a_acrescentar = false;
+    aberta = l.id;
   }
 
   // Devolve o erro em texto (ou ''), para a ficha o mostrar: o aviso da página fica tapado pelo diálogo.
@@ -95,7 +108,7 @@
       </div>
     {:else}
       {#if aviso}<p class="aviso erro topo-aviso" role="alert">{aviso}</p>{/if}
-      {#if vista === 'hoje'}<Hoje {leads} abrir={(id) => (aberta = id)} {mover} {adiar} />
+      {#if vista === 'hoje'}<Hoje {leads} abrir={(id) => (aberta = id)} {mover} {adiar} acrescentar={() => (a_acrescentar = true)} />
       {:else if vista === 'pipeline'}<Pipeline {leads} abrir={(id) => (aberta = id)} {mover} />
       {:else if vista === 'leads'}<Tabela titulo="Leads" {leads} abrir={(id) => (aberta = id)} />
       {:else if vista === 'numeros'}<Numeros />
@@ -103,5 +116,6 @@
     {/if}
   </main>
 
-  {#if lead}{#key lead.id}<Ficha {lead} outros={mesmoContacto(leads, lead)} abrir={(id) => (aberta = id)} fechar={() => (aberta = null)} {mover} />{/key}{/if}
+  {#if a_acrescentar}<Acrescentar {gravar} {gravado} fechar={() => (a_acrescentar = false)} />
+  {:else if lead}{#key lead.id}<Ficha {lead} outros={mesmoContacto(leads, lead)} abrir={(id) => (aberta = id)} fechar={() => (aberta = null)} {mover} />{/key}{/if}
 </div>

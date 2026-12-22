@@ -72,3 +72,4 @@ export function contador(passo: string, saltados: readonly string[]): { x: numbe
 
 // Mesma regra no browser e no servidor.
 export const RE_EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;
+export const RE_TELEFONE = /^\+?[\d ]+$/;

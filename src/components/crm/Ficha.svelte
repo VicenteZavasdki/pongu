@@ -72,7 +72,7 @@
     catch { falha = 'Não foi possível copiar. Selecione o texto e copie à mão.'; }
   }
   const campos = $derived<[string, string][]>([
-    ['Pessoa', lead.nome], ['Tipo', lead.tipo], ['Áreas', lead.areas], ['Zona', lead.zona], ['Prazo', lead.prazo], ['Origem', lead.origem || 'Não indicada'], ...(lead.campanha ? [['Campanha', lead.campanha] as [string, string]] : []),
+    ['Pessoa', lead.nome || 'Não indicado'], ['Tipo', lead.tipo], ['Áreas', lead.areas || 'Não indicadas'], ['Zona', lead.zona], ['Prazo', lead.prazo || 'Não indicado'], ['Origem', lead.origem || 'Não indicada'], ...(lead.campanha ? [['Campanha', lead.campanha] as [string, string]] : []),
     ['Entrou', dataCurta(lead.criado)], ['Mensagem', lead.mensagem || 'Sem mensagem'],
   ]);
 </script>
@@ -111,8 +111,9 @@
 
   <section aria-labelledby="f-contacto">
     <h3 id="f-contacto">Contacto</h3>
-    <p class="copiar"><span>{lead.meio}: <strong>{lead.contacto}</strong></span>
+    {#if lead.contacto}<p class="copiar"><span>{lead.meio}: <strong>{lead.contacto}</strong></span>
       <button class="btn sec" onclick={copiar}>Copiar contacto</button><span class="msg" role="status">{copiado ? 'Copiado.' : ''}</span></p>
+    {:else}<p>Sem contacto</p>{/if}
     {#if outros.length}
       <p class="msg">Outros pedidos deste contacto:</p>
       <ul class="outros">{#each outros as o (o.id)}<li><button class="btn sec" onclick={() => { if (podeSair()) abrir(o.id); }}>{o.negocio} · {ROTULO[o.estado]} · {dataCurta(o.criado)}</button></li>{/each}</ul>

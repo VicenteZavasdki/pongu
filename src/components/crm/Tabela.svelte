@@ -20,7 +20,7 @@
   <label class="campo"><span>Zona</span><select bind:value={zona}><option value="">Todas</option>{#each zonas as z}<option>{z}</option>{/each}</select></label>
 </form>
 {#if leads.length === 0}
-  <p class="vazio">{fixo ? 'Ainda não há clientes. Quando um lead passar a cliente, aparece aqui.' : 'Ainda não há leads. Aparecem aqui quando alguém preencher o formulário de contacto.'}</p>
+  <p class="vazio">{fixo ? 'Ainda não há clientes. Quando um lead passar a cliente, aparece aqui.' : 'Ainda não há leads. Aparecem aqui quando alguém preencher o formulário de contacto. Também pode acrescentar um negócio no Hoje.'}</p>
 {:else if vistas.length === 0}
   <p class="vazio">Nenhum lead corresponde aos filtros.</p>
 {:else}

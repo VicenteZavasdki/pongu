@@ -2,7 +2,7 @@
   import { ESTADOS, FILTROS, ROTULO, quando, resumoHoje, type Estado, type Filtro, type Lead } from '../../lib/crm.ts';
   import Chip from './Chip.svelte';
   import Blocos from './Blocos.svelte';
-  const { leads, abrir, mover, adiar }: { leads: Lead[]; abrir: (id: number) => void; mover: (id: number, e: Estado) => Promise<string>; adiar: (id: number, n: number) => Promise<string> } = $props();
+  const { leads, abrir, mover, adiar, acrescentar }: { leads: Lead[]; abrir: (id: number) => void; mover: (id: number, e: Estado) => Promise<string>; adiar: (id: number, n: number) => Promise<string>; acrescentar: () => void } = $props();
   let filtro = $state<Filtro | null>(null);
   const r = $derived(resumoHoje(leads, Date.now(), filtro));
 
@@ -33,7 +33,8 @@
 </script>
 
 <header class="topo"><h1>Hoje</h1><p>Os próximos passos, por data.</p>
-  {#if r.grupos.length || a_escolher}<button class="btn sec" aria-pressed={a_escolher} disabled={a_correr} onclick={() => { a_escolher = !a_escolher; escolhidos = []; msg = ''; }}>{a_escolher ? 'Terminar' : 'Escolher vários'}</button>{/if}
+  <div class="botoes"><button class="btn" onclick={acrescentar}>Acrescentar negócio</button>
+  {#if r.grupos.length || a_escolher}<button class="btn sec" aria-pressed={a_escolher} disabled={a_correr} onclick={() => { a_escolher = !a_escolher; escolhidos = []; msg = ''; }}>{a_escolher ? 'Terminar' : 'Escolher vários'}</button>{/if}</div>
 </header>
 <ul class="cartoes" aria-label="Resumo">
   {#each Object.entries(FILTROS) as [k, [rotulo]] (k)}

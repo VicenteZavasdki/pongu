@@ -4,7 +4,7 @@
 // Envio: Resend (RESEND_API_KEY).
 
 import { primeiroNome } from '../../src/lib/rascunho.ts';
-import { negocios, areas, zonas, prazos, origens, RE_EMAIL, RE_CAMPANHA } from '../../src/data/contacto.ts';
+import { negocios, areas, zonas, prazos, origens, RE_EMAIL, RE_TELEFONE, RE_CAMPANHA } from '../../src/data/contacto.ts';
 
 interface Env {
   RESEND_API_KEY?: string;
@@ -23,8 +23,6 @@ const ZONAS: Record<string, string> = Object.fromEntries(zonas);
 const PRAZOS: Record<string, string> = Object.fromEntries(prazos);
 const ORIGENS: Record<string, string> = Object.fromEntries(origens);
 const MEIOS: Record<string, string> = { email: 'Email', telefone: 'Telefone' };
-
-const RE_TELEFONE = /^\+?[\d ]+$/;
 
 // Limite simples por IP, em memória do isolate (melhor esforço: não é partilhado entre isolates/regiões).
 const JANELA_MS = 10 * 60 * 1000;

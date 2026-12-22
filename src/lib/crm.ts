@@ -1,5 +1,6 @@
 // Tipos, regras de "Hoje" e acesso à API do CRM. Com ?demo=1 usa dados fictícios em memória (sem rede).
 import { diasEntre, hojeLisboa, limiteRetencao, somarDias, passoSugerido, type Estado, type Passo } from './passos.ts';
+import { negocios, zonas } from '../data/contacto.ts';
 import type { LinhaFunil } from './funil.ts';
 
 export { ESTADOS, type Estado } from './passos.ts';
@@ -8,6 +9,9 @@ export interface Lead {
   id: number; criado: string; negocio: string; tipo: string; areas: string; zona: string; prazo: string; origem: string;
   prioridade: 'Quente' | 'Morno' | 'Fora'; nome: string; meio: string; contacto: string; mensagem: string; campanha?: string; estado: Estado; atualizado: string;
   passo: string; passo_em: string | null; ultima_nota?: string | null;
+}
+export interface DadosLead {
+  negocio: string; tipo: string; zona: string; prioridade: 'Morno' | 'Quente'; nome?: string; contacto?: string;
 }
 export interface Nota { id: number; criado: string; texto: string }
 export interface Mudanca { id: number; criado: string; de: string; para: string }
@@ -95,6 +99,10 @@ async function pedir<T>(url: string, init?: RequestInit): Promise<T> {
   // Com a sessão expirada o Access redireciona para o login noutro domínio: 'manual' deixa ver isso em vez de um erro de rede.
   const r = await fetch(url, { ...init, redirect: 'manual', headers: { 'content-type': 'application/json' } });
   if (r.type === 'opaqueredirect' || r.status === 401 || r.status === 403) throw new Error('A sessão expirou. Recarregue a página para entrar outra vez.');
+  if (r.status === 400) {
+    const corpo = await r.json().catch(() => null);
+    if (typeof corpo?.erro === 'string') throw new Error(corpo.erro);
+  }
   if (!r.ok) throw new Error(`Erro ${r.status}`);
   return r.json();
 }
@@ -109,6 +117,18 @@ export async function lerLeads(): Promise<Lead[]> {
   // Os dados de demonstração só chegam ao browser com ?demo=1: ficam num pacote à parte.
   if (emDemo()) return (demo.leads ??= (await import('./crm-demo.ts')).demoLeads().map(preencher));
   return (await pedir<Lead[]>(base)).map(preencher);
+}
+export async function criarLead(dados: DadosLead): Promise<Lead> {
+  if (!emDemo()) return preencher(await pedir<Lead>(base, { method: 'POST', body: JSON.stringify(dados) }));
+  const negocio = dados.negocio.trim(), nome = dados.nome?.trim() ?? '', contacto = dados.contacto?.trim() ?? '';
+  const meio = contacto ? (contacto.includes('@') ? 'Email' : 'Telefone') : '';
+  const leads = await lerLeads(), criado = new Date().toISOString();
+  const l = preencher({ id: leads.reduce((id, x) => Math.max(id, x.id), 0) + 1, criado, negocio,
+    tipo: negocios.find(([k]) => k === dados.tipo)![1], zona: zonas.find(([k]) => k === dados.zona)![1],
+    areas: '', prazo: '', origem: 'Visita', prioridade: dados.prioridade, nome, meio, contacto, mensagem: '',
+    estado: 'conversa', atualizado: criado, passo: '', passo_em: null });
+  demo.leads = [l, ...leads];
+  return l;
 }
 export async function mudarEstado(id: number, estado: Estado, de: Estado): Promise<Passo> {
   if (!emDemo()) return soPasso(await pedir<Passo>(`${base}/${id}`, { method: 'PATCH', body: JSON.stringify({ estado }) }));
@@ -138,7 +158,7 @@ export async function lerFunil(): Promise<LinhaFunil[]> {
   if (!emDemo()) return pedir<LinhaFunil[]>('/api/crm/funil');
   return (await lerLeads()).map((l) => {
     const h = demo.hist.get(l.id) ?? [];
-    return { criado: l.criado, origem: l.origem, estado: l.estado, passou: h.map((x) => x.para).join(','),
+    return { criado: l.criado, origem: l.origem, estado: l.estado, passou: h.flatMap((x) => [x.de, x.para]).join(','),
       respondido: h.filter((x) => x.de === 'novo' && x.para !== 'perdido').map((x) => x.criado).sort()[0] ?? null };
   });
 }
