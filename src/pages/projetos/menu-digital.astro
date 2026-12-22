@@ -1,6 +1,7 @@
 ---
 import Interior from '../../layouts/Interior.astro';
 import Fim from '../../components/Fim.astro';
+import Mostra from '../../components/Mostra.astro';
 import Serie from '../../components/Serie.astro';
 const menu = [
   ['Entradas', [['Pão da casa com manteiga', 'Pão de forno a lenha', '2,50'], ['Azeitonas temperadas', 'Alho, orégãos e casca de laranja', '3,00'], ['Caldo verde', 'Couve, batata e rodela de chouriço', '3,50']]],
@@ -8,19 +9,14 @@ const menu = [
   ['Sobremesas', [['Arroz doce', 'Com canela', '3,50'], ['Fruta da época', '', '2,50']]],
   ['Bebidas', [['Água 50 cl', '', '1,50'], ['Vinho da casa (copo)', 'Tinto ou branco', '2,50'], ['Café', '', '0,90']]],
 ] as const;
-const notas = [
+const notas: [string, string][] = [
   ['Abre logo.', 'Não há PDF para descarregar nem para ampliar.'],
   ['Um toque leva aos pratos.', 'As secções estão logo no topo.'],
   ['Um só menu.', 'O preço muda num sítio, e é esse que o cliente lê.'],
 ];
 ---
 <Interior tom="papel" title="Demonstração de menu digital" seo="Demonstração de menu digital num telemóvel" description="Exemplo de menu digital num telemóvel, com um restaurante fictício. Veja como um cliente o leria." h1="O menu da Tasca, no telemóvel." intro="Experimente: é assim que o seu cliente o lê, à mesa ou antes de sair de casa." oferta="Demonstração: o restaurante, os pratos e os preços são inventados.">
-  <section class="wrap sala"><div class="mostra laranja">
-    <div class="notas">
-      <dl>{notas.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-      <a class="link" href="/menu-digital/">Ver como fazemos o menu digital</a>
-    </div>
-    <div class="ecra">
+  <Mostra notas={notas} href="/menu-digital/" ver="Ver como fazemos o menu digital">
       <header class="topo">
         <p class="nome">Tasca do Exemplo</p>
         <p class="info">Rua Imaginária, 0 · Aberto das 12h às 15h e das 19h às 22h</p>
@@ -39,30 +35,11 @@ const notas = [
         </section>
       ))}
       <p class="rodape">Preços com IVA incluído. Informe a equipa sobre alergias.</p>
-    </div>
-  </div></section>
+  </Mostra>
   <Serie />
   <Fim titulo="E o seu menu, como se lê no telemóvel?" negocio="restauracao" proximo={{ href: '/como-trabalhamos/', texto: 'Ver como trabalhamos' }} />
 </Interior>
-<script>
-  // no computador o menu rola dentro do telemóvel; sem isto a página inteira saltava
-  const ecra = document.querySelector<HTMLElement>('.ecra')!;
-  ecra.querySelectorAll<HTMLAnchorElement>('.secoes a').forEach((a) => a.addEventListener('click', (e) => {
-    if (ecra.scrollHeight <= ecra.clientHeight + 1) return;
-    e.preventDefault();
-    ecra.scrollTo({ top: ecra.querySelector<HTMLElement>(a.hash)!.offsetTop - 60, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }));
-</script>
 <style>
-  .sala { padding-bottom:clamp(48px,6vw,96px); }
-  .mostra { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:clamp(32px,5vw,112px); align-items:center; padding:clamp(24px,3.4vw,64px); border-radius:36px; }
-  .notas { align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; gap:32px; }
-  .notas dl { margin:0; display:grid; gap:clamp(24px,2.6vw,44px); } .notas dt { font-family:var(--tit); font-weight:500; font-size:clamp(28px,3vw,56px); letter-spacing:-.035em; line-height:1.05; } .notas dd { margin:8px 0 0; max-width:24em; }
-  /* o telemóvel: no computador rola por dentro, como na mão; no telemóvel a página já é o ecrã */
-  .ecra { position:relative; width:100%; max-width:420px; justify-self:end; border-radius:44px; border:10px solid var(--preto); background:var(--papel); color:var(--preto); padding:24px 20px; height:min(720px,82svh); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; --meio:#5E564F; --line:rgb(20 17 15/.16); }
-  .ecra section { scroll-margin-top:64px; }
-  .nome { font-size:var(--tx-xl); font-weight:500; letter-spacing:-.02em; margin:0; }
-  .info { color:var(--meio); font-size:var(--tx-xs); margin:4px 0 16px; }
   .secoes { position:sticky; top:-24px; z-index:1; background:var(--papel); display:flex; flex-wrap:wrap; gap:4px 16px; border-block:1px solid var(--line); padding:8px 0; margin-bottom:8px; }
   .secoes a { padding-block:8px; display:inline-block; transition:transform 160ms var(--e); }
   .secoes a:active { transform:scale(.97); }
@@ -72,6 +49,5 @@ const notas = [
   li { display:grid; grid-template-columns:1fr auto; gap:2px 16px; padding:12px 0; border-top:1px solid var(--line); }
   .p { font-variant-numeric:tabular-nums; }
   .d { grid-column:1 / -1; color:var(--meio); font-size:var(--tx-xs); }
-  .rodape { color:var(--meio); font-size:var(--tx-xs); margin:24px 0 0; }
-  @media (max-width:960px) { .mostra { grid-template-columns:minmax(0,1fr); padding:12px 12px 32px; } .notas { padding:0 12px; } .ecra { order:-1; height:auto; max-width:none; justify-self:stretch; border-width:8px; border-radius:36px; overflow:visible; } .secoes { position:static; } }
+  @media (max-width:960px) { .secoes { position:static; } }
 </style>

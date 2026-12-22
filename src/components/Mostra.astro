@@ -1,0 +1,34 @@
+---
+// Uma demonstração num telemóvel que se experimenta, com as vantagens ao lado. O conteúdo do ecrã vem no slot.
+const { zona = 'laranja', notas, href, ver } = Astro.props as { zona?: 'laranja' | 'preto'; notas: [string, string][]; href: string; ver: string };
+---
+<section class="wrap sala"><div class:list={['mostra', zona]}>
+  <div class="notas">
+    <dl>{notas.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    <a class="link" href={href}>{ver}</a>
+  </div>
+  <div class="ecra"><slot /></div>
+</div></section>
+<script>
+  // no computador o ecrã rola por dentro; sem isto, tocar numa secção fazia saltar a página inteira
+  const ecra = document.querySelector<HTMLElement>('.ecra')!;
+  ecra.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (ecra.scrollHeight <= ecra.clientHeight + 1) return;
+    e.preventDefault();
+    ecra.scrollTo({ top: ecra.querySelector<HTMLElement>(a.hash)!.offsetTop - 60, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+</script>
+<style>
+  .sala { padding-bottom:clamp(48px,6vw,96px); }
+  .mostra { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:clamp(32px,5vw,112px); align-items:center; padding:clamp(24px,3.4vw,64px); border-radius:36px; }
+  .notas { align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; gap:32px; }
+  .notas dl { margin:0; display:grid; gap:clamp(24px,2.6vw,44px); } .notas dt { font-family:var(--tit); font-weight:500; font-size:clamp(28px,3vw,56px); letter-spacing:-.035em; line-height:1.05; } .notas dd { margin:8px 0 0; max-width:24em; color:var(--meio); }
+  /* no computador rola por dentro, como na mão; no telemóvel a página já é o ecrã */
+  .ecra { position:relative; width:100%; max-width:420px; justify-self:end; border-radius:44px; border:10px solid var(--preto); padding:24px 20px; height:min(720px,82svh); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; --c:var(--papel); --k:var(--preto); --meio:#57514B; --line:rgb(20 17 15/.16); --acento:var(--marca); background:var(--c); color:var(--k); }
+  .preto .ecra { border-color:#4A423C; }
+  .ecra :global(section) { scroll-margin-top:64px; }
+  .ecra :global(.nome) { font-size:var(--tx-xl); font-weight:500; letter-spacing:-.02em; margin:0; }
+  .ecra :global(.info) { color:var(--meio); font-size:var(--tx-xs); margin:4px 0 16px; }
+  .ecra :global(.rodape) { color:var(--meio); font-size:var(--tx-xs); margin:24px 0 0; }
+  @media (max-width:960px) { .mostra { grid-template-columns:minmax(0,1fr); padding:12px 12px 32px; } .notas { padding:0 12px; } .ecra { order:-1; height:auto; max-width:none; justify-self:stretch; border-width:8px; border-radius:36px; overflow:clip; } }
+</style>

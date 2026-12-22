@@ -1,69 +1,43 @@
 ---
+import casa from '../../assets/cenas/tasca-aberta.webp';
+import mesa from '../../assets/cenas/menu.webp';
+import sala from '../../assets/cenas/restaurantes.webp';
 import Interior from '../../layouts/Interior.astro';
+import Arte from '../../components/Arte.astro';
 import Fim from '../../components/Fim.astro';
+import Mostra from '../../components/Mostra.astro';
 import Serie from '../../components/Serie.astro';
-const notas = [
-  ['Horário no topo', 'É o que mais se procura no telemóvel, por isso aparece antes de tudo o resto.'],
-  ['Morada em texto', 'Quem chega a pé ou de carro copia a morada. Sem mapa pesado a atrasar a página.'],
-  ['Um botão grande para o menu', 'O menu é a segunda dúvida mais comum, e fica a um toque.'],
-  ['Fotos só quando ajudam', 'Aqui são blocos neutros. Num caso real entram fotos do próprio espaço e dos pratos.'],
-] as const;
+const notas: [string, string][] = [
+  ['O horário vem primeiro.', 'É o que mais se procura no telemóvel, por isso aparece antes de tudo o resto.'],
+  ['O menu a um toque.', 'Um botão grande, sem procurar.'],
+  ['Morada em texto.', 'Quem chega a pé ou de carro copia a morada. Sem mapa pesado a atrasar a página.'],
+  ['As suas fotografias.', 'Aqui são desenhos. Num caso real entram fotos do próprio espaço e dos pratos.'],
+];
 ---
-<Interior tom="papel" title="Demonstração de website de restaurante" seo="Demonstração de website de uma página para um restaurante" description="Exemplo de website de uma página para um restaurante fictício, com horários, localização, menu e contacto, visto num telemóvel." h1="O site da Tasca, numa só página." intro="Exemplo de uma página única que responde ao que quem procura no telemóvel quer saber primeiro.">
-  <section class="wrap">
-    <p class="aviso" role="note">Demonstração conceptual: restaurante fictício. Nome, morada e contacto são inventados.</p>
-    <p class="serv">Quer isto no seu restaurante? <a class="link" href="/o-que-fazemos/">Ver o que fazemos</a>. Quer ser encontrado nas pesquisas? <a class="link" href="/perfil-google/">Ver o perfil Google</a>.</p>
-    <div class="grelha">
-      <div class="ecra">
-        <header class="topo">
-          <p class="nome">Tasca do Exemplo</p>
-          <p class="info">Cozinha de tasca, em Amarante</p>
-        </header>
-        <div class="foto" role="img" aria-label="Espaço reservado para uma foto"></div>
-        <section>
-          <h2>Horários</h2>
-          <p>Todos os dias, das 12h às 15h e das 19h às 22h.</p>
-        </section>
-        <section>
-          <h2>Onde estamos</h2>
-          <p>Rua Imaginária, 0<br>Amarante</p>
-        </section>
-        <a class="menu" href="/projetos/menu-digital/">Ver o menu</a>
-        <div class="fotos" aria-hidden="true"><span></span><span></span></div>
-        <section>
-          <h2>Contacto</h2>
-          <p>Telefone: 000 000 000 (número fictício)</p>
-        </section>
-        <p class="rodape">Esta página não é de um restaurante real.</p>
-      </div>
-      <div class="notas">
-        <h2>Porque está assim</h2>
-        <ol>
-          {notas.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}
-        </ol>
-      </div>
-    </div>
-  </section>
+<Interior tom="papel" title="Demonstração de website de restaurante" seo="Demonstração de website de uma página para um restaurante" description="Exemplo de website de uma página para um restaurante fictício, com horários, localização, menu e contacto, visto num telemóvel." h1="O site da Tasca, numa só página." intro="Responde ao que quem procura no telemóvel quer saber primeiro: está aberto, onde fica e o que se come." oferta="Demonstração: o restaurante, a morada e o contacto são inventados.">
+  <Mostra zona="preto" notas={notas} href="/perfil-google/" ver="Ver como o encontram no Google">
+    <p class="nome">Tasca do Exemplo</p>
+    <p class="info">Cozinha de tasca, em Amarante</p>
+    <div class="faixa"><Arte src={casa} sizes="400px" /></div>
+    <h2>Todos os dias<br />12h às 15h<br />19h às 22h</h2>
+    <a class="menu" href="/projetos/menu-digital/">Ver o menu</a>
+    <h3>Onde estamos</h3>
+    <p>Rua Imaginária, 0<br />Amarante</p>
+    <div class="duas"><Arte src={mesa} sizes="190px" /><Arte src={sala} sizes="190px" /></div>
+    <h3>Contacto</h3>
+    <p>Telefone: 000 000 000 (número fictício)</p>
+    <p class="rodape">Esta página não é de um restaurante real.</p>
+  </Mostra>
   <Serie />
-  <Fim titulo="E o seu restaurante, encontra-se à primeira?" negocio="restauracao" proximo={{ href: '/projetos/organizacao-pedidos/', texto: 'Ver a organização de pedidos' }} />
+  <Fim titulo="E o seu restaurante, encontra-se à primeira?" negocio="restauracao" area="presenca" proximo={{ href: '/projetos/organizacao-pedidos/', texto: 'Ver a organização de pedidos' }} />
 </Interior>
 <style>
-  .aviso { border:1px solid var(--line); border-radius:var(--r-p); padding:12px 16px; margin:0 0 32px; font-size:var(--t4); }
-  .serv { margin:-16px 0 32px; }
-  .grelha { display:grid; gap:32px; margin:0 0 32px; }
-  @media (min-width:900px) { .grelha { grid-template-columns:420px 1fr; gap:64px; align-items:start; } }
-  .ecra { max-width:420px; border-radius:36px; width:100%; border:1px solid var(--line); padding:24px 20px; }
-  .nome { font-size:var(--tx-xl); font-weight:500; letter-spacing:-.02em; margin:0; }
-  .info { color:var(--meio); font-size:var(--tx-xs); margin:4px 0 16px; }
-  .foto { height:160px; background:var(--line); margin:0 0 8px; }
-  .fotos { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0 0; }
-  .fotos span { height:80px; background:var(--line); }
-  .ecra h2 { font-size:var(--tx); font-weight:500; margin:24px 0 4px; }
-  .ecra section p { margin:0; }
-  .menu { display:block; margin:24px 0 0; padding:16px; background:#FF5A1F; color:#000; text-align:center; font-weight:500; }
-  .rodape { color:var(--meio); font-size:var(--tx-xs); margin:24px 0 0; }
-  .notas h2 { font-size:var(--tx); font-weight:500; margin:0 0 16px; }
-  ol { list-style:none; margin:0; padding:0; }
-  .notas li { display:grid; gap:4px; padding:16px 0; border-top:1px solid var(--line); }
-  .notas li span { color:var(--meio); }
+  p { margin:0; }
+  /* a tasca vai de margem a margem do ecrã, assente na linha do horário */
+  .faixa { margin:0 -20px; border-bottom:2px solid var(--preto); } .faixa img { display:block; width:100%; height:auto; }
+  h2 { font-size:28px; line-height:1.1; letter-spacing:-.03em; margin:24px 0 0; }
+  h3 { font-size:var(--tx); font-weight:500; margin:28px 0 4px; }
+  .menu { display:grid; place-items:center; min-height:60px; margin:20px 0 0; border-radius:20px; background:var(--marca); color:var(--preto); font-weight:500; text-decoration:none; }
+  .menu:hover { background:var(--preto); color:var(--papel); }
+  .duas { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:24px; } .duas img { display:block; width:100%; height:130px; object-fit:cover; border-radius:16px; }
 </style>
