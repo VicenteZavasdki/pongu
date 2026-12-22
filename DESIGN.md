@@ -26,6 +26,7 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
   <!-- 2026-12-13: "queria melhorar o nosso design e o hook" -->
 - **O traço desenhado (risco, círculo, visto) só aparece onde a Pongu corrige algo.** Nunca como enfeite.
 - **Letra: Familjen Grotesk nos títulos (grandes e apertados), IBM Plex Sans no texto, IBM Plex Mono em rótulos e números.**
+- **Os retângulos redondos usam squircle (`corner-shape:superellipse(1.5)`, curvatura contínua G2, "a curva da Apple"), nunca o canto circular simples: pedido do Vicente. A lista está no fim de `global.css`.**
 - **Formas redondas, tiradas do "o" do logótipo (dez 2026): cápsulas para a barra e os botões, círculos para a lente, o teste e o botão de contacto, arco para a porta, curva no rodapé. Sem sombras. Exceção: os três painéis da página inicial (Google, Menu, Mensagens) ficam retos e não se mexe neles.**
   Porquê: o Vicente achou o site "tudo quadrado, tudo igual"; dos painéis disse "isso está insanamente bom".
 - **Cada página fecha com a sua própria frase (`<Fim titulo>`) e abre no seu tom (`<Interior tom>`: laranja, preto ou papel). Nunca a mesma frase de fecho em duas páginas.**

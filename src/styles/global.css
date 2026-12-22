@@ -3,7 +3,8 @@
 @font-face { font-family:Plex; src:url('../assets/fonts/plex-sans.woff2') format('woff2'); font-weight:100 700; font-display:swap; }
 @font-face { font-family:PlexMono; src:url('../assets/fonts/plex-mono-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
 @font-face { font-family:PlexMono; src:url('../assets/fonts/plex-mono-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
-html { font-synthesis:none; }
+/* 16px até 1920px de largura; daí para cima tudo cresce em proporção. A altura trava os ecrãs muito largos e baixos */
+html { font-synthesis:none; font-size:max(100%, min(100vw / 120, 100svh / 54)); }
 /* Três cores, as do símbolo: papel, tinta e o laranja do ponto. Cada zona (.laranja, .preto) redefine os mesmos nomes, por isso as peças servem em qualquer fundo. */
 :root { --marca:#FF5A1F; --preto:#14110F; --papel:#F4F1EA;
   --c:var(--papel); --folha:#FFFFFF; --k:var(--preto); --meio:#57514B; --muted:#6F6860; --line:rgb(20 17 15/.16);
@@ -16,7 +17,7 @@ html { font-synthesis:none; }
   /* Medidas (design/medidas.md): letra em 5 degraus + títulos fluidos; espaço em múltiplos de 4; controlos 24px, cartões 20px. */
   --tx-xs:14px; --tx-s:16px; --tx:19px; --tx-l:23px; --tx-xl:28px; --tx-h2:clamp(36px,5.2vw,72px); --tx-h1:clamp(48px,8.4vw,128px);
   --r-c:24px; --r-p:20px; --barra:88px;
-  --logo:24px; --toque:44px; --largura:1440px;
+  --logo:24px; --toque:44px; --largura:1920px;
   --font:Plex,system-ui,sans-serif; --mono:PlexMono,ui-monospace,monospace; --tit:Familjen,var(--font);
   --t1:clamp(44px,8vw,72px); --t2:clamp(32px,5vw,44px); --t3:21px; --t4:16px; }
 *,*::before,*::after { box-sizing:border-box; }
@@ -109,3 +110,7 @@ p > .link, li > .link { display:inline; padding-block:0; }
 
 /* primeira secção depois do cabeçalho */
 main > header + :not(.contacto) { padding-top:clamp(48px,6vw,96px); }
+
+/* Squircle suave (curvatura contínua, como os cantos da Apple; 1 = círculo, 2 = squircle puro, que fica quadrado) em tudo o que é retângulo redondo. Os círculos e o arco ficam circulares: são o "o" do logótipo.
+   Browsers sem corner-shape mostram a cápsula normal */
+.caps, .l, .falar, .cta, .zap, .mail, .corrige, .google, .placa, .chip, .aviso, .mais textarea, .itens li, .cartoes article, .casos article, .um-so dl > div { corner-shape:superellipse(1.5); }

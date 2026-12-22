@@ -36,7 +36,8 @@ Nenhuma. A profundidade vem das três cores.
 - Logótipo: `--logo` = 24px de altura, na barra. No rodapé a palavra ocupa a largura toda.
 - Ícones: 16px dentro de botões, 20px em listas, 24px sozinhos. Traço de 1,5 a 2px.
 - Toque: tudo o que se clica tem pelo menos `--toque` = 44px.
-- Largura máxima: `--largura` = 1248px; a barra e as molduras alinham por ela.
+- Largura máxima: `--largura` = 1920px: topo, secções, barra e rodapé partilham a mesma margem.
+- Ecrãs grandes: escreve-se em px, o build converte em rem e o `html` cresce acima de 1920px. A 3840px a página é a de 1920px ao dobro.
 
 ## 6. Cor (resumo; detalhe em DESIGN.md)
 

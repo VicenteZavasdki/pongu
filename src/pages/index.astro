@@ -30,11 +30,11 @@ import Fim from '../components/Fim.astro';
   .meio { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; }
   /* objetos de papel: larguras diferentes, cada um mostra em miniatura o que muda */
   .cartoes { display:grid; grid-template-columns:2fr 1fr 1fr; gap:0; --r-c:0px; align-items:stretch; margin-top:clamp(32px,6vw,96px); }
-  .cc { position:relative; display:flex; flex-direction:column; gap:8px; min-height:clamp(320px,28vw,420px); padding:24px; color:var(--k); text-decoration:none; transition:background-color 240ms var(--e); }
+  .cc { position:relative; display:flex; flex-direction:column; gap:8px; min-height:clamp(320px,28vw,540px); padding:24px; color:var(--k); text-decoration:none; transition:background-color 240ms var(--e); }
   .cc.m { font-family:var(--mono); }
   .cc + .cc { border-left:1px solid var(--line); }
-  .cc b { font-family:var(--tit); font-weight:500; font-size:clamp(28px,2.6vw,40px); letter-spacing:-.035em; line-height:1.05; margin-bottom:24px; text-wrap:balance; }
-  .cc.laranja b { font-size:clamp(28px,5vw,72px); max-width:7em; }
+  .cc b { font-family:var(--tit); font-weight:500; font-size:clamp(28px,2.6vw,50px); letter-spacing:-.035em; line-height:1.05; margin-bottom:24px; max-width:5.4em; text-wrap:balance; }
+  .cc.laranja b { font-size:clamp(28px,5vw,96px); max-width:7em; }
   .cc > span { font-family:var(--mono); font-size:var(--tx-xs); color:var(--meio); }
   .cc:focus-visible { outline:3px solid var(--acento); outline-offset:4px; }
   .mock { margin-top:auto; padding-top:16px; border-top:1px solid var(--line); font-size:var(--tx-xs); line-height:1.4; }
@@ -42,7 +42,7 @@ import Fim from '../components/Fim.astro';
   .m-nome { font-weight:500; margin-bottom:8px !important; font-size:var(--tx-s); }
   .m-l { color:var(--meio); display:flex; align-items:center; gap:8px; }
   .m-l i { width:8px; height:8px; border-radius:50%; background:var(--verde); }
-  .cc .m-ok { font-family:var(--tit); font-size:clamp(28px,4.4vw,64px); letter-spacing:-.04em; line-height:1.1; color:var(--verde); font-weight:500; }
+  .cc .m-ok { font-family:var(--tit); font-size:clamp(28px,4.4vw,84px); letter-spacing:-.04em; line-height:1.1; color:var(--verde); font-weight:500; }
   .m-ok::before { content:''; display:inline-block; width:.7em; height:.7em; margin-right:.2em; vertical-align:-.04em; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314110F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.8c1.6 1.5 3.2 3.4 4.6 5.4 3.1-5.6 7.3-10.2 12.4-13.6'/%3E%3C/svg%3E") center/contain no-repeat; }
   .m-prato { display:flex; align-items:baseline; gap:8px; padding:4px 0; }
   .m-prato i { flex:1; border-bottom:1.5px dotted var(--muted); }
