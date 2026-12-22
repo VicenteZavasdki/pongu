@@ -19,7 +19,7 @@ export const passosDetalhe = [
   ['Observação inicial', 'Antes de falarmos, olhamos para o negócio como um cliente o vê: Google, site, redes, avaliações, menus.', 'Recebe: uma lista curta do que observámos.'],
   ['Conversa com o responsável', 'Conta-nos como corre o dia a dia e o que gostaria que fosse diferente. Não precisa de saber onde está o problema.', 'Sem custo e sem compromisso.'],
   ['Identificação e priorização', 'Juntamos o que vimos ao que ouvimos e escolhemos o que vale a pena tratar primeiro, e porquê.', 'Recebe: as prioridades, explicadas.'],
-  ['Proposta de intervenção', 'Uma proposta escrita, que pode aceitar, ajustar ou recusar. A execução só começa depois da sua aprovação.', 'Recebe: trabalho incluído, entregáveis, preço, prazo, responsabilidades de cada parte, exclusões e critérios de avaliação.'],
+  ['Proposta de intervenção', 'Uma proposta escrita, que pode aceitar, ajustar ou recusar. O trabalho só começa depois da sua aprovação.', 'Recebe: trabalho incluído, entregáveis, preço, prazo, responsabilidades de cada parte, exclusões e critérios de avaliação.'],
   ['Execução', 'Fazemos o trabalho combinado, consigo, sem acrescentar complexidade ao seu dia a dia. Se algo mudar, avisamos antes de avançar.', 'Recebe: o que está na proposta.'],
   ['Avaliação e acompanhamento', 'Comparamos a situação inicial com os indicadores acordados. Não apresentamos resultados como garantidos: mostramos o que mudou e o que não mudou.', 'Pode terminar aqui ou continuar com acompanhamento.'],
 ];
@@ -33,7 +33,7 @@ export const restauracao = [
   ['Organização', 'No fim do mês o dinheiro não bate certo, e ninguém sabe quanto foi desperdício ou consumo da casa.'],
 ];
 export const faq = [
-  ['Quanto custa?', 'Depende do que o negócio precisa. A primeira conversa é gratuita, muitas vezes à volta de um café. Depois de percebermos o que faz falta, recebe um orçamento por escrito, antes de qualquer compromisso.'],
+  ['Quanto custa?', 'Depende do que o negócio precisa. A primeira conversa é gratuita e pode ser à volta de um café. Depois de percebermos o que faz falta, recebe uma proposta com o orçamento por escrito, antes de qualquer compromisso.'],
   ['O que acontece depois da primeira conversa?', 'Se fizer sentido, preparamos uma proposta. Se não fizer, dizemos-lho. Não fica obrigado a nada.'],
   ['Como são definidos os resultados?', 'Na proposta, antes de começar: o que vamos medir e qual é o ponto de partida.'],
   ['E se uma solução não funcionar?', 'Mostramos o que os números dizem, explicamos porquê e propomos o que fazer. Não escondemos o que correu mal.'],

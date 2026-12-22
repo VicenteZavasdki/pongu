@@ -64,7 +64,7 @@ Regras que vieram de correções do Vicente. Valem para qualquer página ou comp
 - **Nunca atribuir ao Vicente experiência que ele não tem. Na dúvida, perguntar antes de escrever.**
   Porquê: não é verdade, e a marca promete honestidade.
   <!-- "Coordenação de equipes, eu nunca coordenei equipes" -->
-- **Nunca mostrar um preço fixo. Dizer "primeira conversa gratuita" e "orçamento por escrito".**
+- **Nunca mostrar um preço fixo. Dizer "primeira conversa gratuita" e "orçamento por escrito", que vem dentro da proposta: são o mesmo documento, não dois.**
   Porquê: o preço é orçamentado caso a caso.
   <!-- "A primeira conversa é grátis? Sim… E o preço é orçamentado" -->
 
