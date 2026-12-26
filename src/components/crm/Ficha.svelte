@@ -72,7 +72,7 @@
     catch { falha = 'Não foi possível copiar. Selecione o texto e copie à mão.'; }
   }
   const campos = $derived<[string, string][]>([
-    ['Pessoa', lead.nome || 'Não indicado'], ['Tipo', lead.tipo], ['Áreas', lead.areas || 'Não indicadas'], ['Zona', lead.zona], ['Prazo', lead.prazo || 'Não indicado'], ['Origem', lead.origem || 'Não indicada'], ...(lead.campanha ? [['Campanha', lead.campanha] as [string, string]] : []),
+    ['Pessoa', lead.nome || 'Não indicado'], ['Tipo', lead.tipo || 'Não indicado'], ['Áreas', lead.areas || 'Não indicadas'], ['Zona', lead.zona], ['Prazo', lead.prazo || 'Não indicado'], ['Origem', lead.origem || 'Não indicada'], ...(lead.campanha ? [['Campanha', lead.campanha] as [string, string]] : []),
     ['Entrou', dataCurta(lead.criado)], ['Mensagem', lead.mensagem || 'Sem mensagem'],
   ]);
 </script>

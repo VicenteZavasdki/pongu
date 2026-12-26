@@ -2,8 +2,9 @@
 const h = (dias: number) => new Date(Date.now() - dias * 86_400_000).toISOString();
 type L = [string, string, string, string, string, string, string, string, string, number, number];
 const base: L[] = [
+  // O formulário do site não pergunta tipo nem prazo: a primeira linha imita-o.
   // negocio, tipo, areas, zona, prazo, prioridade, estado, nome, contacto, criado há (dias), atualizado há (dias)
-  ['Tasca Teste', 'Restauração', 'Presença online · Menu digital', 'Amarante', 'Já', 'Quente', 'novo', 'Ana Exemplo', 'ana@exemplo.pt', 0, 0],
+  ['Tasca Teste', '', 'Presença online', 'Amarante', '', 'Quente', 'novo', 'Ana Exemplo', 'ana@exemplo.pt', 0, 0],
   ['Pastelaria Exemplo', 'Restauração', 'Perfil Google', 'Amarante', 'Próximos meses', 'Quente', 'novo', 'Rui Teste', '912 000 001', 1, 1],
   ['Café Inventado', 'Restauração', 'Presença online', 'Porto', 'Já', 'Quente', 'novo', 'Marta Fictícia', 'marta@exemplo.pt', 4, 4],
   ['Mercearia de Teste', 'Comércio', 'Organização de pedidos', 'Vila Real', 'A explorar', 'Morno', 'novo', 'Paulo Exemplo', 'paulo@exemplo.pt', 3, 3],

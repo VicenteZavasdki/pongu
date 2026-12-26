@@ -327,6 +327,22 @@ assert.equal(lotes.length, 3);
   db.exec("UPDATE leads SET estado = 'perdido' WHERE id = 1; INSERT INTO historico (lead_id, criado, de, para) VALUES (1, '2026-06-01T10:00:00Z', 'conversa', 'perdido')");
   assert.equal(funil(db.prepare(SQL_FUNIL).all() as unknown as LinhaFunil[]).total.responderam, 3);
 }
+{ // O formulário de três perguntas, tal como o site o envia, numa base verdadeira: entra uma vez, sem tipo nem prazo, com e sem a migração 0004.
+  for (const migracoes of [/^000[1-4]_/, /^000[1-3]_/]) {
+    const db = new DatabaseSync(':memory:');
+    for (const m of readdirSync('ops/d1').filter((m) => migracoes.test(m)).sort()) db.exec(readFileSync(`ops/d1/${m}`, 'utf8'));
+    const LEADS = { prepare: (sql: string) => ({ bind: (...v: string[]) => ({ run: async () => db.prepare(sql).run(...v), first: async () => db.prepare(sql).get(...v), all: async () => ({ results: db.prepare(sql).all(...v) }) }) }) };
+    const comCampanha = migracoes.test('0004_');
+    const r = await pedirL({ negocio: '', prazo: undefined, nomeNegocio: 'Tasca Teste', campanha: 'folheto', contacto: `real${comCampanha}@exemplo.pt` }, { LEADS });
+    assert.equal(r.ok, true);
+    const lidos = await (await modulos.leads.onRequestGet({ env: { ...env403, LEADS }, request: new Request('https://pongu.pt/api/crm/leads', { headers: { 'cf-access-jwt-assertion': jwt } }) })).json();
+    assert.equal(lidos.length, 1);
+    assert.deepEqual([lidos[0].negocio, lidos[0].tipo, lidos[0].prazo, lidos[0].zona, lidos[0].estado, lidos[0].campanha], ['Tasca Teste', '', '', 'Amarante', 'novo', comCampanha ? 'folheto' : undefined]);
+    assert.ok(!/undefined|null/.test(JSON.stringify(rascunho({ ...lidos[0], passo: '' }))));
+  }
+  // A ficha não mostra campos vazios.
+  assert.match(readFileSync('src/components/crm/Ficha.svelte', 'utf8'), /\['Tipo', lead\.tipo \|\| /);
+}
 globalThis.fetch = fetchAnterior;
 console.log('✓ crm: PATCH grava histórico');
 
