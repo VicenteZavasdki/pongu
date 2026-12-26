@@ -189,7 +189,7 @@ assert.equal(linhasD1.length, 2); assert.equal(linhasD1[1][7], 'Morno'); assert.
 // Falha da D1 não falha o pedido; sem LEADS não grava.
 const rotoD1 = { prepare: () => { throw new Error('d1 em baixo'); } };
 assert.deepEqual(await pedirL({ contacto: 'lead3@exemplo.pt' }, { LEADS: rotoD1 }), { ok: true, confirmacao: true });
-assert.ok(ntfy.at(-1)!.init.headers.Title.startsWith('Lead só no email')); // a base falhou: sem aviso, o pedido faltava no CRM sem ninguém saber
+assert.ok(ntfy.at(-1)!.init.headers.Title.startsWith('Lead apenas no email')); // a base falhou: sem aviso, o pedido faltava no CRM sem ninguém saber
 { const n = ntfy.length;
   assert.deepEqual(await pedirL({ prazo: 'a-explorar', contacto: 'lead4@exemplo.pt' }, { LEADS: undefined }), { ok: true, confirmacao: true });
   assert.equal(ntfy.length, n); } // sem base ligada não há CRM: não avisa
