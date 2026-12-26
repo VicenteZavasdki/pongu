@@ -3,22 +3,14 @@ import cena from '../assets/cenas/metodo.webp';
 import Interior from '../layouts/Interior.astro';
 import Lados from '../components/Lados.astro';
 import Fim from '../components/Fim.astro';
-import { faq } from '../data/conteudo';
+import { faq, passos } from '../data/conteudo';
 
-// Contado do lado do dono: o que lhe acontece, e não o que nós fazemos por dentro.
-const passos: [string, string][] = [
-  ['Conversamos.', 'Antes, olhamos para o Google, o site e o menu como um cliente os vê. A conversa é gratuita, sem compromisso, e pode ser no seu restaurante.'],
-  ['Recebe uma proposta escrita.', 'Junta o que vimos com o que nos contou: os problemas, por onde começar e quanto custa. Se não fizer sentido, dizemo-lo.'],
-  ['Decide.', 'Pode aceitar, ajustar ou recusar. O trabalho só começa depois da sua aprovação.'],
-  ['Fazemos o combinado.', 'Vê o trabalho e valida-o connosco antes de o darmos por concluído.'],
-  ['Vemos se funcionou.', 'Não garantimos resultados. Dizemos com honestidade o que mudou e o que ainda pode ser feito.'],
-];
 const perguntas = [
   ...faq,
   ['Quanto tempo demora?', 'O prazo estimado vem na proposta, antes de aprovar. Depende do que for combinado.'],
   ['E se não gostar da proposta?', 'Pode aceitar, ajustar ou recusar. O trabalho só começa depois da sua aprovação.'],
   ['E se deixarmos de trabalhar juntos?', 'O perfil no Google e o menu são seus. Se sair, leva tudo.'],
-  ['A primeira conversa pode ser no meu restaurante?', 'Pode. A primeira conversa é gratuita e pode ser no seu restaurante.'],
+  ['A primeira conversa pode ser no meu restaurante?', 'Pode. A primeira conversa é gratuita e vamos ter consigo em Amarante, no Porto e em Vila Real.'],
 ];
 ---
 <Interior cena={cena} title="Como trabalhamos" seo="Como funciona: da conversa à entrega" description="Da primeira conversa gratuita à entrega: cinco passos, uma proposta por escrito e nada avança sem a sua aprovação." h1="Nada avança sem o seu sim." intro="Começa com uma conversa gratuita. Se fizer sentido, recebe uma proposta por escrito e decide com calma.">

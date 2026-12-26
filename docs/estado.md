@@ -2,14 +2,6 @@
 
 Atualizado a 22 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
-## Design novo "A lente" (ramo `design-lente`, por publicar)
-- Preview: https://design.pongu.pages.dev (`npx wrangler pages deploy dist --project-name pongu --branch design`). Regras em DESIGN.md. Sem push nem PR.
-- Feito: ilustrações nas páginas principais, menu em cinco tabuletas (P·O·N·G·U), lente na tasca, três painéis de perguntas (aprovados, não mexer), contacto em três perguntas, rodapé com a vila.
-- Imagens: usar sempre `src/components/Arte.astro` (AVIF e WebP em três tamanhos).
-- Verificado a 22 dez: `npm test`, build, 16 páginas a 390 e 1280 sem erros, scroll lateral nem falhas do axe; menu, lente e formulário no Firefox e no WebKit.
-- Falta: envio real do formulário; telemóvel verdadeiro; decidir as placas pretas por cima de títulos pretos ao subir a página no telemóvel.
-- Junção com o CRM ensaiada no ramo local `ensaio-design-crm`: conflitos resolvidos e testes a passar. O formulário novo não pede prazo nem tipo de negócio: sem as correções desse ramo, o pedido não entra na D1. Se `design-lente` ou `ops-leads` avançarem, repetir a junção.
-
 ## No ar
 - pongu.pt = `main` desde 22 dez 2026 (PRs #77 e #83): design "A lente" nas 16 páginas, com percurso falha, solução, exemplo, conversa; textos legais conferidos com a lei; zonas Amarante, Porto e Vila Real em todo o site. Regras em DESIGN.md. **Sem o CRM.**
 - Formulário em três perguntas (não pede prazo nem tipo de negócio). Testado num telemóvel: chegam o pedido e a confirmação. O aviso "Sender checks" do Mailflare é só o Reply-To para o cliente (SPF, DKIM e DMARC passam).

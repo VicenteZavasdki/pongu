@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
-import { email } from '../data/contacto';
-import { frase, passosDetalhe, areas, faq, publico } from '../data/conteudo';
+import { email, mensagem, whatsappTexto } from '../data/contacto';
+import { indice } from '../data/indice';
+import { frase, passos, areas, faq, publico } from '../data/conteudo';
 export const GET: APIRoute = ({ site }) => new Response(
 `# Pongu
 
@@ -15,26 +16,21 @@ São áreas onde a Pongu pode trabalhar, não serviços testados com resultados 
 ${publico}
 
 ## Como trabalha
-${passosDetalhe.map(([t, d]) => `- ${t}: ${d}`).join('\n')}
+${passos.map(([t, d], i) => `${i + 1}. ${t} ${d}`).join('\n')}
 
 ## Perguntas frequentes
 ${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 
 ## Contacto
 - Email: ${email}
-- Zona: Amarante, Porto e Vila Real
+- WhatsApp: [${whatsappTexto}](${mensagem})
+- Zona: Amarante, Porto e Vila Real, Portugal
+- Desde: 2026
+- Primeira conversa: gratuita
 
 ## Páginas
-- [Início](${site})
-- [O que fazemos](${new URL('/o-que-fazemos/', site)})
-- [Como trabalhamos](${new URL('/como-trabalhamos/', site)})
-- [Restauração](${new URL('/restauracao/', site)})
-- [Perfil da Empresa no Google](${new URL('/perfil-google/', site)})
-- [Menu digital e código QR](${new URL('/menu-digital/', site)})
-- [Projetos](${new URL('/projetos/', site)}): trabalhos de clientes (ainda nenhum publicado) e demonstrações conceptuais com um restaurante fictício: [menu digital](${new URL('/projetos/menu-digital/', site)}), [website](${new URL('/projetos/website-restaurante/', site)}), [organização de pedidos](${new URL('/projetos/organizacao-pedidos/', site)}), [processo de atendimento](${new URL('/projetos/processo-atendimento/', site)})
-- [Sobre](${new URL('/sobre/', site)})
-- [Contacto](${new URL('/contacto/', site)})
-- [Termos e informação legal](${new URL('/termos/', site)})
-- [Privacidade](${new URL('/privacidade/', site)})
-- [Cookies](${new URL('/cookies/', site)})
+${indice.map(([p, n, d]) => `- [${n}](${new URL(p, site)}): ${d}`).join('\n')}
+
+## Texto completo
+- [llms-full.txt](${new URL('/llms-full.txt', site)}): o texto de todas as páginas, menos as legais
 `, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

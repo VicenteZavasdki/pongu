@@ -7,7 +7,7 @@ export const morada = 'Amarante, Portugal';
 export const whatsapp = '351911027933';
 export const mensagem = `https://wa.me/${whatsapp}`;
 // 351911027933 → 911 027 933
-export const whatsappTexto = whatsapp.slice(3).replace(/(\d{3})(?=\d)/g, '$1 ');
+export const whatsappTexto = whatsapp.slice(3).replace(/(\d{3})(?=\d)/g, '$1\u00a0'); // espaço que não parte: o número fica numa só linha
 
 // Opções do formulário de contacto: usadas pela página, pelo script e pela API.
 export const negocios = [
