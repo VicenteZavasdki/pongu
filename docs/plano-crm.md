@@ -105,3 +105,7 @@ Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/c
 | 13 dez | Item 12: não foi confirmado na ajuda oficial se um gestor, e não só o proprietário, recebe o email de avaliações novas | Aberta: ver no primeiro cliente |
 | 22 dez | A Política de Privacidade só fala dos dados do formulário; com o item 14 o CRM guarda também dados recolhidos em visitas | Aberta: rever o texto com o Vicente antes de publicar |
 | 22 dez | Depois de criado, o nome, a pessoa e o contacto não se podem corrigir na ficha: um telefone que só chega depois tem de ir para uma nota | Aberta: ver se faz falta nas primeiras visitas |
+| 26 dez | Formulário de três perguntas: tipo e prazo entram vazios na base e a ficha mostra "Não indicado" | Aceite: testado do pedido até à leitura no CRM, com e sem a 0004 |
+| 26 dez | Marcar um pedido repetido como "Perdido" escondia o outro do Hoje | Corrigido: um perdido já não junta pedidos novos |
+| 26 dez | Se a base falhar e o email seguir, o pedido faltava no CRM sem ninguém saber | Corrigido: aviso "Lead só no email" no telemóvel, sem dados da pessoa |
+| 26 dez | Se a ligação cair depois de gravar, a pessoa repete e entram duas linhas | Aceite: o Hoje junta-as; nenhum pedido se perde |

@@ -45,14 +45,14 @@ export const mesmoContacto = (leads: Lead[], l: Lead): Lead[] => { const k = cha
 
 export const PESO = { Quente: 0, Morno: 1, Fora: 2 };
 // Pedidos novos repetidos: fica à vista o mais prioritário (depois o mais recente), com a contagem dos outros.
-// Um novo também se junta a um lead já tratado do mesmo contacto, mas só se entrou antes dessa mudança: um pedido posterior tem de se ver.
+// Um novo também se junta a um lead já tratado do mesmo contacto, mas só se entrou antes dessa mudança: um pedido posterior tem de se ver. Um perdido não conta: não aparece no Hoje e levava o outro com ele.
 export function juntarRepetidos(leads: Lead[]) {
   const porContacto = new Map<string, Lead[]>();
   for (const l of leads) { const k = chaveContacto(l.contacto); if (k) porContacto.set(k, [...(porContacto.get(k) ?? []), l]); }
   const escondidos = new Set<number>(), repetidos = new Map<number, number>();
   for (const g of porContacto.values()) {
     if (g.length < 2) continue;
-    const tratado = g.filter((l) => l.estado !== 'novo').sort((a, b) => Date.parse(b.atualizado) - Date.parse(a.atualizado))[0];
+    const tratado = g.filter((l) => l.estado !== 'novo' && l.estado !== 'perdido').sort((a, b) => Date.parse(b.atualizado) - Date.parse(a.atualizado))[0];
     const porVer = g.filter((l) => l.estado === 'novo').sort((a, b) => PESO[a.prioridade] - PESO[b.prioridade] || Date.parse(b.criado) - Date.parse(a.criado) || b.id - a.id);
     const antigos = tratado ? porVer.filter((l) => Date.parse(l.criado) <= Date.parse(tratado.atualizado)) : [];
     const [visivel, ...resto] = porVer.filter((l) => !antigos.includes(l));

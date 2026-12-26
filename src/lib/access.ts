@@ -49,14 +49,10 @@ export async function autenticado(request: Request, env: Env): Promise<boolean> 
 }
 
 // Guarda comum: devolve a resposta de recusa, ou null se o pedido pode seguir.
-// Escritas (POST/PATCH) exigem Origin igual ao host (CSRF).
+// Escritas (POST/PATCH) exigem Origin igual à do site, com https (CSRF).
 export async function proteger(request: Request, env: Env): Promise<Response | null> {
   if (!(await autenticado(request, env))) return proibido();
-  if (request.method !== 'GET') {
-    let host = '';
-    try { host = new URL(request.headers.get('origin') ?? '').host; } catch { /* sem origem */ }
-    if (host !== new URL(request.url).host) return proibido();
-  }
+  if (request.method !== 'GET' && request.headers.get('origin') !== new URL(request.url).origin) return proibido();
   if (!env.LEADS) return new Response('Sem base de dados ligada', { status: 503, headers: cabecalhos });
   return null;
 }

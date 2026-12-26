@@ -364,6 +364,7 @@ export const tratar: PagesFunction<Env> = async (ctx) => {
         body: JSON.stringify({ from: `Site PONGU <${from}>`, to: [DESTINO], subject: assunto, text: texto, html, ...(replyTo && { reply_to: replyTo }) }),
       });
       if (!res.ok) throw new Error(`Resend ${res.status}`);
+      if (env.LEADS && !gravado) await aviso('Lead só no email', 'acrescentar no CRM');
       if (!(env.LEADS && (await diaCheio(env.LEADS)))) confirmacao = await confirmar(r, env.RESEND_API_KEY, from);
     } else {
       throw new Error('sem fornecedor de email configurado');

@@ -189,7 +189,10 @@ assert.equal(linhasD1.length, 2); assert.equal(linhasD1[1][7], 'Morno'); assert.
 // Falha da D1 não falha o pedido; sem LEADS não grava.
 const rotoD1 = { prepare: () => { throw new Error('d1 em baixo'); } };
 assert.deepEqual(await pedirL({ contacto: 'lead3@exemplo.pt' }, { LEADS: rotoD1 }), { ok: true, confirmacao: true });
-assert.deepEqual(await pedirL({ contacto: 'lead4@exemplo.pt' }, { LEADS: undefined }), { ok: true, confirmacao: true });
+assert.ok(ntfy.at(-1)!.init.headers.Title.startsWith('Lead só no email')); // a base falhou: sem aviso, o pedido faltava no CRM sem ninguém saber
+{ const n = ntfy.length;
+  assert.deepEqual(await pedirL({ prazo: 'a-explorar', contacto: 'lead4@exemplo.pt' }, { LEADS: undefined }), { ok: true, confirmacao: true });
+  assert.equal(ntfy.length, n); } // sem base ligada não há CRM: não avisa
 assert.equal(linhasD1.length, 2);
 // O alerta nunca leva o nome do negócio.
 await pedirL({ nomeNegocio: 'ReservadoLda', contacto: 'lead5@exemplo.pt' });
@@ -258,6 +261,7 @@ assert.ok(lotes[0][0].sql.startsWith('UPDATE leads') && lotes[0][0].v[0] === 'co
 assert.ok(lotes[0][1].sql.startsWith('INSERT INTO historico'));
 assert.deepEqual([lotes[0][1].v[0], lotes[0][1].v[2], lotes[0][1].v[3]], [1, 'novo', 'conversa']);
 assert.equal((await patch('1', 'novo', 'https://outro.pt')).status, 403);
+assert.equal((await patch('1', 'novo', 'http://pongu.pt')).status, 403);
 assert.equal((await patch('1', 'inexistente')).status, 400);
 assert.equal((await patch('2', 'cliente')).status, 404);
 assert.equal(lotes.length, 1);
@@ -405,6 +409,9 @@ assert.equal(q.contagens.quentes, 2); assert.equal(q.total, 2); assert.deepEqual
   j = juntarRepetidos([a, b, tratado]);
   assert.deepEqual([[...j.escondidos].sort(), [...j.repetidos]], [[21, 22], [[23, 2]]]);
   j = juntarRepetidos([tratado, { ...a, criado: '2026-06-10T09:00:00Z' }]);
+  assert.equal(j.escondidos.size, 0);
+  // Um perdido não aparece no Hoje: se escondesse o outro pedido, ninguém lhe respondia.
+  j = juntarRepetidos([a, { ...tratado, estado: 'perdido' }]);
   assert.equal(j.escondidos.size, 0);
   assert.equal(juntarRepetidos([mk(24, 'novo', 'Morno', null, { contacto: '' }), mk(25, 'novo', 'Morno', null, { contacto: '' })]).escondidos.size, 0);
 }
