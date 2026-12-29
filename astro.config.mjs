@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import svelte from '@astrojs/svelte';
 // Escreve-se em px (design/medidas.md) e sai em rem: acima de 1920px a página cresce com o ecrã (ver html em global.css).
 // Ficam de fora os url() e os @property, que não aceitam rem; os @media não são declarações.
 const pxParaRem = {
@@ -11,6 +12,8 @@ const pxParaRem = {
 };
 export default defineConfig({
   // Único sítio onde o domínio é definido.
+  integrations: [svelte()],
+  devToolbar: { enabled: false },
   site: 'https://pongu.pt',
   trailingSlash: 'always', // o Cloudflare Pages redireciona /x para /x/
   compressHTML: true, // mantém os espaços entre links (o Astro 7 removia-os)
