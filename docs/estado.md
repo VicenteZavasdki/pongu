@@ -1,15 +1,17 @@
 # Estado do projeto Pongu
 
-Atualizado a 22 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
+Atualizado a 29 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar `/clear`.
 
 ## No ar
-- pongu.pt = `main` desde 22 dez 2026 (PRs #77 e #83): design "A lente" nas 16 páginas, com percurso falha, solução, exemplo, conversa; textos legais conferidos com a lei; zonas Amarante, Porto e Vila Real em todo o site. Regras em DESIGN.md. **Sem o CRM.**
+- pongu.pt = `main` desde 22 dez 2026 (PRs #77 e #83): design "A lente" nas 16 páginas, com percurso falha, solução, exemplo, conversa; textos legais conferidos com a lei; zonas Amarante, Porto e Vila Real em todo o site. Regras em DESIGN.md.
+- **CRM no ar desde 29 dez 2026** (PR #74): `/crm/` atrás do Cloudflare Access, formulário a gravar na D1. A página vazia de `/crm/` abre em `pongu.pages.dev` sem login, mas os dados respondem sempre 403.
 - Formulário em três perguntas (não pede prazo nem tipo de negócio). Testado num telemóvel: chegam o pedido e a confirmação. O aviso "Sender checks" do Mailflare é só o Reply-To para o cliente (SPF, DKIM e DMARC passam).
 - SEO: páginas numa só lista, `src/data/indice.ts` (sitemap.xml, sitemap.txt, llms.txt, llms-full.txt). O build falha se faltar lá uma página ou se um título passar de 60 caracteres. Sitemap submetido no Google e no Bing; a meta `msvalidate.01` da home não se tira. `pongu.pages.dev` tem noindex.
 - Imagens sempre com `src/components/Arte.astro`. Os três painéis da home não se mexem.
 - Publicar: Pages por upload direto, `npm run deploy` (skill `/publicar`). Preview do design: https://design.pongu.pages.dev. CI: Action `verificar` em cada PR e no main. Se o wrangler disser que não chega ao servidor de login: `! npx wrangler login`.
 
 ## Decisões tomadas
+- CRM: todos os pedidos da zona ficam "Quente" até haver pedidos reais que mostrem outra coisa (29 dez).
 - Site novo aprovado ("Por mim está ótimo, adorei") e publicado; o CRM é "completamente à parte" (22 dez).
 - Vai ter com o dono em Amarante, no Porto e em Vila Real. O email da Pongu lê-se no Mailflare, na Cloudflare (22 dez).
 - Sem scroll-reveal, sem transições entre páginas, nada animado nas páginas legais.
@@ -38,13 +40,12 @@ Atualizado a 22 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 - **Oferta**, por validar com 5 donos: "O senhor diz o que quer vender hoje. Nós fazemos com que o cliente o peça." Perguntas, regra e contas em `founder/definicao-pongu.md`, secção 0 (local).
 - Lista de seis pontos em /perfil-google/ (#81): sim ou não. Recomendação: sim.
 - Duas ou três frases do Vicente para a página Nós (#82).
-- CRM: sem a pergunta do prazo, todos os pedidos da zona ficam "Quente". Manter ou mudar.
 - Folgas por semana do Vicente: bloqueia a agenda do CRM (6b e 6c).
 
 ## Próximos passos
 Uma coisa de cada vez, por esta ordem:
 1. **Vicente: perguntar a 5 donos** (3 perguntas, sem vender). Decide a oferta e o resto. O site já serve para mostrar.
-2. **CRM** (PR #74, issue #76, `docs/plano-crm.md`): a 26 dez o `main` ficou junto ao `ops-leads`, com testes e build. A 27 dez, no navegador e com emails falsos: formulário, base, avisos, ficha, nota, mudança de estado e pedido repetido funcionam. Falta, por esta ordem e com o ok do Vicente: ler o texto novo da Privacidade (já diz o que o ntfy recebe e que a confirmação pode não seguir); migração 0004 nas duas bases (cópia antes); preview com login a sério; juntar o PR #74; publicar. O Worker do resumo diário é à parte.
+2. **CRM, a seguir à publicação** (issue #76, `docs/plano-crm.md`). Vicente: entrar em `/crm/` com o login e enviar um pedido verdadeiro pelo site, porque o login e os emails só ele os pode confirmar. Depois, com o ok dele: apagar a linha de teste de 11 dez e publicar o Worker do resumo diário (`ops/README.md`).
 3. A partir de 5 de janeiro de 2027: rever o relatório de páginas do Search Console. Se Nós e O que fazemos continuarem "Crawled, not indexed" com visita posterior a 22 dez, rever o texto.
 4. Vicente: aviso no telemóvel quando chega email ao Mailflare, campo do site no Perfil do Google, adesão ao TRIAVE, contabilista (`founder/perguntas-contabilista.md`).
 - À espera de vez: contrato (rascunho em `founder/legal/`, rever com advogado), calculadora, faturas, entrada de cliente, PRs #72 e #73.

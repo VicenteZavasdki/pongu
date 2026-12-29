@@ -41,9 +41,9 @@ Pedido do Vicente (12 dez 2026): interface coerente, automações úteis para o 
 
 Feito a 12 dez com o ok dele: migrações `0002` e `0003` em produção, `/api/crm` no Access, base e email do preview separados, preview publicado.
 
-- Migração `0004` nas duas bases, antes de publicar; migrações seguintes
-- Rever o texto novo da Política de Privacidade
-- Novos previews, juntar o PR #74 ao `main`, publicar em produção e publicar o Worker do resumo (`ops/README.md`)
+Feito a 29 dez por ordem dele: PR #74 no `main` e CRM em produção. A migração `0004` já estava nas duas bases; cópia de segurança tirada antes.
+
+- Migrações seguintes, novas publicações em produção e o Worker do resumo (`ops/README.md`)
 - Apagar a linha de teste
 
 ## Regras do ciclo
