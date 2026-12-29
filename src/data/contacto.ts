@@ -54,15 +54,21 @@ export const origens = [
 ] as const;
 
 // Pré-preenchimento pelo link (?negocio=, ?area=, ?origem=): só vale um valor que seja exatamente uma chave da lista.
-export function lerLink(search: string): { negocio?: string; area?: string; origem?: string } {
+// `campanha` (?campanha= ou ?origem= fora da lista, ex.: folheto) segue escondida com o pedido.
+export const RE_CAMPANHA = /^[a-z0-9-]{1,40}$/;
+export function lerLink(search: string): { negocio?: string; area?: string; origem?: string; campanha?: string } {
   const p = new URLSearchParams(search);
   const aceita = (k: string, lista: readonly (readonly string[])[]) => {
     const v = p.get(k);
     return v !== null && lista.some((x) => x[0] === v) ? v : undefined;
   };
-  const r = { negocio: aceita('negocio', negocios), area: aceita('area', areas), origem: aceita('origem', origens) };
+  const origem = aceita('origem', origens);
+  const c = p.get('campanha') ?? (origem ? null : p.get('origem'));
+  const campanha = c !== null && RE_CAMPANHA.test(c) ? c : undefined;
+  const r = { negocio: aceita('negocio', negocios), area: aceita('area', areas), origem, campanha };
   return Object.fromEntries(Object.entries(r).filter(([, v]) => v !== undefined));
 }
 
 // Mesma regra no browser e no servidor.
 export const RE_EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;
+export const RE_TELEFONE = /^\+?[\d ]+$/;

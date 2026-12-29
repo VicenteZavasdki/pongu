@@ -44,7 +44,7 @@ Atualizado a 22 de dezembro de 2026. Atualiza com `/fechar-sessao` antes de dar 
 ## Próximos passos
 Uma coisa de cada vez, por esta ordem:
 1. **Vicente: perguntar a 5 donos** (3 perguntas, sem vender). Decide a oferta e o resto. O site já serve para mostrar.
-2. **CRM** (PR #74, issue #76, `docs/plano-crm.md`): juntar o `main` ao `ops-leads` (12 ficheiros com conflito; soluções no ramo local `ensaio-design-crm`, anterior ao SEO). Cuidado: tipo e prazo vazios não podem ir `undefined` para a D1, e a `campanha` dos folhetos tem de sobreviver. Depois: Privacidade com os dados guardados e os de visitas, migração 0004, login no preview, publicar.
+2. **CRM** (PR #74, issue #76, `docs/plano-crm.md`): a 26 dez o `main` ficou junto ao `ops-leads`, com testes e build. A 27 dez, no navegador e com emails falsos: formulário, base, avisos, ficha, nota, mudança de estado e pedido repetido funcionam. Falta, por esta ordem e com o ok do Vicente: ler o texto novo da Privacidade (já diz o que o ntfy recebe e que a confirmação pode não seguir); migração 0004 nas duas bases (cópia antes); preview com login a sério; juntar o PR #74; publicar. O Worker do resumo diário é à parte.
 3. A partir de 5 de janeiro de 2027: rever o relatório de páginas do Search Console. Se Nós e O que fazemos continuarem "Crawled, not indexed" com visita posterior a 22 dez, rever o texto.
 4. Vicente: aviso no telemóvel quando chega email ao Mailflare, campo do site no Perfil do Google, adesão ao TRIAVE, contabilista (`founder/perguntas-contabilista.md`).
 - À espera de vez: contrato (rascunho em `founder/legal/`, rever com advogado), calculadora, faturas, entrada de cliente, PRs #72 e #73.

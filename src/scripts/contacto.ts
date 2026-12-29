@@ -54,7 +54,7 @@ if (f) {
     if (s && Date.now() - s.ts < TTL && s.d) for (const [k, v] of Object.entries(s.d)) repoe(k, v);
   } catch { /* sem armazenamento */ }
   const lk = lerLink(location.search); // o link ganha ao guardado
-  repoe('negocio', lk.negocio); repoe('areas', lk.area); repoe('origem', lk.origem);
+  repoe('negocio', lk.negocio); repoe('areas', lk.area); repoe('origem', lk.origem); repoe('campanha', lk.campanha);
   const limpa = () => { try { sessionStorage.removeItem(CHAVE); } catch { /* idem */ } };
   f.addEventListener('input', () => {
     confere(); segue.hidden = n === passos.length - 1 || !passos[n].querySelector('input:checked');
@@ -82,7 +82,7 @@ if (f) {
     const c = val('contacto'), porEmail = c.includes('@');
     const corpo = {
       nome: val('nome'), nomeNegocio: val('nomeNegocio'), negocio: val('negocio'), areas: [val('areas')], zona: val('zona'),
-      meio: porEmail ? 'email' : 'telefone', contacto: c, origem: val('origem'), website: val('website'), t: Date.now() - inicio,
+      meio: porEmail ? 'email' : 'telefone', contacto: c, origem: val('origem'), campanha: val('campanha'), website: val('website'), t: Date.now() - inicio,
     };
     try {
       const r = await fetch('/api/contacto', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(corpo) });

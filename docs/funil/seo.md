@@ -195,6 +195,8 @@ Pôr `noindex` na demonstração (passar a prop `noindex` do `Interior` ao `Base
 Decisão a registar no Search Console: se, ao fim de algumas semanas (o Google diz que pode levar de horas a meses), `/projetos/menu-digital/` aparecer para consultas como "menu digital restaurante" acima de `/menu-digital/`, aplicar B.
 
 ## 5. Decisões em aberto (do Vicente) que bloqueiam texto
+
+Decididas a 11 dez 2026: D1 retirar as frases de experiência (feito em /restauracao/, /sobre/ e na frase da marca); D2 Amarante, Porto e Vila Real; D3 o perfil e o menu são sempre do cliente; D4 o menu é uma página alojada pela Pongu, QR fixo, alterações feitas pela Pongu, sem mudar de sistema; D5 ligar ao PDF oficial (citação e regra da lista de preços confirmadas no PDF a 11 dez).
 - D1: manter ou retirar as frases "conhecemos o setor por dentro" (`/restauracao/`) e "a experiência no setor da restauração" (`/sobre/`)? As páginas novas não as usam.
 - D2: zona servida (Amarante, Porto, Vila Real) e resposta a quem está fora: bloqueia a pergunta da FAQ e o campo "área de serviço" no perfil Google.
 - D3: o perfil Google e o menu ficam do cliente (é ele o proprietário, a Pongu é gestora)? Bloqueia perguntas de FAQ e a secção "O que lhe pedimos".
